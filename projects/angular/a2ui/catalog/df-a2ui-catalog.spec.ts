@@ -31,6 +31,8 @@ describe('DfA2uiCatalog', () => {
     // camelCase key used in BasicCatalogOptions.components overrides.
     expect(catalog.components.get('Button')).toBeDefined();
     expect(catalog.components.get('Text')).toBeDefined();
+    expect(catalog.components.get('Card')).toBeDefined();
+    expect(catalog.components.get('TextField')).toBeDefined();
   });
 
   it('registers DF proprietary extension components wired to their real renderers', () => {
