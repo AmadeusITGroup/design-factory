@@ -44,7 +44,7 @@ export type DfTooltipPlacement = TooltipPlacement;
  *
  * @since 22.0
  */
-export type DfTooltipPlacementArray = DfTooltipPlacement[] | `${DfTooltipPlacement}${string}`;
+export type DfTooltipPlacementArray = readonly DfTooltipPlacement[] | `${DfTooltipPlacement}${string}`;
 
 /**
  * Available tooltip sizes.

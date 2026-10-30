@@ -59,7 +59,7 @@ export class ExampleComponent {
 ```ts
 // types
 type DfPopoverPlacement = PlacementWithShortcuts; // Floating UI placement, plus 'auto' | 'vertical' | 'horizontal'
-type DfPopoverPlacementArray = DfPopoverPlacement[] | `${DfPopoverPlacement}${string}`; // like DfTooltipPlacementArray
+type DfPopoverPlacementArray = readonly DfPopoverPlacement[] | `${DfPopoverPlacement}${string}`; // like DfTooltipPlacementArray
 type DfPopoverSize = 'sm' | 'md' | 'lg';
 
 // [dfPopover] directive (DfPopoverAnchor), on the trigger element

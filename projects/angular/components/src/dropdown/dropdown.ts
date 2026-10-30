@@ -109,7 +109,12 @@ export class DfDropdown extends AgnosWidgetDirective<DropdownWidget> {
    *
    * @defaultValue `['bottom-start', 'bottom-end', 'top-start', 'top-end']`
    */
-  readonly placement = input<string | DfDropdownPlacement[]>(['bottom-start', 'bottom-end', 'top-start', 'top-end']);
+  readonly placement = input<string | readonly DfDropdownPlacement[]>([
+    'bottom-start',
+    'bottom-end',
+    'top-start',
+    'top-end'
+  ]);
 
   /**
    * Visual size configuration for dropdown items.
