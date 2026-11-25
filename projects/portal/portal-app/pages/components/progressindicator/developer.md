@@ -31,3 +31,22 @@ As with a determinate bar, project a title and an optional `df-progress-bar-desc
 
 \
 <df-demo-progressindicator-progress-bar-indeterminate-wrapped layout="compact"></df-demo-progressindicator-progress-bar-indeterminate-wrapped>
+
+# Loader
+
+Use `<df-loader>` while a section is loading. Project text for a visible label or use `aria-label` to name an icon-only loader.
+
+```angular-html
+<df-loader>Loading flights</df-loader> <df-loader aria-label="Loading booking" />
+```
+
+\
+<df-demo-progressindicator-loader-wrapped layout="compact"></df-demo-progressindicator-loader-wrapped>
+
+# Page loader
+
+Use the `open` method of the `DfPageLoader` service while an operation needs to block interaction with the whole page.
+Close the returned ref when the operation finishes.
+It is recommended to close the loader in a `finally` block to ensure the loader is closed when the operation finishes, even if an exception is thrown.
+
+<df-demo-progressindicator-page-loader-wrapped layout="compact"></df-demo-progressindicator-page-loader-wrapped>

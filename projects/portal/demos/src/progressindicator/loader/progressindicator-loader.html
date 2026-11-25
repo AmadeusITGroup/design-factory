@@ -1,0 +1,18 @@
+<div class="d-flex flex-wrap align-items-start gap-5 mb-5">
+  <df-loader>Loading flights</df-loader>
+  <df-loader aria-label="Loading booking" />
+</div>
+
+<df-card>
+  <df-card-header>Seat availability</df-card-header>
+  <df-card-body>
+    <div class="seat-availability">
+      @if (availability.isLoading()) {
+        <df-loader>Loading seat availability</df-loader>
+      } @else {
+        <p class="mb-0">{{ availability.value() }} seats available</p>
+        <button dfButton appearance="outline" (click)="availability.reload()">Check availability</button>
+      }
+    </div>
+  </df-card-body>
+</df-card>
