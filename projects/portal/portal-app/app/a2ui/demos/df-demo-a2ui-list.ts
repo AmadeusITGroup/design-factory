@@ -1,6 +1,6 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
-import { A2uiRendererService } from '@a2ui/angular/v0_9';
-import { SurfaceComponent } from '@a2ui/angular/v0_9';
+import { A2uiRendererService } from '@a2ui/angular';
+import { SurfaceComponent } from '@a2ui/angular';
 
 @Component({
   selector: 'df-demo-a2ui-list',
@@ -10,7 +10,7 @@ import { SurfaceComponent } from '@a2ui/angular/v0_9';
     <div class="df-a2ui-theme border rounded-3 p-5">
       <a2ui-v09-surface surfaceId="demo-list" />
       @if (lastAction(); as action) {
-        <pre class="mt-3 mb-0 p-2 bg-light rounded small">{{ action }}</pre>
+        <pre class="mt-3 mb-0 p-2 bg-neutral-soft rounded small">{{ action }}</pre>
       }
     </div>
   `
@@ -22,14 +22,14 @@ export class DfA2uiDemoList {
     const rendererService = inject(A2uiRendererService);
     rendererService.processMessages([
       {
-        version: 'v0.9',
+        version: '1.0',
         createSurface: {
           surfaceId: 'demo-list',
-          catalogId: 'https://design-factory.amadeus.net/a2ui/catalogs/df/v1/catalog.json'
+          catalogId: 'https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/catalog.json'
         }
       },
       {
-        version: 'v0.9',
+        version: '1.0',
         updateComponents: {
           surfaceId: 'demo-list',
           components: [
@@ -50,13 +50,13 @@ export class DfA2uiDemoList {
             {
               id: 'listItem',
               component: 'Text',
-              text: { path: 'text' }
+              text: { '@path': 'text' }
             }
           ]
         }
       },
       {
-        version: 'v0.9',
+        version: '1.0',
         updateDataModel: {
           surfaceId: 'demo-list',
           path: '/items',
@@ -73,7 +73,7 @@ export class DfA2uiDemoList {
 
     inject(DestroyRef).onDestroy(() => {
       actionSub.unsubscribe();
-      rendererService.processMessages([{ version: 'v0.9', deleteSurface: { surfaceId: 'demo-list' } }]);
+      rendererService.processMessages([{ version: '1.0', deleteSurface: { surfaceId: 'demo-list' } }]);
     });
   }
 }

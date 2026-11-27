@@ -3,7 +3,7 @@ title: List
 description: A2UI List component rendered with upstream list renderer
 ---
 
-<span class="badge rounded-pill bg-neutral df-badge-sm">upstream-default</span>
+<df-md-badge type="neutral" size="lg">upstream-default</df-md-badge>
 
 Uses the upstream A2UI list renderer. No DF override is implemented for this component type.
 
@@ -14,14 +14,14 @@ Uses the upstream A2UI list renderer. No DF override is implemented for this com
 ```json
 [
   {
-    "version": "v0.9",
+    "version": "1.0",
     "createSurface": {
       "surfaceId": "demo-list",
-      "catalogId": "https://design-factory.amadeus.net/a2ui/catalogs/df/v1/catalog.json"
+      "catalogId": "https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/catalog.json"
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "surfaceId": "demo-list",
       "components": [
@@ -42,13 +42,13 @@ Uses the upstream A2UI list renderer. No DF override is implemented for this com
         {
           "id": "listItem",
           "component": "Text",
-          "text": { "path": "text" }
+          "text": { "@path": "text" }
         }
       ]
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "demo-list",
       "path": "/items",
@@ -60,12 +60,12 @@ Uses the upstream A2UI list renderer. No DF override is implemented for this com
 
 ## Prop mapping
 
-| A2UI prop       | Type                                      | Notes                                                                                   |
-| --------------- | ----------------------------------------- | --------------------------------------------------------------------------------------- |
-| `children`      | template binding (`componentId` + `path`) | Repeats the referenced component over the array at the data-model `path` (see example). |
-| `direction`     | `"vertical"` or `"horizontal"`            | Lays the items out along the given axis.                                                |
-| `accessibility` | object                                    | Not mapped                                                                              |
-| `weight`        | number                                    | Layout flex weight                                                                      |
+| A2UI prop        | Type                                      | Notes                                                                                   |
+| ---------------- | ----------------------------------------- | --------------------------------------------------------------------------------------- |
+| `children`       | template binding (`componentId` + `path`) | Repeats the referenced component over the array at the data-model `path` (see example). |
+| `direction`      | `"vertical"` or `"horizontal"`            | Lays the items out along the given axis.                                                |
+| `@accessibility` | object                                    | Not mapped                                                                              |
+| `weight`         | number                                    | Layout flex weight                                                                      |
 
 ## CSS variable mapping
 

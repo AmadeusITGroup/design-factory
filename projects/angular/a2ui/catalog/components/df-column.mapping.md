@@ -1,4 +1,4 @@
-# A2UI Column (v0_9) token map
+# A2UI Column (1.0) token map
 
 Partial: none (no component-specific variables require remapping)
 A2UI Api name: `Column` (ColumnApi.name)
@@ -7,14 +7,14 @@ Outcome: token map (no override component; the upstream ColumnComponent renders 
 
 ## Prop mapping
 
-| A2UI prop                   | Type                                                                                            | Notes                                                                     |
-| --------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `children`                  | `string[]` or `{ componentId, path }`                                                           | Rendered by the upstream host directly                                    |
-| `justify`                   | `"start" \| "center" \| "end" \| "spaceBetween" \| "spaceAround" \| "spaceEvenly" \| "stretch"` | Mapped to CSS `justify-content` by the upstream component via JUSTIFY_MAP |
-| `align`                     | `"start" \| "center" \| "end" \| "stretch"`                                                     | Mapped to CSS `align-items` directly                                      |
-| `accessibility.label`       | string or dynamic                                                                               | Not mapped; no CSS surface                                                |
-| `accessibility.description` | string or dynamic                                                                               | Not mapped; no CSS surface                                                |
-| `weight`                    | number                                                                                          | Layout flex weight; handled at surface level                              |
+| A2UI prop                    | Type                                                                                            | Notes                                                                     |
+| ---------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `children`                   | `string[]` or `{ componentId, path }`                                                           | Rendered by the upstream host directly                                    |
+| `justify`                    | `"start" \| "center" \| "end" \| "spaceBetween" \| "spaceAround" \| "spaceEvenly" \| "stretch"` | Mapped to CSS `justify-content` by the upstream component via JUSTIFY_MAP |
+| `align`                      | `"start" \| "center" \| "end" \| "stretch"`                                                     | Mapped to CSS `align-items` directly                                      |
+| `@accessibility.label`       | string or dynamic                                                                               | Not mapped; no CSS surface                                                |
+| `@accessibility.description` | string or dynamic                                                                               | Not mapped; no CSS surface                                                |
+| `weight`                     | number                                                                                          | Layout flex weight; handled at surface level                              |
 
 ## CSS variable mapping
 

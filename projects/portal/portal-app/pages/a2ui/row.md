@@ -3,7 +3,7 @@ title: Row
 description: A2UI Row layout component with Design Factory spacing tokens
 ---
 
-<span class="badge rounded-pill bg-info df-badge-sm">df-themed-upstream</span>
+<df-md-badge type="info" size="lg">df-themed-upstream</df-md-badge>
 
 Uses the upstream RowComponent with shared Design Factory spacing tokens. No override component needed; CSS variable bridge provides the DF theming.
 
@@ -14,14 +14,14 @@ Uses the upstream RowComponent with shared Design Factory spacing tokens. No ove
 ```json
 [
   {
-    "version": "v0.9",
+    "version": "1.0",
     "createSurface": {
       "surfaceId": "demo-row",
-      "catalogId": "https://design-factory.amadeus.net/a2ui/catalogs/df/v1/catalog.json"
+      "catalogId": "https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/catalog.json"
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "surfaceId": "demo-row",
       "components": [
@@ -58,14 +58,14 @@ Uses the upstream RowComponent with shared Design Factory spacing tokens. No ove
 
 ## Prop mapping
 
-| A2UI prop                   | Type                                                                                            | Notes                              |
-| --------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------- |
-| `children`                  | `string[]` or `{ componentId, path }`                                                           | Rendered by upstream host directly |
-| `justify`                   | `"start" \| "center" \| "end" \| "spaceBetween" \| "spaceAround" \| "spaceEvenly" \| "stretch"` | Mapped to CSS `justify-content`    |
-| `align`                     | `"start" \| "center" \| "end" \| "stretch"`                                                     | Mapped to CSS `align-items`        |
-| `accessibility.label`       | string or dynamic                                                                               | Not mapped                         |
-| `accessibility.description` | string or dynamic                                                                               | Not mapped                         |
-| `weight`                    | number                                                                                          | Layout flex weight                 |
+| A2UI prop                    | Type                                                                                            | Notes                              |
+| ---------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `children`                   | `string[]` or `{ componentId, path }`                                                           | Rendered by upstream host directly |
+| `justify`                    | `"start" \| "center" \| "end" \| "spaceBetween" \| "spaceAround" \| "spaceEvenly" \| "stretch"` | Mapped to CSS `justify-content`    |
+| `align`                      | `"start" \| "center" \| "end" \| "stretch"`                                                     | Mapped to CSS `align-items`        |
+| `@accessibility.label`       | string or dynamic                                                                               | Not mapped                         |
+| `@accessibility.description` | string or dynamic                                                                               | Not mapped                         |
+| `weight`                     | number                                                                                          | Layout flex weight                 |
 
 ## CSS variable mapping
 

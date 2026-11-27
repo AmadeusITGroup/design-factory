@@ -3,7 +3,7 @@ title: Column
 description: A2UI Column layout component with Design Factory spacing tokens
 ---
 
-<span class="badge rounded-pill bg-info df-badge-sm">df-themed-upstream</span>
+<df-md-badge type="info" size="lg">df-themed-upstream</df-md-badge>
 
 Uses the upstream ColumnComponent with shared Design Factory spacing tokens. No override component needed; CSS variable bridge provides the DF theming.
 
@@ -14,14 +14,14 @@ Uses the upstream ColumnComponent with shared Design Factory spacing tokens. No 
 ```json
 [
   {
-    "version": "v0.9",
+    "version": "1.0",
     "createSurface": {
       "surfaceId": "demo-column",
-      "catalogId": "https://design-factory.amadeus.net/a2ui/catalogs/df/v1/catalog.json"
+      "catalogId": "https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/catalog.json"
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "surfaceId": "demo-column",
       "components": [
@@ -34,8 +34,7 @@ Uses the upstream ColumnComponent with shared Design Factory spacing tokens. No 
         {
           "component": "Text",
           "id": "header",
-          "text": "Header",
-          "variant": "h1"
+          "text": "Header"
         },
         {
           "component": "Text",
@@ -57,14 +56,14 @@ Uses the upstream ColumnComponent with shared Design Factory spacing tokens. No 
 
 ## Prop mapping
 
-| A2UI prop                   | Type                                                                                            | Notes                              |
-| --------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------- |
-| `children`                  | `string[]` or `{ componentId, path }`                                                           | Rendered by upstream host directly |
-| `justify`                   | `"start" \| "center" \| "end" \| "spaceBetween" \| "spaceAround" \| "spaceEvenly" \| "stretch"` | Mapped to CSS `justify-content`    |
-| `align`                     | `"start" \| "center" \| "end" \| "stretch"`                                                     | Mapped to CSS `align-items`        |
-| `accessibility.label`       | string or dynamic                                                                               | Not mapped                         |
-| `accessibility.description` | string or dynamic                                                                               | Not mapped                         |
-| `weight`                    | number                                                                                          | Layout flex weight                 |
+| A2UI prop                    | Type                                                                                            | Notes                              |
+| ---------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `children`                   | `string[]` or `{ componentId, path }`                                                           | Rendered by upstream host directly |
+| `justify`                    | `"start" \| "center" \| "end" \| "spaceBetween" \| "spaceAround" \| "spaceEvenly" \| "stretch"` | Mapped to CSS `justify-content`    |
+| `align`                      | `"start" \| "center" \| "end" \| "stretch"`                                                     | Mapped to CSS `align-items`        |
+| `@accessibility.label`       | string or dynamic                                                                               | Not mapped                         |
+| `@accessibility.description` | string or dynamic                                                                               | Not mapped                         |
+| `weight`                     | number                                                                                          | Layout flex weight                 |
 
 ## CSS variable mapping
 
