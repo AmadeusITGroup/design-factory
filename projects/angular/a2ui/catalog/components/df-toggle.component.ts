@@ -1,0 +1,57 @@
+import { Component, computed, inject } from '@angular/core';
+import { A2uiRendererService, AccessibilityTargetDirective, CatalogComponent } from '@a2ui/angular';
+import { DataContext } from '@a2ui/web_core';
+import type { Action } from '@a2ui/web_core/v1_0';
+import { DfToggle } from '@design-factory/angular/toggle';
+import { ToggleApi } from './df-toggle.api';
+
+@Component({
+  selector: 'df-a2ui-toggle',
+  imports: [AccessibilityTargetDirective, DfToggle],
+  template: `
+    <df-toggle
+      [style.flex]="weight()"
+      [checked]="value()"
+      [disabled]="disabled()"
+      a2uiAccessibilityTarget
+      (checkedChange)="handleCheckedChange($event)"
+    >
+      @if (label(); as toggleLabel) {
+        {{ toggleLabel }}
+      }
+    </df-toggle>
+  `
+})
+export class DfToggleComponent extends CatalogComponent<typeof ToggleApi> {
+  private readonly rendererService = inject(A2uiRendererService);
+
+  readonly weight = computed(() => (this.props()['weight']?.value() as number | undefined) ?? null);
+  readonly surface = computed(() => this.rendererService.surfaceGroup.getSurface(this.surfaceId()));
+
+  readonly value = computed(() => (this.props()['value']?.value() as boolean | undefined) ?? false);
+  readonly label = computed(() => this.props()['label']?.value() as string | undefined);
+  readonly disabled = computed(() => (this.props()['disabled']?.value() as boolean | undefined) ?? false);
+  // The binder resolves `action` to an async closure; the declared action object is on `raw`.
+  readonly action = computed(() => this.props()['action']?.raw as Action | undefined);
+
+  handleCheckedChange(checked: boolean): void {
+    // Write the new state back to the bound data model (two-way binding).
+    this.props()['value']?.onUpdate(checked);
+
+    const action = this.action();
+    const surface = this.surface();
+    if (action && surface) {
+      const dataContext = new DataContext(surface, this.dataContextPath());
+      const resolvedAction = dataContext.resolveAction(
+        'event' in action
+          ? { ...action, event: { ...action.event, context: { ...(action.event.context ?? {}), checked } } }
+          : action
+      );
+      void surface.dispatchAction(resolvedAction, this.componentId());
+    }
+  }
+
+  private resolvedText(value: unknown): string | undefined {
+    return typeof value === 'string' ? value : undefined;
+  }
+}

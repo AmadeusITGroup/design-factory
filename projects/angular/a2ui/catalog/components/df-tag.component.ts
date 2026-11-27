@@ -1,0 +1,54 @@
+import { Component, computed } from '@angular/core';
+import { AccessibilityTargetDirective, CatalogComponent } from '@a2ui/angular';
+import { DfTag } from '@design-factory/angular/tag';
+import type { DfTagAppearance, DfTagSize, DfTagType } from '@design-factory/angular/tag';
+import { TagApi } from './df-tag.api';
+
+const TAG_TYPES: readonly DfTagType[] = [
+  'success',
+  'info',
+  'warning',
+  'danger',
+  'neutral',
+  'tip',
+  'chromatic1',
+  'chromatic2',
+  'white'
+];
+const TAG_APPEARANCES: readonly DfTagAppearance[] = ['soft', 'outline'];
+const TAG_SIZES: readonly DfTagSize[] = ['md', 'lg'];
+
+@Component({
+  selector: 'df-a2ui-tag',
+  imports: [AccessibilityTargetDirective, DfTag],
+  template: `
+    <df-tag
+      [style.flex]="weight()"
+      [type]="type()"
+      [appearance]="appearance()"
+      [size]="size()"
+      [disabled]="disabled()"
+      [aria-label]="ariaLabel()"
+      a2uiAccessibilityTarget
+    >
+      {{ text() }}
+    </df-tag>
+  `
+})
+export class DfTagComponent extends CatalogComponent<typeof TagApi> {
+  readonly weight = computed(() => (this.props()['weight']?.value() as number | undefined) ?? null);
+  readonly text = computed(() => (this.props()['text']?.value() as string | undefined) ?? '');
+  readonly type = computed<DfTagType>(() => this.clamp(this.props()['type']?.value(), TAG_TYPES, 'info'));
+  readonly appearance = computed<DfTagAppearance>(() =>
+    this.clamp(this.props()['appearance']?.value(), TAG_APPEARANCES, 'soft')
+  );
+  readonly size = computed<DfTagSize>(() => this.clamp(this.props()['size']?.value(), TAG_SIZES, 'md'));
+  readonly disabled = computed(() => (this.props()['disabled']?.value() as boolean | undefined) ?? false);
+  // df-tag requires an accessible name. The tag is presentational here (no close control), so the
+  // visible label text is the accessible name.
+  readonly ariaLabel = computed(() => this.text());
+
+  private clamp<T extends string>(value: unknown, allowed: readonly T[], fallback: T): T {
+    return typeof value === 'string' && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
+  }
+}

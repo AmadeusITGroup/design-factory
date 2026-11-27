@@ -8,6 +8,10 @@ import { DfDividerComponent } from './components/df-divider.component';
 import { DfCardComponent } from './components/df-card.component';
 import { DfAccordionComponent } from './components/df-accordion.component';
 import { DfAlertComponent } from './components/df-alert.component';
+import { DfBadgeComponent } from './components/df-badge.component';
+import { DfTagComponent } from './components/df-tag.component';
+import { DfToggleComponent } from './components/df-toggle.component';
+import { DfRatingComponent } from './components/df-rating.component';
 import { provideDfA2UI } from '../provide-df-a2ui';
 
 describe('DfA2uiCatalog', () => {
@@ -35,14 +39,29 @@ describe('DfA2uiCatalog', () => {
 
   it('registers DF proprietary extension components wired to their real renderers', () => {
     const catalog = createDfA2uiCatalog();
-    expect(DF_EXTRA_COMPONENTS.map(({ name }) => name)).toEqual(['Accordion', 'Alert']);
+    expect(DF_EXTRA_COMPONENTS.map(({ name }) => name)).toEqual([
+      'Accordion',
+      'Alert',
+      'Badge',
+      'Tag',
+      'Toggle',
+      'Rating'
+    ]);
     // Assert the renderer wiring, not mere presence: these must fail if the
     // `component` field is dropped from a DF_EXTRA_COMPONENTS entry.
     expect(DF_EXTRA_COMPONENTS.find(({ name }) => name === 'Accordion')?.component).toBe(DfAccordionComponent);
     expect(DF_EXTRA_COMPONENTS.find(({ name }) => name === 'Alert')?.component).toBe(DfAlertComponent);
+    expect(DF_EXTRA_COMPONENTS.find(({ name }) => name === 'Badge')?.component).toBe(DfBadgeComponent);
+    expect(DF_EXTRA_COMPONENTS.find(({ name }) => name === 'Tag')?.component).toBe(DfTagComponent);
+    expect(DF_EXTRA_COMPONENTS.find(({ name }) => name === 'Toggle')?.component).toBe(DfToggleComponent);
+    expect(DF_EXTRA_COMPONENTS.find(({ name }) => name === 'Rating')?.component).toBe(DfRatingComponent);
     // The catalog map key is the component's PascalCase name field.
     expect(catalog.components.get('Accordion')?.component).toBe(DfAccordionComponent);
     expect(catalog.components.get('Alert')?.component).toBe(DfAlertComponent);
+    expect(catalog.components.get('Badge')?.component).toBe(DfBadgeComponent);
+    expect(catalog.components.get('Tag')?.component).toBe(DfTagComponent);
+    expect(catalog.components.get('Toggle')?.component).toBe(DfToggleComponent);
+    expect(catalog.components.get('Rating')?.component).toBe(DfRatingComponent);
   });
 
   it('registers under the Design Factory catalog id', () => {
