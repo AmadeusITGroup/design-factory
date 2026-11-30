@@ -23,13 +23,13 @@ const TAG_SIZES: readonly DfTagSize[] = ['md', 'lg'];
   imports: [AccessibilityTargetDirective, DfTag],
   template: `
     <df-tag
+      a2uiAccessibilityTarget
       [style.flex]="weight()"
       [type]="type()"
       [appearance]="appearance()"
       [size]="size()"
       [disabled]="disabled()"
       [aria-label]="ariaLabel()"
-      a2uiAccessibilityTarget
     >
       {{ text() }}
     </df-tag>
@@ -44,9 +44,12 @@ export class DfTagComponent extends CatalogComponent<typeof TagApi> {
   );
   readonly size = computed<DfTagSize>(() => this.clamp(this.props()['size']?.value(), TAG_SIZES, 'md'));
   readonly disabled = computed(() => (this.props()['disabled']?.value() as boolean | undefined) ?? false);
-  // df-tag requires an accessible name. The tag is presentational here (no close control), so the
-  // visible label text is the accessible name.
-  readonly ariaLabel = computed(() => this.text());
+  // df-tag requires an accessible name and already has role="group". The tag is presentational here
+  // (no close control), so the `@accessibility` label, or else the visible text, is the name.
+  readonly ariaLabel = computed(() => {
+    const a11y = this.props()['@accessibility']?.value() as { label?: unknown } | undefined;
+    return typeof a11y?.label === 'string' && a11y.label ? a11y.label : this.text();
+  });
 
   private clamp<T extends string>(value: unknown, allowed: readonly T[], fallback: T): T {
     return typeof value === 'string' && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;

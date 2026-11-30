@@ -2,17 +2,18 @@
 
 `Rating` is a Design Factory proprietary A2UI extension. It is not portable to generic A2UI basic catalog renderers.
 
-| A2UI prop              | Type                              | DF binding                        | Notes                                                                                  |
-| ---------------------- | --------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------- |
-| `value`                | dynamic number                    | `[(value)]`                       | The rating value. Two-way: user changes are written back via `onUpdate`. Defaults `0`. |
-| `max`                  | integer                           | `[max]`                           | Number of stars. Defaults to `5`. Clamped to a positive integer with a safe fallback.  |
-| `readonly`             | dynamic boolean                   | `[readonly]`                      | Defaults to `false`. Display-only value that keeps the configured tab order.           |
-| `resettable`           | dynamic boolean                   | `[resettable]`                    | Defaults to `false`. When `true`, clicking the current value clears it.                |
-| `showValue`            | dynamic boolean                   | `[showValue]`                     | Defaults to `false`. Shows the committed value before the stars.                       |
-| `disabled`             | dynamic boolean                   | `[disabled]`                      | Defaults to `false`.                                                                   |
-| `action`               | `{ event }` \| `{ functionCall }` | `(valueChange)` handler           | Optional. Dispatched on change via DataContext; event context carries `value`.         |
-| `@accessibility.label` | dynamic string                    | `aria-label`                      | Optional.                                                                              |
-| `weight`               | number                            | `[style.flex]` on the df- element | Layout flex weight, bound on the df- element.                                          |
+| A2UI prop                    | Type                              | DF binding                        | Notes                                                                                  |
+| ---------------------------- | --------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------- |
+| `value`                      | dynamic number                    | `[(value)]`                       | The rating value. Two-way: user changes are written back via `onUpdate`. Defaults `0`. |
+| `max`                        | integer                           | `[max]`                           | Number of stars. Defaults to `5`. Clamped to a positive integer with a safe fallback.  |
+| `readonly`                   | dynamic boolean                   | `[readonly]`                      | Defaults to `false`. Display-only value that keeps the configured tab order.           |
+| `resettable`                 | dynamic boolean                   | `[resettable]`                    | Defaults to `false`. When `true`, clicking the current value clears it.                |
+| `showValue`                  | dynamic boolean                   | `[showValue]`                     | Defaults to `false`. Shows the committed value before the stars.                       |
+| `disabled`                   | dynamic boolean                   | `[disabled]`                      | Defaults to `false`.                                                                   |
+| `action`                     | `{ event }` \| `{ functionCall }` | `(valueChange)` handler           | Optional. Dispatched on change via DataContext; event context carries `value`.         |
+| `@accessibility.label`       | dynamic string                    | `aria-label` on `df-rating`       | On `df-rating`, which is `role="slider"`; defaults to `Rating`.                        |
+| `@accessibility.description` | dynamic string                    | `aria-description` on `df-rating` | On `df-rating`.                                                                        |
+| `weight`                     | number                            | `[style.flex]` on `df-rating`     | Layout flex weight.                                                                    |
 
 ## Known gaps
 

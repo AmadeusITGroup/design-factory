@@ -10,6 +10,7 @@ import { RatingApi } from './df-rating.api';
   imports: [AccessibilityTargetDirective, DfRating],
   template: `
     <df-rating
+      a2uiAccessibilityTarget
       [style.flex]="weight()"
       [value]="value()"
       [max]="max()"
@@ -17,7 +18,7 @@ import { RatingApi } from './df-rating.api';
       [resettable]="resettable()"
       [showValue]="showValue()"
       [disabled]="disabled()"
-      a2uiAccessibilityTarget
+      [aria-label]="ariaLabel()"
       (valueChange)="handleValueChange($event)"
     />
   `
@@ -40,28 +41,28 @@ export class DfRatingComponent extends CatalogComponent<typeof RatingApi> {
   readonly resettable = computed(() => (this.props()['resettable']?.value() as boolean | undefined) ?? false);
   readonly showValue = computed(() => (this.props()['showValue']?.value() as boolean | undefined) ?? false);
   readonly disabled = computed(() => (this.props()['disabled']?.value() as boolean | undefined) ?? false);
-  // The binder resolves `action` to an async closure; the declared action object is on `raw`.
-  readonly action = computed(() => this.props()['action']?.raw as Action | undefined);
+  // df-rating is already a role="slider" and takes its accessible name through the `aria-label` input.
+  readonly ariaLabel = computed(() => {
+    const a11y = this.props()['@accessibility']?.value() as { label?: unknown } | undefined;
+    return typeof a11y?.label === 'string' && a11y.label ? a11y.label : undefined;
+  });
 
   handleValueChange(value: number | null): void {
     const resolved = value ?? 0;
     // Write the new value back to the bound data model (two-way binding).
     this.props()['value']?.onUpdate(resolved);
 
-    const action = this.action();
+    // The binder resolves `action` to an async closure; the declared action object is on `raw`.
+    const action = this.props()['action']?.raw as Action | undefined;
     const surface = this.surface();
     if (action && surface) {
       const dataContext = new DataContext(surface, this.dataContextPath());
-      const resolvedAction = dataContext.resolveAction(
+      // Only an event carries the value context; a functionCall is forwarded unchanged.
+      const withContext =
         'event' in action
-          ? { ...action, event: { ...action.event, context: { ...(action.event.context ?? {}), value: resolved } } }
-          : action
-      );
-      void surface.dispatchAction(resolvedAction, this.componentId());
+          ? { event: { ...action.event, context: { ...(action.event.context ?? {}), value: resolved } } }
+          : action;
+      void surface.dispatchAction(dataContext.resolveAction(withContext), this.componentId());
     }
-  }
-
-  private resolvedText(value: unknown): string | undefined {
-    return typeof value === 'string' ? value : undefined;
   }
 }

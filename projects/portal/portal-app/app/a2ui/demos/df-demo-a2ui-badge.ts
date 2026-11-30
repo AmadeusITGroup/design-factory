@@ -1,19 +1,27 @@
 import { Component, DestroyRef, inject } from '@angular/core';
+import { CompactDemoComponent } from '@design-factory/df-portal-common/components/demo';
 import { A2uiRendererService, SurfaceComponent } from '@a2ui/angular';
+
+type Messages = Parameters<A2uiRendererService['processMessages']>[0];
 
 @Component({
   selector: 'df-demo-a2ui-badge',
-  imports: [SurfaceComponent],
+  standalone: true,
+  imports: [SurfaceComponent, CompactDemoComponent],
   template: `
-    <div class="df-a2ui-theme border rounded-3 p-5">
-      <a2ui-v09-surface surfaceId="demo-badge" />
-    </div>
+    <df-portal-common-demo-compact [files]="files">
+      <div class="df-a2ui-theme">
+        <a2ui-v09-surface surfaceId="demo-badge" />
+      </div>
+    </df-portal-common-demo-compact>
   `
 })
 export class DfA2uiDemoBadge {
+  protected readonly files: { name: string; code: string }[];
+
   constructor() {
     const rendererService = inject(A2uiRendererService);
-    rendererService.processMessages([
+    const messages: Messages = [
       {
         version: '1.0',
         createSurface: {
@@ -33,7 +41,9 @@ export class DfA2uiDemoBadge {
           ]
         }
       }
-    ]);
+    ];
+    rendererService.processMessages(messages);
+    this.files = [{ name: 'surface.json', code: JSON.stringify(messages, null, 2) }];
 
     inject(DestroyRef).onDestroy(() => {
       rendererService.processMessages([{ version: '1.0', deleteSurface: { surfaceId: 'demo-badge' } }]);

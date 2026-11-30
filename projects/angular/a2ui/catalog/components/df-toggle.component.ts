@@ -10,10 +10,11 @@ import { ToggleApi } from './df-toggle.api';
   imports: [AccessibilityTargetDirective, DfToggle],
   template: `
     <df-toggle
+      a2uiAccessibilityTarget
       [style.flex]="weight()"
       [checked]="value()"
       [disabled]="disabled()"
-      a2uiAccessibilityTarget
+      [aria-label]="ariaLabel()"
       (checkedChange)="handleCheckedChange($event)"
     >
       @if (label(); as toggleLabel) {
@@ -31,27 +32,28 @@ export class DfToggleComponent extends CatalogComponent<typeof ToggleApi> {
   readonly value = computed(() => (this.props()['value']?.value() as boolean | undefined) ?? false);
   readonly label = computed(() => this.props()['label']?.value() as string | undefined);
   readonly disabled = computed(() => (this.props()['disabled']?.value() as boolean | undefined) ?? false);
-  // The binder resolves `action` to an async closure; the declared action object is on `raw`.
-  readonly action = computed(() => this.props()['action']?.raw as Action | undefined);
+  // df-toggle forwards `aria-label` to its inner switch and clears it on the host, so the name goes
+  // through the input: the `@accessibility` label, else the visible `label`.
+  readonly ariaLabel = computed(() => {
+    const a11y = this.props()['@accessibility']?.value() as { label?: unknown } | undefined;
+    return (typeof a11y?.label === 'string' && a11y.label) || this.label() || null;
+  });
 
   handleCheckedChange(checked: boolean): void {
     // Write the new state back to the bound data model (two-way binding).
     this.props()['value']?.onUpdate(checked);
 
-    const action = this.action();
+    // The binder resolves `action` to an async closure; the declared action object is on `raw`.
+    const action = this.props()['action']?.raw as Action | undefined;
     const surface = this.surface();
     if (action && surface) {
       const dataContext = new DataContext(surface, this.dataContextPath());
-      const resolvedAction = dataContext.resolveAction(
+      // Only an event carries the checked context; a functionCall is forwarded unchanged.
+      const withContext =
         'event' in action
-          ? { ...action, event: { ...action.event, context: { ...(action.event.context ?? {}), checked } } }
-          : action
-      );
-      void surface.dispatchAction(resolvedAction, this.componentId());
+          ? { event: { ...action.event, context: { ...(action.event.context ?? {}), checked } } }
+          : action;
+      void surface.dispatchAction(dataContext.resolveAction(withContext), this.componentId());
     }
-  }
-
-  private resolvedText(value: unknown): string | undefined {
-    return typeof value === 'string' ? value : undefined;
   }
 }

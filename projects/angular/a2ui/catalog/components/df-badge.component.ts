@@ -3,6 +3,7 @@ import { AccessibilityTargetDirective, CatalogComponent } from '@a2ui/angular';
 import { DfBadge } from '@design-factory/angular/badge';
 import type { DfBadgeAppearance, DfBadgeSize, DfBadgeType } from '@design-factory/angular/badge';
 import { BadgeApi } from './df-badge.api';
+import { namedGroupRole } from './df-named-group-role';
 
 const BADGE_TYPES: readonly DfBadgeType[] = [
   'success',
@@ -23,17 +24,19 @@ const BADGE_SIZES: readonly DfBadgeSize[] = ['sm', 'md', 'lg'];
   imports: [AccessibilityTargetDirective, DfBadge],
   template: `
     <df-badge
+      a2uiAccessibilityTarget
+      [attr.role]="role()"
       [style.flex]="weight()"
       [type]="type()"
       [appearance]="appearance()"
       [size]="size()"
-      a2uiAccessibilityTarget
     >
       {{ text() }}
     </df-badge>
   `
 })
 export class DfBadgeComponent extends CatalogComponent<typeof BadgeApi> {
+  readonly role = computed(() => namedGroupRole(this.props()));
   readonly weight = computed(() => (this.props()['weight']?.value() as number | undefined) ?? null);
   readonly text = computed(() => (this.props()['text']?.value() as string | undefined) ?? '');
   readonly type = computed<DfBadgeType>(() => this.clamp(this.props()['type']?.value(), BADGE_TYPES, 'info'));

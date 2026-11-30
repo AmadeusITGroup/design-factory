@@ -16,6 +16,7 @@ const CATALOG_ID = 'https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/cata
 // @accessibility and weight must land on the rendered DF element, not on the display: contents host.
 describe('DF renderers: @accessibility and weight on the DF element', () => {
   async function render(root: Record<string, unknown>, accessibility: unknown = { label: 'Custom label' }) {
+    TestBed.resetTestingModule();
     TestBed.configureTestingModule({ providers: [provideDfA2UI()] });
     TestBed.inject(A2uiRendererService).processMessages([
       { version: '1.0', createSurface: { surfaceId: 'a11y', catalogId: CATALOG_ID } },
@@ -42,7 +43,8 @@ describe('DF renderers: @accessibility and weight on the DF element', () => {
     ['Card', 'df-card', 'group', { component: 'Card', child: 'body' }],
     ['Alert', 'df-alert', 'group', { component: 'Alert', title: 'Title' }],
     ['Accordion', 'df-accordion', 'group', { component: 'Accordion', items: [{ id: 'i', title: 'T', child: 'body' }] }],
-    ['Divider', 'df-separator', 'separator', { component: 'Divider' }]
+    ['Divider', 'df-separator', 'separator', { component: 'Divider' }],
+    ['Badge', 'df-badge', 'group', { component: 'Badge', text: 'Confirmed' }]
   ] as const;
 
   it.each(cases)(
@@ -67,5 +69,42 @@ describe('DF renderers: @accessibility and weight on the DF element', () => {
 
     expect(element.getAttribute('role') === 'group').toBe(false);
     expect(element.hasAttribute('aria-label')).toBe(false);
+  });
+
+  it('Tag: the @accessibility label names the df-tag, otherwise its text does', async () => {
+    const tag = { component: 'Tag', text: 'Business' };
+
+    const labelled = (await render(tag)).querySelector('df-tag') as HTMLElement;
+    expect(labelled.getAttribute('role')).toBe('group');
+    expect(labelled.getAttribute('aria-label')).toBe('Custom label');
+    expect(labelled.style.flex).toContain('2');
+
+    const unlabelled = (await render(tag, {})).querySelector('df-tag') as HTMLElement;
+    expect(unlabelled.getAttribute('aria-label')).toBe('Business');
+  });
+
+  it('Toggle: the switch is named by the @accessibility label, else by the label, and df-toggle carries the flex', async () => {
+    const toggle = { component: 'Toggle', value: false, label: 'Notifications' };
+
+    const labelled = await render(toggle);
+    expect(labelled.querySelector('df-toggle')?.getAttribute('style')).toContain('flex');
+    expect((labelled.querySelector('df-toggle') as HTMLElement).style.flex).toContain('2');
+    expect(labelled.querySelector('input[role="switch"]')?.getAttribute('aria-label')).toBe('Custom label');
+
+    const unlabelled = await render(toggle, {});
+    expect(unlabelled.querySelector('input[role="switch"]')?.getAttribute('aria-label')).toBe('Notifications');
+  });
+
+  it('Rating: the @accessibility label names the slider df-rating, which carries the flex', async () => {
+    const rating = { component: 'Rating', value: 3 };
+
+    const labelled = (await render(rating)).querySelector('df-rating') as HTMLElement;
+    expect(labelled.getAttribute('role')).toBe('slider');
+    expect(labelled.getAttribute('aria-label')).toBe('Custom label');
+    expect(labelled.style.flex).toContain('2');
+
+    // Without a label, df-rating keeps its default name.
+    const unlabelled = (await render(rating, {})).querySelector('df-rating') as HTMLElement;
+    expect(unlabelled.getAttribute('aria-label')).toBe('Rating');
   });
 });

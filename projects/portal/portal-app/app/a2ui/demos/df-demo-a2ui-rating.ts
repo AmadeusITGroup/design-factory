@@ -1,24 +1,32 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { CompactDemoComponent } from '@design-factory/df-portal-common/components/demo';
 import { A2uiRendererService, SurfaceComponent } from '@a2ui/angular';
+
+type Messages = Parameters<A2uiRendererService['processMessages']>[0];
 
 @Component({
   selector: 'df-demo-a2ui-rating',
-  imports: [SurfaceComponent],
+  standalone: true,
+  imports: [SurfaceComponent, CompactDemoComponent],
   template: `
-    <div class="df-a2ui-theme border rounded-3 p-5">
-      <a2ui-v09-surface surfaceId="demo-rating" />
-      @if (lastAction(); as action) {
-        <pre class="mt-3 mb-0 p-2 bg-neutral-soft rounded small">{{ action }}</pre>
-      }
-    </div>
+    <df-portal-common-demo-compact [files]="files">
+      <div class="df-a2ui-theme">
+        <a2ui-v09-surface surfaceId="demo-rating" />
+        @if (lastAction(); as action) {
+          <pre class="mt-5 mb-0 p-3 bg-neutral-soft rounded small">{{ action }}</pre>
+        }
+      </div>
+    </df-portal-common-demo-compact>
   `
 })
 export class DfA2uiDemoRating {
+  protected readonly files: { name: string; code: string }[];
+
   readonly lastAction = signal<string | null>(null);
 
   constructor() {
     const rendererService = inject(A2uiRendererService);
-    rendererService.processMessages([
+    const messages: Messages = [
       {
         version: '1.0',
         createSurface: {
@@ -48,7 +56,9 @@ export class DfA2uiDemoRating {
           ]
         }
       }
-    ]);
+    ];
+    rendererService.processMessages(messages);
+    this.files = [{ name: 'surface.json', code: JSON.stringify(messages, null, 2) }];
 
     const actionSub = rendererService.surfaceGroup.onAction.subscribe((action: Record<string, unknown>) => {
       if (action['surfaceId'] === 'demo-rating') {

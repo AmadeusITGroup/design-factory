@@ -1,56 +1,35 @@
 ---
+category: actions
 title: Toggle
 description: DF proprietary A2UI Toggle extension rendered with Design Factory Toggle
+layout: v2
+since: DF v23.0
+id: toggle
+support: Extension
+accessibility: false
+specification: /components/toggle
 ---
 
-<df-md-badge type="tip" size="lg">Extension</df-md-badge>
+`Toggle` extends the A2UI basic catalog with a Design Factory only on/off switch. This component is not portable to generic A2UI renderers. The `value` prop is bound to a data path, so the switch is two-way: user changes are written back to the data model, and any `action` is dispatched with the new `checked` state in its event context.
 
-`Toggle` extends the A2UI basic catalog with a Design Factory only on/off switch. It has no A2UI basic catalog counterpart and is not portable to generic A2UI renderers.
-
-## Example
+# Example
 
 <df-demo-a2ui-toggle />
 
-```json
-{
-  "version": "1.0",
-  "createSurface": {
-    "surfaceId": "demo-toggle",
-    "catalogId": "https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/catalog.json"
-  },
-  "updateDataModel": { "surfaceId": "demo-toggle", "path": "/notifications", "value": true },
-  "updateComponents": {
-    "surfaceId": "demo-toggle",
-    "components": [
-      { "id": "root", "component": "Column", "children": ["toggle"] },
-      {
-        "id": "toggle",
-        "component": "Toggle",
-        "value": { "@path": "/notifications" },
-        "label": "Email notifications",
-        "action": { "event": { "name": "notificationsToggled" } },
-        "@accessibility": { "label": "Toggle email notifications" }
-      }
-    ]
-  }
-}
-```
+# Prop mapping
 
-The `value` prop is bound to a data path, so the switch is two-way: user changes are written back to the data model and any `action` is dispatched with the new `checked` state in its event context.
+| A2UI prop                    | Type                              | DF binding                        | Notes                                                                                      |
+| ---------------------------- | --------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------ |
+| `value`                      | dynamic boolean                   | `[(checked)]`                     | The on/off state. Two-way: user changes are written back via `onUpdate`. Defaults `false`. |
+| `label`                      | dynamic string                    | `<df-toggle>` projected content   | Optional on/off state text rendered next to the switch.                                    |
+| `disabled`                   | dynamic boolean                   | `[disabled]`                      | Defaults to `false`.                                                                       |
+| `action`                     | `{ event }` \| `{ functionCall }` | `(checkedChange)` handler         | Optional. Dispatched on change via DataContext; event context carries `checked`.           |
+| `@accessibility.label`       | dynamic string                    | `[aria-label]` on `df-toggle`     | `df-toggle` forwards it to its switch input; defaults to `label`.                          |
+| `@accessibility.description` | dynamic string                    | `aria-description` on `df-toggle` | On `df-toggle`.                                                                            |
+| `weight`                     | number                            | `[style.flex]` on `df-toggle`     | Layout flex weight.                                                                        |
 
-## Prop mapping
+# Limitations
 
-| A2UI prop              | Type                              | DF binding                        | Notes                                                            |
-| ---------------------- | --------------------------------- | --------------------------------- | ---------------------------------------------------------------- |
-| `value`                | dynamic boolean                   | `[(checked)]`                     | The on/off state. Two-way via `onUpdate`. Defaults to `false`.   |
-| `label`                | dynamic string                    | `<df-toggle>` projected content   | Optional state text next to the switch.                          |
-| `disabled`             | dynamic boolean                   | `[disabled]`                      | Defaults to `false`.                                             |
-| `action`               | `{ event }` \| `{ functionCall }` | `(checkedChange)` handler         | Optional. Dispatched on change; event context carries `checked`. |
-| `@accessibility.label` | dynamic string                    | `aria-label`                      | Optional. Falls back to `label`.                                 |
-| `weight`               | number                            | `[style.flex]` on the df- element | Layout flex weight, bound on the df- element.                    |
-
-## Known gaps
-
-| Gap                                           | Reason                                     |
+| Limitation                                    | Reason                                     |
 | --------------------------------------------- | ------------------------------------------ |
 | Generic A2UI renderers cannot render `Toggle` | This is a Design Factory catalog extension |
