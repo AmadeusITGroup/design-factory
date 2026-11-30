@@ -1,26 +1,26 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
-import { A2uiRendererService } from '@a2ui/angular';
-import { SurfaceComponent } from '@a2ui/angular';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { CompactDemoComponent } from '@design-factory/df-portal-common/components/demo';
+import { A2uiRendererService, SurfaceComponent } from '@a2ui/angular';
+
+type Messages = Parameters<A2uiRendererService['processMessages']>[0];
 
 @Component({
   selector: 'df-demo-a2ui-column',
-  standalone: true,
-  imports: [SurfaceComponent],
+  imports: [SurfaceComponent, CompactDemoComponent],
   template: `
-    <div class="df-a2ui-theme border rounded-3 p-5">
-      <a2ui-v09-surface surfaceId="demo-column" />
-      @if (lastAction(); as action) {
-        <pre class="mt-3 mb-0 p-2 bg-neutral-soft rounded small">{{ action }}</pre>
-      }
-    </div>
+    <df-portal-common-demo-compact [files]="files">
+      <div class="df-a2ui-theme">
+        <a2ui-v09-surface surfaceId="demo-column" />
+      </div>
+    </df-portal-common-demo-compact>
   `
 })
 export class DfA2uiDemoColumn {
-  readonly lastAction = signal<string | null>(null);
+  protected readonly files: { name: string; code: string }[];
 
   constructor() {
     const rendererService = inject(A2uiRendererService);
-    rendererService.processMessages([
+    const messages: Messages = [
       {
         version: '1.0',
         createSurface: {
@@ -34,41 +34,37 @@ export class DfA2uiDemoColumn {
           surfaceId: 'demo-column',
           components: [
             {
-              component: 'Column',
               id: 'root',
-              align: 'center',
+              component: 'Column',
+              align: 'start',
               children: ['header', 'content', 'footer']
             },
             {
-              component: 'Text',
               id: 'header',
-              text: 'Header'
+              component: 'Text',
+              text: 'Header',
+              variant: 'body'
             },
             {
-              component: 'Text',
               id: 'content',
+              component: 'Text',
               text: 'Content goes here.',
               variant: 'body'
             },
             {
-              component: 'Text',
               id: 'footer',
+              component: 'Text',
               text: 'Footer',
               variant: 'caption'
             }
           ]
         }
       }
-    ]);
-
-    const actionSub = rendererService.surfaceGroup.onAction.subscribe((action: Record<string, unknown>) => {
-      if (action['surfaceId'] === 'demo-column') {
-        this.lastAction.set(JSON.stringify(action, null, 2));
-      }
-    });
+    ];
+    rendererService.processMessages(messages);
+    this.files = [{ name: 'surface.json', code: JSON.stringify(messages, null, 2) }];
 
     inject(DestroyRef).onDestroy(() => {
-      actionSub.unsubscribe();
       rendererService.processMessages([{ version: '1.0', deleteSurface: { surfaceId: 'demo-column' } }]);
     });
   }

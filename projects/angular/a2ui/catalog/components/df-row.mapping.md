@@ -1,31 +1,19 @@
-# A2UI Row (1.0) token map
+# A2UI Row to Design Factory mapping
 
-Partial: none (no component-specific variables require remapping)
-A2UI Api name: `Row` (RowApi.name)
-Catalog key: `row`
-Outcome: token map (no override component; the upstream RowComponent renders as-is)
+Status: themed upstream renderer (no DF override).
 
-## Prop mapping
+Renderer: the upstream A2UI `Row` component, rendered as-is. No Design Factory component is involved.
 
-| A2UI prop                    | Type                                                                                            | Notes                                                                     |
-| ---------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `children`                   | `string[]` or `{ componentId, path }`                                                           | Rendered by the upstream host directly                                    |
-| `justify`                    | `"center" \| "end" \| "spaceAround" \| "spaceBetween" \| "spaceEvenly" \| "start" \| "stretch"` | Mapped to CSS `justify-content` by the upstream component via JUSTIFY_MAP |
-| `align`                      | `"start" \| "center" \| "end" \| "stretch"`                                                     | Mapped to CSS `align-items` directly                                      |
-| `@accessibility.label`       | string or dynamic                                                                               | Not mapped; no CSS surface                                                |
-| `@accessibility.description` | string or dynamic                                                                               | Not mapped; no CSS surface                                                |
-| `weight`                     | number                                                                                          | Layout flex weight; handled at surface level                              |
+| A2UI prop                    | Type                                                                                | DF binding                                        | Notes                                                     |
+| ---------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------- |
+| `children`                   | `string[]` or `{ componentId, path }`                                               | Not mapped                                        | Rendered by the upstream renderer.                        |
+| `justify`                    | `start`, `center`, `end`, `spaceBetween`, `spaceAround`, `spaceEvenly` or `stretch` | `justify-content`                                 | Applied by the upstream renderer.                         |
+| `align`                      | `start`, `center`, `end` or `stretch`                                               | `align-items`                                     | Applied by the upstream renderer.                         |
+| `@accessibility.label`       | dynamic string                                                                      | `aria-label` + `role="group"` on `a2ui-basic-row` | Set by the upstream renderer when a label is given.       |
+| `@accessibility.description` | dynamic string                                                                      | `aria-description` on `a2ui-basic-row`            | Set by the upstream renderer when a description is given. |
+| `weight`                     | number                                                                              | `style.flex` on `a2ui-basic-row`                  | Layout flex weight inside a Row or Column.                |
 
-## CSS variable mapping
+## Component variables
 
-| A2UI variable    | DF token              | Notes                                                                 |
-| ---------------- | --------------------- | --------------------------------------------------------------------- |
-| `--a2ui-row-gap` | (not set; use bridge) | Falls back to `--a2ui-spacing-m`, already bridged to `--df-spacing-3` |
-
-No `_row.scss` partial is needed. The single variable `--a2ui-row-gap` chains through the
-shared spacing bridge automatically.
-
-## Validation
-
-Token maps have no unit test. Validate with `npm run test:a2ui` (no new file to lint)
-and a manual visual check of row layout inside a `.df-a2ui-theme` container.
+`--a2ui-row-gap` falls back to `--a2ui-spacing-m`, which the token bridge already maps to
+`--df-spacing-3`, so no component-specific partial is needed.

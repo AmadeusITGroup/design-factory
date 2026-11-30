@@ -1,74 +1,31 @@
 ---
+category: containers
 title: Column
 description: A2UI Column layout component with Design Factory spacing tokens
+layout: v2
+since: DF v23.0
+id: column
+support: Themed
+accessibility: false
 ---
 
-<df-md-badge type="info" size="lg">df-themed-upstream</df-md-badge>
+`Column` lays its children out vertically with the upstream A2UI renderer. No Design Factory component is involved: the shared token bridge themes it with Design Factory spacing.
 
-Uses the upstream ColumnComponent with shared Design Factory spacing tokens. No override component needed; CSS variable bridge provides the DF theming.
-
-## Example
+# Example
 
 <df-demo-a2ui-column />
 
-```json
-[
-  {
-    "version": "1.0",
-    "createSurface": {
-      "surfaceId": "demo-column",
-      "catalogId": "https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/catalog.json"
-    }
-  },
-  {
-    "version": "1.0",
-    "updateComponents": {
-      "surfaceId": "demo-column",
-      "components": [
-        {
-          "component": "Column",
-          "id": "root",
-          "align": "center",
-          "children": ["header", "content", "footer"]
-        },
-        {
-          "component": "Text",
-          "id": "header",
-          "text": "Header"
-        },
-        {
-          "component": "Text",
-          "id": "content",
-          "text": "Content goes here.",
-          "variant": "body"
-        },
-        {
-          "component": "Text",
-          "id": "footer",
-          "text": "Footer",
-          "variant": "caption"
-        }
-      ]
-    }
-  }
-]
-```
+# Prop mapping
 
-## Prop mapping
+| A2UI prop                    | Type                                                                                          | DF binding                                           | Notes                                                     |
+| ---------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------- |
+| `children`                   | string[] or `{ componentId, path }`                                                           | Not mapped                                           | Rendered by the upstream renderer.                        |
+| `justify`                    | `start` \| `center` \| `end` \| `spaceBetween` \| `spaceAround` \| `spaceEvenly` \| `stretch` | `justify-content`                                    | Applied by the upstream renderer.                         |
+| `align`                      | `start` \| `center` \| `end` \| `stretch`                                                     | `align-items`                                        | Applied by the upstream renderer.                         |
+| `@accessibility.label`       | dynamic string                                                                                | `aria-label` + `role="group"` on `a2ui-basic-column` | Set by the upstream renderer when a label is given.       |
+| `@accessibility.description` | dynamic string                                                                                | `aria-description` on `a2ui-basic-column`            | Set by the upstream renderer when a description is given. |
+| `weight`                     | number                                                                                        | `style.flex` on `a2ui-basic-column`                  | Layout flex weight inside a Row or Column.                |
 
-| A2UI prop                    | Type                                                                                            | Notes                              |
-| ---------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------- |
-| `children`                   | `string[]` or `{ componentId, path }`                                                           | Rendered by upstream host directly |
-| `justify`                    | `"start" \| "center" \| "end" \| "spaceBetween" \| "spaceAround" \| "spaceEvenly" \| "stretch"` | Mapped to CSS `justify-content`    |
-| `align`                      | `"start" \| "center" \| "end" \| "stretch"`                                                     | Mapped to CSS `align-items`        |
-| `@accessibility.label`       | string or dynamic                                                                               | Not mapped                         |
-| `@accessibility.description` | string or dynamic                                                                               | Not mapped                         |
-| `weight`                     | number                                                                                          | Layout flex weight                 |
+# Styling
 
-## CSS variable mapping
-
-| A2UI variable       | Notes                                                         |
-| ------------------- | ------------------------------------------------------------- |
-| `--a2ui-column-gap` | Falls back to `--a2ui-spacing-m`, bridged to `--df-spacing-3` |
-
-No component-specific SCSS partial is needed. The single variable chains through the shared spacing bridge.
+`--a2ui-column-gap` falls back to `--a2ui-spacing-m`, which the token bridge maps to `--df-spacing-3`. No component-specific variable is remapped.
