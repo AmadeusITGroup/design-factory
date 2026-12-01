@@ -10,7 +10,9 @@ type Messages = Parameters<A2uiRendererService['processMessages']>[0];
   template: `
     <df-portal-common-demo-compact [files]="files">
       <div class="df-a2ui-theme">
-        <a2ui-v09-surface surfaceId="demo-row" />
+        @defer (on immediate) {
+          <a2ui-v09-surface surfaceId="demo-row" />
+        }
       </div>
     </df-portal-common-demo-compact>
   `
