@@ -11,7 +11,9 @@ type Messages = Parameters<A2uiRendererService['processMessages']>[0];
   template: `
     <df-portal-common-demo-compact [files]="files">
       <div class="df-a2ui-theme">
-        <a2ui-v09-surface surfaceId="demo-toggle" />
+        @defer (on immediate) {
+          <a2ui-v09-surface surfaceId="demo-toggle" />
+        }
         @if (lastAction(); as action) {
           <pre class="mt-5 mb-0 p-3 bg-neutral-soft rounded small">{{ action }}</pre>
         }
