@@ -320,6 +320,14 @@
     "title": "Container"
   },
   {
+    "tag": "df-demo-progressindicator-button-spinner",
+    "importName": "DfDemoProgressindicatorButtonSpinner",
+    "importFile": "./progressindicator/button-spinner/progressindicator-button-spinner",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-progressindicator-button-spinner",
+    "componentName": "Progress indicator",
+    "title": "Button spinner"
+  },
+  {
     "tag": "df-demo-progressindicator-progress-bar",
     "importName": "DfDemoProgressindicatorProgressBar",
     "importFile": "./progressindicator/progress-bar/progressindicator-progress-bar",
