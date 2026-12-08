@@ -84,6 +84,23 @@ describe('DfTag', () => {
     expect(onHostClick).not.toHaveBeenCalled();
   });
 
+  it('is a passive label when not closable: no close control, tab stop or removal shortcut', async () => {
+    const fixture = TestBed.createComponent(DfTag);
+    fixture.componentRef.setInput('aria-label', 'Label');
+    fixture.componentRef.setInput('closable', false);
+    await fixture.whenStable();
+
+    const host = fixture.nativeElement as HTMLElement;
+    const onClose = vi.fn();
+    fixture.componentInstance.closeRequested.subscribe(onClose);
+    host.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));
+
+    expect(host.querySelector('.df-tag-close')).toBeNull();
+    expect(host.hasAttribute('tabindex')).toBe(false);
+    expect(host.hasAttribute('aria-keyshortcuts')).toBe(false);
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
   it('focuses the container unless disabled', async () => {
     const fixture = TestBed.createComponent(DfTag);
     fixture.componentRef.setInput('aria-label', 'Label');

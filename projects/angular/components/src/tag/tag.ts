@@ -56,8 +56,8 @@ const isCloseKey = (event: KeyboardEvent): boolean => event.key === 'Delete' || 
   host: {
     class: 'df-tag',
     role: 'group',
-    'aria-keyshortcuts': 'Delete Backspace',
-    '[attr.tabindex]': 'disabled() ? null : tabindex()',
+    '[attr.aria-keyshortcuts]': "closable() ? 'Delete Backspace' : null",
+    '[attr.tabindex]': 'disabled() || !closable() ? null : tabindex()',
     '[attr.aria-label]': 'ariaLabel()',
     '[attr.aria-disabled]': 'disabled() || null',
     '(keydown)': 'onKeydown($event)',
@@ -65,7 +65,9 @@ const isCloseKey = (event: KeyboardEvent): boolean => event.key === 'Delete' || 
   },
   template: `
     <span class="df-tag-label"><ng-content /></span>
-    <span dfTagCloseControl [disabled]="disabled()" (closeRequested)="onCloseRequested()"></span>
+    @if (closable()) {
+      <span dfTagCloseControl [disabled]="disabled()" (closeRequested)="onCloseRequested()"></span>
+    }
   `
 })
 export class DfTag {
@@ -75,6 +77,15 @@ export class DfTag {
    * @defaultValue `false`
    */
   readonly disabled = input(false, { transform: booleanAttribute });
+
+  /**
+   * Whether the tag can be removed. When `false`, the tag is a passive label: it has no close control,
+   * no `Delete`/`Backspace` shortcuts and is not in the tab order.
+   *
+   * @since 23.0
+   * @defaultValue `true`
+   */
+  readonly closable = input(true, { transform: booleanAttribute });
 
   /**
    * Tab order of the enabled tag. Use `-1` to exclude it from sequential keyboard navigation.
@@ -112,7 +123,7 @@ export class DfTag {
   }
 
   protected onKeydown(event: KeyboardEvent): void {
-    if (!this.disabled() && event.target === this.hostElement && isCloseKey(event)) {
+    if (this.closable() && !this.disabled() && event.target === this.hostElement && isCloseKey(event)) {
       event.preventDefault();
       this.closeRequested.emit();
     }

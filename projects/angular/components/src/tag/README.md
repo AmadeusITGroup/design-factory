@@ -13,6 +13,7 @@
   [size]="'md' | 'lg'"
   [appearance]="'soft' | 'outline'"
   [disabled]="boolean"
+  [closable]="boolean"
   [tabindex]="number"
   [aria-label]="string"
   (closeRequested)="onClose()"
@@ -23,14 +24,15 @@
 
 #### Inputs
 
-| Input        | Type                                                                                                            | Default  | Description                                                                                      |
-| ------------ | --------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------ |
-| `type`       | `'success' \| 'info' \| 'warning' \| 'danger' \| 'neutral' \| 'tip' \| 'chromatic1' \| 'chromatic2' \| 'white'` | `'info'` | Semantic type of the tag.                                                                        |
-| `size`       | `'md' \| 'lg'`                                                                                                  | `'md'`   | Tag size.                                                                                        |
-| `appearance` | `'soft' \| 'outline'`                                                                                           | `'soft'` | Visual appearance. `solid` and `dot` are reserved for `df-badge`.                                |
-| `disabled`   | `boolean`                                                                                                       | `false`  | Removes the tag from the tab order, blocks the close action and applies the disabled appearance. |
-| `tabindex`   | `number`                                                                                                        | `0`      | Tab order when enabled. Use `-1` to exclude the tag from sequential keyboard navigation.         |
-| `aria-label` | `string`                                                                                                        | Required | Localized message announced when the tag is focused; describes its actions.                      |
+| Input        | Type                                                                                                            | Default  | Description                                                                                                    |
+| ------------ | --------------------------------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------- |
+| `type`       | `'success' \| 'info' \| 'warning' \| 'danger' \| 'neutral' \| 'tip' \| 'chromatic1' \| 'chromatic2' \| 'white'` | `'info'` | Semantic type of the tag.                                                                                      |
+| `size`       | `'md' \| 'lg'`                                                                                                  | `'md'`   | Tag size.                                                                                                      |
+| `appearance` | `'soft' \| 'outline'`                                                                                           | `'soft'` | Visual appearance. `solid` and `dot` are reserved for `df-badge`.                                              |
+| `disabled`   | `boolean`                                                                                                       | `false`  | Removes the tag from the tab order, blocks the close action and applies the disabled appearance.               |
+| `closable`   | `boolean`                                                                                                       | `true`   | When `false`, the tag is a passive label: no close control, no `Delete`/`Backspace` shortcuts and no tab stop. |
+| `tabindex`   | `number`                                                                                                        | `0`      | Tab order when enabled. Use `-1` to exclude the tag from sequential keyboard navigation.                       |
+| `aria-label` | `string`                                                                                                        | Required | Localized message announced when the tag is focused; describes its actions.                                    |
 
 #### Outputs
 
