@@ -15,10 +15,11 @@
 
 Enum props are plain strings in the schema and are clamped in the renderer to the supported Design
 Factory values with a safe fallback. The visible `text` is used as the required `aria-label` of
-`df-tag`.
+`df-tag`. The tag renders with `[closable]="false"`: it has no close control, no `Delete`/`Backspace`
+shortcuts and no tab stop.
 
 ## Known gaps
 
-| Gap                                    | Reason                                                                                                                                                                                                                                                                               |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Removable / close interaction deferred | `df-tag` ships a close control (`closeRequested`), but a removable tag is interaction. The close/remove behaviour is **deferred to the A2UI action model** rather than wired into this presentational extension; a future revision can add a `removable`/`action` pair like `Alert`. |
+| Gap                                    | Reason                                                                                                                                                                                                                                                                                                                                          |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Removable / close interaction deferred | `df-tag` ships a close control (`closeRequested`), but the extension renders it with `[closable]="false"` because a removable tag is interaction. The close/remove behaviour is **deferred to the A2UI action model** rather than wired into this presentational extension; a future revision can add a `removable`/`action` pair like `Alert`. |

@@ -29,9 +29,11 @@ export class DfRatingComponent extends CatalogComponent<typeof RatingApi> {
   readonly weight = computed(() => (this.props()['weight']?.value() as number | undefined) ?? null);
   readonly surface = computed(() => this.rendererService.surfaceGroup.getSurface(this.surfaceId()));
 
+  // df-rating normalizes 0 to null (no rating) and would emit `valueChange(null)` on the initial render
+  // if given 0, which would dispatch the action without any user interaction: pass null instead.
   readonly value = computed(() => {
     const raw = this.props()['value']?.value();
-    return typeof raw === 'number' && Number.isFinite(raw) ? raw : 0;
+    return typeof raw === 'number' && Number.isFinite(raw) && raw > 0 ? raw : null;
   });
   readonly max = computed(() => {
     const raw = this.props()['max']?.value();

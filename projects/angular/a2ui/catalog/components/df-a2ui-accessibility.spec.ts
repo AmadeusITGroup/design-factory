@@ -83,6 +83,27 @@ describe('DF renderers: @accessibility and weight on the DF element', () => {
     expect(unlabelled.getAttribute('aria-label')).toBe('Business');
   });
 
+  it('Tag: is a passive label with no close control, removal shortcut or tab stop', async () => {
+    const tag = (await render({ component: 'Tag', text: 'Business' })).querySelector('df-tag') as HTMLElement;
+
+    expect(tag.querySelector('.df-tag-close')).toBeNull();
+    expect(tag.hasAttribute('tabindex')).toBe(false);
+    expect(tag.hasAttribute('aria-keyshortcuts')).toBe(false);
+  });
+
+  it('Toggle: the @accessibility description describes the switch input', async () => {
+    const toggle = { component: 'Toggle', value: false, label: 'Notifications' };
+
+    const dom = await render(toggle, { description: 'Sends a daily digest' });
+    const input = dom.querySelector('input[role="switch"]') as HTMLInputElement;
+    const describedBy = input.getAttribute('aria-describedby')!.split(' ');
+    const texts = describedBy.map((id) => dom.querySelector(`[id="${id}"]`)?.textContent?.trim());
+    expect(texts).toContain('Sends a daily digest');
+
+    const without = (await render(toggle, {})).querySelector('input[role="switch"]') as HTMLInputElement;
+    expect(without.getAttribute('aria-describedby')!.split(' ')).toHaveLength(1);
+  });
+
   it('Toggle: the switch is named by the @accessibility label, else by the label, and df-toggle carries the flex', async () => {
     const toggle = { component: 'Toggle', value: false, label: 'Notifications' };
 

@@ -41,7 +41,7 @@ describe('DfRatingComponent', () => {
     expect(fixture.componentInstance.max()).toBe(5);
   });
 
-  it('defaults value to 0 and max to 5, clamping an invalid max', () => {
+  it('defaults value to null (empty rating) and max to 5, clamping an invalid max', () => {
     TestBed.configureTestingModule({
       providers: [A2uiRendererService, { provide: A2UI_RENDERER_CONFIG, useValue: { catalogs: [] } }]
     });
@@ -50,7 +50,7 @@ describe('DfRatingComponent', () => {
     fixture.componentRef.setInput('componentId', 'rating1');
     fixture.componentRef.setInput('props', { value: boundProperty(undefined), max: boundProperty(-2) });
 
-    expect(fixture.componentInstance.value()).toBe(0);
+    expect(fixture.componentInstance.value()).toBeNull();
     expect(fixture.componentInstance.max()).toBe(5);
   });
 
@@ -126,6 +126,28 @@ describe('DfRatingComponent', () => {
       await fixture.whenStable();
       return actionHandler;
     }
+
+    it('dispatches no action when rendering an empty value: 0', async () => {
+      const actionHandler = vi.fn();
+      TestBed.configureTestingModule({ providers: [provideDfA2UI({ actionHandler })] });
+      TestBed.inject(A2uiRendererService).processMessages([
+        { version: '1.0', createSurface: { surfaceId: 's', catalogId: CATALOG_ID } },
+        {
+          version: '1.0',
+          updateComponents: {
+            surfaceId: 's',
+            components: [{ component: 'Rating', id: 'root', value: 0, action: { event: { name: 'chg' } } }]
+          }
+        }
+      ] as never);
+      const fixture = TestBed.createComponent(SurfaceComponent);
+      fixture.componentRef.setInput('surfaceId', 's');
+      await fixture.whenStable();
+      await fixture.whenStable();
+
+      expect(fixture.nativeElement.querySelector('df-rating')).toBeTruthy();
+      expect(actionHandler).not.toHaveBeenCalled();
+    });
 
     it('keeps the agent event name and adds the value context to an event action', async () => {
       const actionHandler = await change({ event: { name: 'chg' } });

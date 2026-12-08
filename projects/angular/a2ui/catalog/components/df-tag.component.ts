@@ -29,6 +29,7 @@ const TAG_SIZES: readonly DfTagSize[] = ['md', 'lg'];
       [appearance]="appearance()"
       [size]="size()"
       [disabled]="disabled()"
+      [closable]="false"
       [aria-label]="ariaLabel()"
     >
       {{ text() }}
@@ -45,7 +46,7 @@ export class DfTagComponent extends CatalogComponent<typeof TagApi> {
   readonly size = computed<DfTagSize>(() => this.clamp(this.props()['size']?.value(), TAG_SIZES, 'md'));
   readonly disabled = computed(() => (this.props()['disabled']?.value() as boolean | undefined) ?? false);
   // df-tag requires an accessible name and already has role="group". The tag is presentational here
-  // (no close control), so the `@accessibility` label, or else the visible text, is the name.
+  // (`[closable]="false"`: no close control, removal shortcuts or tab stop), so the `@accessibility` label, or else the visible text, is the name.
   readonly ariaLabel = computed(() => {
     const a11y = this.props()['@accessibility']?.value() as { label?: unknown } | undefined;
     return typeof a11y?.label === 'string' && a11y.label ? a11y.label : this.text();

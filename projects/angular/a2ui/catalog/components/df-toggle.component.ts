@@ -5,6 +5,8 @@ import type { Action } from '@a2ui/web_core/v1_0';
 import { DfToggle } from '@design-factory/angular/toggle';
 import { ToggleApi } from './df-toggle.api';
 
+let nextDescriptionId = 0;
+
 @Component({
   selector: 'df-a2ui-toggle',
   imports: [AccessibilityTargetDirective, DfToggle],
@@ -15,15 +17,20 @@ import { ToggleApi } from './df-toggle.api';
       [checked]="value()"
       [disabled]="disabled()"
       [aria-label]="ariaLabel()"
+      [aria-describedby]="description() ? descriptionId : undefined"
       (checkedChange)="handleCheckedChange($event)"
     >
       @if (label(); as toggleLabel) {
         {{ toggleLabel }}
       }
     </df-toggle>
+    @if (description(); as toggleDescription) {
+      <span hidden [id]="descriptionId">{{ toggleDescription }}</span>
+    }
   `
 })
 export class DfToggleComponent extends CatalogComponent<typeof ToggleApi> {
+  protected readonly descriptionId = `df-a2ui-toggle-description-${nextDescriptionId++}`;
   private readonly rendererService = inject(A2uiRendererService);
 
   readonly weight = computed(() => (this.props()['weight']?.value() as number | undefined) ?? null);
@@ -37,6 +44,13 @@ export class DfToggleComponent extends CatalogComponent<typeof ToggleApi> {
   readonly ariaLabel = computed(() => {
     const a11y = this.props()['@accessibility']?.value() as { label?: unknown } | undefined;
     return (typeof a11y?.label === 'string' && a11y.label) || this.label() || null;
+  });
+
+  // The a2uiAccessibilityTarget lands on the non-focusable df-toggle host, so screen readers never reach
+  // `aria-description` there. df-toggle has no description input: link the text through its `aria-describedby`.
+  readonly description = computed(() => {
+    const a11y = this.props()['@accessibility']?.value() as { description?: unknown } | undefined;
+    return typeof a11y?.description === 'string' && a11y.description ? a11y.description : null;
   });
 
   handleCheckedChange(checked: boolean): void {
