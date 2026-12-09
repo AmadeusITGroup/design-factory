@@ -18,15 +18,15 @@ specification: /components/badge
 
 # Prop mapping
 
-| A2UI prop                    | Type                                                                                                          | DF binding                       | Notes                                            |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------ |
-| `text`                       | dynamic string                                                                                                | `<df-badge>` content             | Required. The badge label.                       |
-| `type`                       | `success` \| `info` \| `warning` \| `danger` \| `neutral` \| `tip` \| `chromatic1` \| `chromatic2` \| `white` | `[type]`                         | Defaults to `info`. Clamped to a safe fallback.  |
-| `appearance`                 | `solid` \| `dot`                                                                                              | `[appearance]`                   | Defaults to `solid`. Clamped to a safe fallback. |
-| `size`                       | `sm` \| `md` \| `lg`                                                                                          | `[size]`                         | Defaults to `md`. Clamped to a safe fallback.    |
-| `@accessibility.label`       | string or dynamic value                                                                                       | `aria-label` on `df-badge`       | On `df-badge`; adds `role="group"` when set.     |
-| `@accessibility.description` | string or dynamic value                                                                                       | `aria-description` on `df-badge` | On `df-badge`; adds `role="group"` when set.     |
-| `weight`                     | number                                                                                                        | `[style.flex]` on `df-badge`     | Layout flex weight.                              |
+| A2UI prop                    | Type                                                                                                          | DF binding                       | Notes                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------- | -------------------------------------------------------------------- |
+| `text`                       | dynamic string                                                                                                | `<df-badge>` content             | Required. The badge label.                                           |
+| `type`                       | `success` \| `info` \| `warning` \| `danger` \| `neutral` \| `tip` \| `chromatic1` \| `chromatic2` \| `white` | `[type]`                         | Defaults to `info`. Other values are rejected by schema validation.  |
+| `appearance`                 | `solid` \| `dot`                                                                                              | `[appearance]`                   | Defaults to `solid`. Other values are rejected by schema validation. |
+| `size`                       | `sm` \| `md` \| `lg`                                                                                          | `[size]`                         | Defaults to `md`. Other values are rejected by schema validation.    |
+| `@accessibility.label`       | string or dynamic value                                                                                       | `aria-label` on `df-badge`       | On `df-badge`; adds `role="group"` when set.                         |
+| `@accessibility.description` | string or dynamic value                                                                                       | `aria-description` on `df-badge` | On `df-badge`; adds `role="group"` when set.                         |
+| `weight`                     | number                                                                                                        | `[style.flex]` on `df-badge`     | Layout flex weight.                                                  |
 
 # Styling
 

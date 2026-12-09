@@ -2,18 +2,19 @@
 
 `Badge` is a Design Factory proprietary A2UI extension. It is not portable to generic A2UI basic catalog renderers.
 
-| A2UI prop                    | Type                                                                                                          | DF binding                       | Notes                                            |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------ |
-| `text`                       | dynamic string                                                                                                | `<df-badge>` content             | Required. The badge label.                       |
-| `type`                       | `success` \| `info` \| `warning` \| `danger` \| `neutral` \| `tip` \| `chromatic1` \| `chromatic2` \| `white` | `[type]`                         | Defaults to `info`. Clamped to a safe fallback.  |
-| `appearance`                 | `solid` \| `dot`                                                                                              | `[appearance]`                   | Defaults to `solid`. Clamped to a safe fallback. |
-| `size`                       | `sm` \| `md` \| `lg`                                                                                          | `[size]`                         | Defaults to `md`. Clamped to a safe fallback.    |
-| `@accessibility.label`       | string or dynamic value                                                                                       | `aria-label` on `df-badge`       | On `df-badge`; adds `role="group"` when set.     |
-| `@accessibility.description` | string or dynamic value                                                                                       | `aria-description` on `df-badge` | On `df-badge`; adds `role="group"` when set.     |
-| `weight`                     | number                                                                                                        | `[style.flex]` on `df-badge`     | Layout flex weight.                              |
+| A2UI prop                    | Type                                                                                                          | DF binding                       | Notes                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------- | -------------------------------------------------------------------- |
+| `text`                       | dynamic string                                                                                                | `<df-badge>` content             | Required. The badge label.                                           |
+| `type`                       | `success` \| `info` \| `warning` \| `danger` \| `neutral` \| `tip` \| `chromatic1` \| `chromatic2` \| `white` | `[type]`                         | Defaults to `info`. Other values are rejected by schema validation.  |
+| `appearance`                 | `solid` \| `dot`                                                                                              | `[appearance]`                   | Defaults to `solid`. Other values are rejected by schema validation. |
+| `size`                       | `sm` \| `md` \| `lg`                                                                                          | `[size]`                         | Defaults to `md`. Other values are rejected by schema validation.    |
+| `@accessibility.label`       | string or dynamic value                                                                                       | `aria-label` on `df-badge`       | On `df-badge`; adds `role="group"` when set.                         |
+| `@accessibility.description` | string or dynamic value                                                                                       | `aria-description` on `df-badge` | On `df-badge`; adds `role="group"` when set.                         |
+| `weight`                     | number                                                                                                        | `[style.flex]` on `df-badge`     | Layout flex weight.                                                  |
 
-Enum props are plain strings in the schema and are clamped in the renderer to the supported Design
-Factory values with a safe fallback, so an unknown value from an agent never breaks the component.
+`type`, `appearance` and `size` are enums in the schema (`z.enum`) and take only the values listed above.
+An unknown value fails schema validation, so it never reaches the renderer. These props cannot be
+data-bound, and the renderer's own clamp to the default is only a defensive guard.
 
 ## Component variables
 
