@@ -22,8 +22,8 @@ accessibility: false
 | `children`                   | string[] or `{ componentId, path }`                                                           | Not mapped                                        | Rendered by the upstream renderer.                        |
 | `justify`                    | `start` \| `center` \| `end` \| `spaceBetween` \| `spaceAround` \| `spaceEvenly` \| `stretch` | `justify-content`                                 | Applied by the upstream renderer.                         |
 | `align`                      | `start` \| `center` \| `end` \| `stretch`                                                     | `align-items`                                     | Applied by the upstream renderer.                         |
-| `@accessibility.label`       | dynamic string                                                                                | `aria-label` + `role="group"` on `a2ui-basic-row` | Set by the upstream renderer when a label is given.       |
-| `@accessibility.description` | dynamic string                                                                                | `aria-description` on `a2ui-basic-row`            | Set by the upstream renderer when a description is given. |
+| `@accessibility.label`       | string or dynamic value                                                                       | `aria-label` + `role="group"` on `a2ui-basic-row` | Set by the upstream renderer when a label is given.       |
+| `@accessibility.description` | string or dynamic value                                                                       | `aria-description` on `a2ui-basic-row`            | Set by the upstream renderer when a description is given. |
 | `weight`                     | number                                                                                        | `style.flex` on `a2ui-basic-row`                  | Layout flex weight inside a Row or Column.                |
 
 # Styling
