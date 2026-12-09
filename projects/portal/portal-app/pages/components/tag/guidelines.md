@@ -22,7 +22,7 @@ A tag is an interactive component that may contain an icon, a label and a closab
 
 <df-md-alert type="info" title="Interactivity">
 
-Tags are inherently interactive components. They must either trigger an action when clicked or provide a close button. Actionable and closable behaviors are mutually exclusive. For static information with no user interaction, use a badge.
+Tags are inherently interactive components. They must either trigger an action when clicked or provide a close button. Actionable and closable behaviors are mutually exclusive. For static information with no user interaction, use a badge. A passive tag (`[closable]="false"`) is the narrow exception: use it only for a tag that is removable elsewhere, such as in the A2UI catalog, when its removal is not available in the current context.
 
 </df-md-alert>
 
@@ -147,7 +147,7 @@ We highly recommend to truncate the size of the tag after 30 characters (spaces 
 
 # Interactions
 
-Tag as an interactive component should always be either clickable or closable. Tags expose interactive states such as hover, focus, pressed, as appropriate to their behavior.
+Tag as an interactive component should always be either clickable or closable, except a passive tag (`[closable]="false"`), which has no interaction. Tags expose interactive states such as hover, focus, pressed, as appropriate to their behavior.
 
 # Responsive behaviour
 
