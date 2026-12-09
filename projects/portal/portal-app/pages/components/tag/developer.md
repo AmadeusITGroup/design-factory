@@ -17,8 +17,16 @@ to press.
 
 # Removable Tags
 
-`df-tag` always has a close button. Listen to `closeRequested` to know when the user clicks it, or presses `Delete` or
-`Backspace` on the tag. The tag does not remove itself: remove it from your own data in the handler.
+`df-tag` is removable by default: it has a close button and a tab stop. Listen to `closeRequested` to know when the user
+clicks the button, or presses `Delete` or `Backspace` on the tag. The tag does not remove itself: remove it from your own
+data in the handler.
+
+For a passive label, set `[closable]="false"`. The tag then has no close button, no `Delete`/`Backspace` shortcuts and
+no tab stop, so `closeRequested` is never emitted.
+
+```angular-html
+<df-tag aria-label="Paris" [closable]="false">Paris</df-tag>
+```
 
 The removed tag had the focus, so it is also up to you to move the focus somewhere else. Otherwise, it goes back to
 the page body and keyboard users lose their place. In the demo below, the focus moves to the next tag, the previous one,

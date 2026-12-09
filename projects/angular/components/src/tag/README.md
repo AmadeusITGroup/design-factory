@@ -131,8 +131,8 @@ this.tag().focus();
 
 ## ADR
 
-- Components are split by semantics instead of adding interaction to `df-badge`: `df-tag` is a passive, always
-  closable label; `df-tag-button` is always interactive and never closable: it is only clickable.
+- Components are split by semantics instead of adding interaction to `df-badge`: `df-tag` is a removable label by
+  default (passive with `[closable]="false"`); `df-tag-button` is always interactive and never closable: it is only clickable.
 - The host element is the single focus target (`tabindex="0"`, no `tabindex` when disabled).
   Internal primary and close action surfaces are non-focusable spans with `aria-hidden="true"` and no interactive roles
   or `tabindex`. Native buttons with `tabindex="-1"` would remain focusable descendants of the interactive host.
