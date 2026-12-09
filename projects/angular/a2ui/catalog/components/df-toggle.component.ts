@@ -7,8 +7,8 @@ import { ToggleApi } from './df-toggle.api';
 
 let nextDescriptionId = 0;
 
-// shortcut: not localized, `label` is optional in the catalog; extend the schema or add i18n if a localized name is needed.
-const FALLBACK_ARIA_LABEL = 'Toggle';
+// `label` is optional in the catalog, so a localizable fallback keeps the switch named.
+const FALLBACK_ARIA_LABEL = $localize`:@@df.a2ui.toggle.label:Toggle`;
 
 @Component({
   selector: 'df-a2ui-toggle',
