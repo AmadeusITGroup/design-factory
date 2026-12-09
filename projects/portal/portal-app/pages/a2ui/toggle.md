@@ -24,9 +24,13 @@ specification: /components/toggle
 | `label`                      | dynamic string                    | `<df-toggle>` projected content  | Optional on/off state text rendered next to the switch.                                                            |
 | `disabled`                   | dynamic boolean                   | `[disabled]`                     | Defaults to `false`.                                                                                               |
 | `action`                     | `{ event }` \| `{ functionCall }` | `(checkedChange)` handler        | Optional. Dispatched on change via DataContext; event context carries `checked`.                                   |
-| `@accessibility.label`       | dynamic string                    | `[aria-label]` on `df-toggle`    | `df-toggle` forwards it to its switch input; defaults to `label`.                                                  |
-| `@accessibility.description` | dynamic string                    | `aria-describedby` on the switch | Rendered as hidden text linked through `df-toggle`'s `[aria-describedby]`, so it reaches the `input[role=switch]`. |
+| `@accessibility.label`       | string or dynamic value           | `[aria-label]` on `df-toggle`    | `df-toggle` forwards it to its switch input; defaults to `label`.                                                  |
+| `@accessibility.description` | string or dynamic value           | `aria-describedby` on the switch | Rendered as hidden text linked through `df-toggle`'s `[aria-describedby]`, so it reaches the `input[role=switch]`. |
 | `weight`                     | number                            | `[style.flex]` on `df-toggle`    | Layout flex weight.                                                                                                |
+
+# Styling
+
+`Toggle` is a Design Factory extension, not an upstream A2UI component, so no `--a2ui-toggle-*` variable exists and the token bridge maps none. The look comes from `df-toggle` and its Design Factory tokens, so style it as described on the Toggle component page. `weight` is applied as an inline `flex` on `df-toggle`.
 
 # Limitations
 

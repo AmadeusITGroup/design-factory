@@ -5,6 +5,7 @@ import { getDebugNode, signal } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { A2uiRendererService, A2UI_RENDERER_CONFIG, SurfaceComponent, type BoundProperty } from '@a2ui/angular';
 import { provideDfA2UI } from '../../provide-df-a2ui';
+import { DfRating } from '@design-factory/angular/rating';
 import { DfRatingComponent } from './df-rating.component';
 
 const TESTBED_INIT_SYMBOL = Symbol.for('@angular/cli/testbed-setup');
@@ -39,6 +40,43 @@ describe('DfRatingComponent', () => {
     expect(fixture.debugElement.queryAll(By.css('.df-rating-star')).length).toBe(5);
     expect(fixture.componentInstance.value()).toBe(3);
     expect(fixture.componentInstance.max()).toBe(5);
+  });
+
+  it('forwards readonly, resettable, showValue and disabled to df-rating', async () => {
+    TestBed.configureTestingModule({
+      providers: [A2uiRendererService, { provide: A2UI_RENDERER_CONFIG, useValue: { catalogs: [] } }]
+    });
+    const fixture = TestBed.createComponent(DfRatingComponent);
+    fixture.componentRef.setInput('surfaceId', 'surf1');
+    fixture.componentRef.setInput('componentId', 'rating1');
+    fixture.componentRef.setInput('props', {
+      value: boundProperty(2),
+      readonly: boundProperty(true),
+      resettable: boundProperty(true),
+      showValue: boundProperty(true),
+      disabled: boundProperty(true)
+    });
+    await fixture.whenStable();
+
+    const rating = getDebugNode(fixture.debugElement.query(By.css('df-rating')).nativeElement)!.injector.get(DfRating);
+    expect(rating.readonly()).toBe(true);
+    expect(rating.resettable()).toBe(true);
+    expect(rating.showValue()).toBe(true);
+    expect(rating.disabled()).toBe(true);
+  });
+
+  it('clamps a value above max, and renders 0 as an empty rating', () => {
+    TestBed.configureTestingModule({
+      providers: [A2uiRendererService, { provide: A2UI_RENDERER_CONFIG, useValue: { catalogs: [] } }]
+    });
+    const fixture = TestBed.createComponent(DfRatingComponent);
+    fixture.componentRef.setInput('surfaceId', 'surf1');
+    fixture.componentRef.setInput('componentId', 'rating1');
+    fixture.componentRef.setInput('props', { value: boundProperty(9), max: boundProperty(4) });
+    expect(fixture.componentInstance.value()).toBe(4);
+
+    fixture.componentRef.setInput('props', { value: boundProperty(0) });
+    expect(fixture.componentInstance.value()).toBeNull();
   });
 
   it('defaults value to null (empty rating) and max to 5, clamping an invalid max', () => {

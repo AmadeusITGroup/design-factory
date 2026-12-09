@@ -25,9 +25,13 @@ specification: /components/tag
 | `appearance`                 | `soft` \| `outline`                                                                                           | `[appearance]`                 | Defaults to `soft`. Clamped to a safe fallback.                   |
 | `size`                       | `md` \| `lg`                                                                                                  | `[size]`                       | Defaults to `md`. Clamped to a safe fallback.                     |
 | `disabled`                   | dynamic boolean                                                                                               | `[disabled]`                   | Defaults to `false`.                                              |
-| `@accessibility.label`       | dynamic string                                                                                                | `aria-label` on `df-tag`       | On `df-tag`, which is already `role="group"`; defaults to `text`. |
-| `@accessibility.description` | dynamic string                                                                                                | `aria-description` on `df-tag` | On `df-tag`.                                                      |
+| `@accessibility.label`       | string or dynamic value                                                                                       | `aria-label` on `df-tag`       | On `df-tag`, which is already `role="group"`; defaults to `text`. |
+| `@accessibility.description` | string or dynamic value                                                                                       | `aria-description` on `df-tag` | On `df-tag`.                                                      |
 | `weight`                     | number                                                                                                        | `[style.flex]` on `df-tag`     | Layout flex weight.                                               |
+
+# Styling
+
+`Tag` is a Design Factory extension, not an upstream A2UI component, so no `--a2ui-tag-*` variable exists and the token bridge maps none. The look comes from `df-tag` and its Design Factory tokens, so style it as described on the Tag component page. `weight` is applied as an inline `flex` on `df-tag`.
 
 # Limitations
 

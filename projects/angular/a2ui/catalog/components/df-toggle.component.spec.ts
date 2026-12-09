@@ -39,6 +39,20 @@ describe('DfToggleComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('Notifications');
   });
 
+  it('disables the switch input when disabled is true', async () => {
+    TestBed.configureTestingModule({
+      providers: [A2uiRendererService, { provide: A2UI_RENDERER_CONFIG, useValue: { catalogs: [] } }]
+    });
+    const fixture = TestBed.createComponent(DfToggleComponent);
+    fixture.componentRef.setInput('surfaceId', 'surf1');
+    fixture.componentRef.setInput('componentId', 'toggle1');
+    fixture.componentRef.setInput('props', { value: boundProperty(false), disabled: boundProperty(true) });
+    await fixture.whenStable();
+
+    const input = fixture.debugElement.query(By.css('input[role="switch"]')).nativeElement as HTMLInputElement;
+    expect(input.disabled).toBe(true);
+  });
+
   it('writes the new state back through onUpdate when toggled', async () => {
     const onUpdate = vi.fn();
     TestBed.configureTestingModule({

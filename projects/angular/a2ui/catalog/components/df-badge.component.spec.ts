@@ -55,6 +55,28 @@ describe('DfBadgeComponent', () => {
     expect(fixture.componentInstance.appearance()).toBe('solid');
   });
 
+  it('renders the dot appearance and sm size, and puts weight on the df-badge as its flex', async () => {
+    TestBed.configureTestingModule({
+      providers: [A2uiRendererService, { provide: A2UI_RENDERER_CONFIG, useValue: { catalogs: [] } }]
+    });
+    const fixture = TestBed.createComponent(DfBadgeComponent);
+    fixture.componentRef.setInput('surfaceId', 'surf1');
+    fixture.componentRef.setInput('componentId', 'badge1');
+    fixture.componentRef.setInput('props', {
+      text: boundProperty('Online'),
+      appearance: boundProperty('dot'),
+      size: boundProperty('sm'),
+      weight: boundProperty(3)
+    });
+    await fixture.whenStable();
+
+    const badge = fixture.debugElement.query(By.css('df-badge')).nativeElement as HTMLElement;
+    expect(badge.classList).toContain('df-badge-dot');
+    expect(badge.classList).toContain('df-badge-sm');
+    expect(badge.classList).not.toContain('df-badge-solid');
+    expect(badge.style.flex).toContain('3');
+  });
+
   it('clamps an unknown type to the info fallback', () => {
     TestBed.configureTestingModule({
       providers: [A2uiRendererService, { provide: A2UI_RENDERER_CONFIG, useValue: { catalogs: [] } }]
