@@ -29,15 +29,16 @@ export class DfRatingComponent extends CatalogComponent<typeof RatingApi> {
   readonly weight = computed(() => (this.props()['weight']?.value() as number | undefined) ?? null);
   readonly surface = computed(() => this.rendererService.surfaceGroup.getSurface(this.surfaceId()));
 
-  // df-rating normalizes 0 to null (no rating) and would emit `valueChange(null)` on the initial render
-  // if given 0, which would dispatch the action without any user interaction: pass null instead.
-  readonly value = computed(() => {
-    const raw = this.props()['value']?.value();
-    return typeof raw === 'number' && Number.isFinite(raw) && raw > 0 ? raw : null;
-  });
   readonly max = computed(() => {
     const raw = this.props()['max']?.value();
     return typeof raw === 'number' && Number.isInteger(raw) && raw > 0 ? raw : 5;
+  });
+  // df-rating normalizes 0 to null (no rating) and clamps a value above `max`, and it emits `valueChange` when it
+  // does so. That would dispatch the action without any user interaction (also when an update lowers `max`
+  // below the current value): pass null for 0 and clamp to `max` here, so df-rating never has to adjust it.
+  readonly value = computed(() => {
+    const raw = this.props()['value']?.value();
+    return typeof raw === 'number' && Number.isFinite(raw) && raw > 0 ? Math.min(raw, this.max()) : null;
   });
   readonly readonly = computed(() => (this.props()['readonly']?.value() as boolean | undefined) ?? false);
   readonly resettable = computed(() => (this.props()['resettable']?.value() as boolean | undefined) ?? false);

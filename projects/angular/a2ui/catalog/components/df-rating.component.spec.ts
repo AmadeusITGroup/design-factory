@@ -149,6 +149,54 @@ describe('DfRatingComponent', () => {
       expect(actionHandler).not.toHaveBeenCalled();
     });
 
+    it('dispatches no action when rendering a value above max, which df-rating would clamp', async () => {
+      const actionHandler = vi.fn();
+      TestBed.configureTestingModule({ providers: [provideDfA2UI({ actionHandler })] });
+      TestBed.inject(A2uiRendererService).processMessages([
+        { version: '1.0', createSurface: { surfaceId: 's', catalogId: CATALOG_ID } },
+        {
+          version: '1.0',
+          updateComponents: {
+            surfaceId: 's',
+            components: [{ component: 'Rating', id: 'root', value: 7, max: 5, action: { event: { name: 'chg' } } }]
+          }
+        }
+      ] as never);
+      const fixture = TestBed.createComponent(SurfaceComponent);
+      fixture.componentRef.setInput('surfaceId', 's');
+      await fixture.whenStable();
+      await fixture.whenStable();
+
+      const component = getDebugNode(fixture.nativeElement.querySelector('df-rating'))!.injector.get(DfRatingComponent);
+      expect(component.value()).toBe(5);
+      expect(actionHandler).not.toHaveBeenCalled();
+    });
+
+    it('dispatches no action when an update lowers max below the current value', async () => {
+      const actionHandler = vi.fn();
+      TestBed.configureTestingModule({ providers: [provideDfA2UI({ actionHandler })] });
+      const service = TestBed.inject(A2uiRendererService);
+      const components = (max: number) => [
+        { component: 'Rating', id: 'root', value: 4, max, action: { event: { name: 'chg' } } }
+      ];
+      service.processMessages([
+        { version: '1.0', createSurface: { surfaceId: 's', catalogId: CATALOG_ID } },
+        { version: '1.0', updateComponents: { surfaceId: 's', components: components(5) } }
+      ] as never);
+      const fixture = TestBed.createComponent(SurfaceComponent);
+      fixture.componentRef.setInput('surfaceId', 's');
+      await fixture.whenStable();
+      service.processMessages([
+        { version: '1.0', updateComponents: { surfaceId: 's', components: components(3) } }
+      ] as never);
+      await fixture.whenStable();
+      await fixture.whenStable();
+
+      const component = getDebugNode(fixture.nativeElement.querySelector('df-rating'))!.injector.get(DfRatingComponent);
+      expect(component.value()).toBe(3);
+      expect(actionHandler).not.toHaveBeenCalled();
+    });
+
     it('keeps the agent event name and adds the value context to an event action', async () => {
       const actionHandler = await change({ event: { name: 'chg' } });
 
