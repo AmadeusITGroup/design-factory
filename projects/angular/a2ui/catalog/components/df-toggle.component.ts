@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, isDevMode } from '@angular/core';
 import { A2uiRendererService, AccessibilityTargetDirective, CatalogComponent } from '@a2ui/angular';
 import { DataContext } from '@a2ui/web_core';
 import type { Action } from '@a2ui/web_core/v1_0';
@@ -6,6 +6,9 @@ import { DfToggle } from '@design-factory/angular/toggle';
 import { ToggleApi } from './df-toggle.api';
 
 let nextDescriptionId = 0;
+
+// shortcut: not localized, `label` is optional in the catalog; extend the schema or add i18n if a localized name is needed.
+const FALLBACK_ARIA_LABEL = 'Toggle';
 
 @Component({
   selector: 'df-a2ui-toggle',
@@ -40,10 +43,20 @@ export class DfToggleComponent extends CatalogComponent<typeof ToggleApi> {
   readonly label = computed(() => this.props()['label']?.value() as string | undefined);
   readonly disabled = computed(() => (this.props()['disabled']?.value() as boolean | undefined) ?? false);
   // df-toggle forwards `aria-label` to its inner switch and clears it on the host, so the name goes
-  // through the input: the `@accessibility` label, else the visible `label`.
+  // through the input: the `@accessibility` label, else the visible `label`, else a generic fallback
+  // so the switch is never nameless (and a dev-mode warning asks the payload for a real name).
   readonly ariaLabel = computed(() => {
     const a11y = this.props()['@accessibility']?.value() as { label?: unknown } | undefined;
-    return (typeof a11y?.label === 'string' && a11y.label) || this.label() || null;
+    const name = (typeof a11y?.label === 'string' && a11y.label) || this.label();
+    if (name) {
+      return name;
+    }
+    if (isDevMode()) {
+      console.warn(
+        `A2UI Toggle "${this.componentId()}" has no \`label\` or \`@accessibility.label\`: using "${FALLBACK_ARIA_LABEL}" as its accessible name.`
+      );
+    }
+    return FALLBACK_ARIA_LABEL;
   });
 
   // The a2uiAccessibilityTarget lands on the non-focusable df-toggle host, so screen readers never reach

@@ -39,6 +39,23 @@ describe('DfToggleComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('Notifications');
   });
 
+  it('falls back to a generic accessible name and warns when neither label nor @accessibility.label is set', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    TestBed.configureTestingModule({
+      providers: [A2uiRendererService, { provide: A2UI_RENDERER_CONFIG, useValue: { catalogs: [] } }]
+    });
+    const fixture = TestBed.createComponent(DfToggleComponent);
+    fixture.componentRef.setInput('surfaceId', 'surf1');
+    fixture.componentRef.setInput('componentId', 'toggle1');
+    fixture.componentRef.setInput('props', { value: boundProperty(false) });
+    await fixture.whenStable();
+
+    const input = fixture.debugElement.query(By.css('input[role="switch"]')).nativeElement as HTMLInputElement;
+    expect(input.getAttribute('aria-label')).toBe('Toggle');
+    expect(warn).toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
   it('disables the switch input when disabled is true', async () => {
     TestBed.configureTestingModule({
       providers: [A2uiRendererService, { provide: A2UI_RENDERER_CONFIG, useValue: { catalogs: [] } }]
