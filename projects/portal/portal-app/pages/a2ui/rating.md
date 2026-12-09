@@ -37,7 +37,7 @@ specification: /components/rating
 
 # Limitations
 
-| Limitation                                    | Reason                                                                              |
-| --------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Generic A2UI renderers cannot render `Rating` | This is a Design Factory catalog extension                                          |
-| Fractional display only                       | `df-rating` renders fractional values but only writes back integers on interaction. |
+| Limitation                                    | Reason                                                                                                                                                                                                 |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Generic A2UI renderers cannot render `Rating` | This is a Design Factory catalog extension                                                                                                                                                             |
+| Fractional display only                       | `df-rating` renders fractional values. Star clicks select integers, but arrow keys step by 1 from the current value and keep its fraction until a bound is reached (`0` or `max`), so 2.5 becomes 3.5. |

@@ -21,6 +21,6 @@
 
 ## Known gaps
 
-| Gap                     | Reason                                                                              |
-| ----------------------- | ----------------------------------------------------------------------------------- |
-| Fractional display only | `df-rating` renders fractional values but only writes back integers on interaction. |
+| Gap                     | Reason                                                                                                                                                                                                 |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Fractional display only | `df-rating` renders fractional values. Star clicks select integers, but arrow keys step by 1 from the current value and keep its fraction until a bound is reached (`0` or `max`), so 2.5 becomes 3.5. |
