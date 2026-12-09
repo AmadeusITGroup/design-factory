@@ -269,9 +269,10 @@ The badge looks closable but does not match the `df-tag` pattern (a label with e
 second action. The TODO starts with the reason:
 
 - **Close button inside control flow or a nested element** (for example `@if (removable) { <button> }`), or
-  **controlled by `hidden`** (for example `<button [hidden]="!removable">`): `df-tag`
-  always renders its close button. Use `@if` / `@else` to render `df-tag` when removable and `df-badge` otherwise, or a
-  `df-tag` with `[disabled]` when the value is temporarily locked.
+  **controlled by `hidden`** (for example `<button [hidden]="!removable">`): `df-tag` renders its close button by
+  default. Migrate to a single `df-tag` and bind `[closable]="removable"`, which keeps the tag appearance and removes the
+  close button and its `Delete` / `Backspace` shortcuts when the value is `false`. Use `[disabled]` when the value is
+  temporarily locked.
 - **Several buttons**, **a close button without a single `(click)`** (for example one managed by a directive such as
   `dfManageBadgeEventsSelect`), **`df-closable` without a close button**, or **a button without `df-closable`**:
   inspect the markup. Migrate to `df-tag` only when there is one clear close action; otherwise keep it unchanged for
