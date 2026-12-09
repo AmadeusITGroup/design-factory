@@ -56,6 +56,7 @@ const isCloseKey = (event: KeyboardEvent): boolean => event.key === 'Delete' || 
   host: {
     class: 'df-tag',
     role: 'group',
+    '[class.df-tag-passive]': '!closable()',
     '[attr.aria-keyshortcuts]': "closable() ? 'Delete Backspace' : null",
     '[attr.tabindex]': 'disabled() || !closable() ? null : tabindex()',
     '[attr.aria-label]': 'ariaLabel()',

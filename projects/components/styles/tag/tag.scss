@@ -41,6 +41,11 @@ $tag-close-widths: (
     padding-inline: map.get(tag-mixin.$tag-sizes, 'default', 'padding-inline') var(--df-spacing-1);
   }
 
+  // A passive tag has no close control: the label owns both sides, so keep its padding symmetric.
+  &.df-tag-passive > .df-tag-label {
+    padding-inline: map.get(tag-mixin.$tag-sizes, 'default', 'padding-inline');
+  }
+
   > .df-tag-action,
   > .df-tag-close {
     display: inline-flex;
@@ -139,6 +144,10 @@ $tag-close-widths: (
 
     > .df-tag-label {
       padding-inline: map.get($size-settings, 'padding-inline') var(--df-spacing-1);
+    }
+
+    &.df-tag-passive > .df-tag-label {
+      padding-inline: map.get($size-settings, 'padding-inline');
     }
 
     > .df-tag-action {

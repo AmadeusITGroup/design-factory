@@ -98,6 +98,7 @@ describe('DfTag', () => {
     expect(host.querySelector('.df-tag-close')).toBeNull();
     expect(host.hasAttribute('tabindex')).toBe(false);
     expect(host.hasAttribute('aria-keyshortcuts')).toBe(false);
+    expect(host.classList).toContain('df-tag-passive');
     expect(onClose).not.toHaveBeenCalled();
   });
 
