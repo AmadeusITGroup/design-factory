@@ -358,7 +358,7 @@
             "value": {
               "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicBoolean",
               "default": false,
-              "description": "Required on/off state. Bind it to a data path so user changes are written back to the model."
+              "description": "On/off state, false when omitted. Bind it to a data path so user changes are written back to the model."
             },
             "label": {
               "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString",
@@ -378,8 +378,7 @@
             }
           },
           "required": [
-            "component",
-            "value"
+            "component"
           ]
         },
         "Rating": {

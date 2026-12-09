@@ -1126,7 +1126,7 @@
         "value": {
           "$ref": "#/$defs/DynamicBoolean",
           "default": false,
-          "description": "Required on/off state. Bind it to a data path so user changes are written back to the model."
+          "description": "On/off state, false when omitted. Bind it to a data path so user changes are written back to the model."
         },
         "label": {
           "$ref": "#/$defs/DynamicString",
@@ -1146,8 +1146,7 @@
         }
       },
       "required": [
-        "component",
-        "value"
+        "component"
       ]
     },
     "Rating": {

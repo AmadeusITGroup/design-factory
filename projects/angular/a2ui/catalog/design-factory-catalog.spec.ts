@@ -90,7 +90,7 @@ describe('Design Factory A2UI catalog JSON', () => {
     expect(toggleSchema.properties.value.$ref).toBe(
       'https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicBoolean'
     );
-    expect(toggleSchema.required).toEqual(['component', 'value']);
+    expect(toggleSchema.required).toEqual(['component']);
   });
 
   it('declares the DF proprietary Rating extension', () => {
