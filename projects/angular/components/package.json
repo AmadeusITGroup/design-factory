@@ -42,6 +42,7 @@
     "./buttongroup/checkbox": "./src/buttongroup/checkbox/index.ts",
     "./buttongroup/radiobutton": "./src/buttongroup/radiobutton/index.ts",
     "./internals/option": "./src/internals/option/index.ts",
+    "./progressindicator/button": "./src/progressindicator/button/index.ts",
     "./progressindicator/loader": "./src/progressindicator/loader/index.ts",
     "./progressindicator/progressbar": "./src/progressindicator/progressbar/index.ts",
     "./tooltip/overflow": "./src/tooltip/overflow/index.ts"

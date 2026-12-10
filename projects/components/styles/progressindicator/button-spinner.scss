@@ -1,0 +1,60 @@
+@mixin spinner-arc {
+  box-sizing: border-box;
+  inline-size: 1em;
+  block-size: 1em;
+  border: 0.125em solid currentcolor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: df-button-spinner-rotate 0.75s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 1.5s;
+  }
+}
+
+.df-button-spinner {
+  display: inline-block;
+  flex-shrink: 0;
+
+  @include spinner-arc;
+}
+
+.df-btn:has(> .df-button-spinner-replace-label) {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+  text-decoration-color: transparent;
+
+  > :not(.df-button-spinner) {
+    opacity: 0;
+  }
+
+  > .df-button-spinner {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+}
+
+.df-btn-icononly.df-btn-loading {
+  position: relative;
+
+  &::before,
+  > svg {
+    visibility: hidden;
+  }
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    content: '';
+
+    @include spinner-arc;
+  }
+}
+
+@keyframes df-button-spinner-rotate {
+  to {
+    transform: rotate(1turn);
+  }
+}

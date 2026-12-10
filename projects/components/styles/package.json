@@ -45,6 +45,7 @@
     "./modal": "./modal/modal.scss",
     "./pagination": "./pagination/pagination.scss",
     "./popover": "./popover/popover.scss",
+    "./progressindicator/button-spinner": "./progressindicator/button-spinner.scss",
     "./progressindicator/loader": "./progressindicator/loader.scss",
     "./progressindicator/progressbar": "./progressindicator/progressbar.scss",
     "./icon": "./icon/icon.scss",
