@@ -1,0 +1,144 @@
+@mixin btn-states($style, $status, $config) {
+  --df-btn-color: var(--df-button-#{$config}-#{$style}-color-#{$status}-default-foreground);
+  --df-btn-bg: var(--df-button-#{$config}-#{$style}-color-#{$status}-default-background);
+  --df-btn-border-color: var(--df-button-#{$config}-#{$style}-color-#{$status}-default-border);
+  --df-btn-hover-color: var(--df-button-#{$config}-#{$style}-color-#{$status}-hovered-foreground);
+  --df-btn-hover-bg: var(--df-button-#{$config}-#{$style}-color-#{$status}-hovered-background);
+  --df-btn-hover-border-color: var(--df-button-#{$config}-#{$style}-color-#{$status}-hovered-border);
+  --df-btn-active-color: var(--df-button-#{$config}-#{$style}-color-#{$status}-pressed-foreground);
+  --df-btn-active-bg: var(--df-button-#{$config}-#{$style}-color-#{$status}-pressed-background);
+  --df-btn-active-border-color: var(--df-button-#{$config}-#{$style}-color-#{$status}-pressed-border);
+
+  &:focus-visible {
+    --df-btn-focus-box-shadow:
+      0 0 0 2px var(--df-inner-box-shadow-color, var(--df-body-bg)), 0 0 0 4px var(--df-box-shadow-color);
+    --df-box-shadow-color: var(--df-button-#{$config}-#{$style}-color-#{$status}-default-border);
+    box-shadow: var(--df-btn-focus-box-shadow);
+
+    &:not(:hover):not(:active) {
+      color: var(--df-btn-color);
+      background-color: var(--df-btn-bg);
+      border-color: var(--df-btn-border-color);
+    }
+
+    &:hover:not(:active) {
+      --df-box-shadow-color: var(--df-button-#{$config}-#{$style}-color-#{$status}-hovered-border);
+    }
+
+    &:active {
+      --df-box-shadow-color: var(--df-button-#{$config}-#{$style}-color-#{$status}-pressed-border);
+    }
+  }
+}
+
+@mixin disabled-solid($style) {
+  --df-btn-disabled-color: var(--df-button-solid-#{$style}-color-disabled-foreground);
+  --df-btn-disabled-bg: var(--df-button-solid-#{$style}-color-disabled-background);
+  --df-btn-disabled-border-color: var(--df-button-solid-#{$style}-color-disabled-background);
+}
+
+@mixin disabled-outline($style) {
+  --df-btn-disabled-color: var(--df-button-outline-#{$style}-color-disabled-foreground);
+  --df-btn-disabled-bg: var(--df-button-outline-#{$style}-color-disabled-background);
+  --df-btn-disabled-border-color: var(--df-button-outline-#{$style}-color-disabled-border);
+}
+
+@mixin disabled-text($style) {
+  --df-btn-disabled-color: var(--df-button-text-#{$style}-color-disabled-foreground);
+  --df-btn-disabled-bg: var(--df-button-text-#{$style}-color-disabled-background);
+  --df-btn-disabled-border-color: transparent;
+}
+
+@mixin transparent-borders() {
+  --df-btn-border-color: transparent;
+  --df-btn-hover-border-color: transparent;
+  --df-btn-active-border-color: transparent;
+}
+
+@mixin style-btn($style, $status) {
+  @if $style == 'basic' {
+    .btn-#{$status} {
+      @include btn-states($style, $status, 'solid');
+    }
+  } @else {
+    .df-btn-#{$status}-mirror {
+      @include btn-states($style, $status, 'solid');
+      @include disabled-solid($style); //applied for mirror buttons
+    }
+  }
+}
+
+@mixin style-btn-outline($style, $status) {
+  @if $style == 'basic' {
+    .btn-outline-#{$status} {
+      @include btn-states($style, $status, 'outline');
+      @include disabled-outline($style);
+    }
+  } @else {
+    .df-btn-outline-#{$status}-mirror {
+      @include btn-states($style, $status, 'outline');
+      @include disabled-outline($style);
+    }
+  }
+}
+
+@mixin style-btn-text($style, $status) {
+  @if $style == 'basic' {
+    .btn-outline-#{$status}.df-btn-tertiary {
+      @include btn-states($style, $status, 'text');
+      @include disabled-text($style);
+      @include transparent-borders();
+    }
+  } @else {
+    .df-btn-outline-#{$status}-mirror.df-btn-tertiary {
+      @include btn-states($style, $status, 'text');
+      @include disabled-text($style);
+      @include transparent-borders();
+    }
+  }
+}
+
+/**
+  Sets the correct tokens depending if the button check is checked (state active) or not (state default).
+*/
+@mixin btn-check-focused($class, $token, $state) {
+  + .#{$class} {
+    --df-box-shadow-color: var(--df-#{$token}-#{$state}-border);
+    border-color: var(--df-#{$token}-#{$state}-border);
+
+    &:hover {
+      @if ($state == 'active') {
+        --df-box-shadow-color: var(--df-#{$token}-activeHovered-border);
+      } @else if ($state == 'default') {
+        --df-box-shadow-color: var(--df-#{$token}-hovered-border);
+      }
+    }
+  }
+}
+
+/**
+  Sets the correct tokens depending if the button check is checked (state activeHovered) or not (state hovered).
+*/
+@mixin btn-check-hover($class, $token, $state) {
+  $isActive: if($state == 'activeHovered', '-active', '');
+  + .#{$class}:hover {
+    --df-btn#{$isActive}-color: var(--df-#{$token}-#{$state}-foreground);
+    --df-btn#{$isActive}-bg: var(--df-#{$token}-#{$state}-background);
+    border-color: var(--df-#{$token}-#{$state}-border);
+  }
+}
+
+@mixin df-reset-buttongroup-radius($radius) {
+  // Set back the radius
+  > .btn:not(:last-child):not(.dropdown-toggle),
+  > .btn-group:not(:last-child) > .btn {
+    border-end-end-radius: $radius;
+    border-start-end-radius: $radius;
+  }
+  > .btn:nth-child(n + 3),
+  > :not(.btn-check) + .btn,
+  > .btn-group:not(:first-child) > .btn {
+    border-end-start-radius: $radius;
+    border-start-start-radius: $radius;
+  }
+}

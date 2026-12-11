@@ -1,0 +1,69 @@
+@use 'sass:map';
+
+$badge-types: (
+  'success': 'success',
+  'info': 'info',
+  'warning': 'warning',
+  'danger': 'danger',
+  'neutral': 'neutral',
+  'tip': 'tip',
+  'chromatic1': 'chromatic1',
+  'chromatic2': 'chromatic2',
+  'white': 'neutral-alt'
+) !default;
+$badge-sizes: (
+  'sm': (
+    'height': 1.25rem,
+    'font-size': var(--df-typo-sizing-xsmall),
+    'padding-inline': var(--df-spacing-3),
+    'dot-size': 0.625rem
+  ),
+  'default': (
+    'height': 1.5rem,
+    'font-size': var(--df-typo-sizing-xsmall),
+    'padding-inline': var(--df-spacing-3),
+    'dot-size': 0.75rem
+  ),
+  'lg': (
+    'height': 2rem,
+    'font-size': var(--df-typo-sizing-small),
+    'padding-inline': var(--df-spacing-4),
+    'dot-size': 0.875rem
+  )
+) !default;
+
+@mixin df-badge-content-spacing {
+  gap: var(--df-spacing-2);
+}
+
+@mixin df-badge-dot-size($size) {
+  $dot-size: map.get($badge-sizes, $size, 'dot-size');
+
+  &.df-badge-dot > .df-badge-dot-indicator {
+    flex-basis: $dot-size;
+    width: $dot-size;
+    height: $dot-size;
+  }
+}
+
+@mixin df-badge-size($size) {
+  $size-settings: map.get($badge-sizes, $size);
+
+  height: map.get($size-settings, 'height');
+  font-size: map.get($size-settings, 'font-size');
+  padding-inline: map.get($size-settings, 'padding-inline');
+}
+
+@mixin df-badge-colors($type) {
+  $token-type: map.get($badge-types, $type);
+
+  color: var(--df-badge-solid-color-#{$token-type}-default-foreground);
+  background-color: var(--df-badge-solid-color-#{$token-type}-default-background);
+  border: 0;
+}
+
+@mixin df-badge-disabled-colors {
+  color: var(--df-badge-solid-color-disabled-default-foreground);
+  background-color: var(--df-badge-solid-color-disabled-default-background);
+  border: 0;
+}

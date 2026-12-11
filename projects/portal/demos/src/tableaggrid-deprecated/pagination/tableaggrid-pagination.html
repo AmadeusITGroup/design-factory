@@ -1,0 +1,55 @@
+<form class="form-sm" [formGroup]="pageNbrOfItemsGroup" novalidate>
+  <ng-template #myItemsPerPage>
+    <div class="form-group ms-auto d-flex flex-nowrap df-pagination-secondary-elements">
+      <df-label [for]="pageSizeSelect" class="d-flex align-items-center text-nowrap" size="sm">Items per page</df-label>
+      <df-select #pageSizeSelect class="ms-3" size="sm" [options]="pageSizeOptions" formControlName="list" />
+    </div>
+  </ng-template>
+  <div class="d-flex flex-column align-items-stretch">
+    <ag-grid-angular
+      id="df-myGrid-pagination"
+      class="df-table ag-theme-alpine"
+      [rowData]="rowData"
+      [columnDefs]="columnDefs"
+      [defaultColDef]="defaultColDef"
+      [gridOptions]="gridOptions"
+      [paginationPageSize]="paginationPageSize()"
+      [pagination]="true"
+      [domLayout]="domLayout"
+      [suppressPaginationPanel]="true"
+      (modelUpdated)="update($event)"
+      (paginationChanged)="update($event)"
+      theme="legacy"
+      [modules]="modules"
+    />
+    <div class="d-flex justify-content-between align-items-center my-5 w-100">
+      <span class="d-flex align-items-center text-nowrap df-pagination-secondary-elements">
+        {{ tableItemsNumber() }} of {{ collectionSize }} items</span
+      >
+      <div
+        [class.start-0]="!isSmallScreen()"
+        [class.position-absolute]="!isSmallScreen()"
+        [class.end-0]="!isSmallScreen()"
+        class="d-flex justify-content-center"
+      >
+        @if (collectionSize > paginationPageSize()) {
+          <df-pagination-input
+            [pageSize]="paginationPageSize()"
+            [collectionSize]="collectionSize"
+            [page]="page"
+            aria-label="Default pagination"
+            (pageChange)="onBtPage($event)"
+            [boundaryLinks]="!isSmallScreen()"
+            size="sm"
+          />
+        }
+      </div>
+      @if (!isSmallScreen()) {
+        <ng-container [ngTemplateOutlet]="myItemsPerPage" />
+      }
+    </div>
+    @if (isSmallScreen()) {
+      <ng-container [ngTemplateOutlet]="myItemsPerPage" />
+    }
+  </div>
+</form>

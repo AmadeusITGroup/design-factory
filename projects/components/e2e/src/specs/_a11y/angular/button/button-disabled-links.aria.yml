@@ -1,0 +1,6 @@
+- link "Primary action" [disabled]:
+    - /url: '#'
+- link "Secondary action" [disabled]:
+    - /url: '#'
+- link "Tertiary action" [disabled]:
+    - /url: '#'

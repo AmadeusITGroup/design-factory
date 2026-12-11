@@ -1,0 +1,7 @@
+- heading [level=2]
+- paragraph
+- heading [level=3]
+- list:
+    - listitem
+    - listitem
+- figure

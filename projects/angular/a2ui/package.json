@@ -1,0 +1,41 @@
+{
+  "name": "@design-factory/a2ui",
+  "description": "Design Factory foundation for rendering A2UI agent generated UI",
+  "license": "BSD-3-Clause",
+  "version": "0.0.0-SNAPSHOT",
+  "sideEffects": [
+    "*.scss",
+    "**/*.scss"
+  ],
+  "exports": {
+    "./token-bridge": "./styles/token-bridge.scss",
+    "./catalog": "./catalog/design-factory.standalone.catalog.json",
+    "./catalog/source": "./catalog/design-factory.catalog.json",
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "build": "wireit",
+    "test": "wireit"
+  },
+  "dependencies": {
+    "@a2ui/angular": "0.16.0",
+    "@a2ui/web_core": "^0.16.1",
+    "zod": "3.25.76"
+  },
+  "peerDependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@design-factory/angular": "0.0.0-SNAPSHOT"
+  },
+  "wireit": {
+    "build": {
+      "dependencies": [
+        "../components:build"
+      ],
+      "command": "ng build df-a2ui --configuration production && node scripts/generate-standalone-catalog.mjs && copyfiles -f ../../../LICENSE dist && node ../../../scripts/cleanPackageJson.js dist/package.json"
+    },
+    "test": {
+      "command": "ng test df-a2ui --coverage"
+    }
+  }
+}

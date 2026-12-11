@@ -1,0 +1,8 @@
+- status:
+    - text: This is a toast with an action
+    - button "Undo"
+- status:
+    - text: This is a toast with an action
+    - button "Undo"
+    - button "Close"
+- button "Reset"

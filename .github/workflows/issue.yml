@@ -1,0 +1,37 @@
+name: Comment with team
+
+on:
+  issues:
+    types: [opened, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  comment-with-team:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Git repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Get GitHub App token for comment
+        uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ secrets.DESIGN_FACTORY_CLIENT_ID }}
+          private-key: ${{ secrets.DESIGN_FACTORY_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: design-factory.design-system
+      - name: Comment with appropriate team
+        id: comment
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        shell: bash
+        run: |
+          LABELS=$(gh issue view ${{ github.event.issue.number }} --json labels --jq '.labels[].name')
+          if [[ "$LABELS" == *"figma"* ]]; then
+            gh issue comment ${{ github.event.issue.number }} --body "To be triaged by @AmadeusITGroup/design-factory-designers"
+          else
+            gh issue comment ${{ github.event.issue.number }} --body "To be triaged by @AmadeusITGroup/design-factory-developers"
+          fi

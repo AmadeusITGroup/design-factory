@@ -1,0 +1,14 @@
+/* TODO(df-migration rating.style): [human] Legacy rating selector uses ngb-rating. Review the style mapping in .df-migration/rating/guide.md. */
+ngb-rating:focus-visible {
+  outline: none;
+}
+
+/* TODO(df-migration rating.style): [human] Legacy rating selector uses .df-rating-decimal, .df-rating-decimal-half. Review the style mapping in .df-migration/rating/guide.md. */
+.df-rating-decimal,
+.df-rating-decimal-half {
+  position: absolute;
+}
+
+.fa-star {
+  color: inherit;
+}

@@ -1,0 +1,6 @@
+- checkbox "Disabled checkbox" [disabled]
+- text: Disabled checkbox
+- checkbox "Disabled checkbox" [checked] [disabled]
+- text: Disabled checkbox
+- checkbox "Disabled partial checkbox" [checked=mixed] [disabled]
+- text: Disabled partial checkbox

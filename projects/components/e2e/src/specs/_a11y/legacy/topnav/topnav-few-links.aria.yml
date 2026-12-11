@@ -1,0 +1,16 @@
+- banner:
+    - navigation "Main":
+        - link "Design Factory":
+            - /url: /
+        - list:
+            - listitem:
+                - link "Link 1":
+                    - /url: /link1
+            - listitem:
+                - link "Link active":
+                    - /url: /link2
+            - listitem:
+                - link "Link 3":
+                    - /url: /link3
+        - search:
+            - searchbox "Search"

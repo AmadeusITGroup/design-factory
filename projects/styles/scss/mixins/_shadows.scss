@@ -1,0 +1,20 @@
+// Box shadows
+
+// the box shadow, mostly used for cards, popovers, modals, etc.
+@mixin box-shadow($color: var(--df-color-shadow-1)) {
+  box-shadow: 0 0 8px #{$color};
+}
+
+// the focus box shadow, mostly used for focus states of buttons, inputs, etc.
+@mixin focus-box-shadow($inner-color, $outer-color) {
+  box-shadow:
+    0 0 0 2px #{$inner-color},
+    0 0 0 4px #{$outer-color};
+}
+
+// the inset focus box shadow, mostly used for focus states of tabs, navlinks, etc.
+@mixin focus-inset-box-shadow($inner-color, $outer-color) {
+  box-shadow:
+    inset 0 0 0 2px #{$inner-color},
+    inset 0 0 0 4px #{$outer-color};
+}

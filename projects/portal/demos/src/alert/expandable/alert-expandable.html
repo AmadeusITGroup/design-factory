@@ -1,0 +1,9 @@
+<df-alert class="mb-5" expandable [(expanded)]="expanded">
+  <df-alert-title>Warning! Check the booking details before you continue.</df-alert-title>
+  <df-alert-details>
+    The traveler profile was updated after the itinerary was created. Review passenger data, SSRs and contact
+    information before issuing the ticket.
+  </df-alert-details>
+</df-alert>
+
+<pre>Expanded: {{ expanded() }}</pre>

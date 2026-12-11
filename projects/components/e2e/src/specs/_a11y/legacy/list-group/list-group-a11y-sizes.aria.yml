@@ -1,0 +1,14 @@
+- heading "Small" [level=3]
+- button "Paris - All Airports"
+- button "Beauvais Tille"
+- button "Chalons Vatry"
+- button "Charles De Gaulle"
+- button "Le Bourget" [disabled]
+- button "Orly"
+- heading "Large" [level=3]
+- button "Paris - All Airports"
+- button "Beauvais Tille"
+- button "Chalons Vatry"
+- button "Charles De Gaulle"
+- button "Le Bourget" [disabled]
+- button "Orly"

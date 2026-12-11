@@ -1,0 +1,144 @@
+@use 'sass:math';
+
+$loader-duration: 2.1s;
+$loader-icon-size: 48px;
+$loader-easing: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+$loader-logo-peak: math.percentage(math.div(0.8s, $loader-duration));
+$loader-logo-reset: math.percentage(math.div(1.6s, $loader-duration));
+$loader-dot-scale: math.div(15px, 38px);
+
+.df-loader {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+  color: var(--df-color-inert-neutral-main-foreground);
+  font-family: var(--df-typo-font-primaryFamily), var(--df-typo-font-secondaryFamily);
+  font-size: var(--df-typo-sizing-default);
+  font-weight: var(--df-typo-weight-regular);
+  line-height: 1.25; // Loader typography uses a 20px line box at the default 16px font size.
+}
+
+.df-loader-icon {
+  display: block;
+  inline-size: $loader-icon-size;
+  block-size: $loader-icon-size;
+  overflow: visible;
+  transform-origin: center;
+  animation: df-loader-logo-scale $loader-duration $loader-easing infinite;
+
+  > .df-icon.df-icon-svg,
+  > .df-icon.df-icon-svg > svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+}
+
+.df-loader-icon-background {
+  fill: var(--df-color-loader-main-background);
+}
+
+.df-loader-icon-foreground {
+  fill: var(--df-color-loader-main-foreground);
+  animation: df-loader-logo-letter $loader-duration $loader-easing infinite;
+}
+
+.df-loader-page {
+  color: var(--df-color-loader-alt-background);
+
+  .df-loader-icon-background {
+    fill: var(--df-color-loader-alt-background);
+  }
+
+  .df-loader-icon-foreground {
+    fill: var(--df-color-loader-alt-foreground);
+  }
+}
+
+.df-page-loader {
+  position: fixed;
+  inset: 0;
+  padding: var(--df-spacing-5);
+  border: 0;
+  margin: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--df-spacing-5);
+  background: var(--df-color-backdrop-background);
+  overflow: visible;
+  opacity: 1;
+  font-family: var(--df-typo-font-primaryFamily), var(--df-typo-font-secondaryFamily);
+  font-size: var(--df-typo-sizing-default);
+  line-height: 1.25; // Match the standalone loader typography.
+
+  &::backdrop {
+    background: transparent;
+  }
+
+  &,
+  &::backdrop {
+    transition:
+      opacity 0.15s,
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
+  }
+
+  &:not([open]),
+  &:not([open])::backdrop {
+    opacity: 0;
+  }
+
+  &[open] {
+    display: flex;
+  }
+}
+
+@starting-style {
+  .df-page-loader[open],
+  .df-page-loader[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@keyframes df-loader-logo-scale {
+  0%,
+  #{$loader-logo-reset},
+  100% {
+    transform: scale($loader-dot-scale);
+  }
+
+  #{$loader-logo-peak} {
+    transform: scale(1);
+  }
+}
+
+@keyframes df-loader-logo-letter {
+  0%,
+  #{$loader-logo-reset},
+  100% {
+    opacity: 0;
+  }
+
+  #{$loader-logo-peak} {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .df-loader-icon,
+  .df-loader-icon-foreground {
+    animation-duration: 4s;
+  }
+}
+
+.df-loader-label:empty {
+  display: none;
+}

@@ -1,0 +1,8 @@
+<div class="d-grid gap-4">
+  <div class="d-flex flex-wrap gap-3">
+    <button dfButton [disabled]="disabled()">Save changes</button>
+    <a dfButton routerLink="/settings" appearance="outline" [disabled]="disabled()">Open settings</a>
+  </div>
+
+  <df-toggle [(checked)]="disabled" aria-label="Disable actions">Disabled</df-toggle>
+</div>

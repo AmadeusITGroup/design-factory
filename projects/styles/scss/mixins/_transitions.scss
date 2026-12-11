@@ -1,0 +1,61 @@
+/**
+ * Mixin for CSS transitions
+ * Usage:
+ * @include df-transition(opacity 0.15s linear);
+ */
+@mixin df-transition($transition...) {
+  transition: var(--df-internal-initial-transition, #{$transition});
+
+  @media (prefers-reduced-motion: reduce) {
+    // stylelint-disable-next-line no-invalid-position-declaration
+    transition: none;
+  }
+}
+
+/**
+ * Mixin for fade effect
+ * Usage:
+ * @include df-fade;
+ */
+@mixin df-fade {
+  .df-fade {
+    @include df-transition(opacity 0.15s linear);
+
+    &:not(.df-show) {
+      opacity: 0;
+    }
+  }
+}
+
+/**
+  * Mixin for hidden elements
+  * Usage:
+  * @include df-hidden;
+  */
+@mixin df-hidden {
+  .df-hidden {
+    display: none !important;
+  }
+}
+
+/**
+  * Mixin for collapse effect
+  * Usage:
+  * @include df-collapse;
+  */
+@mixin df-collapse {
+  .df-collapse-hide {
+    display: none;
+  }
+
+  .df-collapse-show {
+    display: block;
+  }
+
+  .df-collapse-collapsing {
+    display: block;
+    overflow: hidden;
+
+    @include df-transition(height 0.35s ease);
+  }
+}

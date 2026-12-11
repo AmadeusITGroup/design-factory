@@ -1,0 +1,19 @@
+<p>
+  Columns can be set as <strong>sortable</strong> through the <code>columnDefs</code> input.<br />Additional options
+  <a href="https://www.ag-grid.com/javascript-data-grid/column-properties/#reference-sort" target="_blank"
+    >documented here</a
+  >
+  allow to control the sorting algorithm and whether an unsorted icon displays.
+</p>
+
+<ag-grid-angular
+  id="df-myGrid-sorting"
+  style="width: 700px; height: 240px"
+  class="df-table ag-theme-alpine"
+  [rowData]="rowData"
+  [columnDefs]="columnDefs"
+  [defaultColDef]="defaultColDef"
+  [gridOptions]="gridOptions"
+  theme="legacy"
+  [modules]="modules"
+/>

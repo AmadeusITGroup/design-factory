@@ -1,0 +1,28 @@
+@mixin speech-color($color, $bg-color) {
+  ul::after,
+  li {
+    background: $bg-color;
+    color: $color;
+  }
+  li:last-child::after {
+    border-bottom-color: $bg-color;
+  }
+}
+
+@mixin speech-orientation($tail, $speech-tail-factor, $speech-gap, $speech-size) {
+  li:last-child::after {
+    border-#{$tail}: #{$speech-tail-factor * $speech-gap} solid transparent;
+    border-#{$tail}-width: round(#{$speech-tail-factor * $speech-gap}, 1px);
+    #{$tail}: -1 * $speech-gap;
+    #{$tail}: round(-1 * $speech-gap, 1px);
+  }
+  &.df-speech {
+    li:last-child {
+      border-bottom-#{$tail}-radius: 0;
+    }
+    ul::after {
+      #{$tail}: -1 * $speech-size;
+      #{$tail}: round(-1 * $speech-size, 1px);
+    }
+  }
+}

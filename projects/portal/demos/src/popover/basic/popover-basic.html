@@ -1,0 +1,11 @@
+<button dfButton appearance="outline" [dfPopover]="popover">More information</button>
+
+<df-popover #popover>
+  <ng-template>
+    <df-popover-header>More information</df-popover-header>
+    <df-popover-body>
+      <p>A popover can contain rich content, such as links.</p>
+      <a href="javascript:void(0);">Sample link</a>
+    </df-popover-body>
+  </ng-template>
+</df-popover>

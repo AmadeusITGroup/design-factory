@@ -1,0 +1,3 @@
+<div>
+  {{ (mediaService.getObservable(['xs', 'sm', 'md']) | async) ? 'We are in small screens.' : 'We are in big screens' }}
+</div>

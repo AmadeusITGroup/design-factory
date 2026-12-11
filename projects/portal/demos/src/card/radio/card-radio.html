@@ -1,0 +1,35 @@
+<df-form-field>
+  <df-label>Choose your cabin</df-label>
+  <df-card-radio-group [(value)]="selectedCabin" [hideRadioButton]="!showIndicators()">
+    <div class="card-demo-grid">
+      <df-card-radio value="economy">
+        <df-card-header>
+          <h3>Economy</h3>
+          <df-card-subtitle>Everyday value</df-card-subtitle>
+        </df-card-header>
+        <df-card-body>
+          <p>A comfortable seat, a cabin bag and an in-flight meal on longer routes.</p>
+          <df-card-caption>Cabin bag included.</df-card-caption>
+        </df-card-body>
+      </df-card-radio>
+
+      <df-card-radio value="business">
+        <df-card-header>
+          <h3>Business</h3>
+          <df-card-subtitle>Room to rest and work</df-card-subtitle>
+        </df-card-header>
+        <df-card-body>
+          <p>A lie-flat seat, priority boarding and a checked bag for the journey.</p>
+          <df-card-caption>Lounge access included.</df-card-caption>
+        </df-card-body>
+      </df-card-radio>
+    </div>
+  </df-card-radio-group>
+</df-form-field>
+
+<div class="mt-5 d-flex align-items-center gap-3">
+  <df-label [for]="indicatorToggle">Show radio indicators</df-label>
+  <df-toggle #indicatorToggle [(checked)]="showIndicators" />
+</div>
+
+<p class="mt-5 mb-0" aria-live="polite">Selected cabin: {{ selectedCabin() }}</p>

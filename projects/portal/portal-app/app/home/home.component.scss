@@ -1,0 +1,111 @@
+$df-demo-welcome-height: 600px;
+$df-demo-space-between: 450px;
+$df-demo-base-square-width: 550px;
+$df-demo-square-border-radius-rotate: 200px;
+$df-demo-square-border-radius-static: 120px;
+
+.aside-bg {
+  background-color: var(--df-color-wavesProgress-sky-dark-background);
+}
+
+.text-primary-100 {
+  color: var(--df-color-primary-soft-default-background);
+}
+
+.welcome-section {
+  min-height: $df-demo-welcome-height;
+}
+.df-logo-2d {
+  height: 6.25rem;
+  aspect-ratio: 204/214;
+
+  @media (width >= 992px) {
+    height: 13rem;
+  }
+}
+
+.welcome-tagline {
+  @media (width >= 992px) {
+    font-size: var(--df-typo-sizing-4xlarge);
+  }
+}
+
+.dna-logo {
+  height: 3rem;
+  width: 3rem;
+  background-color: var(--df-color-addon-background);
+  --df-border-radius-lg: 0.5rem;
+}
+
+.light-section {
+  background-color: var(--df-color-primary-subtle-background);
+}
+
+.pillar-img {
+  --df-border-radius-sm: 0.25rem;
+  aspect-ratio: 327/150;
+}
+
+.home-card {
+  background-color: var(--df-color-primary-subtle-background);
+  --df-border-radius-sm: 0.25rem;
+}
+
+.home-card-img {
+  background-color: var(--df-color-primary-soft-default-background);
+  --df-border-radius-sm: 0.25rem;
+}
+
+.circle-figma-logo {
+  height: 4rem;
+  width: 4rem;
+  background-color: var(--df-color-wavesProgress-sky-dark-background);
+  border: 1px solid var(--df-color-wavesProgress-sky-dark-border);
+}
+
+.square {
+  aspect-ratio: 1;
+  border: 1.7px solid var(--df-color-wavesProgress-sky-dark-border);
+  @for $i from 1 through 14 {
+    &.s#{$i} {
+      width: calc(#{$df-demo-base-square-width} + #{$df-demo-space-between} * #{($i - 1)});
+    }
+  }
+}
+
+.to-rotate {
+  transform-origin: -20% 50%;
+  animation: square-rotate 20s linear infinite;
+  .square {
+    border-radius: $df-demo-square-border-radius-rotate;
+    top: 50%;
+    left: -20%;
+    transform: translate(-50%, -50%);
+  }
+
+  @keyframes square-rotate {
+    0% {
+      transform: rotateZ(0deg);
+    }
+    50% {
+      transform: rotateZ(-180deg);
+    }
+    100% {
+      transform: rotateZ(-360deg);
+    }
+  }
+}
+
+.paused {
+  animation-play-state: paused;
+}
+
+.social-link:after {
+  display: none;
+}
+
+@media (prefers-reduced-motion) {
+  .to-rotate {
+    animation-play-state: paused;
+  }
+}

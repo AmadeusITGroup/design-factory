@@ -1,0 +1,24 @@
+<div class="row">
+  <div class="col-auto">
+    <df-card class="p-relative p-7">
+      <df-card-body class="align-items-start gap-3">
+        <button dfButton appearance="outline" [dfPopover]="defaultPopover">Default popover</button>
+        <df-popover #defaultPopover>
+          <ng-template>
+            <df-popover-header>Default popover</df-popover-header>
+            <df-popover-body>This popover is rendered inside the card, which clips its content.</df-popover-body>
+          </ng-template>
+        </df-popover>
+        <button dfButton appearance="outline" [dfPopover]="bodyPopover">Popover appended to body</button>
+        <df-popover #bodyPopover container="body">
+          <ng-template>
+            <df-popover-header>Body popover</df-popover-header>
+            <df-popover-body
+              >This popover is rendered in the document body, so the card doesn't clip it.</df-popover-body
+            >
+          </ng-template>
+        </df-popover>
+      </df-card-body>
+    </df-card>
+  </div>
+</div>

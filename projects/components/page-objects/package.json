@@ -1,0 +1,43 @@
+{
+  "name": "@design-factory/page-objects",
+  "version": "0.0.0-SNAPSHOT",
+  "description": "Design Factory page objects for Playwright tests.",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/public-api.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "wireit",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0"
+  },
+  "peerDependencies": {
+    "@playwright/test": "^1.64.1"
+  },
+  "wireit": {
+    "build": {
+      "command": "vite build && tsc -p tsconfig.build.json && copyfiles README.md package.json dist && copyfiles -f ../../../LICENSE dist && node ../../../scripts/cleanPackageJson.js dist/package.json",
+      "files": [
+        "src/**/*.ts",
+        "vite.config.ts",
+        "tsconfig.build.json",
+        "tsconfig.json",
+        "../../../tsconfig.json",
+        "README.md",
+        "package.json",
+        "../../../LICENSE",
+        "../../../scripts/cleanPackageJson.js"
+      ],
+      "output": [
+        "dist/**"
+      ]
+    }
+  }
+}

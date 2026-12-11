@@ -1,0 +1,126 @@
+<df-demo-app-skip-links [url]="url()" [urlFragment]="urlFragment()" />
+
+<df-app-container
+  disableInitialDesktopAutoScroll
+  [searchableSidenav]="isComponentsPage()"
+  class="df-app-portal-container"
+>
+  <df-topnav>
+    <df-topnav-brand product="Design Factory" />
+    <df-topnav-navigation>
+      <df-topnav-navigation-link routerLink="/" label="Home" [routerLinkActiveOptions]="{ exact: true }" />
+      <df-topnav-navigation-item routerLink="/get-started" label="Get started">
+        @for (getStarted of getStarted; track getStarted) {
+          @if (getStarted.route === '/get-started/migrate') {
+            <df-topnav-navigation-item routerLink="/get-started/migrate" [label]="getStarted.title">
+              @for (child of migratePages; track child) {
+                <df-topnav-navigation-link [routerLink]="child.route" [label]="child.title" />
+              }
+            </df-topnav-navigation-item>
+          } @else {
+            <df-topnav-navigation-link [routerLink]="getStarted.route" [label]="getStarted.title" />
+          }
+        }
+      </df-topnav-navigation-item>
+      <df-topnav-navigation-item routerLink="/foundations" label="Foundations">
+        @for (foundation of foundations; track foundation) {
+          <df-topnav-navigation-link [routerLink]="foundation.route" [label]="foundation.title" />
+        }
+      </df-topnav-navigation-item>
+
+      <df-topnav-navigation-item routerLink="/components" label="Components">
+        <df-topnav-navigation-link
+          routerLink="/components/overview"
+          label="Components overview"
+          icon="fa-layer-group"
+        />
+        @for (group of componentGroups; track group.title) {
+          <df-topnav-navigation-item [routerLink]="group.route" [label]="group.title" [icon]="group.icon">
+            @for (component of group.children; track component.route) {
+              <df-topnav-navigation-link [routerLink]="component.route" [label]="component.title" />
+            }
+          </df-topnav-navigation-item>
+        }
+      </df-topnav-navigation-item>
+      <df-topnav-navigation-item routerLink="/patterns" label="Patterns">
+        @for (pattern of patterns; track pattern) {
+          <df-topnav-navigation-link [routerLink]="pattern.route" [label]="pattern.title" />
+        }
+      </df-topnav-navigation-item>
+      <df-topnav-navigation-item routerLink="/ai" label="AI">
+        <df-topnav-navigation-item routerLink="/a2ui" label="A2UI" icon="df-icon-a2ui">
+          @for (page of a2uiNav.pages; track page.route) {
+            <df-topnav-navigation-link [routerLink]="page.route" [label]="page.title" [icon]="page.icon" />
+          }
+          @for (group of a2uiNav.groups; track group.route) {
+            <df-topnav-navigation-item [routerLink]="group.route" [label]="group.title" [icon]="group.icon">
+              @for (child of group.children; track child.route) {
+                <df-topnav-navigation-link [routerLink]="child.route" [label]="child.title" />
+              }
+            </df-topnav-navigation-item>
+          }
+          @for (page of a2uiNav.reference; track page.route) {
+            <df-topnav-navigation-link [routerLink]="page.route" [label]="page.title" [icon]="page.icon" />
+          }
+        </df-topnav-navigation-item>
+      </df-topnav-navigation-item>
+      <df-topnav-navigation-item routerLink="/whats-new" label="What's new">
+        <df-topnav-navigation-link routerLink="/whats-new/release-notes" label="Release notes" />
+      </df-topnav-navigation-item>
+      <df-topnav-navigation-item routerLink="/all-about" label="All about">
+        @for (allAbout of allAbout; track allAbout) {
+          <df-topnav-navigation-link [routerLink]="allAbout.route" [label]="allAbout.title" />
+        }
+      </df-topnav-navigation-item>
+    </df-topnav-navigation>
+    <df-topnav-quick-actions>
+      @if (versionService.displayVersions()) {
+        <df-demo-versions [versions]="versionService.versions()" />
+      }
+      <df-topnav-quick-action-theme-picker
+        [themeOptions]="[
+          { themeMode: 'auto', icon: 'fa-circle-half-stroke' },
+          { themeMode: 'light', icon: 'fa-sun-bright' },
+          { themeMode: 'dark', icon: 'fa-moon-stars' }
+        ]"
+      />
+
+      <df-topnav-quick-action>
+        <ng-template dfTopNavQuickActionInTopNav>
+          <a
+            href="https://github.com/AmadeusITGroup/design-factory"
+            target="_blank"
+            class="df-demo-topnav-github"
+            dfIconButton
+            variant="neutral"
+            appearance="text"
+            transparent
+            [icon]="githubSvg"
+            aria-label="Link to GitHub repository"
+          ></a>
+        </ng-template>
+        <ng-template dfTopNavQuickActionInDrawer>
+          <a
+            href="https://github.com/AmadeusITGroup/design-factory"
+            target="_blank"
+            class="df-topnav-drawer-button"
+            variant="neutral"
+            appearance="text"
+            transparent
+          >
+            <df-icon [icon]="githubSvg" />
+            GitHub repository
+          </a>
+        </ng-template>
+      </df-topnav-quick-action>
+    </df-topnav-quick-actions>
+  </df-topnav>
+  @if (isStaging()) {
+    <df-env-banner>Staging Environment</df-env-banner>
+  }
+  <main id="content" class="d-flex flex-column">
+    <df-demo-deprecation-alert />
+    <df-demo-toast-container />
+    <router-outlet />
+  </main>
+</df-app-container>

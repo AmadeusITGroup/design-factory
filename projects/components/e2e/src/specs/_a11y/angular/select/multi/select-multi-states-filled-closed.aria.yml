@@ -1,0 +1,8 @@
+- text: Cities
+- combobox "Cities"
+- text: BiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiot, Nice, Vallauris, and Grasse
+- group "BiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiot. Press Delete to remove"
+- button "+3. Show all selected values"
+- button "Clear selection"
+- button "After select"
+- status "Model": biot,nice,vallauris,grasse

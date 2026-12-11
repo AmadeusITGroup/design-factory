@@ -1,0 +1,26 @@
+- banner:
+    - navigation "Main":
+        - link "Amadeus Design Factory":
+            - /url: /
+        - list:
+            - listitem:
+                - link "Home":
+                    - /url: /home
+            - listitem:
+                - link "Features":
+                    - /url: /topnav
+            - listitem:
+                - link "Pricing":
+                    - /url: /pricing
+- complementary:
+    - navigation:
+        - list:
+            - listitem:
+                - link "First Feature":
+                    - /url: /topnav/navigation-tree
+            - listitem:
+                - link "Amadeus.com":
+                    - /url: https://amadeus.com/en
+                    - text: ''
+        - button "Toggle minimized sidenav"
+- main: Content

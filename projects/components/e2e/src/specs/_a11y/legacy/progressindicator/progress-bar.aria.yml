@@ -1,0 +1,4 @@
+- text: /Uploaded \d+%/
+- progressbar "File upload"
+- progressbar "Preparing upload"
+- progressbar "Report upload"

@@ -1,0 +1,54 @@
+<form>
+  <div class="mb-5">
+    <df-label for="exampleSelectNgSelectDisabled1" class="mb-3">Disabled Angular select</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectDisabled1"
+      name="exampleSelectNgSelectDisabled1"
+      disabled
+      [(ngModel)]="selectedNumberDisabled"
+      [items]="defaultBindingsList"
+      [searchable]="false"
+      [clearable]="false"
+      [closeOnSelect]="false"
+    />
+  </div>
+  <div class="mb-5">
+    <df-label for="exampleSelectNgSelectDisabled2" class="mb-3">Disabled multiple select with badges</df-label>
+    <ng-select
+      [multiple]="true"
+      labelForId="exampleSelectNgSelectDisabled2"
+      name="exampleSelectNgSelectDisabled2"
+      disabled
+      [(ngModel)]="selectedPeopleDisabled"
+      [items]="people()"
+      [searchable]="false"
+      [clearable]="false"
+      [isOpen]="false"
+      bindLabel="name"
+      bindValue="id"
+      [closeOnSelect]="false"
+    >
+      <ng-template ng-label-tmp let-item="item">
+        <span class="badge rounded-pill bg-neutral-soft disabled">{{ item.name }}</span>
+      </ng-template>
+    </ng-select>
+  </div>
+  <div class="mb-5">
+    <df-label for="exampleSelectNativeDisabled1" class="mb-3">Disabled native select</df-label>
+    <select id="exampleSelectNativeDisabled1" class="form-select" disabled>
+      <option selected>1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+    </select>
+  </div>
+  <div>
+    <df-label for="exampleSelectNativeDisabled2" class="mb-3">Disabled native multiple select</df-label>
+    <select multiple="" id="exampleSelectNativeDisabled2" class="form-select" disabled>
+      <option selected>1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+    </select>
+  </div>
+</form>

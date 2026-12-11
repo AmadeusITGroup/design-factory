@@ -1,0 +1,58 @@
+<ng-template #popContent>
+  <p class="mb-3">Vivamus sagittis lacus vel augue laoreet rutrum faucibus.</p>
+  <p class="mb-0">
+    <a href="javascript:void(0);">Learn more</a>
+  </p>
+</ng-template>
+
+<p>Before using popovers, make sure to import <code>DfPopoverModule</code> into your module.</p>
+<div class="row g-3">
+  <div class="col-auto">
+    <button
+      dfButton
+      appearance="outline"
+      class="me-2"
+      placement="right auto"
+      [ngbPopover]="popContent"
+      popoverTitle="Popover Right"
+    >
+      Popover on right
+    </button>
+  </div>
+  <div class="col-auto">
+    <button
+      dfButton
+      appearance="outline"
+      class="me-2"
+      placement="bottom auto"
+      [ngbPopover]="popContent"
+      popoverTitle="Popover Bottom"
+    >
+      Popover on bottom
+    </button>
+  </div>
+  <div class="col-auto">
+    <button
+      dfButton
+      appearance="outline"
+      class="me-2"
+      placement="top auto"
+      [ngbPopover]="popContent"
+      popoverTitle="Popover Top"
+    >
+      Popover on top
+    </button>
+  </div>
+  <div class="col-auto">
+    <button
+      dfButton
+      appearance="outline"
+      class="me-2"
+      placement="left auto"
+      [ngbPopover]="popContent"
+      popoverTitle="Popover Left"
+    >
+      Popover on left
+    </button>
+  </div>
+</div>

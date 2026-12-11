@@ -1,0 +1,16 @@
+<ag-grid-angular
+  #mygrid
+  id="df-myGrid-inlineediting"
+  style="width: 700px"
+  class="df-table ag-theme-alpine"
+  [rowData]="rowData"
+  [columnDefs]="columnDefs"
+  [defaultColDef]="defaultColDef"
+  [editType]="'fullRow'"
+  (gridReady)="onGridReady($event)"
+  (cellClicked)="onCellClicked($event)"
+  [domLayout]="domLayout"
+  (rowEditingStopped)="onRowEditingStopped($event)"
+  theme="legacy"
+  [modules]="modules"
+/>

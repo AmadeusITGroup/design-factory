@@ -1,0 +1,17 @@
+<div class="d-flex align-items-center">
+  <ngb-rating
+    [ariaValueText]="ariaText"
+    [max]="1"
+    [rate]="currentRate / max"
+    [readonly]="true"
+    aria-label="tiny rating"
+    class="my-0"
+  >
+    <ng-template let-fill="fill">
+      <span class="df-rating-decimal df-rating-tiny fa-light fa-star">
+        <span [style.width.%]="fill" class="df-rating-decimal-half fa-solid fa-star"></span>
+      </span>
+    </ng-template>
+  </ngb-rating>
+  <span class="h3 mb-0">{{ currentRate }}/{{ max }}</span>
+</div>

@@ -1,0 +1,118 @@
+<h3>Small</h3>
+<div class="d-flex gap-3 mb-5">
+  <div ngbDropdown>
+    <button type="button" class="btn btn-sm btn-primary" id="dropdownSizes1" ngbDropdownToggle>Primary dropdown</button>
+    <div ngbDropdownMenu aria-labelledby="dropdownSizes1" class="df-dropdown-menu-sm">
+      @for (label of options; track label; let id = $index) {
+        <button
+          type="button"
+          ngbDropdownItem
+          class="dropdown-item"
+          [class.active]="id === dropdownSelected()[0]"
+          (click)="dropdownSelect(0, id)"
+          tabindex="0"
+        >
+          {{ label }}
+        </button>
+      }
+    </div>
+  </div>
+  <div ngbDropdown>
+    <button type="button" class="btn btn-sm btn-outline-primary" id="dropdownSizes2" ngbDropdownToggle>
+      Secondary dropdown
+    </button>
+    <div ngbDropdownMenu aria-labelledby="dropdownSizes2" class="df-dropdown-menu-sm">
+      @for (label of options; track label; let id = $index) {
+        <button
+          type="button"
+          ngbDropdownItem
+          class="dropdown-item"
+          [class.active]="id === dropdownSelected()[1]"
+          (click)="dropdownSelect(1, id)"
+        >
+          {{ label }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+<h3>Default</h3>
+<div class="d-flex gap-3 mb-5">
+  <div ngbDropdown>
+    <button type="button" class="btn btn-primary" id="dropdownSizes3" ngbDropdownToggle>Primary dropdown</button>
+    <div ngbDropdownMenu aria-labelledby="dropdownSizes3">
+      @for (label of options; track label; let id = $index) {
+        <button
+          type="button"
+          ngbDropdownItem
+          class="dropdown-item"
+          [class.active]="id === dropdownSelected()[2]"
+          (click)="dropdownSelect(2, id)"
+        >
+          {{ label }}
+        </button>
+      }
+    </div>
+  </div>
+  <div ngbDropdown>
+    <button type="button" class="btn btn-outline-primary" id="dropdownSizes4" ngbDropdownToggle>
+      Secondary dropdown
+    </button>
+    <div ngbDropdownMenu aria-labelledby="dropdownSizes4">
+      @for (label of options; track label; let id = $index) {
+        <button
+          type="button"
+          ngbDropdownItem
+          class="dropdown-item"
+          [class.active]="id === dropdownSelected()[3]"
+          (click)="dropdownSelect(3, id)"
+        >
+          {{ label }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+<h3>Large</h3>
+<div class="d-flex gap-3">
+  <div ngbDropdown>
+    <button type="button" class="btn btn-lg btn-primary" id="dropdownSizes5" ngbDropdownToggle>Primary dropdown</button>
+    <div ngbDropdownMenu aria-labelledby="dropdownSizes5" class="df-dropdown-menu-lg">
+      @for (label of options; track label; let id = $index) {
+        <button
+          type="button"
+          ngbDropdownItem
+          class="dropdown-item"
+          [class.active]="id === dropdownSelected()[4]"
+          (click)="dropdownSelect(4, id)"
+        >
+          {{ label }}
+        </button>
+      }
+    </div>
+  </div>
+  <div ngbDropdown>
+    <button type="button" class="btn btn-lg btn-outline-primary" id="dropdownSizes6" ngbDropdownToggle>
+      Secondary dropdown
+    </button>
+    <div ngbDropdownMenu aria-labelledby="dropdownSizes6" class="df-dropdown-menu-lg">
+      @for (label of options; track label; let id = $index) {
+        <button
+          type="button"
+          ngbDropdownItem
+          class="dropdown-item"
+          [class.active]="id === dropdownSelected()[5]"
+          (click)="dropdownSelect(5, id)"
+        >
+          {{ label }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<button type="button" class="btn btn-outline-primary" (click)="reset()">Reset options</button>

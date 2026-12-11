@@ -1,0 +1,5 @@
+- tablist "Record":
+    - tab "Summary" [selected]
+    - tab "History" [disabled]
+    - tab "Details"
+- tabpanel "Summary": Record summary.

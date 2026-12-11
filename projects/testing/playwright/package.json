@@ -1,0 +1,9 @@
+{
+  "name": "@design-factory/playwright-testing",
+  "version": "0.0.0-SNAPSHOT",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

@@ -1,0 +1,5 @@
+- tree:
+    - treeitem "Toggle Node 1 Node 1":
+        - button "Toggle Node 1":
+            - img
+        - text: ''

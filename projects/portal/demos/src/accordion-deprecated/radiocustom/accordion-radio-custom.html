@@ -1,0 +1,62 @@
+<ngb-alert [dismissible]="false" class="mb-7" dfInsertAlertIcon
+  >This demo does not use the accordion <code>toggle</code> function but the <code>expand</code> function to ensure
+  correct radio button-like behavior.
+  <hr class="my-4" />
+  Make sure to adapt it to suit your application's needs.
+</ngb-alert>
+<form [formGroup]="formGroup">
+  <div
+    (show)="onShow($event)"
+    [closeOthers]="true"
+    class="df-accordion-radio form-check ps-0"
+    ngbAccordion
+    role="radiogroup"
+    aria-label="Accordion radio group"
+  >
+    @for (item of items; track item) {
+      <div #accordionItem="ngbAccordionItem" [ngbAccordionItem]="item.id">
+        <h3 class="d-flex" ngbAccordionHeader>
+          <!-- no need to add keyboarding handling as it is handled by the radio input itself -->
+          <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+          <div
+            (click)="!accordionItem.disabled && accordionItem.expand(); input.focus()"
+            [id]="accordionItem.toggleId"
+            class="flex-grow-1 accordion-button d-flex flex-column align-items-start"
+          >
+            <div class="d-flex align-items-center">
+              <input
+                #input
+                [value]="item.value"
+                class="form-check-input me-2 mt-0 ms-0"
+                formControlName="option"
+                [id]="item.id + 'input'"
+                type="radio"
+                name="option"
+              />
+              <label class="flex-grow-1" [for]="item.id + 'input'">
+                <div class="d-flex align-items-center">
+                  <span>{{ item.name }}</span>
+                  @if (item.badgeValue !== undefined) {
+                    <span class="badge rounded-pill bg-neutral df-badge-sm ms-3">{{ item.badgeValue }}</span>
+                  }
+                </div>
+              </label>
+            </div>
+            @if (item.data || item.subtitle) {
+              <div>
+                <span class="fw-normal">{{ item.subtitle }}</span>
+                <br />
+                <span class="fw-normal"> {{ item.data }}</span>
+              </div>
+            }
+          </div>
+        </h3>
+        <div ngbAccordionCollapse>
+          <div ngbAccordionBody>
+            <ng-template [ngComponentOutlet]="item.content" />
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</form>

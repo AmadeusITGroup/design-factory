@@ -1,0 +1,15 @@
+<df-form-field class="mb-3">
+  <!-- TODO(df-migration input.review): This label or input was migrated automatically. Verify form behavior, spacing, sizing, validation, and accessibility. -->
+  <df-label i18n="@@external.label">External field</df-label>
+  <!-- TODO(df-migration input.review): This label or input was migrated automatically. Verify form behavior, spacing, sizing, validation, and accessibility. -->
+  <df-input-group>
+    <!-- TODO(df-migration input.review): This label or input was migrated automatically. Verify form behavior, spacing, sizing, validation, and accessibility. -->
+    <input id="external" [formControl]="control"  dfInput/>
+      <!-- TODO(df-migration input.clear-review): Consider df-input-clear only after preserving this application-specific clear handler, visibility and submit behavior. Do not drop callbacks or other side effects. -->
+      <button class="fa-xmark" aria-label="Clear" (click)="control.setValue('')" dfAddonEnd dfButton variant="neutral" appearance="outline"></button>
+  </df-input-group>
+  <!-- TODO(df-migration input.review): This label or input was migrated automatically. Verify form behavior, spacing, sizing, validation, and accessibility. -->
+  <df-hint id="external-help">Enter your search query.</df-hint>
+</df-form-field>
+<!-- TODO(df-migration input.review): This label or input was migrated automatically. Verify form behavior, spacing, sizing, validation, and accessibility. -->
+<textarea rows="3" placeholder="Description" dfTextArea></textarea>

@@ -1,0 +1,14 @@
+@each $color in ('neutral', 'primary', 'success', 'danger', 'warning', 'info', 'tip', 'chromatic1', 'chromatic2') {
+  .text-bg-#{$color} {
+    color: var(--df-color-#{$color}-main-default-foreground) !important;
+    background-color: var(--df-color-#{$color}-main-default-background) !important;
+  }
+}
+.text-bg-neutral-alt {
+  color: var(--df-color-neutral-alt-default-foreground) !important;
+  background-color: var(--df-color-neutral-alt-default-background) !important;
+}
+.text-bg-neutral-soft {
+  color: var(--df-color-neutral-soft-default-foreground) !important;
+  background-color: var(--df-color-neutral-soft-default-background) !important;
+}

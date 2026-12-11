@@ -1,0 +1,186 @@
+<h3>Small</h3>
+<form class="form-sm mb-5">
+  <div class="mb-4">
+    <df-label for="exampleSelectNgSelectSizing5" class="mb-3" size="sm">Angular select (recommended)</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectSizing5"
+      name="exampleSelectNgSelectSizing5"
+      [items]="defaultBindingsList"
+      [(ngModel)]="selectedNumber"
+      [searchable]="false"
+      [clearable]="false"
+    />
+  </div>
+  <div class="mb-4">
+    <df-label for="exampleSelectNativeSizing3" class="mb-3" size="sm">Native select</df-label>
+    <select id="exampleSelectNativeSizing3" class="form-select form-select-sm mb-2">
+      <option selected>1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5" disabled>5</option>
+    </select>
+  </div>
+  <div>
+    <df-label for="exampleSelectNgSelectSizing6" class="mb-3" size="sm">Multiple select with badges</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectSizing6"
+      dfManageNavSelect
+      [items]="people()"
+      [multiple]="true"
+      placeholder="Select people"
+      bindLabel="name"
+      bindValue="id"
+      [(ngModel)]="selectedPersonId6"
+      name="exampleSelectNgSelectSizing6"
+      [closeOnSelect]="false"
+      [clearSearchOnAdd]="true"
+      class="mh-auto"
+    >
+      <ng-template ng-label-tmp let-item="item" let-clear="clear">
+        <div class="badge rounded-pill df-closable bg-neutral-soft df-badge-sm">
+          {{ item.name }}
+          <button type="button" attr.aria-label="Remove {{ item.name }}" [dfManageBadgeEventsSelect]="[clear, item]">
+            <span aria-hidden="true" class="fa-light fa-times"></span>
+          </button>
+        </div>
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <div class="form-check">
+          <input
+            name="exampleSelectNgSelectSizing6-{{ index }}"
+            type="checkbox"
+            [ngModel]="item$.selected"
+            class="form-check-input"
+            aria-hidden="true"
+          />
+          <span class="form-check-label" [dfOptionHighlight]="search">{{ item.name }}</span>
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+</form>
+<h3>Default</h3>
+<form class="form mb-5">
+  <div class="mb-4">
+    <df-label for="exampleSelectNgSelectSizing3" class="mb-3">Angular select (recommended)</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectSizing3"
+      name="exampleSelectNgSelectSizing3"
+      [items]="defaultBindingsList"
+      [(ngModel)]="selectedNumber"
+      [searchable]="false"
+      [clearable]="false"
+    />
+  </div>
+  <div class="mb-4">
+    <df-label for="exampleSelectNativeSizing2" class="mb-3">Native select</df-label>
+    <select id="exampleSelectNativeSizing2" class="form-select mb-2">
+      <option selected>1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5" disabled>5</option>
+    </select>
+  </div>
+  <div>
+    <df-label for="exampleSelectNgSelectSizing4" class="mb-3">Multiple select with badges</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectSizing4"
+      dfManageNavSelect
+      [items]="people()"
+      [multiple]="true"
+      placeholder="Select people"
+      bindLabel="name"
+      bindValue="id"
+      [(ngModel)]="selectedPersonId4"
+      name="exampleSelectNgSelectSizing4"
+      [closeOnSelect]="false"
+      [clearSearchOnAdd]="true"
+    >
+      <ng-template ng-label-tmp let-item="item" let-clear="clear">
+        <div class="badge rounded-pill df-closable bg-neutral-soft">
+          {{ item.name }}
+          <button type="button" attr.aria-label="Remove {{ item.name }}" [dfManageBadgeEventsSelect]="[clear, item]">
+            <span aria-hidden="true" class="fa-light fa-times"></span>
+          </button>
+        </div>
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <div class="form-check">
+          <input
+            name="exampleSelectNgSelectSizing4-{{ index }}"
+            type="checkbox"
+            [ngModel]="item$.selected"
+            class="form-check-input"
+            aria-hidden="true"
+          />
+          <span class="form-check-label" [dfOptionHighlight]="search">{{ item.name }}</span>
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+</form>
+<h3>Large</h3>
+<form class="form-lg">
+  <div class="mb-4">
+    <df-label for="exampleSelectNgSelectSizing1" class="mb-3" size="lg">Angular select (recommended)</df-label>
+    <ng-select
+      class="form-control-lg"
+      labelForId="exampleSelectNgSelectSizing1"
+      name="Sizes"
+      [items]="defaultBindingsList"
+      [(ngModel)]="selectedNumber"
+      [searchable]="false"
+      [clearable]="false"
+    />
+  </div>
+  <div class="mb-4">
+    <df-label for="exampleSelectNative1" class="mb-3" size="lg">Native select</df-label>
+    <select id="exampleSelectNative1" class="form-select form-select-lg mb-2">
+      <option selected>1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5" disabled>5</option>
+    </select>
+  </div>
+  <div>
+    <df-label for="exampleSelectNgSelectSizing2" class="mb-3" size="lg">Multiple select with badges</df-label>
+    <ng-select
+      class="form-control-lg"
+      labelForId="exampleSelectNgSelectSizing2"
+      dfManageNavSelect
+      [items]="people()"
+      [multiple]="true"
+      placeholder="Select people"
+      bindLabel="name"
+      bindValue="id"
+      [(ngModel)]="selectedPersonId2"
+      name="exampleSelectNgSelectSizing2"
+      [closeOnSelect]="false"
+      [clearSearchOnAdd]="true"
+    >
+      <ng-template ng-label-tmp let-item="item" let-clear="clear">
+        <div class="badge rounded-pill df-closable bg-neutral-soft df-badge-lg">
+          {{ item.name }}
+          <button type="button" attr.aria-label="Remove {{ item.name }}" [dfManageBadgeEventsSelect]="[clear, item]">
+            <span aria-hidden="true" class="fa-light fa-times"></span>
+          </button>
+        </div>
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <div class="form-check">
+          <input
+            name="exampleSelectNgSelectSizing2-{{ index }}"
+            type="checkbox"
+            [ngModel]="item$.selected"
+            class="form-check-input"
+            aria-hidden="true"
+          />
+          <span class="form-check-label" [dfOptionHighlight]="search">{{ item.name }}</span>
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+</form>

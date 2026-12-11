@@ -1,0 +1,25 @@
+.df-icon-svg {
+  &:where(:not(.df-btn-icononly)) {
+    display: inline-block;
+    line-height: 1;
+  }
+
+  &:not(.df-btn-icononly) {
+    height: 1em;
+    width: 1em;
+    box-sizing: content-box;
+  }
+
+  > svg {
+    vertical-align: baseline;
+    height: 1em;
+    width: 1em;
+  }
+
+  > .df-icon-fa-svg {
+    overflow: visible;
+    box-sizing: content-box;
+    display: inline-block;
+    vertical-align: -0.125em;
+  }
+}

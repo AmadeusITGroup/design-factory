@@ -1,0 +1,32 @@
+@use 'sass:map';
+
+@mixin df-input-with-icon-validation-state($state, $color, $position) {
+  $df-form-validation-states-names: (
+    'valid': 'success',
+    'invalid': 'danger',
+    'warning': 'warning'
+  );
+  $border-side: if($position == 'append', 'end', 'start');
+
+  &.is-#{$state} {
+    $colorName: map.get($df-form-validation-states-names, $state);
+    $box-shadow-color: var(--df-color-#{$colorName}-alt-default-border);
+    --df-box-shadow-color: #{$box-shadow-color};
+
+    .input-group-#{$position} {
+      border-color: var(--df-color-#{$colorName}-alt-default-border);
+      border-inline-#{$border-side}: 1px solid $color;
+    }
+
+    input.df-input-withicon {
+      border-color: var(--df-color-#{$colorName}-alt-default-border);
+      border-inline-#{$border-side}-color: transparent; // override mandatory
+    }
+
+    &.df-focused {
+      .input-group-#{$position} {
+        border-color: var(--df-color-#{$colorName}-alt-default-border) !important;
+      }
+    }
+  }
+}

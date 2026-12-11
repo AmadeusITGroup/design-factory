@@ -1,0 +1,43 @@
+<p>Default pagination</p>
+<ngb-pagination class="d-block" [collectionSize]="50" [(page)]="page" aria-label="Default pagination" />
+
+<p class="mt-5">No direction links</p>
+<ngb-pagination class="d-block" [collectionSize]="50" [(page)]="page" [directionLinks]="false" />
+
+<p class="mt-5">With boundary links</p>
+<!-- TODO: Migrate with usage of the ng-template to custom (When icons customization feature will be added to ngbootstrap, use it and remove '[ngClass]="{'with-boundary-links': true}"'')
+Link to ngbootsrap issue : https://github.com/ng-bootstrap/ng-bootstrap/issues/899 -->
+<ngb-pagination class="d-block with-boundary-links" [collectionSize]="50" [(page)]="page" [boundaryLinks]="true" />
+
+<p class="mt-5">With input</p>
+
+<ngb-pagination class="d-block with-boundary-links" [collectionSize]="50" [(page)]="page" [boundaryLinks]="true">
+  <ng-template ngbPaginationPages let-page let-pages="pages">
+    @if (pages.length > 0) {
+      <li>
+        <div class="d-flex flex-nowrap gap-2 px-2">
+          <span class="col-form-label px-2" aria-hidden="true">Page</span>
+          <input
+            #i
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            class="form-control text-center px-2"
+            id="paginationBasicInput"
+            [value]="page"
+            (keyup.enter)="selectPage(i.value)"
+            (blur)="selectPage(i.value)"
+            (input)="formatInput($any($event).target)"
+            aria-label="Enter a number to navigate to a specific page"
+            size="1"
+          />
+          <span class="col-form-label text-nowrap px-2" aria-hidden="true"> of {{ pages.length }}</span>
+        </div>
+      </li>
+    }
+  </ng-template>
+</ngb-pagination>
+
+<df-separator class="my-6" />
+
+<pre aria-live="polite">Current page: {{ page() }}</pre>

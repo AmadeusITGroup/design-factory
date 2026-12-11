@@ -1,0 +1,4 @@
+- status: This is a success toast
+- alert: This is a danger toast
+- status: This is an info toast
+- alert: This is a warning toast

@@ -1,0 +1,18 @@
+- text: 'Select your option:'
+- radiogroup "Select your option:":
+    - radio "Option 1" [checked]
+    - text: Option 1
+    - radio "Option 2"
+    - text: Option 2
+- text: 'Select your option:'
+- radiogroup "Select your option:":
+    - radio "Option 1" [checked]
+    - text: Option 1
+    - radio "Option 2"
+    - text: Option 2
+- text: 'Select your option:'
+- radiogroup "Select your option:":
+    - radio "Option 1" [checked]
+    - text: Option 1
+    - radio "Option 2"
+    - text: Option 2

@@ -1,0 +1,88 @@
+.df-skeleton {
+  display: block;
+  cursor: wait;
+}
+
+// Keep default widths below grid classes, regardless of stylesheet order.
+:where(.df-skeleton) {
+  width: 100%;
+}
+
+.df-skeleton-shape {
+  background-color: var(--df-color-neutral-soft-default-background);
+  border-radius: var(--df-borderRadius-main-small);
+}
+
+.df-skeleton-text {
+  // Flex prevents the line margins from collapsing
+  display: flex;
+  flex-direction: column;
+
+  // By default each line takes the height of one line of text (1lh), so the skeleton matches the content it replaces
+  // TODO: update the line height and margin if the DF base line-height (1.5 in styles/scss/core.scss) changes
+  .df-skeleton-line {
+    height: 1em;
+    margin-block: calc((1lh - 1em) / 2);
+  }
+
+  // The last line of a multi-line block is shorter, like a paragraph ending
+  .df-skeleton-line:last-child:not(:first-child) {
+    width: 75%;
+  }
+}
+
+.df-skeleton-rectangle {
+  height: 5rem;
+}
+
+.df-skeleton-circle {
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+:where(.df-skeleton-circle) {
+  width: 3rem;
+}
+
+// Heights and border radii match the DF input and button sizes
+:is(.df-skeleton-form-field, .df-skeleton-button) {
+  height: 2.25rem;
+  border-radius: var(--df-borderRadius-main-medium);
+
+  &.df-skeleton-sm {
+    height: 1.875rem;
+    border-radius: var(--df-borderRadius-main-small);
+  }
+
+  &.df-skeleton-lg {
+    height: 3rem;
+    border-radius: var(--df-borderRadius-main-large);
+  }
+}
+
+:where(.df-skeleton-button) {
+  width: 10ch;
+}
+
+// TODO: extract the animation and its reduced-motion handling into a common utility, like the df-transition mixin
+.df-skeleton-animated {
+  &.df-skeleton-shape,
+  .df-skeleton-shape {
+    animation: df-skeleton-pulse 2s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .df-skeleton-animated {
+    &.df-skeleton-shape,
+    .df-skeleton-shape {
+      animation: none;
+    }
+  }
+}
+
+@keyframes df-skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

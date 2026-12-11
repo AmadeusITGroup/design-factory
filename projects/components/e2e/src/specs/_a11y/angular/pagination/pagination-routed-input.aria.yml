@@ -1,0 +1,13 @@
+- navigation "Default pagination":
+    - list:
+        - listitem:
+            - link "Go to previous page" [disabled]:
+                - /url: /pagination/routed/input?theme=light&page=1
+        - listitem:
+            - text: Page
+            - textbox "Page": '1'
+            - text: of 5
+        - listitem:
+            - link "Go to next page":
+                - /url: /pagination/routed/input?theme=light&page=2
+    - text: Current page is 1 of 5

@@ -1,0 +1,15 @@
+<div class="mx-2">
+  <df-input-group size="sm">
+    <button
+      dfIconButton
+      appearance="text"
+      size="sm"
+      aria-label="Open menu filters"
+      (click)="openFloatingFilter()"
+      class="fa-filter"
+      [class.fa-solid]
+      [class]="isActive() ? 'fas' : 'fal'"
+    ></button>
+    <input dfInput placeholder="Search" aria-label="Search" [formField]="valueForm" autocomplete="off" />
+  </df-input-group>
+</div>

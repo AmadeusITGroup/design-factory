@@ -1,0 +1,17 @@
+hr,
+.content > hr {
+  border-color: red;
+}
+
+.vertical-separator {
+  width: 2px;
+}
+
+.dropdown-divider {
+  margin-block: 0.5rem;
+}
+
+.custom-separator,
+df-separator {
+  opacity: 0.8;
+}

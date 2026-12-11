@@ -1,0 +1,112 @@
+name: Regenerate screenshots
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '18 1 1 * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: regenerate-screenshots
+  cancel-in-progress: true
+
+jobs:
+  regenerate-screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get GitHub App token
+        uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ secrets.DESIGN_FACTORY_CLIENT_ID }}
+          private-key: ${{ secrets.DESIGN_FACTORY_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: design-factory.design-system
+
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        run: npm ci --no-audit --prefer-offline
+
+      - name: Setup Playwright
+        run: npx playwright install chromium-headless-shell --with-deps
+
+      - name: Delete existing snapshots
+        run: |
+          rm -rf projects/components/e2e/src/specs/_snapshots
+          rm -rf projects/components/e2e/src/specs/_a11y
+          rm -rf projects/portal/e2e/src/specs/_snapshots
+
+      - name: Components E2E
+        run: npm run e2e:components -- --timeout=120000
+      - name: Portal E2E
+        run: npm run e2e:portal -- --timeout=120000
+      - name: Format files
+        run: npm run format:fix
+
+      - name: Remove pixel-identical snapshot changes
+        run: node scripts/remove-pixel-identical-snapshots.js
+
+      - name: Check for changes
+        id: changes
+        run: |
+          SNAPSHOT_DIRS=(
+            "projects/components/e2e/src/specs/_snapshots"
+            "projects/components/e2e/src/specs/_a11y"
+            "projects/portal/e2e/src/specs/_snapshots"
+          )
+          if git status --porcelain -- "${SNAPSHOT_DIRS[@]}" | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create or update PR
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          BRANCH: regenerate-screenshots
+        run: |
+          SNAPSHOT_DIRS=(
+            "projects/components/e2e/src/specs/_snapshots"
+            "projects/components/e2e/src/specs/_a11y"
+            "projects/portal/e2e/src/specs/_snapshots"
+          )
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Create or reset the branch to current main
+          git checkout -B "$BRANCH"
+
+          git add -- "${SNAPSHOT_DIRS[@]}"
+          git commit -m "test: regenerate e2e screenshots"
+
+          git push --force origin "$BRANCH"
+
+          # Create PR if one doesn't already exist
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -z "$EXISTING_PR" ]; then
+            gh pr create \
+              --title "test: regenerate e2e screenshots" \
+              --body "$(cat <<'EOF'
+          ## Summary
+          - Regenerated all e2e screenshots from scratch
+          - This PR was automatically created by the scheduled screenshot regeneration workflow
+
+          > Review the screenshot diffs carefully before merging.
+          EOF
+          )"
+          else
+            echo "PR #$EXISTING_PR already exists, updated with latest screenshots."
+          fi

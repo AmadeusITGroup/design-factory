@@ -1,0 +1,46 @@
+<h3>Horizontal</h3>
+<span id="layoutHorizontalSimpleSliderIdAU">Label</span>
+<div
+  auSlider
+  [auMin]="0"
+  [auMax]="100"
+  [formControl]="horizontalSimpleControlAu"
+  [auAriaLabelledBy]="ariaLabelledByHorizontal"
+></div>
+<span>Label</span>
+<div auSlider [auMin]="0" [auMax]="100" [formControl]="horizontalRangeControlAu" [auAriaLabel]="ariaLabel"></div>
+
+<h3>Vertical</h3>
+<div class="container-fluid">
+  <div class="row mb-4">
+    <div class="col-6">
+      <span id="layoutVerticalSimpleSliderIdAU">Label</span>
+    </div>
+    <div class="col-6">
+      <span>Label</span>
+    </div>
+  </div>
+  <div class="row" style="height: 300px">
+    <div class="col-6">
+      <div
+        auSlider
+        [auVertical]="true"
+        [auMin]="0"
+        [auMax]="100"
+        [auRtl]="true"
+        [formControl]="verticalSimpleControlAu"
+        [auAriaLabelledBy]="ariaLabelledByVertical"
+      ></div>
+    </div>
+    <div class="col-6">
+      <div
+        auSlider
+        [auVertical]="true"
+        [auMin]="0"
+        [auMax]="100"
+        [formControl]="verticalRangeControlAu"
+        [auAriaLabel]="ariaLabel"
+      ></div>
+    </div>
+  </div>
+</div>

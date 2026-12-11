@@ -1,0 +1,42 @@
+<!-- such a div is used to content the whole app including sidenav and topnav -->
+<div class="df-app-container d-flex flex-column w-100 vh-100">
+  <df-topnav
+    mainNavStyle="mirror"
+    showToggle
+    [navExpanded]="!sidenav.isMinimized()"
+    (navExpandedChange)="sidenav.toggleMinimize(!$event)"
+  >
+    <df-topnav-brand product="Design Factory" />
+  </df-topnav>
+
+  <div class="d-flex flex-grow-1 w-100" style="min-height: 0">
+    <df-sidenav #sidenav>
+      <df-sidenav-item label="Item 1">
+        <df-sidenav-link label="Home" linkPath="." [routerLinkActiveOptions]="{ exact: true }" />
+        <df-sidenav-item label="Sub item 1">
+          <df-sidenav-link label="Sub Sub Link 1" linkPath="./item-1/sub-item-1/sub-sub-link-1" />
+        </df-sidenav-item>
+      </df-sidenav-item>
+      <df-sidenav-item label="Item 2">
+        <df-sidenav-link label="Sub Link 2" linkPath="./item-2/sub-link-2" />
+        <df-sidenav-item label="Sub item 2">
+          <df-sidenav-link label="Sub Sub Link 2" linkPath="./item-2/sub-item-2/sub-sub-link-2" />
+        </df-sidenav-item>
+      </df-sidenav-item>
+      <df-sidenav-link label="Link 1" linkPath="./link-1" />
+      <df-sidenav-link label="Link 2" linkPath="./link-2" />
+      <df-sidenav-link label="Link 3" linkPath="./link-3" />
+      <df-sidenav-link label="Link 4" linkPath="./link-4" />
+      <df-sidenav-link label="Link 5" linkPath="./link-5" />
+      <df-sidenav-link label="Link 6" linkPath="./link-6" />
+      <df-sidenav-link label="Link 7" linkPath="./link-7" />
+      <df-sidenav-link label="Link 8" linkPath="./link-8" />
+      <df-sidenav-link label="Link 9" linkPath="./link-9" />
+      <df-sidenav-link label="Link 10" linkPath="./link-10" />
+    </df-sidenav>
+    <main class="main-content p-7">
+      <h1>Main content</h1>
+      <router-outlet />
+    </main>
+  </div>
+</div>

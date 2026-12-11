@@ -1,0 +1,153 @@
+@use '@design-factory/styles/scss/mixins/shadows' as shadows;
+@use '../button/button.mixins' as btn-mixins;
+
+// When the dropdown is open (.df-show), the toggle reflects its own variant pressed style,
+// mirroring the combinations generated in button.scss. The richer selector out-specifies the
+// per-variant button rules, so no !important is needed.
+@each $style in ('basic', 'mirror') {
+  $style-selector: if(sass($style == 'mirror'): '.df-btn-mirror'; else: '');
+
+  @each $variant in ('primary', 'danger', 'neutral') {
+    @each $appearance in ('solid', 'outline', 'text') {
+      .df-btn.df-btn-#{$appearance}.df-btn-#{$variant}#{$style-selector}.df-dropdown-toggle.df-show:not(:disabled) {
+        @include btn-mixins.button-state($style, $variant, $appearance, 'pressed');
+      }
+    }
+  }
+}
+
+.df-dropdown {
+  text-align: start;
+
+  @include shadows.box-shadow;
+
+  z-index: 1000;
+  display: none;
+  min-width: 10rem;
+  padding: 0;
+  margin: 0;
+  font-size: var(--df-typo-sizing-default);
+  color: var(--df-color-neutral-alt-default-foreground);
+  list-style: none;
+  background-color: var(--df-color-inert-neutral-main-background);
+  background-clip: padding-box;
+  border: 1px solid var(--df-color-inert-neutral-main-border);
+  border-radius: var(--df-borderRadius-main-medium);
+  overflow: hidden;
+
+  &.df-show {
+    display: block;
+  }
+
+  .df-dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 0.5rem var(--df-spacing-4);
+    clear: both;
+    color: var(--df-color-neutral-alt-default-foreground);
+    text-align: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+    background-color: transparent;
+    border: 0;
+    line-height: 1.25;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--df-color-neutral-alt-hovered-foreground);
+      background-color: var(--df-color-primary-alt-hovered-background);
+      text-decoration: none;
+    }
+
+    &.df-active:not(:disabled, [aria-disabled='true']) {
+      font-weight: var(--df-typo-weight-bold);
+    }
+
+    &.df-active,
+    &:active {
+      color: var(--df-color-neutral-alt-active-foreground);
+      text-decoration: none;
+      background-color: var(--df-color-primary-alt-active-background);
+    }
+
+    &:is([aria-disabled='true'], :disabled) {
+      color: var(--df-color-disabled-main-foreground);
+      background-color: transparent;
+      cursor: not-allowed;
+      pointer-events: auto;
+    }
+
+    &:focus-visible {
+      @include shadows.focus-inset-box-shadow(
+        var(--df-color-inert-neutral-main-pageBackground),
+        var(--df-color-focus-main-border)
+      );
+
+      outline: none;
+
+      &:is(.df-active, :active) {
+        background-color: var(--df-color-primary-alt-active-background);
+
+        @include shadows.focus-inset-box-shadow(
+          var(--df-color-primary-alt-active-background),
+          var(--df-color-focus-main-border)
+        );
+      }
+    }
+
+    &:hover {
+      &:focus-visible {
+        @include shadows.focus-inset-box-shadow(
+          var(--df-color-primary-alt-hovered-background),
+          var(--df-color-focus-main-border)
+        );
+      }
+    }
+
+    &:focus:not(:hover, .df-active, :active) {
+      color: inherit;
+      background-color: inherit;
+    }
+  }
+
+  a.df-dropdown-item:not([aria-disabled='true']) {
+    &,
+    &:hover {
+      color: var(--df-color-neutral-alt-default-foreground);
+      border-bottom-width: 0;
+    }
+
+    &:hover {
+      background-color: var(--df-color-primary-alt-hovered-background);
+    }
+  }
+
+  .df-separator {
+    margin: var(--df-spacing-1) 0;
+  }
+}
+
+.df-btn-lg.df-dropdown-toggle:not(.df-standalone-dropdown-toggle) {
+  // override df-btn-lg gap only for dropdown toggle (see Figma)
+  gap: var(--df-spacing-3);
+}
+
+.df-dropdown-sm {
+  border-radius: var(--df-borderRadius-main-small);
+
+  .df-dropdown-item {
+    padding: 0.375rem var(--df-spacing-3);
+    line-height: 1.25;
+    font-size: var(--df-typo-sizing-small);
+  }
+}
+
+.df-dropdown-lg {
+  border-radius: var(--df-borderRadius-main-large);
+
+  .df-dropdown-item {
+    padding: 0.6563rem var(--df-spacing-5);
+    line-height: 1.5;
+    font-size: var(--df-typo-sizing-large);
+  }
+}

@@ -1,0 +1,31 @@
+ngb-alert.alert-warning {
+  border-width: 2px;
+}
+
+.alert .btn-close {
+  opacity: 1;
+}
+
+.custom-alert {
+  display: block;
+}
+
+[dfInsertAlertIcon] .df-alert-collapsed-text {
+  margin-block-start: 1rem;
+}
+
+.df-page-alert {
+  position: fixed;
+}
+
+.alert-link {
+  text-decoration: underline;
+}
+
+.btn-close {
+  opacity: 0.8;
+}
+
+.alert-success {
+  font-weight: 600;
+}

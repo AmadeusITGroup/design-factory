@@ -1,0 +1,16 @@
+{
+  "df": {
+    "borderRadius": {
+      "main": {
+        "null": {
+          "$type": "dimension",
+          "$value": "0px"
+        },
+        "small": {
+          "$type": "dimension",
+          "$value": "4px"
+        }
+      }
+    }
+  }
+}

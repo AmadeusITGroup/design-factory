@@ -1,0 +1,50 @@
+<df-label [for]="volumeSlider">Volume</df-label>
+<div class="row form-row align-items-center">
+  <div class="col">
+    <df-slider #volumeSlider [stepSize]="1" [showValueLabels]="false" [formField]="volumeForm.volume" />
+  </div>
+  <div class="col-auto">
+    <input
+      class="text-center"
+      dfNumberInput
+      inputmode="numeric"
+      size="4"
+      aria-label="Volume value"
+      [formField]="volumeForm.volume"
+    />
+  </div>
+</div>
+
+<df-separator class="my-3" />
+
+<df-label>Price range</df-label>
+<div class="row form-row align-items-center">
+  <div class="col-auto">
+    <input
+      dfNumberInput
+      inputmode="numeric"
+      size="4"
+      class="text-center"
+      aria-label="Minimum price"
+      [formField]="priceForm.price[0]"
+    />
+  </div>
+  <div class="col">
+    <df-range-slider
+      [stepSize]="1"
+      [showValueLabels]="false"
+      [ariaLabel]="priceAriaLabel"
+      [formField]="priceForm.price"
+    />
+  </div>
+  <div class="col-auto">
+    <input
+      dfNumberInput
+      inputmode="numeric"
+      size="4"
+      class="text-center"
+      aria-label="Maximum price"
+      [formField]="priceForm.price[1]"
+    />
+  </div>
+</div>

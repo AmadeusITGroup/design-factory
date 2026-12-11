@@ -1,0 +1,7 @@
+{
+  "extends": ["../../../.stylelintrc"],
+  "rules": {
+    "scss/dollar-variable-pattern": ["^df-demo-.+", { "ignore": "local" }],
+    "selector-type-no-unknown": [true, { "ignore": ["custom-elements"], "ignoreTypes": ["markdown"] }]
+  }
+}

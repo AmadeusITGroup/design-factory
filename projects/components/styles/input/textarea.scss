@@ -1,0 +1,73 @@
+@use 'input.mixins' as input-mixins;
+@use '@design-factory/styles/scss/mixins/transitions' as df-transitions;
+
+.df-textarea {
+  @include input-mixins.control-container;
+
+  appearance: none;
+  box-shadow: none;
+
+  // 5px value to respect Figma, no existing token
+  padding: 0.3125rem var(--df-spacing-3);
+  background-color: var(--df-color-neutral-alt-default-background);
+  color: var(--df-color-neutral-alt-default-foreground);
+  min-height: 2.25rem;
+  width: 100%;
+
+  // TextAreas should really only resize vertically so they don't break their (horizontal) containers.
+  resize: vertical;
+
+  &::placeholder {
+    font-style: var(--df-typo-style-italic);
+    color: var(--df-color-subtext-foreground);
+    opacity: 1;
+  }
+
+  &:disabled {
+    background-color: var(--df-color-disabled-main-background);
+    color: var(--df-color-disabled-main-foreground);
+    border-color: var(--df-color-disabled-main-border);
+    cursor: not-allowed;
+
+    &::placeholder {
+      color: var(--df-color-disabled-main-foreground);
+    }
+  }
+
+  &[readonly] {
+    background-color: var(--df-color-disabled-main-background);
+
+    // iOS fix for unreadable disabled content; see https://github.com/twbs/bootstrap/issues/11655.
+    opacity: 1;
+  }
+
+  &.df-textarea-sm {
+    min-height: 1.875rem;
+
+    // 3.5px value to respect Figma, no existing token
+    padding-block: 0.21875rem;
+    border-radius: var(--df-borderRadius-main-small);
+    font-size: var(--df-typo-sizing-small);
+  }
+
+  &.df-textarea-lg {
+    min-height: 3rem;
+
+    // 9.5px, value to respect Figma, no existing token
+    padding-block: 0.59375rem;
+    border-radius: var(--df-borderRadius-main-large);
+    font-size: var(--df-typo-sizing-large);
+  }
+
+  &:focus-visible {
+    outline-color: var(--df-color-input-border);
+  }
+
+  &.df-textarea-invalid {
+    border-color: var(--df-color-danger-main-default-border);
+
+    &:focus-visible {
+      outline-color: var(--df-color-danger-main-default-border);
+    }
+  }
+}

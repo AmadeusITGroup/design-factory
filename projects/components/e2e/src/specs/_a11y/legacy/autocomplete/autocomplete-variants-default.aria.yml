@@ -1,0 +1,22 @@
+- text: Single selection Paris
+- combobox "Single selection"
+- button "Clear selection": 
+- text: 
+- status
+- text: Multiple selection
+- button "Remove Paris": ×
+- text: Paris
+- button "Remove London": ×
+- text: London
+- combobox "Multiple selection"
+- button "Clear selection": 
+- text: 
+- status
+- text: Multiple selection with badges Paris
+- button "Remove Paris"
+- text: London
+- button "Remove London"
+- combobox "Multiple selection with badges"
+- button "Clear selection": 
+- text: 
+- status

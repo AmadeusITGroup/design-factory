@@ -1,0 +1,43 @@
+<div class="d-flex flex-column">
+  <div class="d-flex flex-row-reverse">
+    <button
+      dfIconButton
+      appearance="outline"
+      variant="neutral"
+      [dfPopover]="columnsPopover"
+      aria-label="Select the columns"
+      class="fal fa-cog"
+    ></button>
+    <df-popover #columnsPopover placement="bottom-end auto">
+      <ng-template>
+        <df-popover-header>Select the columns</df-popover-header>
+        <df-popover-body>
+          <form [formGroup]="popupGroup" novalidate>
+            <div formArrayName="checkboxArray">
+              @for (item of columnDefs; track item; let i = $index) {
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="" [id]="item.field" [formControlName]="i" />
+                  <label class="form-check-label" [for]="item.field">{{ item.field }}</label>
+                  <!-- did not custom the checkbox label: need to think of a solution here (translation...)-->
+                </div>
+              }
+            </div>
+          </form>
+        </df-popover-body>
+      </ng-template>
+    </df-popover>
+  </div>
+  <br />
+  <ag-grid-angular
+    #mygrid
+    id="df-myGrid-hidecolumn"
+    style="width: 700px; height: 240px"
+    class="df-table ag-theme-alpine"
+    [rowData]="rowData"
+    [columnDefs]="columnDefs"
+    [defaultColDef]="defaultColDef"
+    [gridOptions]="gridOptions"
+    theme="legacy"
+    [modules]="modules"
+  />
+</div>

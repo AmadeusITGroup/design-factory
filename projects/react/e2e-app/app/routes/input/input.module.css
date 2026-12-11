@@ -1,0 +1,12 @@
+.formLayout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-spacing-5);
+  padding: var(--df-spacing-3);
+}
+
+.innerLayout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-spacing-3);
+}

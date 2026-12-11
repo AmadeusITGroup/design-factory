@@ -1,0 +1,141 @@
+<df-tabset aria-label="Contribution type">
+  <df-tab label="New feature or enhancement">
+    <ng-template dfTabContent>
+      <p>
+        All feature contributions follow a <strong>global‑first approach</strong>. Each request is first considered at
+        the Design Factory Core Design System level, with the goal of strengthening consistency, reuse and synergies
+        across Amadeus solutions. If a request is not suitable at the global level, it is assigned to the
+        <strong>Area layer</strong> of the
+        <a href="https://design-factory.amadeus.net/all-about/the-ade#area-design-systems">Amadeus Design Ecosystem</a>,
+        where area‑specific variations can be created while remaining aligned with global principles. This approach
+        reinforces coherence, accelerates decision‑making and ensures Amadeus‑wide value is built before local
+        optimization.
+      </p>
+      <h3>Contribution for selected request</h3>
+      <div class="stepper">
+        <div class="d-lg-flex d-grid col-12 gap-4">
+          <df-demo-contribution-step class="w-100" [number]="1" title="Select an existing request">
+            Browse requests in
+            <a href="https://github.com/orgs/Amadeus-xDLC/projects/60/views/11">GitHub</a>, labeled
+            <strong>needs: community contribution</strong>, select the one you want to work on and indicate the stage
+            you’ll contribute to (specification, design, development, or documentation).
+          </df-demo-contribution-step>
+          <df-demo-contribution-step class="w-100" [number]="2" title="Align on scope">
+            The DF Core or Area team <strong>reviews the request and contacts you</strong> to align on the next steps.
+          </df-demo-contribution-step>
+          <df-demo-contribution-step class="w-100" [number]="3" title="Deliver and release">
+            Once aligned, the DF Core or Area team supports you through <strong>delivery and release</strong> into the
+            Amadeus Design Ecosystem.
+          </df-demo-contribution-step>
+        </div>
+      </div>
+      <h3>Contribution for something new</h3>
+      <div class="stepper d-xl-flex d-grid gap-4">
+        <div class="d-flex col-12 col-xl-6 gap-4">
+          <df-demo-contribution-step class="w-50" [number]="1" title="Propose a feature">
+            <strong>Create a feature request in </strong
+            ><a href="https://github.com/AmadeusITGroup/design-factory/issues/new?template=4-feature.yml">GitHub</a>
+            and indicate the stage you’ll contribute to (specification, design, development, or documentation).
+          </df-demo-contribution-step>
+          <df-demo-contribution-step class="w-50" [number]="2" title="Review and triage">
+            <strong>The DF Core team </strong
+            ><a href="https://github.com/orgs/Amadeus-xDLC/projects/60/views/4">triages the request</a> and assigns it
+            to the appropriate layer of the Amadeus Design Ecosystem.
+          </df-demo-contribution-step>
+        </div>
+        <div class="d-flex col-12 col-xl-6 gap-4">
+          <df-demo-contribution-step class="w-50" [number]="3" title="Align on scope">
+            <strong>If selected, the DF Core or Area team contacts you</strong> to align on the next steps.
+          </df-demo-contribution-step>
+          <df-demo-contribution-step class="w-50" [number]="4" title="Deliver and release">
+            Once aligned, the DF Core or Area team supports you through <strong>delivery and release</strong> into the
+            Amadeus Design Ecosystem
+          </df-demo-contribution-step>
+        </div>
+      </div>
+    </ng-template>
+  </df-tab>
+  <df-tab label="Documentation enhancement">
+    <ng-template dfTabContent>
+      <p>
+        The Design Factory documentation follows a global‑first approach, aiming to strengthen consistency, reuse and
+        synergies across Amadeus solutions. Content should focus on common, reusable use cases shared across products.
+        Variations may be described when needed, but
+        <strong>contributions should prioritize ecosystem‑wide value over product‑specific documentation</strong>.
+      </p>
+      <h3>Contribution to improve documentation</h3>
+      <div class="stepper d-md-flex d-grid col-12 gap-4">
+        <df-demo-contribution-step class="w-100" [number]="1" title="Select the page to improve">
+          <strong>Click “Edit this page”</strong> at the bottom of the documentation page. You will be redirected to the
+          corresponding GitHub repository.
+        </df-demo-contribution-step>
+        <df-demo-contribution-step class="w-100" [number]="2" title="Update the content">
+          <strong>Edit the page using the Markdown editor</strong>,
+          <a href="https://design-factory.amadeus.net/components/overview"
+            >structure the content with available components</a
+          >
+          and submit a pull request.
+        </df-demo-contribution-step>
+        <df-demo-contribution-step class="w-100" [number]="3" title="Review and release">
+          The Design Factory Core team <strong>reviews the proposal</strong> and, if aligned with the contribution
+          principles, merges it into an upcoming release.
+        </df-demo-contribution-step>
+      </div>
+    </ng-template>
+  </df-tab>
+  <df-tab label="Bug fix in code">
+    <ng-template dfTabContent>
+      <p>Contributions to fix bugs in code is possible by submitting a pull request with a fix.</p>
+      <h3>Contribution for a bug already reported</h3>
+      <div class="stepper d-md-flex d-grid col-12 gap-4">
+        <df-demo-contribution-step class="w-100" [number]="1" title="Select an existing bug">
+          Browse bugs report in <a href="https://github.com/orgs/Amadeus-xDLC/projects/60/views/10">GitHub</a>, labeled
+          needs:community contribution, select the one you want to work on and indicate your interest.
+        </df-demo-contribution-step>
+        <df-demo-contribution-step class="w-100" [number]="2" title="Align on scope">
+          The DF Core or Area team <strong>reviews the issue</strong> with you to align on the scope and implementation
+          of the fix and guide you through <strong>contributing it via a pull request</strong>.
+        </df-demo-contribution-step>
+        <df-demo-contribution-step class="w-100" [number]="3" title="Deliver and release">
+          Once <strong>the pull request is reviewed and validated</strong>, the DF Core or Area team supports the
+          integration of the contribution into the Amadeus Design Ecosystem.
+        </df-demo-contribution-step>
+      </div>
+      <h3>Contribution for something new</h3>
+      <div class="stepper d-xl-flex d-grid gap-4">
+        <div class="d-flex col-12 col-xl-6 gap-4">
+          <df-demo-contribution-step class="w-50" [number]="1" title="Report a bug">
+            <strong>Create a bug report</strong> in
+            <a href="https://github.com/AmadeusITGroup/design-factory/issues/new?template=1-bug_dev.yml">GitHub</a>
+            and indicate the stage you’ll contribute to (specification, design, development, or documentation).
+          </df-demo-contribution-step>
+          <df-demo-contribution-step class="w-50" [number]="2" title="Review and triage">
+            <strong>The DF Core team </strong
+            ><a href="https://github.com/orgs/Amadeus-xDLC/projects/60/views/4">triages the request</a> and assigns it
+            to the appropriate layer of the Amadeus Design Ecosystem.
+          </df-demo-contribution-step>
+        </div>
+        <div class="d-flex col-12 col-xl-6 gap-4">
+          <df-demo-contribution-step class="w-50" [number]="4" title="Align on scope">
+            <strong>If selected, the DF Core or Area team</strong> contacts you to align on the scope and implementation
+            of the fix and guide you through <strong>contributing it via a pull request</strong>.
+          </df-demo-contribution-step>
+          <df-demo-contribution-step class="w-50" [number]="3" title="Deliver and release">
+            Once <strong>the pull request is reviewed and validated</strong>, the DF Core or Area team supports the
+            integration of the contribution into the Amadeus Design Ecosystem.
+          </df-demo-contribution-step>
+        </div>
+      </div>
+    </ng-template>
+  </df-tab>
+  <df-tab label="Bug fix in Figma">
+    <ng-template dfTabContent>
+      <p>
+        Contributions to fix bugs directly in the Figma libraries are not open at the moment. This process is currently
+        under review and this page will be updated as soon as contributions become available. You may however
+        <a href="https://github.com/AmadeusITGroup/design-factory/issues/new?template=2-bug_figma.yml">open a ticket</a>
+        to get your bug fixed.
+      </p>
+    </ng-template>
+  </df-tab>
+</df-tabset>

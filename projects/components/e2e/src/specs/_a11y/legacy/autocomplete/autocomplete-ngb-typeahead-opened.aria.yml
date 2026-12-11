@@ -1,0 +1,7 @@
+- text: "Search for an airport ('Atlanta' for example):"
+- combobox "Search for an airport ('Atlanta' for example):" [expanded]: at
+- listbox:
+    - option "ATL - Atlanta GA, US"
+    - option "SEA - Seattle WA, US"
+    - option "ATH - Athens, GR"
+- text: 3 results available

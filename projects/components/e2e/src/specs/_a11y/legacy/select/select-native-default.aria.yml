@@ -1,0 +1,48 @@
+- region "sm":
+    - heading "sm" [level=2]
+    - text: Single selection
+    - combobox "Single selection":
+        - option "Paris" [selected]
+        - option "London"
+        - option "Lyon"
+        - option "Rome"
+        - option "Berlin" [disabled]
+    - text: Multiple selection
+    - listbox "Multiple selection":
+        - option "Paris" [selected]
+        - option "London"
+        - option "Lyon"
+        - option "Rome"
+        - option "Berlin" [disabled]
+- region "md":
+    - heading "md" [level=2]
+    - text: Single selection
+    - combobox "Single selection":
+        - option "Paris" [selected]
+        - option "London"
+        - option "Lyon"
+        - option "Rome"
+        - option "Berlin" [disabled]
+    - text: Multiple selection
+    - listbox "Multiple selection":
+        - option "Paris" [selected]
+        - option "London"
+        - option "Lyon"
+        - option "Rome"
+        - option "Berlin" [disabled]
+- region "lg":
+    - heading "lg" [level=2]
+    - text: Single selection
+    - combobox "Single selection":
+        - option "Paris" [selected]
+        - option "London"
+        - option "Lyon"
+        - option "Rome"
+        - option "Berlin" [disabled]
+    - text: Multiple selection
+    - listbox "Multiple selection":
+        - option "Paris" [selected]
+        - option "London"
+        - option "Lyon"
+        - option "Rome"
+        - option "Berlin" [disabled]

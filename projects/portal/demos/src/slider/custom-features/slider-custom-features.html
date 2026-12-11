@@ -1,0 +1,42 @@
+<div>
+  <df-label [for]="singleSlider">Single</df-label>
+  <df-slider
+    min="0"
+    max="100"
+    tickInterval="20"
+    #singleSlider
+    [(value)]="singleValue"
+    [showTicks]="showTicks()"
+    [showTickValues]="showTickValues()"
+    [showValueLabels]="showValueLabels()"
+    [showMinMaxLabels]="showMinMaxLabels()"
+  />
+
+  <df-label class="mt-5 d-block">Range</df-label>
+  <df-range-slider
+    min="0"
+    max="100"
+    tickInterval="20"
+    [(value)]="rangeValue"
+    [showTicks]="showTicks()"
+    [showTickValues]="showTickValues()"
+    [showValueLabels]="showValueLabels()"
+    [showMinMaxLabels]="showMinMaxLabels()"
+    [ariaLabel]="rangeAriaLabel"
+  />
+</div>
+
+<df-separator class="my-6" />
+
+<div class="d-inline-grid gap-4 toggle-grid-columns">
+  <df-label [for]="ticksToggle">Ticks</df-label>
+  <df-toggle #ticksToggle [(checked)]="showTicks" />
+
+  <df-label [for]="tickValuesToggle">Tick values</df-label>
+  <df-toggle #tickValuesToggle [(checked)]="showTickValues" [disabled]="disableShowTicksValues()" />
+
+  <df-label [for]="valueLabelsToggle">Value labels</df-label>
+  <df-toggle #valueLabelsToggle [(checked)]="showValueLabels" />
+  <df-label [for]="minMaxLabelsToggle">Min/Max labels</df-label>
+  <df-toggle #minMaxLabelsToggle [(checked)]="showMinMaxLabels" />
+</div>

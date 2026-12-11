@@ -1,0 +1,31 @@
+<div class="d-flex flex-row">
+  <div class="flex-grow-1">
+    <div class="w-100">
+      <div class="row">
+        <df-form-field class="col-6">
+          <df-label>Global search field:</df-label>
+          <df-input-group class="mb-5">
+            <span class="fal fa-search"></span>
+            <input type="search" dfInput [formField]="filter" placeholder="Search" />
+            <df-input-clear />
+          </df-input-group>
+        </df-form-field>
+      </div>
+      <ag-grid-angular
+        id="df-myGrid-globalsearch"
+        style="width: 100%"
+        class="df-table ag-theme-alpine df-aggrid-filtered"
+        [rowData]="rowData"
+        [domLayout]="domLayout"
+        [columnDefs]="columnDefs"
+        [defaultColDef]="defaultColDef"
+        (gridReady)="onGridReady($event)"
+        (filterChanged)="filterChanged($event)"
+        [noRowsOverlayComponent]="noRowsOverlayComponent"
+        [noRowsOverlayComponentParams]="noRowsOverlayComponentParams"
+        theme="legacy"
+        [modules]="modules"
+      />
+    </div>
+  </div>
+</div>

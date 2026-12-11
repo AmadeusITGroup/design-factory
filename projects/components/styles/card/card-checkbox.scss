@@ -1,0 +1,12 @@
+@use 'card.mixins' as card;
+
+// The card group extends the checkbox group, so it must reset the inherited gap; :where() keeps the specificity low enough for consumers to override
+.df-card-checkbox-group:where(.df-checkbox-group) {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.df-card-checkbox {
+  @include card.selectable(1.125rem);
+}

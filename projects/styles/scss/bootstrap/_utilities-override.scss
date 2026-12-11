@@ -1,0 +1,127 @@
+@use 'sass:map';
+
+// stylelint-disable-next-line scss/dollar-variable-pattern, scss/dollar-variable-default
+$utilities: map.merge(
+  $utilities,
+  (
+    'swatch': (
+      property: background-color,
+      class: swatch,
+      values: $grays
+    ),
+    'width': map.merge(
+        map.get($utilities, 'width'),
+        (
+          responsive: true
+        )
+      ),
+    'height': map.merge(
+        map.get($utilities, 'height'),
+        (
+          responsive: true
+        )
+      ),
+    'rounded': (
+      property: border-radius,
+      class: rounded,
+      values: (
+        null: var(--df-border-radius),
+        0: 0,
+        1: var(--df-border-radius-sm),
+        2: var(--df-border-radius),
+        3: var(--df-border-radius-lg),
+        4: var(--df-border-radius-xl),
+        5: var(--df-border-radius-xxl),
+        circle: 50%,
+        pill: var(--df-border-radius-pill),
+        sm: var(--df-borderRadius-main-small),
+        lg: var(--df-borderRadius-main-large)
+      )
+    ),
+    'rounded-top': (
+      property: border-top-left-radius border-top-right-radius,
+      class: rounded-top,
+      values: (
+        null: var(--df-border-radius),
+        0: 0,
+        1: var(--df-border-radius-sm),
+        2: var(--df-border-radius),
+        3: var(--df-border-radius-lg),
+        4: var(--df-border-radius-xl),
+        5: var(--df-border-radius-xxl),
+        circle: 50%,
+        pill: var(--df-border-radius-pill),
+        sm: var(--df-borderRadius-main-small),
+        lg: var(--df-borderRadius-main-large)
+      )
+    ),
+    'rounded-end': (
+      property: border-top-right-radius border-bottom-right-radius,
+      class: rounded-end,
+      values: (
+        null: var(--df-border-radius),
+        0: 0,
+        1: var(--df-border-radius-sm),
+        2: var(--df-border-radius),
+        3: var(--df-border-radius-lg),
+        4: var(--df-border-radius-xl),
+        5: var(--df-border-radius-xxl),
+        circle: 50%,
+        pill: var(--df-border-radius-pill),
+        sm: var(--df-borderRadius-main-small),
+        lg: var(--df-borderRadius-main-large)
+      )
+    ),
+    'rounded-bottom': (
+      property: border-bottom-right-radius border-bottom-left-radius,
+      class: rounded-bottom,
+      values: (
+        null: var(--df-border-radius),
+        0: 0,
+        1: var(--df-border-radius-sm),
+        2: var(--df-border-radius),
+        3: var(--df-border-radius-lg),
+        4: var(--df-border-radius-xl),
+        5: var(--df-border-radius-xxl),
+        circle: 50%,
+        pill: var(--df-border-radius-pill),
+        sm: var(--df-borderRadius-main-small),
+        lg: var(--df-borderRadius-main-large)
+      )
+    ),
+    'rounded-start': (
+      property: border-bottom-left-radius border-top-left-radius,
+      class: rounded-start,
+      values: (
+        null: var(--df-border-radius),
+        0: 0,
+        1: var(--df-border-radius-sm),
+        2: var(--df-border-radius),
+        3: var(--df-border-radius-lg),
+        4: var(--df-border-radius-xl),
+        5: var(--df-border-radius-xxl),
+        circle: 50%,
+        pill: var(--df-border-radius-pill),
+        sm: var(--df-borderRadius-main-small),
+        lg: var(--df-borderRadius-main-large)
+      )
+    ),
+    'link-underline': (),
+    'link-underline-opacity': (),
+    'color': (
+      property: color,
+      class: text,
+      local-vars: (
+        'text-opacity': 1
+      ),
+      values: map.merge(
+          $utilities-text-colors,
+          (
+            // deprecated, overriden until we provide a schematic and an alternative
+            'muted': var(--df-color-subtext-foreground),
+            'reset': inherit
+          )
+        )
+    )
+  )
+);

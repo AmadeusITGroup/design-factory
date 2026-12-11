@@ -1,0 +1,12 @@
+.scrollspy-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 2fr);
+  padding: var(--df-spacing-4);
+}
+
+.scrollspy-content {
+  height: 300px;
+  padding: var(--df-spacing-3);
+  overflow: auto;
+  border-radius: var(--df-borderRadius-main-medium);
+}

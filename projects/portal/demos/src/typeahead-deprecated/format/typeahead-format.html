@@ -1,0 +1,13 @@
+<p>An autocomplete example that uses a formatter function for string results</p>
+
+<df-label class="mb-3" [for]="typeaheadFormat">Search for a state:</df-label>
+<input
+  #typeaheadFormat
+  dfInput
+  [(ngModel)]="model"
+  [ngbTypeahead]="search"
+  [resultFormatter]="formatter"
+  autocomplete="off"
+/>
+<df-separator class="my-6" />
+<pre>Model: {{ model() }}</pre>

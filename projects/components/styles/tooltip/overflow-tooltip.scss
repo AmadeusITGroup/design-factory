@@ -1,0 +1,36 @@
+.df-tooltip-overflow {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.df-tooltip-overflow-content {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+
+.df-tooltip-overflow-overflowing {
+  mask-image: linear-gradient(to right, black calc(100% - 2rem), transparent);
+
+  [dir='rtl'] & {
+    mask-image: linear-gradient(to left, black calc(100% - 2rem), transparent);
+  }
+}
+
+.df-tooltip-overflow-icon {
+  padding-inline: var(--df-spacing-2);
+  position: relative;
+
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid currentcolor;
+      border-radius: var(--df-borderRadius-main-medium);
+    }
+  }
+}

@@ -1,0 +1,11 @@
+@use 'card.mixins' as card;
+
+.df-card-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.df-card-radio {
+  @include card.selectable;
+}

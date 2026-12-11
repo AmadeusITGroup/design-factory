@@ -1,0 +1,17 @@
+@mixin rating-color($variant) {
+  --df-box-shadow-color: var(--df-color-#{$variant}-alt-default-border);
+
+  color: var(--df-color-#{$variant}-alt-default-foreground);
+  background-color: var(--df-color-#{$variant}-alt-default-background);
+
+  &:not([aria-disabled='true']):not([aria-readonly='true']) {
+    &:hover {
+      color: var(--df-color-#{$variant}-alt-hovered-foreground);
+      --df-box-shadow-color: var(--df-color-#{$variant}-alt-hovered-border);
+    }
+    &:active {
+      color: var(--df-color-#{$variant}-alt-pressed-foreground);
+      --df-box-shadow-color: var(--df-color-#{$variant}-alt-pressed-border);
+    }
+  }
+}

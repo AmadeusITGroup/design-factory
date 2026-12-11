@@ -1,0 +1,33 @@
+<p>NgModel and reactive forms can be used without the 'rate' binding</p>
+
+<df-separator class="my-6" />
+
+<div class="mb-5">
+  <span id="rating-mandatory-label" class="form-label"
+    >Rate us<span class="mandatory-indicator" aria-hidden="true">*</span></span
+  >
+  <div class="d-flex align-items-center" [class]="form().valid() ? 'is-valid' : 'is-invalid'">
+    <span class="h3 mb-0 rating-label">{{ form().value() || 0 | number: '1.1' }}</span>
+    <ngb-rating
+      [ariaValueText]="ariaText"
+      [formControl]="ctrl"
+      [max]="5"
+      aria-required="true"
+      class="my-0"
+      aria-labelledby="rating-mandatory-label"
+      [attr.aria-describedby]="form().valid() ? 'rating-mandatory-validmessage' : 'rating-mandatory-errormessage'"
+    >
+      <ng-template let-fill="fill">
+        <span class="df-rating-decimal fa-light fa-star">
+          <span [style.width.%]="fill" class="df-rating-decimal-half fa-solid fa-star"></span>
+        </span>
+      </ng-template>
+    </ngb-rating>
+  </div>
+  <div class="valid-feedback mt-0" id="rating-mandatory-validmessage">Thanks!</div>
+  <div class="invalid-feedback mt-0" id="rating-mandatory-errormessage">Please rate us</div>
+</div>
+
+<df-separator class="my-6" />
+<pre>Model: <strong>{{ form().value() }}</strong></pre>
+<button dfButton appearance="outline" size="sm" class="me-2" (click)="clear()">Clear</button>

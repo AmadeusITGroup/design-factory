@@ -1,0 +1,22 @@
+<ng-template #content let-c="close" let-d="dismiss">
+  <div class="modal-body">
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
+      magna aliqua. Excepteur sint.
+    </p>
+    <p>One line paragraph.</p>
+  </div>
+  <div class="modal-footer">
+    <button dfButton appearance="outline" (click)="c('Cancel click')">Cancel</button>
+    <button dfButton appearance="outline" class="ms-auto me-5" (click)="c('Secondary Action'); secondaryAction()">
+      Secondary Action
+    </button>
+    <button dfButton ngbAutofocus (click)="c('Primary Action'); primaryAction()">Primary Action</button>
+  </div>
+</ng-template>
+
+<button dfButton (click)="open(content)">Launch demo modal</button>
+
+<df-separator class="my-6" />
+
+<pre>{{ closeResult() }}</pre>

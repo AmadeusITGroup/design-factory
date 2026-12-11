@@ -1,0 +1,4 @@
+- text: Mandatory field
+- textbox "Mandatory field"
+- text: / Field must be between 8 and \d+ characters long\.  Field must contain only alphanumeric characters\. Please fill out, must be 8-\d+ characters long\. This is required to process your request\./
+- button "Submit"

@@ -1,0 +1,28 @@
+<div class="d-flex flex-column gap-6">
+  <df-form-field size="sm">
+    <df-label>Small</df-label>
+    <df-radio-group [(value)]="smallSelection">
+      <df-radio value="option1">Option 1</df-radio>
+      <df-radio value="option2">Option 2</df-radio>
+      <df-radio value="option3" [disabled]="true">Disabled option</df-radio>
+    </df-radio-group>
+  </df-form-field>
+
+  <df-form-field size="md">
+    <df-label>Medium</df-label>
+    <df-radio-group [(value)]="mediumSelection">
+      <df-radio value="option1">Option 1</df-radio>
+      <df-radio value="option2">Option 2</df-radio>
+      <df-radio value="option3" [disabled]="true">Disabled option</df-radio>
+    </df-radio-group>
+  </df-form-field>
+
+  <df-form-field size="lg">
+    <df-label>Large</df-label>
+    <df-radio-group [(value)]="largeSelection">
+      <df-radio value="option1">Option 1</df-radio>
+      <df-radio value="option2">Option 2</df-radio>
+      <df-radio value="option3" [disabled]="true">Disabled option</df-radio>
+    </df-radio-group>
+  </df-form-field>
+</div>

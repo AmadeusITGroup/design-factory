@@ -1,0 +1,7 @@
+[
+  {
+    "tag": "df-demo-api",
+    "importName": "DfdApiPage",
+    "importFile": "./api.component"
+  }
+]

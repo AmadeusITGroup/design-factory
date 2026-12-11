@@ -1,0 +1,17 @@
+@use '../../common.variables' as df;
+
+$popover-font-size: var(--df-typo-sizing-default) !default;
+$popover-max-width: 50vw !default;
+$popover-border-color: var(--df-color-inert-neutral-main-border) !default;
+$popover-border-radius: var(--df-borderRadius-main-medium) !default;
+$popover-box-shadow: df.$df-box-shadow !default;
+
+$popover-bg: var(--df-color-inert-neutral-main-background) !default;
+$popover-header-bg: var(--df-color-inert-neutral-main-background) !default;
+$popover-header-padding-y: 0 !default;
+$popover-header-padding-x: 0 !default;
+
+$popover-body-padding-y: 0 !default;
+$popover-body-padding-x: 0 !default;
+
+$popover-arrow-width: 1.3rem !default;

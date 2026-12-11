@@ -1,0 +1,159 @@
+@use '../../common.variables' as df;
+
+.modal-content {
+  box-shadow: #{df.$df-box-shadow};
+
+  .btn {
+    --df-inner-box-shadow-color: var(--df-color-inert-neutral-main-background);
+  }
+}
+
+.modal-header {
+  padding-top: var(--df-spacing-6);
+  // Align the inner content of the close button with the body and footer content
+  padding-inline-end: var(--df-spacing-4);
+
+  .btn-close {
+    // Bootstrap variables
+    --df-btn-close-hover-opacity: 1;
+    --df-btn-close-opacity: 1;
+
+    // Fixed sizes defined in Figma
+    padding: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    outline: 0;
+
+    background-image: none;
+    background-color: var(--df-modal-bg);
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='black'><path d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/></svg>");
+      background-color: var(--df-button-text-basic-color-neutral-default-foreground);
+      mask-repeat: no-repeat;
+      mask-size: 0.75rem 0.75rem;
+      mask-position: center;
+    }
+
+    margin-inline-start: auto;
+    margin-inline-end: 0;
+
+    &:focus:not(:focus-visible) {
+      box-shadow: none;
+    }
+
+    &:focus-visible {
+      --df-box-shadow-color: var(--df-button-text-basic-color-neutral-default-foreground);
+      --df-inner-box-shadow-color: var(--df-color-inert-neutral-main-background);
+      box-shadow: #{df.$df-focus-box-shadow};
+    }
+
+    &:hover {
+      &:focus-visible {
+        --df-box-shadow-color: var(--df-button-text-basic-color-neutral-hovered-foreground);
+      }
+
+      background-color: var(--df-button-text-basic-color-neutral-hovered-background);
+
+      &::after {
+        background-color: var(--df-button-text-basic-color-neutral-hovered-foreground);
+      }
+    }
+
+    &:active {
+      &:focus-visible {
+        --df-box-shadow-color: var(--df-button-text-basic-color-neutral-pressed-foreground);
+      }
+
+      background-color: var(--df-button-text-basic-color-neutral-pressed-background);
+
+      &::after {
+        background-color: var(--df-button-text-basic-color-neutral-pressed-foreground);
+      }
+    }
+  }
+
+  .alert-modal-icon {
+    font-size: var(--df-icons-sizing-3xlarge);
+  }
+
+  $modal-variants: (
+    'primary': var(--df-color-primary-alt-default-foreground),
+    'success': var(--df-color-success-alt-default-foreground),
+    'info': var(--df-color-info-alt-default-foreground),
+    'warning': var(--df-color-icon-warning-foreground),
+    'danger': var(--df-color-danger-alt-default-foreground),
+    'light': var(--df-color-neutral-soft-default-foreground),
+    'neutral': var(--df-color-neutral-alt-default-foreground),
+    'tip': var(--df-color-tip-alt-default-foreground),
+    'chromatic1': var(--df-color-chromatic1-alt-default-foreground),
+    'chromatic2': var(--df-color-chromatic2-alt-default-foreground)
+  );
+  @each $color, $value in $modal-variants {
+    &.df-#{$color}-modal {
+      .alert-modal-icon {
+        color: $value;
+      }
+    }
+  }
+}
+
+.modal-body {
+  padding-top: var(--df-spacing-5);
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  text-align: start;
+}
+
+.modal-footer {
+  padding: var(--df-spacing-6);
+  padding-top: var(--df-spacing-3);
+}
+
+@include media-breakpoint-only(xs) {
+  .modal-dialog {
+    &:not(.modal-dialog-scrollable) {
+      .modal-body {
+        flex: 0;
+      }
+    }
+
+    margin: 0;
+    padding: var(--df-spacing-3);
+    min-height: 100%;
+    display: flex;
+  }
+
+  .modal-content {
+    flex: 1;
+    overflow: auto;
+    min-height: 100%;
+  }
+
+  .modal-header {
+    justify-content: start;
+    padding-inline-end: var(--df-spacing-6);
+    border-bottom: none;
+    margin-bottom: var(--df-spacing-5);
+  }
+
+  .modal-body {
+    p {
+      margin-bottom: 0;
+    }
+  }
+
+  .modal-footer {
+    justify-content: center;
+    align-items: baseline;
+    border-top: none;
+    margin-top: var(--df-spacing-6);
+  }
+}

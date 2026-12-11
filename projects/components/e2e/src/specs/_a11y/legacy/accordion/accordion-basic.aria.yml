@@ -1,0 +1,6 @@
+- heading "Simple" [level=3]:
+    - button "Simple"
+- heading "Focus" [level=3]:
+    - button "Focus"
+- heading "Disabled" [level=3]:
+    - button "Disabled" [disabled]

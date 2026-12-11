@@ -1,0 +1,199 @@
+@use '@design-factory/styles/scss/mixins/transitions' as transitions;
+@include transitions.df-fade;
+@include transitions.df-hidden;
+
+.df-drawer {
+  --df-drawer-size: max-content;
+  --df-drawer-min-size: 0;
+  --df-drawer-max-size: 100vw;
+
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: var(--df-drawer-size);
+  min-height: var(--df-drawer-min-size);
+  max-height: var(--df-drawer-max-size);
+
+  .df-drawer-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    overflow-y: auto;
+  }
+
+  &.df-collapse-collapsing {
+    .df-drawer-container {
+      height: var(--df-drawer-size);
+    }
+
+    &.df-inline-start,
+    &.df-inline-end {
+      .df-drawer-container {
+        height: 100%;
+        width: var(--df-drawer-size);
+      }
+    }
+  }
+
+  .df-drawer-header {
+    display: flex;
+    padding: var(--df-spacing-6) var(--df-spacing-4) var(--df-spacing-5) var(--df-spacing-6);
+    border-block-end: 1px solid var(--df-color-inert-neutral-main-border);
+  }
+
+  .df-drawer-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--df-spacing-6) var(--df-spacing-6) 0;
+  }
+
+  .df-drawer-footer {
+    display: flex;
+    justify-content: end;
+    padding: var(--df-spacing-6);
+    margin-top: auto;
+    flex-wrap: wrap;
+  }
+
+  &.df-inline-start,
+  &.df-inline-end {
+    width: var(--df-drawer-size);
+    min-width: var(--df-drawer-min-size);
+    max-width: var(--df-drawer-max-size);
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+  }
+
+  background-color: var(--df-color-inert-neutral-main-background);
+  z-index: 2010;
+  position: fixed;
+
+  &.df-inline-start {
+    inset-block: 0;
+    inset-inline-start: 0;
+    border-inline-end: 1px solid var(--df-color-inert-neutral-main-border);
+  }
+
+  &.df-inline-end {
+    inset-block: 0;
+    inset-inline-end: 0;
+    border-inline-start: 1px solid var(--df-color-inert-neutral-main-border);
+
+    .df-drawer-splitter {
+      inset-inline: -32px auto;
+    }
+  }
+
+  // Block (top/bottom)
+  &.df-block-start {
+    inset-inline: 0;
+    inset-block-start: 0;
+    border-block-end: 1px solid var(--df-color-inert-neutral-main-border);
+
+    .df-drawer-splitter {
+      inset-block-start: auto;
+      cursor: ns-resize;
+
+      .df-drawer-splitter-handle {
+        cursor: ns-resize;
+      }
+    }
+  }
+
+  &.df-block-end {
+    inset-inline: 0;
+    inset-block-end: 0;
+    border-block-start: 1px solid var(--df-color-inert-neutral-main-border);
+
+    .df-drawer-splitter {
+      inset-block: -32px auto;
+      cursor: ns-resize;
+
+      .df-drawer-splitter-handle {
+        cursor: ns-resize;
+      }
+    }
+  }
+
+  // Vertical splitter (default for inline drawers)
+  .df-drawer-splitter {
+    display: flex;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: -4px; // half outside for visual separation
+    width: 8px; // larger hit area
+    cursor: ew-resize;
+    background: transparent;
+    touch-action: none;
+
+    .df-drawer-splitter-handle {
+      flex-shrink: 0;
+      cursor: ew-resize;
+    }
+  }
+
+  // Horizontal splitter for block drawers (height resize)
+  &.df-block-start .df-drawer-splitter,
+  &.df-block-end .df-drawer-splitter {
+    inset-inline: 0;
+    width: auto;
+    height: 8px;
+    cursor: ns-resize;
+  }
+
+  // scss-docs-start collapse-classes
+
+  &.df-collapse-hide {
+    display: none;
+  }
+
+  &.df-collapse-collapsing {
+    min-width: 0;
+    min-height: 0;
+    height: 0;
+    overflow: hidden;
+
+    @include transitions.df-transition(height 0.35s ease);
+
+    &.df-collapse-horizontal {
+      width: 0;
+      height: auto;
+
+      @include transitions.df-transition(width 0.35s ease);
+    }
+  }
+
+  // scss-docs-end collapse-classes
+
+  // handle the fullscreen behavior on small screens for both inline and block variants
+  @media (width <= 576px) {
+    &.df-inline-start,
+    &.df-inline-end {
+      width: 100dvw;
+      min-width: 100dvw;
+      max-width: 100dvw;
+    }
+
+    &.df-block-start,
+    &.df-block-end {
+      height: 100dvh;
+      min-height: 100dvh;
+      max-height: 100dvh;
+    }
+  }
+}
+
+.df-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--df-color-backdrop-background);
+  z-index: 2000;
+
+  &.df-show {
+    opacity: 0.9;
+    pointer-events: auto;
+  }
+}

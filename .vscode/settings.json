@@ -1,0 +1,20 @@
+{
+  "files.readonlyInclude": {
+    "**/*.gen.*": true,
+    "**/*.gen/**": true,
+    "projects/portal/common/tags/**": true,
+    "projects/portal/demos/tags/**": true
+  },
+  "json.schemas": [
+    {
+      "fileMatch": ["**/components.json"],
+      "url": "./node_modules/@amadeus-it-group/angular-markdown-builder/dist/tag-library.schema.json"
+    },
+    {
+      "fileMatch": ["**/*demo-list.json"],
+      "url": "./node_modules/@amadeus-it-group/angular-markdown-builder/dist/demo-list.schema.json"
+    }
+  ],
+  "stylelint.validate": ["css", "scss"],
+  "files.eol": "\n"
+}

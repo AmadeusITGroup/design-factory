@@ -1,0 +1,10 @@
+<df-form-field>
+  <df-label>Product rating</df-label>
+  <df-rating resettable showValue [formField]="ratingForm.rating" />
+  <df-hint>Select between one and five stars.</df-hint>
+  <df-error on="required">A rating is required.</df-error>
+</df-form-field>
+
+<p class="mb-0 mt-3">
+  Form value: <strong>{{ ratingForm.rating().value() ?? 'null' }}</strong>
+</p>

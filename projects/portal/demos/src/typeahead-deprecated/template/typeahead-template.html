@@ -1,0 +1,34 @@
+<p>
+  An autocomplete example that uses custom template for results display and uses objects as a model. In this example,
+  the data model used is an array of JSON objects which can represent a city or an airport. We display the suggestions
+  differently for one or the other.
+</p>
+
+<ng-template #rt let-r="result" let-t="term">
+  @if (r.isCity) {
+    <span class="fa-plane ms-1 me-3"></span>
+    <ngb-highlight [result]="r.cityName" [term]="t" />
+    <span>, </span>
+    <ngb-highlight [result]="r.country" [term]="t" />
+    <span> - All Airports</span>
+  } @else {
+    <span class="fa-solid fa-level-up mx-3 d-inline-block df-transform-r-90"></span>
+    <ngb-highlight [result]="r.cityName" [term]="t" />
+    <span>, </span>
+    <ngb-highlight [result]="r.country" [term]="t" />
+    <span> - </span>
+    <ngb-highlight [result]="r.airportName" [term]="t" />
+  }
+</ng-template>
+
+<df-label class="mb-3" for="typeahead-template">Search for airports in Paris ('par' for example):</df-label>
+<input
+  id="typeahead-template"
+  dfInput
+  [(ngModel)]="model"
+  [ngbTypeahead]="search"
+  [resultTemplate]="rt"
+  [inputFormatter]="formatter"
+/>
+<df-separator class="my-6" />
+<pre>Model: {{ model() | json }}</pre>

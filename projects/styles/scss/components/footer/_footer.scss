@@ -1,0 +1,49 @@
+@use './footer.mixins' as footer-mixin;
+
+.df-app-footer {
+  margin-top: auto; // to put it at the bottom of the flex container
+  display: flex;
+  flex-direction: column;
+
+  background-color: var(--df-footer-color-inert-neutral-background);
+  color: var(--df-footer-color-inert-neutral-foreground);
+
+  hr {
+    border-top-color: var(--df-footer-color-inert-neutral-border);
+  }
+
+  .df-app-footer-links {
+    a {
+      &:not(:visited) {
+        @include footer-mixin.footer-link();
+      }
+
+      &:visited {
+        @include footer-mixin.footer-link-visited();
+      }
+
+      --df-inner-box-shadow-color: var(--df-footer-color-inert-neutral-background);
+    }
+  }
+
+  .df-app-footer-line {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    padding-inline-start: 0;
+
+    .df-footer-brand {
+      display: flex;
+      align-items: center;
+      outline: none;
+      border-bottom: 0;
+      color: var(--df-footer-color-logo-foreground);
+
+      &:after {
+        display: none;
+      }
+    }
+  }
+}

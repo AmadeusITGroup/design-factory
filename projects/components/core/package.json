@@ -1,0 +1,107 @@
+{
+  "name": "@design-factory/core",
+  "description": "Internal package used by the Design Factory.",
+  "version": "0.0.0-SNAPSHOT",
+  "type": "module",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*/index.d.ts",
+      "default": "./dist/components/*/index.js"
+    },
+    "./config": {
+      "types": "./dist/config.d.ts",
+      "default": "./dist/config.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "default": "./dist/types.js"
+    },
+    "./services/*": {
+      "types": "./dist/services/*.d.ts",
+      "default": "./dist/services/*.js"
+    },
+    "./services/transitions/*": {
+      "types": "./dist/services/transitions/*.d.ts",
+      "default": "./dist/services/transitions/*.js"
+    },
+    "./utils/*": {
+      "types": "./dist/utils/*.d.ts",
+      "default": "./dist/utils/*.js"
+    }
+  },
+  "scripts": {
+    "build": "wireit",
+    "typecheck": "wireit",
+    "test": "vitest run --coverage",
+    "tdd": "vitest",
+    "tdd:ui": "vitest --ui",
+    "tdd:debug": "vitest --no-browser.headless"
+  },
+  "wireit": {
+    "build:src": {
+      "command": "vite build && tsc -p tsconfig.build.json",
+      "files": [
+        "src/**",
+        "tsconfig.build.json",
+        "tsconfig.json",
+        "../../../tsconfig.json",
+        "package.json",
+        "vite.config.ts"
+      ],
+      "output": [
+        "dist/**",
+        "!dist/package.json",
+        "!dist/README.md"
+      ]
+    },
+    "build:pkg": {
+      "command": "node ./scripts/buildPackageJson.js . dist",
+      "dependencies": [
+        "build:src"
+      ],
+      "files": [
+        "./scripts/buildPackageJson.js",
+        "package.json",
+        "README.md"
+      ],
+      "output": [
+        "dist/README.md",
+        "dist/package.json"
+      ]
+    },
+    "build": {
+      "dependencies": [
+        "build:src",
+        "build:pkg"
+      ]
+    },
+    "typecheck": {
+      "command": "tsc",
+      "files": [
+        "src/**",
+        "tsconfig.json",
+        "../../../tsconfig.json",
+        "package.json",
+        "vite.config.ts",
+        "vitest.config.ts"
+      ],
+      "output": []
+    }
+  },
+  "dependencies": {
+    "clsx": "^2.1.1"
+  },
+  "peerDependencies": {
+    "@amadeus-it-group/tansu": "^2.0.0",
+    "@floating-ui/dom": "^1.6.12",
+    "embla-carousel": "^8.5.2",
+    "esm-env": "^1.2.1"
+  },
+  "sideEffects": false
+}

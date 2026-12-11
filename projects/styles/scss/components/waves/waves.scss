@@ -1,0 +1,19 @@
+.df-waves-of-progress {
+  position: relative;
+  background-color: var(--df-waves-bg-color);
+
+  &:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--df-waves-line-color);
+    mask-image: var(--df-waves-mask-img);
+    mask-position: center center;
+    mask-repeat: no-repeat;
+    mask-size: cover;
+  }
+
+  > * {
+    position: relative;
+  }
+}

@@ -1,0 +1,24 @@
+<df-label [for]="volumeSlider">Volume</df-label>
+<div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+  <button
+    dfIconButton
+    appearance="outline"
+    class="fal fa-volume-down"
+    aria-label="Decrease volume"
+    (click)="stepVolume(-10)"
+  ></button>
+  <div class="col">
+    <df-slider #volumeSlider [min]="min" [max]="max" [(value)]="volume" />
+  </div>
+  <button
+    dfIconButton
+    appearance="outline"
+    class="fal fa-volume-up"
+    aria-label="Increase volume"
+    (click)="stepVolume(10)"
+  ></button>
+</div>
+
+<p class="mt-3 mb-0">
+  Volume: <strong>{{ volume() }}</strong>
+</p>

@@ -1,0 +1,7 @@
+<button dfButton (click)="displayNewToast()">Display a new toast message</button>
+
+<div class="toast-container position-fixed end-0 p-5 p-sm-6 d-flex flex-column align-items-end">
+  @for (toast of toastMsgs(); track toast.id) {
+    <df-toast [type]="toast.type" autoHide [delay]="3000" (closed)="removeToast(toast.id)">{{ toast.text }}</df-toast>
+  }
+</div>

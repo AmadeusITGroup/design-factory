@@ -1,0 +1,85 @@
+<p>
+  These datepickers use custom Date adapter that lets you use your own model implementation. In this example we are
+  converting from and to a JS native Date object
+</p>
+
+<div class="row">
+  <div class="col-6">
+    <ngb-datepicker
+      #d1
+      [(ngModel)]="model1"
+      #c1="ngModel"
+      [dayTemplate]="t1"
+      [displayMonths]="1"
+      [navigation]="'arrows'"
+      [outsideDays]="'collapsed'"
+      [showWeekNumbers]="false"
+    >
+      <ng-template #t1 let-date let-disabled="disabled" let-focused="focused" let-selected="selected">
+        <div
+          class="df-datepicker-date"
+          [class.df-datepicker-date-disabled]="disabled"
+          [class.df-datepicker-date-focused]="focused"
+          [class.df-datepicker-date-selected]="selected"
+        >
+          {{ date.day }}
+        </div>
+      </ng-template>
+    </ngb-datepicker>
+
+    <df-separator class="my-6" />
+    <button dfButton appearance="outline" size="sm" (click)="model1.set(today)">Select Today</button>
+    <df-separator class="my-6" />
+
+    <pre>Model: {{ model1() }}</pre>
+    <pre>State: {{ c1.status }}</pre>
+  </div>
+
+  <div class="col-6">
+    <form class="row">
+      <div class="col-lg-6">
+        <div class="input-group">
+          <input
+            class="form-control df-input-withicon"
+            placeholder="MM/DD/YYYY"
+            name="d2"
+            [(ngModel)]="model2"
+            #c2="ngModel"
+            ngbDatepicker
+            #d2="ngbDatepicker"
+            [displayMonths]="1"
+            [navigation]="'arrows'"
+            [outsideDays]="'collapsed'"
+            [showWeekNumbers]="false"
+            [dayTemplate]="t2"
+          />
+          <ng-template #t2 let-date let-disabled="disabled" let-focused="focused" let-selected="selected">
+            <div
+              class="df-datepicker-date"
+              [class.df-datepicker-date-disabled]="disabled"
+              [class.df-datepicker-date-focused]="focused"
+              [class.df-datepicker-date-selected]="selected"
+            >
+              {{ date.day }}
+            </div>
+          </ng-template>
+          <div class="input-group-append">
+            <button class="input-group-text fa-light fa-calendar" (click)="d2.toggle()" type="button">
+              <span class="visually-hidden">Toggle datepicker</span>
+            </button>
+          </div>
+        </div>
+        @if (c2.status === 'INVALID') {
+          <div class="w-100" style="color: var(--red)">Please enter a valid date format</div>
+        }
+      </div>
+    </form>
+
+    <df-separator class="my-6" />
+    <button dfButton appearance="outline" size="sm" (click)="model2.set(today)">Select Today</button>
+    <df-separator class="my-6" />
+
+    <pre>Model: {{ model2() }}</pre>
+    <pre>State: {{ c2.status }}</pre>
+  </div>
+</div>

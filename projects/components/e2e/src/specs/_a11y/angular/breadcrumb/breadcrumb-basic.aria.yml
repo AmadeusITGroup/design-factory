@@ -1,0 +1,9 @@
+- navigation "Breadcrumb":
+    - list:
+        - listitem:
+            - link:
+                - /url: /level1
+        - listitem:
+            - link:
+                - /url: /level2
+        - listitem: Current page

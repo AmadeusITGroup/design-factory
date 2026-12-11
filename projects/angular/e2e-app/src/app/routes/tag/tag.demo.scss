@@ -1,0 +1,29 @@
+.demo-container {
+  --tag-demo-visual-background: chartreuse;
+  --tag-demo-background: var(--tag-demo-visual-background);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-spacing-5);
+  padding: 0.75rem;
+  background-color: var(--tag-demo-background);
+}
+
+:host-context([data-df-theme='dark']) .demo-container {
+  --tag-demo-visual-background: #3f5f00;
+}
+
+.demo-container[data-surface='default'] {
+  --tag-demo-background: var(--df-color-inert-neutral-main-background);
+}
+
+.demo-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.demo-cell {
+  display: inline-flex;
+  padding: 8px;
+}

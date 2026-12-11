@@ -1,0 +1,71 @@
+<form>
+  <button dfButton class="mb-2" (click)="toggleDisabled()">Toggle disabled</button>
+  <div class="mb-5">
+    <label for="disabledTextInput" class="form-label">Disabled input</label>
+    <input
+      type="text"
+      id="disabledTextInput"
+      class="form-control"
+      placeholder="Disabled input"
+      [disabled]="fieldDisabled()"
+    />
+  </div>
+  <div class="mb-5">
+    <label for="exampleFormControlCalendar2" class="form-label">Example with datepicker icon:</label>
+    <div class="input-group">
+      <div class="input-group-prepend">
+        <span class="input-group-text fa-light fa-search"></span>
+      </div>
+      <input
+        [disabled]="fieldDisabled()"
+        #idp
+        type="text"
+        name="dp"
+        #ctrl="ngModel"
+        [(ngModel)]="model1"
+        ngbDatepicker
+        #d="ngbDatepicker"
+        (dateSelect)="idp.focus()"
+        [navigation]="'arrows'"
+        [outsideDays]="'collapsed'"
+        [dayTemplate]="dpdt"
+        id="exampleFormControlCalendar2"
+        class="form-control df-input-withicon"
+        placeholder="Recipient's date"
+        aria-label="Recipient's date"
+      />
+      <ng-template #dpdt let-date let-disabled="disabled" let-focused="focused" let-selected="selected">
+        <div
+          class="df-datepicker-date"
+          [class.df-datepicker-date-disabled]="disabled"
+          [class.df-datepicker-date-focused]="focused"
+          [class.df-datepicker-date-selected]="selected"
+          role="link"
+        >
+          {{ date.day }}
+        </div>
+      </ng-template>
+      <div class="input-group-append">
+        <button class="input-group-text fa-light fa-calendar" (click)="d.toggle()" [disabled]="ctrl.disabled">
+          <span class="visually-hidden">Toggle datepicker</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="mb-5">
+    <label for="exampleFormControlSearch3" class="form-label">Example search icon left:</label>
+    <div class="input-group">
+      <div class="input-group-prepend">
+        <span class="input-group-text fa-light fa-search"></span>
+      </div>
+      <input
+        [disabled]="fieldDisabled()"
+        type="search"
+        id="exampleFormControlSearch3"
+        class="form-control df-input-withicon"
+        placeholder="Search"
+        aria-label="Search"
+      />
+    </div>
+  </div>
+</form>

@@ -1,0 +1,21 @@
+/* You can add global styles to this file, and also import other style files */
+
+// DF and Bootstrap variables setup
+
+@use '@design-factory/styles/scss/namespace' with (
+  $df-enable-rtl: true
+);
+@use './common_styles';
+@use './md_styles';
+
+.design-factory-v2 {
+  .bg-dark-primary {
+    background-color: var(--df-color-primary-main-active-background);
+  }
+
+  // Workaround as bootstrap reboot sets button styles, and the specificity of the .df-btn class is not enough to override it
+  .df-btn {
+    border-radius: var(--df-button-borderRadius-main-medium);
+    line-height: 1.5;
+  }
+}

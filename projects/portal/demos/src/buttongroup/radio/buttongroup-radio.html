@@ -1,0 +1,24 @@
+<div class="d-flex flex-column align-items-start gap-4">
+  <df-radio-button-group [(value)]="basicSelection" aria-label="Alignment">
+    <df-radio-button value="left">Left</df-radio-button>
+    <df-radio-button value="center">Center</df-radio-button>
+    <df-radio-button value="right">Right</df-radio-button>
+  </df-radio-button-group>
+  <div>Value: {{ basicSelection() }}</div>
+  <df-radio-button-group appearance="outline" [(value)]="outlinedSelection" aria-label="Outlined alignment">
+    <df-radio-button value="left">Left</df-radio-button>
+    <df-radio-button value="center">Center</df-radio-button>
+    <df-radio-button value="right">Right</df-radio-button>
+  </df-radio-button-group>
+  <div>Value: {{ outlinedSelection() }}</div>
+  <df-radio-button-group spaced appearance="outline" [(value)]="timeSlot" aria-label="Spaced time slot">
+    <df-radio-button value="06:30">06:30</df-radio-button>
+    <df-radio-button value="07:30">07:30</df-radio-button>
+    <df-radio-button value="08:30" [disabled]="true">08:30</df-radio-button>
+    <df-radio-button value="09:30">09:30</df-radio-button>
+    <df-radio-button value="10:30">10:30</df-radio-button>
+    <df-radio-button value="11:30">11:30</df-radio-button>
+    <df-radio-button value="12:30">12:30</df-radio-button>
+  </df-radio-button-group>
+  <div>Value: {{ timeSlot() }}</div>
+</div>

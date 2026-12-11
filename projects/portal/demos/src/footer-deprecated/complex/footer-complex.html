@@ -1,0 +1,164 @@
+<ng-template #sectionLinks>
+  <div class="df-app-footer-links">
+    <div><a href="javascript:void(0);">Link 1</a></div>
+    <div><a href="javascript:void(0);">Link 2</a></div>
+    <div><a href="javascript:void(0);">Link 3</a></div>
+    <div><a href="javascript:void(0);">Link 4</a></div>
+  </div>
+</ng-template>
+
+<div><!-- The content of the page should go here --></div>
+<div class="df-app-footer pt-3 pb-3">
+  <df-separator class="my-8" />
+  <div class="df-app-footer-line flex-md-row flex-column justify-content-between mb-8">
+    <a class="df-footer-brand mb-3 mb-md-0" href="https://amadeus.com" target="_blank">
+      <df-amadeus-logo svgClass="df-logo-dim" />
+    </a>
+    <div class="mt-7 mt-md-0">
+      <button [dfDropdownToggle]="footerComplexLanguageMenu" appearance="outline">
+        <span class="fa-light fa-globe me-2" aria-hidden="true"></span>
+        {{ languageSelected() }}
+      </button>
+      <df-dropdown #footerComplexLanguageMenu placement="top-end">
+        @for (label of languageOptions; track label) {
+          <button dfDropdownItem [active]="label === languageSelected()" (click)="languageSelected.set(label)">
+            {{ label }}
+          </button>
+        }
+      </df-dropdown>
+    </div>
+  </div>
+  @if (isMd()) {
+    <div class="df-app-footer-line align-items-stretch">
+      <div class="col-2">
+        <h5 class="text-nowrap"><strong>Section 1</strong></h5>
+        <ng-container *ngTemplateOutlet="sectionLinks" />
+      </div>
+      <div class="col-2">
+        <h5 class="text-nowrap"><strong>Section 2</strong></h5>
+        <ng-container *ngTemplateOutlet="sectionLinks" />
+      </div>
+      <div class="col-2">
+        <h5 class="text-nowrap"><strong>Section 3</strong></h5>
+        <ng-container *ngTemplateOutlet="sectionLinks" />
+      </div>
+      <div class="col-2">
+        <h5 class="text-nowrap"><strong>Section 4</strong></h5>
+        <ng-container *ngTemplateOutlet="sectionLinks" />
+      </div>
+      <div class="col-2">
+        <h5 class="text-nowrap"><strong>Section 5</strong></h5>
+        <ng-container *ngTemplateOutlet="sectionLinks" />
+      </div>
+      <div class="col-2">
+        <h5 class="text-nowrap"><strong>Section 6</strong></h5>
+        <ng-container *ngTemplateOutlet="sectionLinks" />
+      </div>
+    </div>
+  } @else {
+    <df-accordion itemHeadingLevel="2">
+      <df-accordion-item>
+        <ng-template dfAccordionItemTitle><strong>Section 1</strong></ng-template>
+        <ng-template dfAccordionItemBody>
+          <ng-container *ngTemplateOutlet="sectionLinks" />
+        </ng-template>
+      </df-accordion-item>
+      <df-accordion-item>
+        <ng-template dfAccordionItemTitle><strong>Section 2</strong></ng-template>
+        <ng-template dfAccordionItemBody>
+          <ng-container *ngTemplateOutlet="sectionLinks" />
+        </ng-template>
+      </df-accordion-item>
+      <df-accordion-item>
+        <ng-template dfAccordionItemTitle><strong>Section 3</strong></ng-template>
+        <ng-template dfAccordionItemBody>
+          <ng-container *ngTemplateOutlet="sectionLinks" />
+        </ng-template>
+      </df-accordion-item>
+      <df-accordion-item>
+        <ng-template dfAccordionItemTitle><strong>Section 4</strong></ng-template>
+        <ng-template dfAccordionItemBody>
+          <ng-container *ngTemplateOutlet="sectionLinks" />
+        </ng-template>
+      </df-accordion-item>
+      <df-accordion-item>
+        <ng-template dfAccordionItemTitle><strong>Section 5</strong></ng-template>
+        <ng-template dfAccordionItemBody>
+          <ng-container *ngTemplateOutlet="sectionLinks" />
+        </ng-template>
+      </df-accordion-item>
+      <df-accordion-item>
+        <ng-template dfAccordionItemTitle><strong>Section 6</strong></ng-template>
+        <ng-template dfAccordionItemBody>
+          <ng-container *ngTemplateOutlet="sectionLinks" />
+        </ng-template>
+      </df-accordion-item>
+    </df-accordion>
+  }
+  <div class="df-app-footer-line flex-md-row flex-column mt-8">
+    <strong class="h4 mb-0">Keep up to date on news, trends and updates</strong>
+    <button dfButton appearance="outline" class="ms-0 ms-md-7 mt-4 mt-md-0">Subscribe now</button>
+  </div>
+  <df-separator class="my-8" />
+  <div class="df-app-footer-line flex-column flex-md-row">
+    <div class="ms-2 mb-4 mb-md-0">© Amadeus IT Group SA</div>
+    <div class="d-flex flex-row ms-7 column-gap-5 mb-4 mb-md-0 df-app-footer-links">
+      <!-- Remove spans when after PPI-4074 merged -->
+      <span><a href="javascript:void(0);">Link 1</a></span>
+      <span><a href="javascript:void(0);">Link 2</a></span>
+      <span><a href="javascript:void(0);">Link 3</a></span>
+    </div>
+    <div class="ms-md-auto mb-4 mb-md-0 order-0 order-md-2 d-flex flex-nowrap column-gap-3">
+      <a
+        dfIconButton
+        size="lg"
+        appearance="text"
+        variant="neutral"
+        href="https://www.facebook.com/AmadeusITGroup/"
+        target="_blank"
+        aria-label="Facebook"
+        class="fa-brands fa-facebook-f"
+      ></a>
+      <a
+        dfIconButton
+        size="lg"
+        appearance="text"
+        variant="neutral"
+        href="https://www.instagram.com/amadeusitgroup/"
+        target="_blank"
+        aria-label="Instagram"
+        class="fa-brands fa-instagram"
+      ></a>
+      <a
+        dfIconButton
+        size="lg"
+        appearance="text"
+        variant="neutral"
+        href="https://twitter.com/AmadeusITGroup"
+        target="_blank"
+        aria-label="Twitter"
+        class="fa-brands fa-x-twitter"
+      ></a>
+      <a
+        dfIconButton
+        size="lg"
+        appearance="text"
+        variant="neutral"
+        href="https://www.youtube.com/user/AmadeusITGroup"
+        target="_blank"
+        aria-label="Youtube"
+        class="fa-brands fa-youtube"
+      ></a>
+      <a
+        dfIconButton
+        size="lg"
+        appearance="text"
+        variant="neutral"
+        href="https://www.linkedin.com/company/amadeus"
+        target="_blank"
+        aria-label="LinkedIn"
+        class="fa-brands fa-linkedin-in"
+      ></a>
+    </div>
+  </div>
+</div>

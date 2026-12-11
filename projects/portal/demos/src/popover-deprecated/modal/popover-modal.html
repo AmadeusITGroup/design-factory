@@ -1,0 +1,54 @@
+<p>Consider using a modal instead of popover on small viewports to display the content fullscreen.</p>
+
+<ng-template #content>
+  <df-button-group aria-label="Basic example">
+    <button dfButton appearance="solid">Categories</button>
+    <button dfButton>Search</button>
+    <button dfButton>Alphabetically</button>
+  </df-button-group>
+  <h5 class="mt-3">Categories</h5>
+  <ul class="list-group">
+    <li class="list-group-item active">Adults</li>
+    <li class="list-group-item">Agents</li>
+    <li class="list-group-item">Airline</li>
+    <li class="list-group-item">Baggage</li>
+    <li class="list-group-item">Cards</li>
+  </ul>
+  <h5 class="mt-3">Passenger type code</h5>
+  <ul class="list-group">
+    <li class="list-group-item active">Adult</li>
+    <li class="list-group-item">Adult standby</li>
+    <li class="list-group-item">Adult with age restriction</li>
+  </ul>
+</ng-template>
+
+<ng-template #popoverContent>
+  <h2>Passenger type codes</h2>
+  <ng-container *ngTemplateOutlet="content" />
+  <button dfButton class="my-3 me-3 float-right">Save</button>
+  <button dfButton appearance="outline" class="my-3 me-3 float-right">Cancel</button>
+</ng-template>
+
+<df-modal #modal>
+  <ng-template>
+    <df-modal-header>Passenger type codes</df-modal-header>
+    <df-modal-body>
+      <ng-container *ngTemplateOutlet="content" />
+    </df-modal-body>
+    <df-modal-actions>
+      <button dfButton dfModalDismiss appearance="outline">Cancel</button>
+      <button dfButton dfModalClose>Save</button>
+    </df-modal-actions>
+  </ng-template>
+</df-modal>
+
+<div class="row g-3">
+  <div class="col-auto">
+    <button dfButton appearance="outline" class="d-none d-sm-block" [ngbPopover]="popoverContent">
+      Click me to open a popover
+    </button>
+  </div>
+  <div class="col-auto">
+    <button dfButton appearance="outline" class="d-sm-none" (click)="modal.open()">Click me to open a modal</button>
+  </div>
+</div>

@@ -1,0 +1,351 @@
+@use '@design-factory/styles/scss/mixins/shadows' as shadows;
+@use '@design-factory/styles/scss/mixins/transitions' as transitions;
+
+.df-sidenav {
+  position: relative;
+
+  --sidenav-minWidth: 44px;
+
+  // Fills the gap between an item and its focus ring, so the ring never shows the neighbouring item's state
+  --sidenav-focus-gap-color: var(--df-color-inert-neutral-main-background);
+
+  &.df-sidenav-withicon {
+    --sidenav-minWidth: 80px;
+  }
+
+  &.df-sidenav-lg {
+    width: auto;
+
+    .df-drawer {
+      --df-drawer-size: max-content;
+    }
+
+    @media (width < 992px) {
+      width: 0;
+
+      .df-drawer {
+        display: none;
+      }
+    }
+  }
+
+  &.df-sidenav-light-sky {
+    --sidenav-focus-gap-color: var(--df-color-primary-subtle-background);
+
+    .df-sidenav-body {
+      scrollbar-color: var(--df-color-primary-soft-default-foreground) var(--df-color-primary-subtle-background);
+    }
+
+    .df-drawer {
+      background-color: var(--df-color-primary-subtle-background);
+    }
+
+    .df-sidenav-button {
+      background-color: var(--df-color-primary-subtle-background);
+    }
+  }
+
+  .df-sidenav-search-empty {
+    visibility: hidden;
+  }
+
+  // TODO: rework when the topnav is implemented
+  .df-sidenav-mobile-drawer {
+    top: var(--df-navbar-height, 56px) !important;
+    height: calc(100vh - var(--df-navbar-height, 56px)) !important;
+  }
+
+  nav {
+    border-inline-end: 1px solid var(--df-color-inert-neutral-main-border);
+  }
+
+  // TODO: not needed when we have inline drawer
+  &.df-sidenav-drawer {
+    width: 0;
+
+    .df-drawer {
+      z-index: 2010;
+    }
+  }
+
+  .df-sidenav-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    padding: var(--df-spacing-5);
+    padding-block-end: var(--df-spacing-3);
+  }
+
+  .df-sidenav-link-content-mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    .df-sidenav-breadcrumb {
+      align-items: center;
+      color: var(--df-color-subtext-foreground);
+      display: flex;
+      font-size: var(--df-typo-sizing-xsmall);
+      font-weight: var(--df-typo-weight-regular);
+      gap: var(--df-spacing-2);
+    }
+  }
+
+  .df-drawer {
+    background-color: var(--df-color-inert-neutral-main-background);
+    height: 100%;
+
+    --df-drawer-size: 0;
+    --df-drawer-min-size: var(--sidenav-minWidth);
+    --df-drawer-max-size: max-content;
+
+    // TODO: not needed when we have inline drawer
+    z-index: 10;
+
+    &.df-inline-start {
+      border: none;
+    }
+
+    &.df-collapse-show {
+      --df-drawer-size: max-content;
+    }
+
+    // animation override to prevent drawer disappearing on collapse and using animation
+    &.df-collapse-hide {
+      display: block;
+    }
+
+    // scss-docs-end collapse-classes
+  }
+
+  .df-sidenav-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: start;
+
+    // Avoid layout shift when an item changed from unselected/selected
+    &::before {
+      content: attr(data-label);
+      font-weight: var(--df-typo-weight-bold);
+      visibility: hidden;
+      height: 0;
+      overflow: hidden;
+      display: block;
+    }
+  }
+
+  // Mobile header with back button
+  .df-sidenav-mobile-header {
+    padding-block-end: var(--df-spacing-2);
+    border-block-end: 1px solid var(--df-color-neutral-alt-default-border);
+    margin-block-end: var(--df-spacing-2);
+    font-weight: var(--df-typo-weight-regular);
+
+    .df-sidenav-button {
+      gap: 0;
+    }
+
+    .df-sidenav-mobile-header-back-arrow {
+      margin-inline-end: var(--df-spacing-4);
+      color: var(--df-color-primary-alt-default-foreground);
+    }
+
+    .df-sidenav-active {
+      .df-sidenav-mobile-header-back-arrow {
+        color: var(--df-color-primary-alt-active-foreground);
+      }
+    }
+
+    .df-sidenav-label {
+      margin-inline-start: var(--df-spacing-3);
+    }
+  }
+
+  &.df-sidenav-minimized {
+    .df-sidenav-button {
+      width: 3rem;
+    }
+
+    a.df-sidenav-button:is([href*='//'], [href*='mailto'], .df-link-external):not(.df-link-icononly):not(
+        .df-btn-icononly
+      )::after {
+      content: none;
+    }
+
+    .df-sidenav-body {
+      padding: 0;
+      overflow: visible;
+    }
+
+    // let the minimized toggle/search buttons overflow the narrow no-icon drawer instead of being clipped,
+    // while keeping the drawer scrollable when minimized icons are displayed
+    &:not(.df-sidenav-withicon) {
+      :is(.df-drawer-container, .df-drawer-body) {
+        overflow: visible;
+      }
+    }
+  }
+
+  .df-sidenav-body {
+    padding: var(--df-spacing-2);
+    scrollbar-color: var(--df-color-primary-soft-default-foreground) var(--df-color-inert-neutral-main-background);
+    flex-grow: 1;
+    overflow-y: auto;
+  }
+
+  .df-sidenav-search-minimized {
+    width: 100%;
+  }
+
+  .df-sidenav-search-minimized-no-icons {
+    min-width: 36px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .df-sidenav-toggle-minimized {
+    min-width: 36px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .df-sidenav-header {
+    margin-block-end: var(--df-spacing-3);
+    overflow: visible;
+    padding-inline: var(--df-spacing-2);
+    position: relative;
+
+    .df-input-group {
+      flex-wrap: nowrap;
+    }
+
+    &.df-sidenav-header-minimized {
+      padding-inline: 0;
+    }
+  }
+
+  .df-sidenav-footer {
+    overflow: visible;
+    position: relative;
+    padding-block: var(--df-spacing-3);
+  }
+
+  [role='list'] {
+    [role='listitem'] {
+      padding-inline-start: 0;
+
+      [role='listitem']:not(.df-sidenav-mobile) {
+        padding-inline-start: var(--df-spacing-6);
+        position: relative;
+
+        // Vertical line for nested items
+        &::before {
+          content: '';
+          position: absolute;
+          inset-inline-start: var(--df-spacing-5);
+          top: 0;
+          bottom: 0;
+          width: 1px;
+          background-color: var(--df-color-neutral-soft-default-background);
+        }
+
+        [role='listitem']:not(.df-sidenav-mobile) {
+          padding-inline-start: var(--df-spacing-6);
+        }
+      }
+    }
+  }
+
+  .df-sidenav-button {
+    align-items: center;
+    border-radius: var(--df-borderRadius-main-medium);
+    background-color: var(--df-color-inert-neutral-main-background);
+    box-shadow: none;
+    border: none;
+    cursor: pointer;
+    color: var(--df-color-neutral-alt-default-foreground);
+    display: flex;
+    font-weight: var(--df-typo-weight-regular);
+    gap: var(--df-spacing-3);
+    height: 2.5rem;
+    justify-content: start;
+    margin-block-end: 1px;
+    padding-inline: var(--df-spacing-5);
+    position: relative;
+    text-align: center;
+    text-decoration: none;
+    user-select: none;
+    width: 100%;
+
+    // Make sidenav item transitions suppressible instead of inheriting the namespaced DF link transition.
+    @include transitions.df-transition(
+      color 0.15s ease-in-out,
+      background-color 0.15s ease-in-out,
+      border-color 0.15s ease-in-out,
+      box-shadow 0.15s ease-in-out
+    );
+
+    &.df-sidenav-active {
+      font-weight: var(--df-typo-weight-bold);
+    }
+
+    &:focus-visible {
+      z-index: 1;
+
+      // Transparent outline keeps a visible ring in forced-colors mode, where box-shadow is dropped
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+
+      @include shadows.focus-box-shadow(var(--sidenav-focus-gap-color), var(--df-color-focus-main-border));
+    }
+
+    &.df-sidenav-breadcrumb-button {
+      height: 3rem;
+    }
+
+    .df-sidenav-collapse-toggle {
+      @include transitions.df-transition(transform 0.3s);
+
+      color: var(--df-color-primary-alt-default-foreground);
+      margin-inline-start: auto;
+
+      &.expanded {
+        transform: rotate(180deg);
+      }
+    }
+
+    &:hover {
+      background-color: var(--df-color-primary-alt-hovered-background);
+      color: var(--df-color-neutral-alt-hovered-foreground);
+
+      .df-sidenav-collapse-toggle {
+        color: var(--df-color-primary-alt-hovered-foreground);
+      }
+    }
+
+    &:active {
+      background-color: var(--df-color-primary-alt-active-background);
+
+      .df-sidenav-collapse-toggle {
+        color: var(--df-color-primary-alt-active-foreground);
+      }
+    }
+
+    &.df-sidenav-active-level {
+      font-weight: var(--df-typo-weight-bold);
+      background-color: var(--df-color-primary-alt-active-background);
+
+      &:hover {
+        background-color: var(--df-color-primary-alt-activeHovered-background);
+      }
+    }
+  }
+
+  .df-sidenav-item-hidden {
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+  }
+}

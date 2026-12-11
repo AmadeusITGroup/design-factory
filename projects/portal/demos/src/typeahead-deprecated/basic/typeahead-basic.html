@@ -1,0 +1,11 @@
+An autocomplete example that gets values from a static <code>string[]</code>
+<ul>
+  <li><code>debounceTime</code> operator</li>
+  <li>kicks in only if 2+ characters typed</li>
+  <li>limits to 10 results</li>
+</ul>
+
+<df-label class="mb-3" [for]="typeaheadBasic">Search for an airport ('Atlanta' for example):</df-label>
+<input #typeaheadBasic dfInput type="text" [(ngModel)]="model" [ngbTypeahead]="search" id="typeahead-basic" />
+<df-separator class="my-6" />
+<pre>Model: {{ model() }}</pre>

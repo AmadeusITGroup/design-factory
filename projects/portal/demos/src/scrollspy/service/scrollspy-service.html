@@ -1,0 +1,32 @@
+<div class="d-flex gap-4 p-5">
+  <div class="scrollspy-menu">
+    <df-scrollspy-menu aria-label="Service example sections">
+      <df-scrollspy-item fragment="service-overview">Overview</df-scrollspy-item>
+      <df-scrollspy-item fragment="service-registration">Registration</df-scrollspy-item>
+      <df-scrollspy-item fragment="service-navigation">Navigation</df-scrollspy-item>
+      <df-scrollspy-item fragment="service-cleanup">Cleanup</df-scrollspy-item>
+    </df-scrollspy-menu>
+
+    <p class="mt-4 mb-0">
+      Active section: <strong>{{ scrollSpy.active() || 'None' }}</strong>
+    </p>
+  </div>
+
+  <div #scrollContainer class="p-3 rounded-2 scrollspy-content" tabindex="0">
+    <h3 id="service-overview">Overview</h3>
+    <p>Inject the service directly when the scrollspy directive does not manage the content container.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna fermentum iaculis.</p>
+
+    <h3 id="service-registration">Registration</h3>
+    <p>Start the service after rendering and pass the root element together with the fragment IDs to observe.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna fermentum iaculis.</p>
+
+    <h3 id="service-navigation">Navigation</h3>
+    <p>The menu uses the same injected service to navigate and highlight the active fragment.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna fermentum iaculis.</p>
+
+    <h3 id="service-cleanup">Cleanup</h3>
+    <p>A component-level provider keeps this service instance scoped to the example and cleans it up on destruction.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna fermentum iaculis.</p>
+  </div>
+</div>

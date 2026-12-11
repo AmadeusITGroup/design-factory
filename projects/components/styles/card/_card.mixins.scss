@@ -1,0 +1,102 @@
+@mixin selectable($indicator-size: 1rem) {
+  $indicator-offset: calc($indicator-size + var(--df-spacing-3));
+
+  position: relative;
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+
+  > .df-card {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    pointer-events: none;
+  }
+
+  :is(.df-radio-input, .df-checkbox-input) {
+    position: absolute;
+    z-index: 2;
+    width: $indicator-size;
+    height: $indicator-size;
+    pointer-events: auto;
+    outline: 0;
+  }
+
+  > .df-card-choice-hit-area {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    cursor: inherit;
+  }
+
+  &:not(.df-card-hide-indicator) > .df-card {
+    .df-card-header {
+      position: relative;
+      padding-inline-start: calc(var(--df-spacing-5) + $indicator-offset);
+
+      > :is(.df-radio-input, .df-checkbox-input) {
+        font: inherit;
+        inset-block-start: calc((1lh - $indicator-size) / 2);
+        inset-inline-start: var(--df-spacing-5);
+      }
+
+      :is(.df-card-subtitle, .df-card-caption) {
+        margin-inline-start: calc(-1 * $indicator-offset);
+      }
+    }
+  }
+
+  > .df-card .df-card-actions {
+    display: none;
+  }
+
+  &:not(.df-card-disabled) {
+    &.df-card-selected > .df-card {
+      color: var(--df-color-neutral-alt-active-foreground);
+      background-color: var(--df-color-primary-alt-active-background);
+    }
+
+    &:hover > .df-card {
+      color: var(--df-color-neutral-alt-hovered-foreground);
+      background-color: var(--df-color-primary-alt-hovered-background);
+    }
+
+    &:active > .df-card {
+      color: var(--df-color-neutral-alt-active-foreground);
+      background-color: var(--df-color-primary-alt-active-background);
+    }
+  }
+
+  &:has(:is(.df-radio-input, .df-checkbox-input):focus-visible) > .df-card {
+    outline-color: var(--df-color-focus-main-border);
+  }
+
+  &.df-card-disabled {
+    cursor: not-allowed;
+
+    > .df-card {
+      color: var(--df-color-disabled-main-foreground);
+      background-color: var(--df-color-disabled-main-background);
+      transition: none;
+    }
+  }
+
+  &:is(:active, .df-card-selected, .df-card-disabled) > .df-card :is(.df-card-subtitle, .df-card-caption) {
+    color: inherit;
+  }
+
+  &.df-card-disabled > .df-card :is(.df-card-subtitle, .df-card-caption) {
+    transition: none;
+  }
+
+  &.df-card-hide-indicator :is(.df-radio-input, .df-checkbox-input) {
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    opacity: 0;
+  }
+}

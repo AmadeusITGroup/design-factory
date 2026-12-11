@@ -1,0 +1,27 @@
+<ng-template #content let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h2 [id]="headingId" class="modal-title">Vertically centered modal</h2>
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close Vertically centered modal"
+      (click)="d('Cross click')"
+    ></button>
+  </div>
+  <div class="modal-body">
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
+      magna aliqua. Excepteur sint.
+    </p>
+  </div>
+  <div class="modal-footer">
+    <button dfButton appearance="outline" class="me-5" (click)="c('Cancel click'); saveChanges()">Cancel</button>
+    <button dfButton (click)="c('Save Changes')">Save Changes</button>
+  </div>
+</ng-template>
+
+<button dfButton (click)="open(content)">Launch demo modal</button>
+
+<df-separator class="my-6" />
+
+<pre>{{ closeResult() }}</pre>

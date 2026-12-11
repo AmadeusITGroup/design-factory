@@ -1,0 +1,9 @@
+- tablist "Record":
+    - tab "Summary"
+    - tab "History" [disabled]
+    - tab "Details" [selected]
+- tabpanel "Details":
+    - tablist "Record details":
+        - tab "Notes"
+        - tab "Activity" [selected]
+    - tabpanel "Activity": Record activity.

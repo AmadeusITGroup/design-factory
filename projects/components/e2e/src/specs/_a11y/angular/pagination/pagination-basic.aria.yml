@@ -1,0 +1,17 @@
+- navigation "Default pagination":
+    - list:
+        - listitem:
+            - button "Go to previous page"
+        - listitem:
+            - button "Go to page 1 of 5"
+        - listitem:
+            - button "Go to page 2 of 5"
+        - listitem:
+            - button "Go to page 3 of 5"
+        - listitem:
+            - button "Go to page 4 of 5"
+        - listitem:
+            - button "Go to page 5 of 5"
+        - listitem:
+            - button "Go to next page"
+    - text: Current page is 2 of 5

@@ -1,0 +1,17 @@
+ol {
+  counter-reset: df-ol-counter;
+  list-style-type: none;
+  padding-left: 2.5rem;
+
+  & > li {
+    counter-increment: df-ol-counter;
+    position: relative;
+
+    &:before {
+      content: counter(df-ol-counter) '.' '\00a0 ';
+      font-weight: var(--df-typo-weight-bold);
+      position: absolute;
+      left: -1.75rem;
+    }
+  }
+}

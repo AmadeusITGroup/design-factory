@@ -1,0 +1,112 @@
+<ng-template #popContent>
+  <p class="mb-3">Vivamus sagittis lacus vel augue laoreet rutrum faucibus.</p>
+  <p class="mb-0">
+    <a href="javascript:void(0);">Learn more</a>
+  </p>
+</ng-template>
+
+<div class="row g-3">
+  <div class="col-auto">
+    <button
+      dfButton
+      appearance="outline"
+      class="me-2"
+      placement="top-left auto"
+      [ngbPopover]="popContent"
+      popoverTitle="Popover Top-Left"
+    >
+      Top-Left
+    </button>
+  </div>
+
+  <div class="col-auto">
+    <button
+      dfButton
+      appearance="outline"
+      class="me-2"
+      placement="top-right auto"
+      [ngbPopover]="popContent"
+      popoverTitle="Popover Top-Right"
+    >
+      Top-Right
+    </button>
+  </div>
+
+  <div class="col-auto">
+    <button
+      dfButton
+      appearance="outline"
+      class="me-2"
+      placement="bottom-left auto"
+      [ngbPopover]="popContent"
+      popoverTitle="Popover Bottom-Left"
+    >
+      Bottom-Left
+    </button>
+  </div>
+
+  <div class="col-auto">
+    <button
+      dfButton
+      appearance="outline"
+      class="me-2"
+      placement="bottom-right auto"
+      [ngbPopover]="popContent"
+      popoverTitle="Popover Bottom-Right"
+    >
+      Bottom-Right
+    </button>
+  </div>
+
+  <div class="col-auto">
+    <button
+      dfButton
+      appearance="outline"
+      class="me-2"
+      placement="left-top auto"
+      [ngbPopover]="popContent"
+      popoverTitle="Popover Left-Top"
+    >
+      Left-Top
+    </button>
+  </div>
+
+  <div class="col-auto">
+    <button
+      dfButton
+      appearance="outline"
+      class="me-2"
+      placement="right-top auto"
+      [ngbPopover]="popContent"
+      popoverTitle="Popover Right-Top"
+    >
+      Right-Top
+    </button>
+  </div>
+
+  <div class="col-auto">
+    <button
+      dfButton
+      appearance="outline"
+      class="me-2"
+      placement="left-bottom auto"
+      [ngbPopover]="popContent"
+      popoverTitle="Popover Left-Bottom"
+    >
+      Left-Bottom
+    </button>
+  </div>
+
+  <div class="col-auto">
+    <button
+      dfButton
+      appearance="outline"
+      class="me-2"
+      placement="right-bottom auto"
+      [ngbPopover]="popContent"
+      popoverTitle="Popover Right-Bottom"
+    >
+      Right-Bottom
+    </button>
+  </div>
+</div>

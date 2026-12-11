@@ -1,0 +1,65 @@
+{
+  "name": "@design-factory/angular-e2e-app",
+  "version": "0.0.0-SNAPSHOT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate-routes": "wireit",
+    "watch:generate-routes": "wireit",
+    "start": "wireit",
+    "start:ssr": "wireit",
+    "build": "wireit",
+    "typecheck:scripts": "tsc -p scripts/tsconfig.json"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@design-factory/components-styles": "0.0.0-SNAPSHOT",
+    "@types/express": "^5.0.1"
+  },
+  "wireit": {
+    "generate-routes": {
+      "command": "node ./scripts/generate-routes.ts",
+      "files": [
+        "scripts/generate-routes.ts",
+        "src/app/routes/*/*.ts"
+      ],
+      "output": [
+        "src/app/app.routes.generated.ts"
+      ]
+    },
+    "watch:generate-routes": {
+      "command": "npm run generate-routes --watch",
+      "service": true
+    },
+    "start": {
+      "command": "ng serve --port 4201",
+      "dependencies": [
+        "watch:generate-routes"
+      ],
+      "service": {
+        "readyWhen": {
+          "lineMatches": "Application bundle generation complete"
+        }
+      }
+    },
+    "start:ssr": {
+      "command": "node dist/server/server.mjs",
+      "dependencies": [
+        "build"
+      ],
+      "service": {
+        "readyWhen": {
+          "lineMatches": "Node Express server listening"
+        }
+      }
+    },
+    "build": {
+      "command": "ng build",
+      "dependencies": [
+        "generate-routes"
+      ]
+    }
+  }
+}

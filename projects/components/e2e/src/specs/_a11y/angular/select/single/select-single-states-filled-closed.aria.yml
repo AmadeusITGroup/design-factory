@@ -1,0 +1,5 @@
+- text: Cities
+- combobox "Cities": London
+- button "Clear selection"
+- button "After select"
+- status "Model": london

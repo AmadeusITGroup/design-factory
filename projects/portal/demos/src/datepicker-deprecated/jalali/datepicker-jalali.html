@@ -1,0 +1,38 @@
+<p>
+  The Jalali calendar is a solar calendar that was used in Persia. Variants of it are still in use in Iran and
+  Afghanistan
+</p>
+
+<ngb-datepicker
+  #dp
+  [(ngModel)]="model"
+  [firstDayOfWeek]="6"
+  [dayTemplate]="t"
+  [displayMonths]="1"
+  [navigation]="'arrows'"
+  [outsideDays]="'collapsed'"
+  [showWeekNumbers]="false"
+>
+  <ng-template #t let-date let-disabled="disabled" let-focused="focused" let-selected="selected">
+    <div
+      class="df-datepicker-date"
+      [class.df-datepicker-date-disabled]="disabled"
+      [class.df-datepicker-date-focused]="focused"
+      [class.df-datepicker-date-selected]="selected"
+    >
+      {{ date.day }}
+    </div>
+  </ng-template>
+</ngb-datepicker>
+
+<df-separator class="my-6" />
+
+<button dfButton appearance="outline" size="sm" class="me-2" (click)="selectToday()">Select Today</button>
+<button dfButton appearance="outline" size="sm" class="me-2" (click)="dp.navigateTo()">To current month</button>
+<button dfButton appearance="outline" size="sm" class="me-2" (click)="dp.navigateTo({ year: 1396, month: 4 })">
+  To Tir. 1396
+</button>
+
+<df-separator class="my-6" />
+
+<pre>Model: {{ model() | json }}</pre>

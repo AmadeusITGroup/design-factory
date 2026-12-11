@@ -1,0 +1,90 @@
+@use '@design-factory/styles/scss/mixins/shadows' as shadows;
+
+.df-app-container:has(.df-drawer.df-collapse-show, .df-drawer.df-collapse-collapsing) {
+  .df-topnav-header {
+    /* TODO this value should be reworked... */
+    @media (width >= 576px) and (width <= 991px) {
+      z-index: 2010;
+    }
+  }
+}
+
+.df-topnav-toggle-button {
+  // necessary to make sure the outline appears on top of the Brand part
+  position: relative;
+}
+
+.df-topnav-nav .df-topnav-toggle-button-auto {
+  @media (width >= 992px) {
+    display: none;
+  }
+}
+
+.df-topnav-header {
+  position: relative;
+
+  // default z-index is higher than environment banner and drawer
+  z-index: 11;
+  view-transition-name: df-topnav-header;
+}
+
+body:not(:has(.df-env-banner)) .df-topnav-header {
+  @include shadows.box-shadow;
+}
+
+.df-topnav-nav {
+  display: flex;
+  align-items: center;
+  height: 3.5rem;
+
+  &:first-of-type {
+    padding-inline: var(--df-spacing-3);
+  }
+
+  @media (width >= 1200px) {
+    gap: var(--df-spacing-5);
+  }
+
+  &.df-topnav-nav-basic {
+    background: var(--df-topnav-color-inert-basic-background);
+    color: var(--df-topnav-color-inert-basic-foreground);
+  }
+
+  &.df-topnav-nav-mirror {
+    background: var(--df-topnav-color-inert-mirror-background);
+    color: var(--df-topnav-color-inert-mirror-foreground);
+  }
+}
+
+.df-topnav-nav-secondary {
+  @media (width < 992px) {
+    display: none;
+  }
+}
+
+.df-topnav-toggle-icon {
+  width: 2.25rem;
+  height: 1.5rem;
+}
+
+.df-topnav-nav-border {
+  border-bottom: 1px solid var(--df-color-inert-neutral-main-border);
+}
+
+.df-topnav-brand-company-amadeus-logo-mobile {
+  @media (width >= 576px) {
+    display: none;
+  }
+}
+
+.df-topnav-brand-company-amaudeus-logo-desktop {
+  @media (width < 576px) {
+    display: none;
+  }
+}
+
+.df-topnav-brand-company-desktop {
+  @media (width < 576px) {
+    display: none;
+  }
+}

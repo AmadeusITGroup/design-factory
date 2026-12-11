@@ -1,0 +1,35 @@
+@use 'sass:map';
+
+@mixin df-sizes($size) {
+  $alert-sizing: (
+    'sm': (
+      'font-size': var(--df-typo-sizing-small),
+      'padding-block': 0.59375rem,
+      'details-line-height': 1.25,
+      'gap-title-details-for-expandable': 0.40625rem
+    ),
+    'md': (
+      'font-size': var(--df-typo-sizing-default),
+      'padding-block': 0.75rem,
+      'details-line-height': 1.25,
+      'gap-title-details-for-expandable': 0.5rem
+    ),
+    'lg': (
+      'font-size': var(--df-typo-sizing-large),
+      'padding-block': 0.90625rem,
+      'details-line-height': 1.5,
+      'gap-title-details-for-expandable': 0.75rem
+    )
+  ) !default;
+
+  font-size: map.get($alert-sizing, $size, 'font-size');
+  padding-block: map.get($alert-sizing, $size, 'padding-block');
+
+  .df-alert-details {
+    line-height: map.get($alert-sizing, $size, 'details-line-height');
+  }
+
+  &:has(.df-alert-actions) .df-alert-details::before {
+    block-size: map.get($alert-sizing, $size, 'gap-title-details-for-expandable');
+  }
+}

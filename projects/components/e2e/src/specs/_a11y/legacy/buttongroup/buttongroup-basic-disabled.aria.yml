@@ -1,0 +1,10 @@
+- group "Basic example":
+    - button "Main Action" [disabled]
+    - button "Left" [disabled]
+    - button "Middle" [disabled]
+    - button "Right" [disabled]
+- group "Basic vertical example":
+    - button "Main Action" [disabled]
+    - button "Top" [disabled]
+    - button "Middle" [disabled]
+    - button "Bottom" [disabled]

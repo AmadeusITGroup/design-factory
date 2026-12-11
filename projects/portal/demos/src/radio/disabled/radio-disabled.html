@@ -1,0 +1,19 @@
+<div class="d-flex flex-column gap-6">
+  <df-form-field>
+    <df-label>Group disabled</df-label>
+    <df-radio-group [(value)]="selectedOption" [disabled]="true">
+      <df-radio value="standard">Standard</df-radio>
+      <df-radio value="flex">Flex</df-radio>
+      <df-radio value="premium">Premium</df-radio>
+    </df-radio-group>
+  </df-form-field>
+
+  <df-form-field>
+    <df-label>Single option disabled</df-label>
+    <df-radio-group [(value)]="selectedOptionWithDisabledItem">
+      <df-radio value="standard">Standard</df-radio>
+      <df-radio value="flex" [disabled]="true">Flex (unavailable)</df-radio>
+      <df-radio value="premium">Premium</df-radio>
+    </df-radio-group>
+  </df-form-field>
+</div>

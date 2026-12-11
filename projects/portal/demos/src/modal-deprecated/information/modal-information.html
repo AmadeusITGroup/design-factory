@@ -1,0 +1,15 @@
+<ng-template #content let-d="dismiss">
+  <div class="modal-header">
+    <h2 [id]="headingId" class="modal-title">Information modal</h2>
+    <button type="button" class="btn-close" aria-label="Close Information modal" (click)="d('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <p class="text-center">This is the best Information modal, that you've ever seen.</p>
+  </div>
+</ng-template>
+
+<button dfButton (click)="open(content)">Launch Information modal</button>
+
+<df-separator class="my-6" />
+
+<pre>{{ closeResult() }}</pre>

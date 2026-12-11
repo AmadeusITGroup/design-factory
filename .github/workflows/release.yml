@@ -1,0 +1,144 @@
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        type: string
+        description: '@design-factory/design-factory version number (x.y.z)'
+      for_prod:
+        type: boolean
+        description: For production site
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  compute_info:
+    outputs:
+      version: ${{ steps.get_info.outputs.version }}
+      publishTag: ${{ steps.get_info.outputs.publishTag }}
+      majorMinor: ${{ steps.get_info.outputs.majorMinor }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Set version
+        if: ${{ inputs.version != '' }}
+        run: node ./scripts/set-version.js ${{ inputs.version }}
+      - name: Get version and tag
+        id: get_info
+        shell: bash
+        run: |
+          version=$(node -p "require('./projects/design-factory/package.json').version")
+          if [[ "$version" == *"next"* ]]; then
+            publishTag="next"
+          else
+            publishTag="latest"
+          fi
+          majorMinor=$(echo "$version" | awk -F '.' '{print $1"."$2}')
+          echo "version=$version" >> $GITHUB_OUTPUT
+          echo "publishTag=$publishTag" >> $GITHUB_OUTPUT
+          echo "majorMinor=$majorMinor" >> $GITHUB_OUTPUT
+
+  build_library_publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    needs: [compute_info]
+    if: ${{ inputs.version != '' }}
+    steps:
+      - name: Get GitHub App token to push commit and tag
+        uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ secrets.DESIGN_FACTORY_CLIENT_ID }}
+          private-key: ${{ secrets.DESIGN_FACTORY_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: design-factory.design-system
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Install dependencies
+        run: npm ci --no-audit --prefer-offline
+      - name: Set version
+        run: node ./scripts/set-version.js ${{ inputs.version }}
+      - name: Build library
+        run: npm run build
+      - name: Verify committed A2UI catalog is up to date
+        run: git diff --exit-code projects/portal/portal-app/assets/a2ui
+      - name: Publish library
+        run: |
+          npm publish ./projects/tokens/dist --registry https://registry.npmjs.org --access public --tag "${{ needs.compute_info.outputs.publishTag }}"
+          npm publish ./projects/stylelint/dist --registry https://registry.npmjs.org --access public --tag "${{ needs.compute_info.outputs.publishTag }}"
+          npm publish ./projects/styles/dist --registry https://registry.npmjs.org --access public --tag "${{ needs.compute_info.outputs.publishTag }}"
+          npm publish ./projects/design-factory/dist --registry https://registry.npmjs.org --access public --tag "${{ needs.compute_info.outputs.publishTag }}"
+          npm publish ./projects/components/core/dist --registry https://registry.npmjs.org --access public --tag "${{ needs.compute_info.outputs.publishTag }}"
+          npm publish ./projects/components/page-objects/dist --registry https://registry.npmjs.org --access public --tag "${{ needs.compute_info.outputs.publishTag }}"
+          npm publish ./projects/angular/components/dist --registry https://registry.npmjs.org --access public --tag "${{ needs.compute_info.outputs.publishTag }}"
+          npm publish ./projects/angular/a2ui/dist --registry https://registry.npmjs.org --access public --tag "${{ needs.compute_info.outputs.publishTag }}"
+          rm ~/.npmrc
+          git config --global user.name github-actions
+          git config --global user.email github-actions@github.com
+          git commit -a -m "${{ inputs.version }}"
+          git tag ${{ inputs.version }}
+          git push origin ${{ inputs.version }}
+          if [[ "${{ needs.compute_info.outputs.publishTag }}" != "next" ]]; then
+            export RELEASE_BRANCH=release/${{ needs.compute_info.outputs.majorMinor }}
+            git checkout -B $RELEASE_BRANCH
+            git push origin $RELEASE_BRANCH
+          fi
+
+  build_demo_upload_history:
+    runs-on: ubuntu-latest
+    needs: [compute_info]
+    if: ${{ needs.compute_info.outputs.publishTag != 'next' }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Install dependencies
+        run: npm ci --no-audit --prefer-offline
+      - name: Set version
+        if: ${{ inputs.version != '' }}
+        run: node ./scripts/set-version.js ${{ inputs.version }}
+      - name: Build demo
+        run: npm run build:demo
+      - name: Set base href
+        run: find ./projects/portal/portal-app/dist/browser -path "./projects/portal/portal-app/dist/browser/assets" -prune -o -type f -name "*.html" -exec sed -i 's/<base href="\/"/<base href="\/releases\/${{ needs.compute_info.outputs.majorMinor }}\/"/' {} +
+
+  build_demo_upload_site:
+    runs-on: ubuntu-latest
+    needs: [compute_info]
+    if: ${{ inputs.for_prod }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Install dependencies
+        run: npm ci --no-audit --prefer-offline
+      - name: Set version
+        if: ${{ inputs.version != '' }}
+        run: node ./scripts/set-version.js ${{ inputs.version }}
+      - name: Build demo
+        run: npm run build:demo
+      - name: Archive demo and compute checksum
+        id: archive
+        run: |
+          tar -czf "design-factory.tgz" -C projects/portal/portal-app/dist/browser .
+          CHECKSUM=$(sha256sum "design-factory.tgz" | cut -c1-8)
+          ARTIFACT_VERSION="${{ needs.compute_info.outputs.version }}-$CHECKSUM"
+          mv "design-factory.tgz" "design-factory-$ARTIFACT_VERSION.tgz"
+          echo "artifact_version=${ARTIFACT_VERSION}" >> $GITHUB_OUTPUT

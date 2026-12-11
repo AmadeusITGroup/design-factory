@@ -1,0 +1,24 @@
+<p>Illustrates custom validation, you have to select time between 12:00 and 13:59</p>
+
+<ngb-timepicker
+  [formControl]="ctrl"
+  role="group"
+  [attr.aria-describedby]="
+    form()
+      .errors()
+      .map((error) => 'timepicker-invalid-' + error.kind)
+      .join(' ') || null
+  "
+/>
+@if (ctrl.hasError('required')) {
+  <div role="status" id="timepicker-invalid-required" class="invalid-feedback">Select some time during lunchtime</div>
+}
+@if (ctrl.hasError('tooLate')) {
+  <div role="status" id="timepicker-invalid-tooLate" class="invalid-feedback">Oh no, it's way too late</div>
+}
+@if (ctrl.hasError('tooEarly')) {
+  <div role="status" id="timepicker-invalid-tooEarly" class="invalid-feedback">It's a bit too early</div>
+}
+
+<df-separator class="my-6" />
+<pre>Selected time: {{ form().value() | json }}</pre>

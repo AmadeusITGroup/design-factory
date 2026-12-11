@@ -1,0 +1,15 @@
+- banner:
+    - navigation "Main":
+        - link "Amadeus Design Factory":
+            - /url: /
+        - list:
+            - listitem:
+                - link "Home":
+                    - /url: /home
+            - listitem:
+                - link "Features":
+                    - /url: /topnav/navigation-flat
+            - listitem:
+                - link "Amadeus.com ":
+                    - /url: https://amadeus.com/en
+- main: Content

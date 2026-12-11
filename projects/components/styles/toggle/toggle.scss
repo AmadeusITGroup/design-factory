@@ -1,0 +1,137 @@
+@use '@design-factory/styles/scss/mixins/transitions' as transitions;
+
+.df-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--df-spacing-3);
+  vertical-align: middle;
+  cursor: pointer;
+
+  &:has(.df-toggle-input:disabled) {
+    cursor: not-allowed;
+    color: var(--df-color-inert-neutral-main-foreground);
+  }
+}
+
+.df-toggle-input {
+  appearance: none;
+  flex: none;
+
+  // md default — pill 48×24 (borders included), ball 16×16, 3px block gap, 2px inline gap.
+  width: 48px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--df-color-neutral-main-default-border);
+  border-radius: var(--df-borderRadius-main-rounded);
+  background-color: var(--df-color-neutral-alt-default-background);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  cursor: inherit;
+  position: relative;
+
+  @include transitions.df-transition(outline-color 0.15s ease-in-out);
+
+  // Knob is a solid circle mask that slides between left (off) and right (on).
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 3px 2px;
+    background-color: var(--df-color-neutral-main-default-background);
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'><circle cx='1' cy='1' r='1' fill='black'/></svg>");
+    mask-repeat: no-repeat;
+    mask-size: 16px;
+    mask-position: left center;
+
+    @include transitions.df-transition(mask-position 0.15s ease-in-out);
+  }
+
+  &:checked {
+    background-color: var(--df-color-primary-main-default-background);
+    border-color: var(--df-color-primary-main-default-border);
+
+    &::before {
+      mask-position: right center;
+      background-color: var(--df-color-primary-alt-default-background);
+    }
+  }
+
+  &:focus-visible {
+    outline-color: var(--df-color-neutral-main-default-border);
+
+    &:checked {
+      outline-color: var(--df-color-primary-main-default-border);
+    }
+  }
+
+  &:disabled {
+    border-color: var(--df-color-disabled-main-border);
+    background-color: var(--df-color-disabled-main-background);
+
+    &::before {
+      background-color: var(--df-color-disabled-alt-background);
+    }
+
+    &:checked {
+      background-color: var(--df-color-disabled-alt-background);
+
+      &::before {
+        background-color: var(--df-color-disabled-main-background);
+      }
+    }
+  }
+
+  [dir='rtl'] & {
+    &::before {
+      mask-position: right center;
+    }
+
+    &:checked::before {
+      mask-position: left center;
+    }
+  }
+}
+
+.df-toggle-sm {
+  .df-toggle-input {
+    // sm — pill 37×18 (borders included), ball 12×12, 2px gap on all sides.
+    width: 37px;
+    height: 18px;
+
+    &::before {
+      inset: 2px;
+      mask-size: 12px;
+    }
+  }
+
+  .df-toggle-content {
+    font-size: var(--df-typo-sizing-small);
+  }
+}
+
+.df-toggle-lg {
+  .df-toggle-input {
+    // lg — pill 61×30 (borders included), ball 24×24, 2px gap on all sides.
+    width: 61px;
+    height: 30px;
+
+    &::before {
+      inset: 2px;
+      mask-size: 24px;
+    }
+  }
+
+  .df-toggle-content {
+    font-size: var(--df-typo-sizing-large);
+  }
+}
+
+.df-toggle-content {
+  color: var(--df-color-neutral-alt-default-foreground);
+  font-weight: var(--df-typo-weight-medium);
+  cursor: inherit;
+
+  &:empty {
+    display: none;
+  }
+}

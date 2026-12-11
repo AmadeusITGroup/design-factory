@@ -1,0 +1,7 @@
+$breadcrumb-font-size: var(--df-typo-sizing-default) !default;
+$breadcrumb-item-padding-x: 0 !default; //.5rem default
+$breadcrumb-bg: none !default;
+$breadcrumb-divider-color: var(--df-link-color-neutral-default-foreground) !default;
+$breadcrumb-active-color: var(--df-link-color-neutral-default-foreground) !default;
+$breadcrumb-divider: '\f054' !default; // fa-chevron-right
+$breadcrumb-divider-flipped: '\f053' !default; // fa-chevron-left

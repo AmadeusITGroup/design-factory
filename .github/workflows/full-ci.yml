@@ -1,0 +1,161 @@
+name: Full CI
+
+on:
+  schedule:
+    # Every day at 00:15 and 12:15 Paris time.
+    - cron: '15 0,12 * * *'
+      timezone: Europe/Paris
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full-ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    name: Repository checks and builds
+    runs-on: ubuntu-latest
+    steps:
+      - &checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - &install
+        name: Install dependencies
+        id: install
+        run: npm ci --no-audit --prefer-offline
+      # After installation, each independent check reports its own result.
+      - name: Check formatting
+        if: &installed ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run format:check
+      - name: Run ESLint
+        if: *installed
+        run: npm run lint
+      - name: Lint design system styles
+        if: *installed
+        run: npm run stylelint
+      - name: Lint component styles and compiled CSS
+        if: *installed
+        run: npm run stylelint:components
+      - name: Lint portal styles
+        if: *installed
+        run: npm run stylelint:demo
+      - name: Lint A2UI styles
+        if: *installed
+        run: npm run stylelint:a2ui
+      - name: Validate portal image ratios
+        if: *installed
+        run: npm run validate-image-ratios -w projects/portal/portal-app
+      - name: Check for unused portal images
+        if: *installed
+        run: npm run validate-no-unused-images -w projects/portal/portal-app
+      - name: Run typechecks
+        if: *installed
+        run: npm run typecheck
+      - name: Build libraries
+        id: libraries
+        if: *installed
+        run: npm run build
+      - name: Verify generated A2UI catalog
+        if: ${{ !cancelled() && steps.libraries.outcome == 'success' }}
+        run: git diff --exit-code -- projects/portal/portal-app/assets/a2ui
+      - name: Build portal
+        if: *installed
+        run: npm run build:demo
+
+  units:
+    name: Library and tooling unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - &browser-setup
+        name: Install Chromium and build tokens
+        id: setup
+        run: |
+          npx playwright install chromium-headless-shell --with-deps
+          npm run build -w projects/tokens
+      - name: Run library and tooling unit tests
+        if: &ready ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        env:
+          WIREIT_LOGGER: simple
+        run: npm run test:ci:libraries
+
+  components:
+    name: Angular component E2E and React checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - *browser-setup
+      - name: Run Angular component E2E
+        if: *ready
+        run: npm run e2e:components -- --update-snapshots=none --output=test-results/angular
+      - name: Find successful React checks for this commit
+        id: react
+        if: *ready
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if url=$(gh run list --workflow react-experimental.yml --branch main --event push \
+            --commit "$GITHUB_SHA" --limit 1 --json conclusion,url \
+            --jq '.[] | select(.conclusion == "success") | .url') && [[ -n "$url" ]]; then
+            echo "Reusing React checks from $url"
+            echo "url=$url" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Typecheck React
+        if: &test-react ${{ !cancelled() && steps.setup.outcome == 'success' && steps.react.outputs.url == '' }}
+        run: npm run typecheck:react
+      - name: Run React unit tests
+        if: *test-react
+        run: npm run test:react
+      - name: Run React component E2E
+        if: *test-react
+        run: npm run e2e:components:react -- --output=test-results/react
+      - name: Upload component E2E failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: full-ci-component-results
+          path: projects/components/e2e/test-results
+          retention-days: 7
+
+  portal:
+    name: Portal unit and E2E tests
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - *browser-setup
+      - name: Run portal common unit tests
+        if: *ready
+        run: npm run test -w projects/portal/common
+      - name: Run portal script unit tests
+        if: *ready
+        run: npm run test:scripts -w projects/portal/portal-app
+      - name: Run portal app and demo unit tests
+        if: *ready
+        run: npm run test:demo
+      - name: Run portal E2E
+        if: *ready
+        run: npm run e2e:portal -- --update-snapshots=none
+      - name: Upload portal E2E failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: full-ci-portal-results
+          path: projects/portal/e2e/test-results
+          retention-days: 7

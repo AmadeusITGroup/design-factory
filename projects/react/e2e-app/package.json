@@ -1,0 +1,82 @@
+{
+  "name": "@design-factory/react-e2e-app",
+  "version": "0.0.0-SNAPSHOT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "wireit",
+    "start:ssr": "wireit",
+    "build": "wireit",
+    "typecheck": "wireit"
+  },
+  "dependencies": {
+    "@design-factory/react": "0.0.0-SNAPSHOT",
+    "@design-factory/styles": "0.0.0-SNAPSHOT",
+    "@react-router/express": "8.5.3",
+    "@react-router/node": "8.5.3",
+    "express": "^5.1.0",
+    "isbot": "^5",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-router": "8.5.3"
+  },
+  "devDependencies": {
+    "@react-router/dev": "8.5.3",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "sass": "^1.101.0",
+    "vite": "^8.1.5"
+  },
+  "wireit": {
+    "start": {
+      "command": "react-router dev --host 127.0.0.1 --port 4202",
+      "dependencies": [
+        "../components:build",
+        "../../tokens:build"
+      ],
+      "service": {
+        "readyWhen": {
+          "lineMatches": "Local:"
+        }
+      }
+    },
+    "start:ssr": {
+      "command": "node scripts/serve.js",
+      "dependencies": [
+        "build"
+      ],
+      "service": {
+        "readyWhen": {
+          "lineMatches": "http://"
+        }
+      }
+    },
+    "build": {
+      "command": "react-router build",
+      "dependencies": [
+        "../components:build",
+        "../../tokens:build"
+      ],
+      "files": [
+        "app/**",
+        "vite.config.ts",
+        "react-router.config.ts",
+        "tsconfig.json",
+        "package.json",
+        "../../../tsconfig.json",
+        "../../styles/scss/**",
+        "../../styles/assets/**"
+      ],
+      "output": [
+        "dist/**",
+        ".react-router/**"
+      ]
+    },
+    "typecheck": {
+      "command": "react-router typegen && tsc --noEmit",
+      "dependencies": [
+        "../components:build"
+      ]
+    }
+  }
+}

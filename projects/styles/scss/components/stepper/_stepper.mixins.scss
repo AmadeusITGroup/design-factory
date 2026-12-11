@@ -1,0 +1,22 @@
+@mixin stepper-size($icon-size, $outline-icon-font-size, $padding-x, $padding-y) {
+  .df-stepper-outline-icon.fa-exclamation-triangle::before {
+    font-size: $outline-icon-font-size;
+  }
+
+  .df-stepper-step-circle {
+    width: $icon-size;
+    height: $icon-size;
+    min-width: $icon-size;
+    line-height: $icon-size;
+  }
+
+  .df-stepper-step {
+    padding: $padding-y $padding-x;
+
+    &.flex-column ~ .df-stepper-line-wrapper {
+      .df-stepper-line {
+        padding-top: $padding-y;
+      }
+    }
+  }
+}

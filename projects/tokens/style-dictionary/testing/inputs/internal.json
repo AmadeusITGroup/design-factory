@@ -1,0 +1,50 @@
+{
+  "df": {
+    "theme": {
+      "primary": {
+        "50": {
+          "$type": "color",
+          "$value": "#3a8bff"
+        }
+      }
+    },
+    "button": {
+      "solid": {
+        "mirror": {
+          "color": {
+            "primary": {
+              "default": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{internal.df.button.onDark.primary.main.default.background}"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "internal": {
+    "scheme": {
+      "$type": "string",
+      "$value": "light"
+    },
+    "df": {
+      "button": {
+        "onDark": {
+          "primary": {
+            "main": {
+              "default": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.50}"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

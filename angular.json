@@ -1,0 +1,522 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "demo": {
+      "root": "projects/portal/portal-app",
+      "sourceRoot": "projects/portal/portal-app",
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "architect": {
+        "generate-md": {
+          "builder": "@amadeus-it-group/angular-markdown-builder:gen-md",
+          "options": {
+            "source": "projects/portal/portal-app/pages",
+            "destination": "projects/portal/portal-app/pages.gen",
+            "tagLibraries": [
+              {
+                "importPath": "@design-factory/df-portal-common/tags/components.json",
+                "resolvedPath": "./projects/portal/common/tags/components.json"
+              },
+              {
+                "importPath": "@design-factory/df-portal-demo/tags/components.json",
+                "resolvedPath": "./projects/portal/demos/tags/components.json"
+              },
+              "./projects/portal/portal-app/app/foundations/components.json",
+              "./projects/portal/portal-app/app/components/components.json",
+              "./projects/portal/portal-app/app/shared/api-page/components.json",
+              "./projects/portal/portal-app/app/shared/alert-ux-guidelines/components.json",
+              "./projects/portal/portal-app/app/get-started/components.json",
+              "./projects/portal/portal-app/app/a2ui/demos/components.json"
+            ],
+            "markedRenderer": "./projects/portal/common/markedRenderer",
+            "frontmatterType": {
+              "importFile": "@design-factory/df-portal-common",
+              "importName": "FrontmatterMetadata"
+            }
+          }
+        },
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "define": {
+              "GITHUB_EDIT_URL": "'https://github.com/AmadeusITGroup/design-factory/edit/main'",
+              "NAMESPACE": "false"
+            },
+            "outputPath": {
+              "base": "projects/portal/portal-app/dist"
+            },
+            "loader": {
+              ".html": "text",
+              ".scss": "text",
+              ".md": "text"
+            },
+            "polyfills": ["@angular/localize/init"],
+            "tsConfig": "projects/portal/portal-app/tsconfig.app.json",
+            "assets": [
+              "projects/portal/portal-app/icon_tab.png",
+              {
+                "glob": "**/*",
+                "input": "projects/portal/portal-app/assets/",
+                "output": "assets/",
+                "ignore": ["releases/**"]
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/portal/portal-app/assets/releases",
+                "output": "/releases"
+              }
+            ],
+            "styles": ["projects/portal/portal-app/styles.scss"],
+            "inlineStyleLanguage": "scss",
+            "browser": "projects/portal/portal-app/main.ts",
+            "externalDependencies": ["@a2ui/markdown-it"],
+            "stylePreprocessorOptions": {
+              "includePaths": [".", "node_modules"]
+            }
+          },
+          "configurations": {
+            "production": {
+              "optimization": {
+                "styles": {
+                  "inlineCritical": false
+                }
+              },
+              "outputHashing": "bundles",
+              "server": "projects/portal/portal-app/main.server.ts",
+              "outputMode": "static"
+            },
+            "e2e-portal": {
+              "optimization": {
+                "styles": {
+                  "inlineCritical": false
+                }
+              },
+              "outputHashing": "bundles",
+              "browser": "projects/portal/portal-app/main.e2e.ts",
+              "server": "projects/portal/portal-app/main.server.e2e.ts",
+              "outputMode": "static"
+            },
+            "ssr": {
+              "server": "projects/portal/portal-app/main.server.ts",
+              "outputMode": "static"
+            },
+            "namespace": {
+              "styles": ["projects/portal/portal-app/styles.namespace.scss"],
+              "define": {
+                "GITHUB_EDIT_URL": "'https://github.com/AmadeusITGroup/design-factory/edit/main'",
+                "NAMESPACE": "true"
+              }
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "demo:build:production",
+              "hmr": false,
+              "prebundle": false,
+              "watch": false
+            },
+            "development": {
+              "buildTarget": "demo:build:development"
+            },
+            "e2e-portal": {
+              "buildTarget": "demo:build:e2e-portal",
+              "hmr": false,
+              "prebundle": false,
+              "watch": false
+            },
+            "ssr": {
+              "buildTarget": "demo:build:development,ssr"
+            },
+            "namespace": {
+              "buildTarget": "demo:build:development,namespace"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n",
+          "options": {
+            "buildTarget": "demo:build"
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "exclude": ["projects/portal/portal-app/scripts/**"],
+            "browsers": ["ChromiumHeadless"]
+          }
+        }
+      }
+    },
+    "design-factory": {
+      "root": "projects/design-factory",
+      "sourceRoot": "projects/design-factory",
+      "projectType": "library",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/design-factory/tsconfig.prod.json"
+            },
+            "development": {
+              "compilationMode": "full"
+            }
+          },
+          "defaultConfiguration": "production",
+          "options": {
+            "tsConfig": "projects/design-factory/tsconfig.lib.json",
+            "outputPath": "projects/design-factory/dist",
+            "assets": [
+              "projects/design-factory/README.md",
+              {
+                "glob": ".ai/**/*.md",
+                "input": "projects/design-factory"
+              },
+              {
+                "glob": ".ai/docs/components/**/*",
+                "input": "projects/design-factory"
+              },
+              {
+                "glob": ".ai/docs/demos/**/*",
+                "input": "projects/design-factory"
+              }
+            ]
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "coverageReporters": ["lcov"],
+            "runnerConfig": "projects/design-factory/vitest.config.ts",
+            "exclude": ["schematics"]
+          }
+        }
+      }
+    },
+    "df-angular": {
+      "root": "projects/angular/components",
+      "sourceRoot": "projects/angular/components/src",
+      "projectType": "library",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/angular/components/tsconfig.prod.json"
+            },
+            "development": {
+              "compilationMode": "full"
+            }
+          },
+          "defaultConfiguration": "production",
+          "options": {
+            "tsConfig": "projects/angular/components/tsconfig.lib.json",
+            "outputPath": "projects/angular/components/dist",
+            "assets": [
+              "projects/angular/components/README.md",
+              {
+                "glob": ".ai/**/*.md",
+                "input": "projects/angular/components"
+              },
+              {
+                "glob": ".ai/docs/components/**/*",
+                "input": "projects/angular/components"
+              },
+              {
+                "glob": ".ai/docs/demos/**/*",
+                "input": "projects/angular/components"
+              }
+            ],
+            "allowedNonPeerDependencies": [
+              "@design-factory/core",
+              "postcss",
+              "postcss-scss",
+              "postcss-selector-parser"
+            ],
+            "inlineStyleLanguage": "scss"
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "browsers": ["ChromiumHeadless"],
+            "coverageReporters": ["lcov"]
+          }
+        }
+      }
+    },
+    "df-a2ui": {
+      "root": "projects/angular/a2ui",
+      "sourceRoot": "projects/angular/a2ui",
+      "projectType": "library",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/angular/a2ui/tsconfig.json",
+            "outputPath": "projects/angular/a2ui/dist",
+            "assets": [
+              "projects/angular/a2ui/README.md",
+              {
+                "glob": "styles/**/*.scss",
+                "input": "projects/angular/a2ui"
+              },
+              {
+                "glob": "catalog/*.json",
+                "input": "projects/angular/a2ui"
+              }
+            ],
+            "allowedNonPeerDependencies": ["@a2ui/angular", "@a2ui/web_core", "zod"],
+            "inlineStyleLanguage": "scss"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/angular/a2ui/tsconfig.prod.json"
+            },
+            "development": {
+              "compilationMode": "full"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/angular/a2ui/tsconfig.spec.json",
+            "setupFiles": ["projects/angular/a2ui/test-setup.ts"],
+            "coverageReporters": ["lcov"]
+          }
+        }
+      }
+    },
+    "df-portal-common": {
+      "projectType": "library",
+      "root": "projects/portal/common",
+      "sourceRoot": "projects/portal/common",
+      "prefix": "df-portal-common",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/portal/common/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "compilationMode": "full"
+            }
+          },
+          "defaultConfiguration": "production",
+          "options": {
+            "tsConfig": "projects/portal/common/tsconfig.lib.json",
+            "outputPath": "projects/portal/common/dist",
+            "assets": [
+              {
+                "glob": "tags/components.json",
+                "input": "projects/portal/common"
+              },
+              "projects/portal/common/demo.template.ts",
+              "projects/portal/common/demo-csr.template.ts",
+              "projects/portal/common/demo-iframe.template.ts",
+              "projects/portal/common/markedRenderer.js"
+            ]
+          }
+        },
+        "generate-entrypoints": {
+          "builder": "@amadeus-it-group/angular-markdown-builder:gen-entrypoints",
+          "options": {
+            "tagLibraries": ["./projects/portal/common/md-components/components.json"],
+            "skipNgPackage": true,
+            "destination": "projects/portal/common/tags"
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "buildTarget": ":build",
+            "coverageReporters": ["lcov"],
+            "browsers": ["ChromiumHeadless"]
+          }
+        }
+      }
+    },
+    "df-portal-demo": {
+      "projectType": "library",
+      "root": "projects/portal/demos",
+      "sourceRoot": "projects/portal/demos",
+      "prefix": "df-demo",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/portal/demos/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "compilationMode": "full"
+            }
+          },
+          "defaultConfiguration": "production",
+          "options": {
+            "tsConfig": "projects/portal/demos/tsconfig.lib.json",
+            "outputPath": "projects/portal/demos/dist",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "tags/components.json",
+                "input": "projects/portal/demos"
+              }
+            ]
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "coverageReporters": ["lcov"]
+          }
+        },
+        "generate-demo": {
+          "builder": "@amadeus-it-group/angular-markdown-builder:gen-demo",
+          "options": {
+            "source": "projects/portal/demos/src/demo-list.json",
+            "destination": "projects/portal/demos/src/demo.gen",
+            "template": "./projects/portal/common/demo.template.ts"
+          }
+        },
+        "generate-demo-csr": {
+          "builder": "@amadeus-it-group/angular-markdown-builder:gen-demo",
+          "options": {
+            "source": "projects/portal/demos/src/csr-demo-list.json",
+            "destination": "projects/portal/demos/src/demo-csr.gen",
+            "template": "./projects/portal/common/demo-csr.template.ts"
+          }
+        },
+        "generate-demo-iframe": {
+          "builder": "@amadeus-it-group/angular-markdown-builder:gen-demo",
+          "options": {
+            "source": "projects/portal/demos/src/iframe-demo-list.json",
+            "destination": "projects/portal/demos/src/demo-iframe.gen",
+            "template": "./projects/portal/common/demo-iframe.template.ts"
+          }
+        },
+        "generate-entrypoints": {
+          "builder": "@amadeus-it-group/angular-markdown-builder:gen-entrypoints",
+          "options": {
+            "tagLibraries": [
+              "./projects/portal/demos/src/demo-list.json",
+              "./projects/portal/demos/src/csr-demo-list.json",
+              "./projects/portal/demos/src/iframe-demo-list.json",
+              "./projects/portal/demos/src/demo.gen/components.json",
+              "./projects/portal/demos/src/demo-csr.gen/components.json",
+              "./projects/portal/demos/src/demo-iframe.gen/components.json"
+            ],
+            "skipNgPackage": true,
+            "destination": "projects/portal/demos/tags"
+          }
+        }
+      }
+    },
+    "angular-e2e-app": {
+      "projectType": "application",
+      "root": "projects/angular/e2e-app",
+      "sourceRoot": "projects/angular/e2e-app/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "projects/angular/e2e-app/dist",
+            "browser": "projects/angular/e2e-app/src/main.ts",
+            "server": "projects/angular/e2e-app/src/main.server.ts",
+            "outputMode": "server",
+            "ssr": {
+              "entry": "projects/angular/e2e-app/src/server.ts"
+            },
+            "security": {
+              "allowedHosts": ["localhost", "127.0.0.1"]
+            },
+            "polyfills": ["@angular/localize/init"],
+            "tsConfig": "projects/angular/e2e-app/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/angular/e2e-app/public"
+              }
+            ],
+            "styles": ["projects/angular/e2e-app/src/styles.scss"],
+            "inlineStyleLanguage": "scss"
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "angular-e2e-app:build:production"
+            },
+            "development": {
+              "buildTarget": "angular-e2e-app:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    }
+  },
+  "cli": {
+    "packageManager": "npm",
+    "analytics": false
+  },
+  "schematics": {
+    "@schematics/angular:component": {
+      "type": "component"
+    },
+    "@schematics/angular:directive": {
+      "type": "directive"
+    },
+    "@schematics/angular:service": {
+      "type": "service"
+    },
+    "@schematics/angular:guard": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:interceptor": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:module": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:pipe": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:resolver": {
+      "typeSeparator": "."
+    }
+  }
+}

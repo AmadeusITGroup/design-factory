@@ -1,0 +1,270 @@
+<h3>Basic checkbox group</h3>
+<form [formGroup]="checkboxGroupForm1">
+  <div aria-label="Basic checkbox group example" class="btn-group" role="group">
+    <input
+      class="btn-check"
+      formControlName="left"
+      id="checkbox-buttons-basic-group-left"
+      name="checkboxButtons1"
+      type="checkbox"
+    />
+    <label class="btn btn-primary" for="checkbox-buttons-basic-group-left">Left (pre-checked)</label>
+
+    <input
+      class="btn-check"
+      formControlName="middle"
+      id="checkbox-buttons-basic-group-middle"
+      name="checkboxButtons1"
+      type="checkbox"
+    />
+    <label class="btn btn-primary" for="checkbox-buttons-basic-group-middle">Middle</label>
+
+    <input
+      class="btn-check"
+      formControlName="right"
+      id="checkbox-buttons-basic-group-right"
+      name="checkboxButtons1"
+      type="checkbox"
+    />
+    <label class="btn btn-primary" for="checkbox-buttons-basic-group-right">Right</label>
+  </div>
+</form>
+<pre>{{ checkboxGroupForm1.value | json }}</pre>
+<h3>Outlined checkbox group</h3>
+<form [formGroup]="checkboxGroupForm2">
+  <div aria-label="Outlined checkbox group example" class="btn-group" role="group">
+    <input
+      class="btn-check"
+      formControlName="left"
+      id="checkbox-buttons-outlined-left"
+      name="checkboxButtons2"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-outlined-left">Left (pre-checked)</label>
+
+    <input
+      class="btn-check"
+      formControlName="middle"
+      id="checkbox-buttons-outlined-middle"
+      name="checkboxButtons2"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-outlined-middle">Middle</label>
+
+    <input
+      class="btn-check"
+      formControlName="right"
+      id="checkbox-buttons-outlined-right"
+      name="checkboxButtons2"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-outlined-right">Right</label>
+  </div>
+</form>
+<pre>{{ checkboxGroupForm2.value | json }}</pre>
+<h3>Spaced checkbox group</h3>
+<h4>Default size</h4>
+<form [formGroup]="checkboxGroupForm3">
+  <div aria-label="Default spaced checkbox group example" class="btn-group df-btn-group-spaced" role="group">
+    <input
+      class="btn-check"
+      formControlName="1"
+      id="checkbox-buttons-default-spaced-1"
+      name="checkboxButtons3"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-default-spaced-1">06:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="2"
+      id="checkbox-buttons-default-spaced-2"
+      name="checkboxButtons3"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-default-spaced-2">07:30</label>
+
+    <input
+      [disabled]="true"
+      class="btn-check"
+      formControlName="3"
+      id="checkbox-buttons-default-spaced-3"
+      name="checkboxButtons3"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-default-spaced-3">08:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="4"
+      id="checkbox-buttons-default-spaced-4"
+      name="checkboxButtons3"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-default-spaced-4">09:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="5"
+      id="checkbox-buttons-default-spaced-5"
+      name="checkboxButtons3"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-default-spaced-5">10:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="6"
+      id="checkbox-buttons-default-spaced-6"
+      name="checkboxButtons3"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-default-spaced-6">11:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="7"
+      id="checkbox-buttons-default-spaced-7"
+      name="checkboxButtons3"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-default-spaced-7">12:30</label>
+  </div>
+</form>
+<pre>{{ checkboxGroupForm3.value | json }}</pre>
+<h4>Small size</h4>
+<form [formGroup]="checkboxGroupForm4">
+  <div aria-label="Small spaced checkbox group example" class="btn-group btn-group-sm df-btn-group-spaced" role="group">
+    <input
+      class="btn-check"
+      formControlName="1"
+      id="checkbox-buttons-small-spaced-1"
+      name="checkboxButtons4"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-small-spaced-1">06:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="2"
+      id="checkbox-buttons-small-spaced-2"
+      name="checkboxButtons4"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-small-spaced-2">07:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="3"
+      id="checkbox-buttons-small-spaced-3"
+      name="checkboxButtons4"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-small-spaced-3">08:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="4"
+      id="checkbox-buttons-small-spaced-4"
+      name="checkboxButtons4"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-small-spaced-4">09:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="5"
+      id="checkbox-buttons-small-spaced-5"
+      name="checkboxButtons4"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-small-spaced-5">10:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="6"
+      id="checkbox-buttons-small-spaced-6"
+      name="checkboxButtons4"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-small-spaced-6">11:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="7"
+      id="checkbox-buttons-small-spaced-7"
+      name="checkboxButtons4"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-small-spaced-7">12:30</label>
+  </div>
+</form>
+<pre>{{ checkboxGroupForm4.value | json }}</pre>
+<h4>Large size</h4>
+<form [formGroup]="checkboxGroupForm5">
+  <div aria-label="Large spaced checkbox group example" class="btn-group btn-group-lg df-btn-group-spaced" role="group">
+    <input
+      class="btn-check"
+      formControlName="1"
+      id="checkbox-buttons-large-spaced-1"
+      name="checkboxButtons5"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-large-spaced-1">06:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="2"
+      id="checkbox-buttons-large-spaced-2"
+      name="checkboxButtons5"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-large-spaced-2">07:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="3"
+      id="checkbox-buttons-large-spaced-3"
+      name="checkboxButtons5"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-large-spaced-3">08:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="4"
+      id="checkbox-buttons-large-spaced-4"
+      name="checkboxButtons5"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-large-spaced-4">09:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="5"
+      id="checkbox-buttons-large-spaced-5"
+      name="checkboxButtons5"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-large-spaced-5">10:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="6"
+      id="checkbox-buttons-large-spaced-6"
+      name="checkboxButtons5"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-large-spaced-6">11:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="7"
+      id="checkbox-buttons-large-spaced-7"
+      name="checkboxButtons5"
+      type="checkbox"
+    />
+    <label class="btn btn-outline-primary" for="checkbox-buttons-large-spaced-7">12:30</label>
+  </div>
+</form>
+<pre>{{ checkboxGroupForm5.value | json }}</pre>

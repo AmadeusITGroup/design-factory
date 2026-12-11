@@ -1,0 +1,111 @@
+{
+  "name": "@design-factory/tokens",
+  "description": "Amadeus design system tokens",
+  "license": "BSD-3-Clause",
+  "version": "0.0.0-SNAPSHOT",
+  "type": "module",
+  "scripts": {
+    "build": "wireit",
+    "build:sass": "wireit",
+    "test": "wireit",
+    "typecheck": "tsc",
+    "check:button-mirror": "wireit",
+    "vitest": "vitest"
+  },
+  "peerDependencies": {
+    "style-dictionary": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "style-dictionary": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "vite": "^8.0.0",
+    "vitest": "^5.0.0",
+    "copyfiles": "^2.4.1"
+  },
+  "wireit": {
+    "test": {
+      "dependencies": [
+        "vitest",
+        "check:button-mirror"
+      ]
+    },
+    "build": {
+      "dependencies": [
+        "build:style-dictionary",
+        "build:sass"
+      ],
+      "command": "copyfiles figma/** css/** scss/** README.md package.json dist && copyfiles -f ../../LICENSE dist && node ../../scripts/cleanPackageJson.js dist/package.json",
+      "files": [
+        "figma/*",
+        "scss/*",
+        "css/*",
+        "README.md",
+        "package.json",
+        "../../LICENSE",
+        "../../scripts/cleanPackageJson.js"
+      ],
+      "output": [
+        "dist/figma/*",
+        "dist/scss/*",
+        "dist/css/*",
+        "dist/README.md",
+        "dist/package.json",
+        "dist/LICENSE"
+      ]
+    },
+    "build:style-dictionary": {
+      "command": "vite build && tsc -p tsconfig.build.json",
+      "files": [
+        "style-dictionary/*",
+        "vite.config.js",
+        "tsconfig.json",
+        "tsconfig.build.json",
+        "../../tsconfig.json"
+      ],
+      "output": [
+        "dist/config.js",
+        "dist/style-dictionary/**/*.d.ts"
+      ]
+    },
+    "build:sass": {
+      "command": "node --import tsx scripts/default-tokens-config.ts",
+      "files": [
+        "style-dictionary/*",
+        "scripts/default-tokens-config.ts",
+        "tsconfig.json",
+        "../../tsconfig.json",
+        "figma/*"
+      ],
+      "output": [
+        "scss/root.scss",
+        "scss/vars-light.scss",
+        "scss/vars-dark.scss",
+        "css/root-light.css",
+        "css/root-dark.css"
+      ]
+    },
+    "check:button-mirror": {
+      "command": "node --import tsx scripts/check-button-mirror.ts",
+      "files": [
+        "scripts/check-button-mirror.ts",
+        "tsconfig.json",
+        "../../tsconfig.json",
+        "figma/*"
+      ]
+    }
+  },
+  "exports": {
+    "./style-dictionary-config": {
+      "types": "./dist/style-dictionary/config.d.ts",
+      "default": "./dist/config.js"
+    },
+    "./figma/*": "./figma/*",
+    "./scss/*": "./scss/*.scss",
+    "./scss/*.scss": "./scss/*.scss",
+    "./css/*": "./css/*.css",
+    "./css/*.css": "./css/*.css"
+  }
+}

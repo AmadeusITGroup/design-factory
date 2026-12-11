@@ -1,0 +1,97 @@
+<div class="container-fluid p-0">
+  <h3>Small</h3>
+  <div class="mb-5 form-sm">
+    <label id="labelSmallSlider" for="inputSmallSlider" class="form-label">Label</label>
+    <div class="row form-row align-items-center">
+      <div class="col">
+        <div
+          auSlider
+          class="au-slider-sm"
+          [auMin]="0"
+          [auMax]="100"
+          [formControl]="smallInputSlider.controlSlider"
+          [auAriaLabelledBy]="ariaLabelledBySmall"
+        ></div>
+      </div>
+      <div class="col-auto">
+        <input
+          [formControl]="smallInputSlider.controlInput"
+          type="number"
+          min="0"
+          max="100"
+          style="width: 80px"
+          class="form-control"
+          id="inputSmallSlider"
+          [attr.aria-invalid]="!smallInputSlider.controlInput.valid"
+          aria-errormessage="errorSmallSlider"
+        />
+      </div>
+    </div>
+    @if (!smallInputSlider.controlInput.valid) {
+      <div id="errorSmallSlider" role="alert" class="invalid-feedback">Please enter a valid value.</div>
+    }
+  </div>
+  <h3>Default</h3>
+  <div class="mb-5">
+    <label id="labelDefaultSlider" for="inputDefaultSlider" class="form-label">Label</label>
+    <div class="row form-row align-items-center">
+      <div class="col">
+        <div
+          auSlider
+          [auMin]="0"
+          [auMax]="100"
+          [formControl]="defaultInputSlider.controlSlider"
+          [auAriaLabelledBy]="ariaLabelledByDefault"
+        ></div>
+      </div>
+      <div class="col-auto">
+        <input
+          [formControl]="defaultInputSlider.controlInput"
+          type="number"
+          min="0"
+          max="100"
+          style="width: 80px"
+          class="form-control"
+          id="inputDefaultSlider"
+          [attr.aria-invalid]="!defaultInputSlider.controlInput.valid"
+          aria-errormessage="errorDefaultSlider"
+        />
+      </div>
+    </div>
+    @if (!defaultInputSlider.controlInput.valid) {
+      <div id="errorDefaultSlider" role="alert" class="invalid-feedback">Please enter a valid value.</div>
+    }
+  </div>
+  <h3>Large</h3>
+  <div class="form-lg">
+    <label id="labelLargeSlider" for="inputLargeSlider" class="form-label">Label</label>
+    <div class="row form-row align-items-center">
+      <div class="col">
+        <div
+          auSlider
+          [auMin]="0"
+          [auMax]="100"
+          [formControl]="largeInputSlider.controlSlider"
+          class="au-slider-lg"
+          [auAriaLabelledBy]="ariaLabelledByLarge"
+        ></div>
+      </div>
+      <div class="col-auto">
+        <input
+          [formControl]="largeInputSlider.controlInput"
+          type="number"
+          min="0"
+          max="100"
+          style="width: 80px"
+          class="form-control"
+          id="inputLargeSlider"
+          [attr.aria-invalid]="!largeInputSlider.controlInput.valid"
+          aria-errormessage="errorLargeSlider"
+        />
+      </div>
+    </div>
+    @if (!largeInputSlider.controlInput.valid) {
+      <div id="errorLargeSlider" role="alert" class="invalid-feedback">Please enter a valid value.</div>
+    }
+  </div>
+</div>

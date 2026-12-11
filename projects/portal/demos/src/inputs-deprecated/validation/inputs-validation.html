@@ -1,0 +1,108 @@
+<form>
+  <h3>Success</h3>
+  <div class="row">
+    <div class="col-md-6 mb-5">
+      <label for="validationServer01" class="form-label">First name</label>
+      <input type="text" class="form-control" id="validationServer01" placeholder="First name" value="Mark" required />
+    </div>
+    <div class="col-md-6 mb-5">
+      <label for="validationServer02" class="form-label">Last name</label>
+      <input type="text" class="form-control" id="validationServer02" placeholder="Last name" value="Otto" required />
+    </div>
+  </div>
+  <h3>Error</h3>
+  <div class="row">
+    <div class="col-md-6 mb-5">
+      <label for="validationServer03" class="form-label">City</label>
+      <input
+        type="text"
+        class="form-control is-invalid"
+        id="validationServer03"
+        placeholder="City"
+        aria-describedby="error-validationServer03"
+        aria-invalid="true"
+        required
+      />
+      <div id="error-validationServer03" class="invalid-feedback">Please provide a valid city.</div>
+    </div>
+    <div class="col-md-3 mb-5">
+      <label for="validationServer04" class="form-label">State</label>
+      <input
+        type="text"
+        class="form-control is-invalid"
+        id="validationServer04"
+        placeholder="State"
+        aria-describedby="error-validationServer04"
+        aria-invalid="true"
+        required
+      />
+      <div id="error-validationServer04" class="invalid-feedback">Please provide a valid state.</div>
+    </div>
+    <div class="col-md-3 mb-5">
+      <label for="validationServer05" class="form-label">Zip</label>
+      <input
+        type="text"
+        class="form-control is-invalid"
+        id="validationServer05"
+        placeholder="Zip"
+        aria-describedby="error-validationServer05"
+        aria-invalid="true"
+        required
+      />
+      <div id="error-validationServer05" class="invalid-feedback">Please provide a valid zip.</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col mb-5">
+      <label for="validationServer07" class="form-label">Input with left icon</label>
+      <div class="input-group is-invalid">
+        <div class="input-group-prepend">
+          <span class="input-group-text fa-light fa-search"></span>
+        </div>
+        <input
+          type="search"
+          id="validationServer07"
+          class="form-control df-input-withicon"
+          placeholder="Search"
+          aria-label="Search"
+          aria-describedby="error-validationServer07"
+          aria-invalid="true"
+        />
+      </div>
+      <div id="error-validationServer07" class="invalid-feedback">Please provide a valid state.</div>
+    </div>
+  </div>
+  <label for="inputgroup-validation-error-label" class="form-label">Example invalid input group</label>
+  <div class="input-group mb-5 has-validation">
+    <span class="input-group-text" id="inputgroup-validation-invalid">&#64;</span>
+    <input
+      id="inputgroup-validation-error-label"
+      type="text"
+      class="form-control is-invalid"
+      aria-describedby="error-inputgroup-validation-error-label"
+      aria-invalid="true"
+    />
+    <div id="error-inputgroup-validation-error-label" class="invalid-feedback">Please provide a valid city.</div>
+  </div>
+  <div class="input-group mb-5 has-validation">
+    <ng-select
+      placeholder="Type a number"
+      labelForId="inputgroup-error-autocomplete"
+      name="inputgroup-error-autocomplete"
+      [items]="defaultBindingsList"
+      [(ngModel)]="selectedNumber1"
+      [clearable]="false"
+      class="form-control w-50 df-selectno-arrow"
+    />
+    <input
+      id="input-group-error"
+      type="text"
+      class="form-control w-50 is-invalid"
+      placeholder="Type an input"
+      aria-label="Example input group with error"
+      aria-describedby="error-input-group-error"
+      aria-invalid="true"
+    />
+    <div id="error-input-group-error" class="invalid-feedback">Please provide a valid city.</div>
+  </div>
+</form>

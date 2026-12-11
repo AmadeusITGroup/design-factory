@@ -1,0 +1,11 @@
+<div class="timeline">
+  @for (step of steps; track step) {
+    <div class="timeline-item">
+      <span class="timeline-dot"></span>
+      <div class="timeline-content p-5 text-start text-xxl-center">
+        <h3>{{ step.title }}</h3>
+        <p class="mb-0 lh-sm text-start">{{ step.description }}</p>
+      </div>
+    </div>
+  }
+</div>

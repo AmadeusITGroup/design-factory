@@ -1,0 +1,154 @@
+@use 'alert.mixin' as alert-mixin;
+@use '../../common.variables' as df;
+
+.alert {
+  color: var(--df-color-inert-neutral-main-foreground);
+  border-width: 0 0 0 var(--df-spacing-2);
+  border-style: solid; //need to define it for `tip alert` that is not present in bootstrap
+  font-size: var(--df-typo-sizing-default);
+
+  &.alert-dismissible {
+    //overriding bootstrap padding-right for dismissible alert to support RTL
+    //TODO: remove if bootstrap fixes it in future release
+    padding-inline-end: $alert-dismissible-padding-r;
+  }
+
+  // Alert collapsible
+  hr {
+    margin-block: var(--df-spacing-5);
+  }
+
+  // Flag Angular SASS/CSS
+  // This will no longer be needed in AgnosUI todo wrappers
+  &[dfInsertAlertIcon] {
+    .df-alert-collapsed-text {
+      margin-block-start: var(--df-spacing-5);
+    }
+  }
+
+  // Alert icon
+  span.df-insert-icon {
+    position: absolute;
+  }
+
+  // For alert dismissible
+  .btn-close {
+    --df-btn-close-hover-opacity: 1;
+    --df-btn-close-opacity: 1;
+    background-image: none;
+    outline: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='black'><path d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/></svg>");
+      background-color: var(--df-button-text-basic-color-neutral-default-foreground);
+      mask-repeat: no-repeat;
+      mask-size: 0.75rem 0.75rem;
+      mask-position: center;
+    }
+
+    &:hover {
+      &:focus-visible {
+        --df-box-shadow-color: var(--df-button-text-basic-color-neutral-hovered-border);
+      }
+
+      background-color: var(--df-button-text-basic-color-neutral-hovered-background);
+
+      &::after {
+        background-color: var(--df-button-text-basic-color-neutral-hovered-foreground);
+      }
+    }
+
+    &:active {
+      &:focus-visible {
+        --df-box-shadow-color: var(--df-button-text-basic-color-neutral-pressed-border);
+      }
+
+      background-color: var(--df-button-text-basic-color-neutral-pressed-background);
+
+      &::after {
+        background-color: var(--df-button-text-basic-color-neutral-pressed-foreground);
+      }
+    }
+
+    //TODO change with wrappers
+    &:focus {
+      box-shadow: none;
+    }
+
+    &:focus-visible {
+      box-shadow: df.$df-focus-inset-box-shadow;
+      --df-box-shadow-color: var(--df-color-focus-main-border); //TODO: remove with wrappers
+    }
+  }
+
+  // Variants of the alerts
+  @each $state in ('success', 'danger', 'info', 'warning', 'tip') {
+    &.alert-#{$state} {
+      --df-inner-box-shadow-color: var(--df-color-#{$state}-subtle-background);
+      background-color: var(--df-color-#{$state}-subtle-background);
+      border-color: var(--df-color-#{$state}-alt-default-border);
+
+      .df-insert-icon {
+        color: var(--df-color-#{$state}-alt-default-foreground);
+      }
+
+      hr {
+        border-top-color: var(--df-color-separator-#{$state}-border);
+      }
+    }
+  }
+  //we use a different token for warning alert
+  &.alert-warning {
+    .df-insert-icon {
+      color: var(--df-color-icon-warning-foreground);
+    }
+  }
+
+  // For page alerts
+  &.df-page-alert {
+    padding-inline: 12%;
+    position: fixed;
+    top: 3.5rem; // below navbar
+    width: 100%;
+    z-index: 1038; // on top of all fixed elements but below modal and navbar (1030 bootstrap z-index fixed elements)
+    inset-inline-start: 0;
+  }
+
+  &.df-page-alert,
+  &.df-card-alert {
+    border-width: 0 0 var(--df-spacing-2) 0;
+    border-radius: 0;
+  }
+
+  // For collapsible alerts content
+  .df-alert-collapse-main-text {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  //sizing
+  @include alert-mixin.df-sizes('default');
+
+  &.df-alert-sm {
+    @include alert-mixin.df-sizes('sm');
+  }
+
+  &.df-alert-lg {
+    @include alert-mixin.df-sizes('lg');
+  }
+}
+
+.df-superheader ~ * {
+  .df-page-alert {
+    top: 7rem;
+  }
+}
+
+.df-topnav:has(nav:nth-child(2)) ~ .df-app-container-content {
+  .df-page-alert {
+    top: 7rem;
+  }
+}

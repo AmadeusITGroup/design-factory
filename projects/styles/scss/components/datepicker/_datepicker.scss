@@ -1,0 +1,238 @@
+@use '../../common.variables' as df;
+
+.ngb-dp-navigation-select {
+  column-gap: var(--df-spacing-2);
+  margin-inline: var(--df-spacing-2);
+
+  .form-select {
+    padding-inline: var(--df-spacing-3);
+    padding-block: var(--df-spacing-2);
+  }
+}
+
+.ngb-dp-arrow {
+  .ngb-dp-arrow-btn {
+    @extend .btn-outline-primary, .df-btn-tertiary, .df-btn-icononly;
+    font-family: 'Font Awesome 6 Pro', sans-serif;
+    margin: 0;
+    padding: 0;
+
+    &:focus {
+      //TODO remove with wrappers, needed to override ng-bootstrap custom styling => pls let's redo the datepicker
+      outline: none;
+    }
+    //needed to override btn-link hover effect todo: pls remove the btn-link class when redoing the datepicker
+    &.btn-link:disabled:hover {
+      color: var(--df-btn-disabled-color);
+    }
+  }
+
+  &.ngb-dp-arrow-prev {
+    .ngb-dp-arrow-btn {
+      @extend .fa-chevron-left;
+      @include rtl {
+        @extend .fa-chevron-right;
+      }
+    }
+  }
+
+  &.ngb-dp-arrow-next {
+    .ngb-dp-arrow-btn {
+      @extend .fa-chevron-right;
+      @include rtl {
+        @extend .fa-chevron-left;
+      }
+    }
+  }
+
+  .ngb-dp-navigation-chevron {
+    display: none !important; // override ng-bootstrap default chevron
+  }
+}
+
+ngb-datepicker {
+  border-radius: var(--df-borderRadius-main-medium);
+  border: 1px solid var(--df-color-inert-neutral-main-border) !important; // override ng-bootstrap default border
+  padding: var(--df-spacing-5);
+  box-shadow: df.$df-box-shadow;
+  background-color: var(--df-color-inert-neutral-main-background);
+
+  &.dropdown-menu.show {
+    padding: var(--df-spacing-5);
+    box-shadow: df.$df-box-shadow;
+  }
+
+  .ngb-dp-header {
+    background-color: inherit;
+    padding-top: 0;
+  }
+
+  .ngb-dp-month {
+    &:first-child .ngb-dp-week {
+      padding-inline-start: 0;
+    }
+
+    &:last-child .ngb-dp-week {
+      padding-inline-end: 0;
+    }
+
+    .ngb-dp-week:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  .ngb-dp-month-name {
+    background-color: inherit;
+    font-size: var(--df-typo-sizing-large);
+    font-weight: var(--df-typo-weight-medium);
+    flex: 1 0 auto;
+  }
+
+  .ngb-dp-arrow {
+    flex: 0 1 auto;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .ngb-dp-weekday {
+    color: inherit;
+    width: 100%;
+    font-style: normal;
+    font-size: var(--df-typo-sizing-small);
+    text-transform: uppercase;
+  }
+
+  .ngb-dp-week-number {
+    min-width: 2.25rem;
+  }
+
+  .ngb-dp-day {
+    width: 100%;
+    height: 100%;
+    outline: none;
+
+    &.disabled {
+      // override the default look
+      cursor: initial;
+      pointer-events: initial;
+    }
+  }
+}
+
+.df-datepicker-date {
+  --df-box-shadow-color: var(--df-color-neutral-main-default-border);
+  color: var(--df-color-neutral-alt-default-foreground);
+  background-color: var(--df-color-inert-neutral-main-background);
+  height: 2.25rem;
+  width: 2.25rem;
+  border-radius: var(--df-borderRadius-main-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.holiday {
+    position: relative;
+
+    &:before {
+      //The dot under the character
+      content: '.';
+      font-weight: bold;
+      display: inline-block;
+
+      /* position the dot underneath the character */
+      position: absolute;
+      bottom: 0;
+      inset-inline-start: 0;
+
+      /* center the dot horizontally */
+      text-align: center;
+      width: 100%;
+    }
+
+    color: var(
+      --df-color-neutral-alt-default-foreground
+    ) !important; //override the ng-bootstrap holiday color (pls redo the datepicker)
+    background-color: var(
+      --df-color-inert-neutral-main-background
+    ) !important; //override the ng-bootstrap holiday color (pls redo the datepicker)
+    // TODO: add the disabled state?
+  }
+
+  &.df-datepicker-date-disabled {
+    color: var(--df-color-disabled-main-foreground);
+    cursor: not-allowed;
+  }
+
+  &.df-datepicker-date-selected:not(.df-datepicker-date-disabled) {
+    background-color: var(--df-color-primary-alt-active-background);
+    color: var(--df-color-neutral-alt-active-foreground);
+    font-weight: var(--df-typo-weight-bold);
+  }
+
+  &.df-datepicker-date-focused,
+  .ngb-dp-arrow button:focus-visible {
+    --df-inner-box-shadow-color: var(--df-color-inert-neutral-main-background);
+    box-shadow: df.$df-focus-box-shadow;
+  }
+
+  &:not(.df-datepicker-date-disabled):not(.df-datepicker-date-selected):hover {
+    background-color: var(--df-color-primary-alt-hovered-background);
+    color: var(--df-color-neutral-alt-hovered-foreground);
+  }
+
+  &.df-datepicker-date-from {
+    border-start-start-radius: var(--df-borderRadius-main-medium);
+    border-start-end-radius: 0;
+    border-end-start-radius: var(--df-borderRadius-main-medium);
+    border-end-end-radius: 0;
+  }
+
+  &.df-datepicker-date-to {
+    border-start-start-radius: 0;
+    border-start-end-radius: var(--df-borderRadius-main-medium);
+    border-end-start-radius: 0;
+    border-end-end-radius: var(--df-borderRadius-main-medium);
+  }
+
+  &.df-datepicker-date-between {
+    border-radius: 0;
+    background-color: var(--df-color-primary-subtle-background);
+    color: var(--df-color-neutral-alt-active-foreground);
+    font-weight: var(--df-typo-weight-medium);
+  }
+}
+
+.ngb-dp-today .df-datepicker-date {
+  border: 1px solid var(--df-color-neutral-alt-default-border);
+}
+
+.df-datepicker-range-dropdown {
+  padding: 0;
+  border: none;
+}
+
+.df-input-datepicker-range {
+  &:focus-within {
+    border: none;
+    --df-box-shadow-color: var(--df-color-input-border);
+
+    .input-group {
+      --df-iwi-dpr-focus-border: 1px solid var(--df-color-input-border);
+      box-shadow: none !important; //overrides the box-shadow of the single input focus
+    }
+  }
+
+  div.input-group:has(input.df-input-withicon):has(.input-group-append):first-of-type {
+    .input-group-append {
+      border-radius: 0;
+      border-inline-end: none;
+    }
+  }
+
+  div.input-group:has(input.df-input-withicon):last-of-type {
+    input.df-input-withicon {
+      border-radius: 0;
+      border-inline-start: none;
+    }
+  }
+}

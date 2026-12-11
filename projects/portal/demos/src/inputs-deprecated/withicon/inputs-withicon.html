@@ -1,0 +1,95 @@
+<form class="row" novalidate autocomplete="off">
+  <div class="col-md-6">
+    <label for="exampleFormControlFile1" class="form-label">Example input with clearance:</label>
+    <div class="input-group mb-5">
+      <input
+        type="text"
+        id="exampleFormControlFile1"
+        [formField]="formText"
+        class="form-control df-input-withicon"
+        placeholder="Recipient's username"
+        aria-label="Recipient's username"
+        #textInput
+      />
+      <div class="input-group-append" [class.df-is-empty]="model() === ''">
+        <button
+          class="input-group-text fa-light fa-times"
+          (click)="model.set(''); textInput.focus(); $event.preventDefault()"
+        >
+          <span class="visually-hidden">Clear text</span>
+        </button>
+      </div>
+    </div>
+    <label for="exampleFormControlFile2" class="form-label">Example search icon left:</label>
+    <div class="input-group mb-5">
+      <div class="input-group-prepend">
+        <span class="input-group-text fa-light fa-search"></span>
+      </div>
+      <input
+        type="search"
+        id="exampleFormControlFile2"
+        class="form-control df-input-withicon"
+        placeholder="Search"
+        aria-label="Search"
+      />
+    </div>
+    <label for="exampleFormControlFile3" class="form-label">Example search input with clearance:</label>
+    <div class="input-group mb-5">
+      <div class="input-group-prepend">
+        <span class="input-group-text fa-light fa-search"></span>
+      </div>
+      <input
+        type="search"
+        id="exampleFormControlFile3"
+        [formField]="formText2"
+        class="form-control df-input-withicon"
+        placeholder="Recipient's search"
+        aria-label="Recipient's search"
+        #searchInput
+      />
+      <div class="input-group-append" [class.df-is-empty]="model2() === ''">
+        <button
+          class="input-group-text fa-light fa-times"
+          (click)="model2.set(''); searchInput.focus(); $event.preventDefault()"
+        >
+          <span class="visually-hidden">Clear text</span>
+        </button>
+      </div>
+    </div>
+    <label for="exampleFormControlFile4" class="form-label">Example with datepicker icon:</label>
+    <div class="input-group" [class.is-invalid]="dateForm().invalid() && dateForm().touched()">
+      <input
+        #idp
+        type="text"
+        name="dp"
+        [formControl]="dateCtrl"
+        ngbDatepicker
+        #d="ngbDatepicker"
+        (dateSelect)="idp.focus()"
+        [navigation]="'arrows'"
+        [outsideDays]="'collapsed'"
+        [dayTemplate]="dpdt"
+        id="exampleFormControlFile4"
+        class="form-control df-input-withicon"
+        placeholder="Recipient's date"
+        aria-label="Recipient's date"
+      />
+      <ng-template #dpdt let-date let-disabled="disabled" let-focused="focused" let-selected="selected">
+        <div
+          class="df-datepicker-date"
+          [class.df-datepicker-date-disabled]="disabled"
+          [class.df-datepicker-date-focused]="focused"
+          [class.df-datepicker-date-selected]="selected"
+          role="link"
+        >
+          {{ date.day }}
+        </div>
+      </ng-template>
+      <div class="input-group-append">
+        <button class="input-group-text fa-light fa-calendar" (click)="d.toggle()" type="button">
+          <span class="visually-hidden">Toggle datepicker</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

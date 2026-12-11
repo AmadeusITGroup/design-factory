@@ -1,0 +1,3 @@
+- slider "default rating": '2'
+- slider "readonly rating": '2'
+- slider "disabled rating" [disabled]: '2'

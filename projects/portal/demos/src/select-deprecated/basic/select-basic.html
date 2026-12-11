@@ -1,0 +1,23 @@
+<form>
+  <div class="mb-5">
+    <df-label for="exampleSelectNgSelectBasic1" class="mb-3">Angular select (recommended)</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectBasic1"
+      name="exampleSelectNgSelectBasic1"
+      [items]="defaultBindingsList"
+      [(ngModel)]="selectedNumber"
+      [searchable]="false"
+      [clearable]="false"
+    />
+  </div>
+  <div class="mb-5">
+    <df-label for="exampleSelectNativeBasic1" class="mb-3">Native select</df-label>
+    <select id="exampleSelectNativeBasic1" class="form-control form-select mb-2">
+      <option selected>1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5" disabled>5</option>
+    </select>
+  </div>
+</form>

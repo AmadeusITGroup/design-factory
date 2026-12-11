@@ -1,0 +1,60 @@
+@use './accordion.mixins' as accordion-mixin;
+
+.df-accordion {
+  // Interactive header layout
+  .df-accordion-interactive-header {
+    display: flex;
+    align-items: center;
+    padding: var(--df-spacing-3) var(--df-spacing-5);
+
+    &.df-disabled {
+      @include accordion-mixin.button-disabled;
+    }
+  }
+
+  .df-accordion-interactive-content {
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .df-accordion-interactive-inner {
+    font-weight: var(--df-typo-weight-bold);
+    display: flex;
+    align-items: center;
+
+    // Two-column grid when block subtitle is present so title and subtitle
+    // line up under the addon column regardless of icon vs number width.
+    &:has(> .df-accordion-subtitle-block) {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+
+      > .df-accordion-title-block,
+      > .df-accordion-subtitle-block {
+        grid-column: 2;
+      }
+
+      // Keep the title ↔ subtitle gap on the subtitle so it inflates the second
+      // grid row instead of the first. Otherwise the title's bottom margin
+      // grows row 1 and the addon (centered in that row) shifts vertically when
+      // the block subtitle is toggled on/off (flex ↔ grid).
+      > .df-accordion-title-block {
+        margin-bottom: 0;
+      }
+
+      > .df-accordion-subtitle-block {
+        margin-top: var(--df-spacing-2);
+      }
+    }
+  }
+
+  .df-accordion-toggle-right {
+    margin-inline-start: var(--df-spacing-3);
+  }
+
+  .df-accordion-toggle {
+    @include accordion-mixin.chevron-rotation('svg');
+  }
+}

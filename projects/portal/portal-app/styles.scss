@@ -1,0 +1,30 @@
+/* You can add global styles to this file, and also import other style files */
+
+// DF and Bootstrap variables setup
+
+@use '@design-factory/styles/scss/core';
+@use '@design-factory/styles/scss/amadeus-font';
+@use '@design-factory/styles/scss/source-sans-pro-font';
+@use '@design-factory/styles/scss/icons';
+@use '@design-factory/styles/scss/bootstrap' with (
+  $df-enable-rtl: true
+);
+@use './common_styles';
+@use './md_styles';
+
+// A2UI Design Factory token bridge — shared CSS variables (colors, spacing, typography, borders)
+@use '@design-factory/a2ui/token-bridge';
+// A2UI Design Factory component styles (none shipped on this split)
+
+.bg-dark-primary {
+  background-color: var(--df-color-primary-main-active-background);
+}
+
+// A2UI logo used as a sidenav icon. It follows the text color, like the Font Awesome icons next to it.
+.df-icon-a2ui {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  mask: url('/assets/img/a2ui-logo.svg') center / contain no-repeat;
+}

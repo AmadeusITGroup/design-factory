@@ -1,0 +1,74 @@
+<form novalidate>
+  <h3>As checkbox</h3>
+  <div class="card btn btn-outline-primary p-0" [dfManageCardSelected]="selected()">
+    <div class="card-body">
+      <div
+        class="form-check d-flex align-items-center card-title ps-0 gap-3"
+        [class.visually-hidden]="!isCheckboxVisible()"
+      >
+        <input class="form-check-input m-0" type="checkbox" id="cards-selectable-checkbox" [formField]="formSelected" />
+        <label class="form-check-label h3 mb-0" for="cards-selectable-checkbox">My card</label>
+      </div>
+      <p class="card-text" [class.ms-6]="isCheckboxVisible()">This is a card that can be selected as checkbox.</p>
+    </div>
+  </div>
+  <div class="mt-2 mb-6">
+    <df-label class="mb-2" [for]="checkboxVisibilityToggle">Checkbox</df-label>
+    <df-toggle #checkboxVisibilityToggle [formField]="formCheckboxVisible">
+      {{ isCheckboxVisible() ? 'Visible' : 'Hidden' }}
+    </df-toggle>
+  </div>
+  <h3>As radio button</h3>
+  <div>
+    <div role="radiogroup">
+      <div
+        class="card d-inline-block btn btn-outline-primary p-0 m-3"
+        [dfManageCardSelected]="form().value() === 'optioncard1'"
+      >
+        <div class="card-body">
+          <div
+            class="form-check d-flex align-items-center card-title ps-0 gap-3"
+            [class.visually-hidden]="!isRadioVisible()"
+          >
+            <input
+              class="form-check-input m-0"
+              type="radio"
+              id="cards-selectable-radio1"
+              [formField]="form"
+              value="optioncard1"
+            />
+            <label class="form-check-label h3 mb-0" for="cards-selectable-radio1">My card 1</label>
+          </div>
+          <p class="card-text" [class.ms-6]="isRadioVisible()">This is card that can be selected as a radio button.</p>
+        </div>
+      </div>
+      <div
+        class="card d-inline-block btn btn-outline-primary p-0 m-3"
+        [dfManageCardSelected]="form().value() === 'optioncard2'"
+      >
+        <div class="card-body">
+          <div
+            class="form-check d-flex align-items-center card-title ps-0 gap-3"
+            [class.visually-hidden]="!isRadioVisible()"
+          >
+            <input
+              class="form-check-input m-0"
+              type="radio"
+              id="cards-selectable-radio2"
+              [formField]="form"
+              value="optioncard2"
+            />
+            <label class="form-check-label h3 mb-0" for="cards-selectable-radio2">My card 2</label>
+          </div>
+          <p class="card-text" [class.ms-6]="isRadioVisible()">This is card that can be selected as a radio button.</p>
+        </div>
+      </div>
+    </div>
+    <div class="mt-2">
+      <df-label class="mb-2" [for]="radioVisibilityToggle">Radio button</df-label>
+      <df-toggle #radioVisibilityToggle [formField]="formRadioVisible">
+        {{ isRadioVisible() ? 'Visible' : 'Hidden' }}
+      </df-toggle>
+    </div>
+  </div>
+</form>

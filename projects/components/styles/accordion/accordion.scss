@@ -1,0 +1,124 @@
+@use './accordion.mixins' as accordion-mixin;
+@use '@design-factory/styles/scss/mixins/transitions' as transitions;
+
+.df-accordion {
+  // Collapse transition
+  @include transitions.df-collapse;
+
+  // Item
+  .df-accordion-item {
+    // We need to adapt the inner border radius to avoid the border overlapping with the outer border radius
+    $inner-radius: calc(var(--df-borderRadius-main-medium) - 1px);
+
+    display: block;
+    color: var(--df-color-neutral-alt-default-foreground);
+    background-color: var(--df-color-neutral-alt-default-background);
+    border: 1px solid var(--df-color-inert-neutral-main-border);
+
+    &:first-of-type {
+      border-top-left-radius: var(--df-borderRadius-main-medium);
+      border-top-right-radius: var(--df-borderRadius-main-medium);
+
+      > .df-accordion-header .df-accordion-button {
+        border-top-left-radius: $inner-radius;
+        border-top-right-radius: $inner-radius;
+      }
+    }
+
+    &:not(:first-of-type) {
+      border-top: 0;
+    }
+
+    &:last-of-type {
+      border-bottom-right-radius: var(--df-borderRadius-main-medium);
+      border-bottom-left-radius: var(--df-borderRadius-main-medium);
+
+      > .df-accordion-header .df-accordion-button.df-collapsed {
+        border-bottom-right-radius: $inner-radius;
+        border-bottom-left-radius: $inner-radius;
+      }
+
+      > .df-accordion-collapse {
+        border-bottom-right-radius: var(--df-borderRadius-main-medium);
+        border-bottom-left-radius: var(--df-borderRadius-main-medium);
+      }
+    }
+
+    // Header
+    .df-accordion-header {
+      margin-bottom: 0;
+    }
+
+    // ---- Shared addons & variants ----
+
+    .df-accordion-icon {
+      margin-inline-end: var(--df-spacing-3);
+    }
+
+    .df-accordion-number {
+      margin-inline-end: var(--df-spacing-1);
+      color: var(--df-color-neutral-alt-default-foreground);
+      font-weight: var(--df-typo-weight-regular);
+    }
+
+    :is(.df-accordion-title-block, .df-accordion-title-inline) {
+      text-align: start;
+    }
+
+    .df-accordion-title-block {
+      margin-bottom: var(--df-spacing-2);
+    }
+
+    .df-accordion-title-inline {
+      flex-grow: 1;
+    }
+
+    .df-accordion-subtitle-block {
+      text-align: start;
+    }
+
+    :is(.df-accordion-subtitle-block, .df-accordion-subtitle-inline) {
+      color: var(--df-color-subtext-foreground);
+      font-weight: var(--df-typo-weight-regular);
+    }
+
+    .df-accordion-subtitle-inline {
+      margin-inline-end: var(--df-spacing-5);
+    }
+
+    .df-accordion-button:has(> .df-accordion-toggle-left) .df-accordion-subtitle-inline {
+      margin-inline-end: 0;
+    }
+
+    // Body
+    .df-accordion-body {
+      padding: var(--df-spacing-5);
+    }
+  }
+
+  // ---- Shared layout ----
+
+  // used also for the arrow position start
+  .df-accordion-toggle-left {
+    margin-inline-end: var(--df-spacing-3);
+  }
+
+  // Separator between header and body when expanded
+  &.df-accordion-separator {
+    .df-accordion-button:not(.df-collapsed) {
+      border-bottom-width: 1px;
+    }
+  }
+
+  // ---- Sizing ----
+
+  @include accordion-mixin.df-sizes('md');
+
+  &.df-accordion-sm {
+    @include accordion-mixin.df-sizes('sm');
+  }
+
+  &.df-accordion-lg {
+    @include accordion-mixin.df-sizes('lg');
+  }
+}

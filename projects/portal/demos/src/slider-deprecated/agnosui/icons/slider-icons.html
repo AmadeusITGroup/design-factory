@@ -1,0 +1,68 @@
+<div class="container-fluid p-0">
+  <span id="labelInputZoomIcon">Label</span>
+  <div class="row form-row align-items-center">
+    <div class="col-auto">
+      <button
+        dfIconButton
+        appearance="text"
+        aria-label="Zoom down"
+        (click)="change(zoomControl, -5)"
+        class="fal fa-search-minus"
+      ></button>
+    </div>
+    <div class="col">
+      <div
+        auSlider
+        [auMin]="0"
+        [auMax]="100"
+        [formControl]="zoomControl"
+        [auShowMinMaxLabels]="false"
+        [auShowValueLabels]="false"
+        auClassName="mt-5"
+        [auAriaLabelledBy]="ariaLabelledByZoom"
+      ></div>
+    </div>
+    <div class="col-auto">
+      <button
+        dfIconButton
+        appearance="text"
+        aria-label="Zoom up"
+        (click)="change(zoomControl, 5)"
+        class="fal fa-search-plus"
+      ></button>
+    </div>
+  </div>
+  <span id="labelInputSoundIcon">Label</span>
+  <div class="row form-row align-items-center">
+    <div class="col-auto">
+      <button
+        dfIconButton
+        appearance="text"
+        aria-label="Volume down"
+        (click)="change(soundControl, -5)"
+        class="fal fa-volume-down"
+      ></button>
+    </div>
+    <div class="col">
+      <div
+        auSlider
+        [auMin]="0"
+        [auMax]="100"
+        [formControl]="soundControl"
+        [auShowMinMaxLabels]="false"
+        [auShowValueLabels]="false"
+        auClassName="mt-5"
+        [auAriaLabelledBy]="ariaLabelledBySound"
+      ></div>
+    </div>
+    <div class="col-auto">
+      <button
+        dfIconButton
+        appearance="text"
+        aria-label="Volume up"
+        (click)="change(soundControl, 5)"
+        class="fal fa-volume-up"
+      ></button>
+    </div>
+  </div>
+</div>

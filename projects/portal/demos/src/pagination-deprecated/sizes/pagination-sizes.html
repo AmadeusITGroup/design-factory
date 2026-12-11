@@ -1,0 +1,111 @@
+<p>Default pagination</p>
+<div class="d-flex flex-column gap-5">
+  <ngb-pagination class="d-block" [collectionSize]="30" [(page)]="currentPage" size="sm" />
+  <ngb-pagination class="d-block" [collectionSize]="30" [(page)]="currentPage" />
+  <ngb-pagination class="d-block" [collectionSize]="30" [(page)]="currentPage" size="lg" />
+</div>
+
+<p class="mt-6">With input</p>
+<div class="d-flex flex-column gap-5">
+  <ngb-pagination
+    class="d-block with-boundary-links"
+    [collectionSize]="30"
+    [(page)]="currentPage"
+    [boundaryLinks]="true"
+    size="sm"
+  >
+    <ng-template ngbPaginationPages let-page let-pages="pages">
+      @if (pages.length > 0) {
+        <li>
+          <div class="d-flex flex-nowrap gap-2 px-2">
+            <span class="col-form-label-sm px-1" aria-hidden="true">Page</span>
+            <input
+              #i
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              class="form-control form-control-sm text-center px-1"
+              id="table-size-sm-paginationInput"
+              [value]="page"
+              (keyup.enter)="selectPage(i.value)"
+              (blur)="selectPage(i.value)"
+              (input)="formatInput($any($event).target)"
+              aria-label="Enter a number to navigate to a specific page"
+              size="1"
+            />
+            <span class="col-form-label-sm text-nowrap px-1" aria-hidden="true">of {{ pages.length }}</span>
+          </div>
+        </li>
+      }
+    </ng-template>
+  </ngb-pagination>
+  <ngb-pagination
+    class="d-block"
+    [collectionSize]="30"
+    [(page)]="currentPage"
+    [boundaryLinks]="true"
+    [class.with-boundary-links]="true"
+  >
+    <ng-template ngbPaginationPages let-page let-pages="pages">
+      @if (pages.length > 0) {
+        <li>
+          <div class="d-flex flex-nowrap gap-2 px-2">
+            <span class="col-form-label px-2" aria-hidden="true">Page</span>
+            <input
+              #i
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              class="form-control text-center px-2"
+              id="table-size-paginationInput"
+              [value]="page"
+              (keyup.enter)="selectPage(i.value)"
+              (blur)="selectPage(i.value)"
+              (input)="formatInput($any($event).target)"
+              aria-label="Enter a number to navigate to a specific page"
+              size="1"
+            />
+            <span class="col-form-label text-nowrap px-2" aria-hidden="true">of {{ pages.length }}</span>
+          </div>
+        </li>
+      }
+    </ng-template>
+  </ngb-pagination>
+  <ngb-pagination
+    class="d-block"
+    [collectionSize]="30"
+    [(page)]="currentPage"
+    [boundaryLinks]="true"
+    [class.with-boundary-links]="true"
+    size="lg"
+  >
+    <ng-template ngbPaginationPages let-page let-pages="pages">
+      @if (pages.length > 0) {
+        <li>
+          <div class="d-flex flex-nowrap gap-2 px-2">
+            <span class="col-form-label-lg px-3" aria-hidden="true">Page</span>
+            <input
+              #i
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              class="form-control form-control-lg text-center px-3"
+              id="table-size-lg-paginationInput"
+              [value]="page"
+              (keyup.enter)="selectPage(i.value)"
+              (blur)="selectPage(i.value)"
+              (input)="formatInput($any($event).target)"
+              aria-label="Enter a number to navigate to a specific page"
+              size="1"
+            />
+            <span class="col-form-label-lg text-nowrap px-3" aria-hidden="true">of {{ pages.length }}</span>
+          </div>
+        </li>
+      }
+    </ng-template>
+  </ngb-pagination>
+</div>
+
+<df-separator class="my-6" />
+
+<pre aria-live="polite">Current page: {{ currentPage() }}</pre>

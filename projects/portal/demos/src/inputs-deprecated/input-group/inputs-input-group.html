@@ -1,0 +1,124 @@
+<form class="row">
+  <h3>Basic</h3>
+  <div class="input-group mb-5">
+    <span class="input-group-text" id="inputgroup-basic-prepend">&#64;</span>
+    <input
+      type="text"
+      class="form-control"
+      aria-label="Example input group"
+      placeholder="Type an input"
+      aria-describedby="inputgroup-basic-prepend"
+    />
+  </div>
+  <div class="input-group mb-5">
+    <input
+      type="text"
+      class="form-control"
+      aria-label="Example input group"
+      placeholder="Type an input"
+      aria-describedby="inputgroup-basic-append"
+    />
+    <span class="input-group-text" id="inputgroup-basic-append">&#64;</span>
+  </div>
+  <label for="inputgroup-basic-label" class="form-label">Your vanity URL</label>
+  <div class="input-group mb-5">
+    <span class="input-group-text" id="inputgroup-basic-label-append">https://example.com/users/</span>
+    <input
+      type="text"
+      class="form-control"
+      id="inputgroup-basic-label"
+      placeholder="Type an input"
+      aria-describedby="inputgroup-basic-label-append"
+    />
+  </div>
+
+  <h3>With Autocomplete</h3>
+  <div class="input-group mb-5">
+    <input
+      type="text"
+      class="form-control w-50"
+      placeholder="Type an input"
+      aria-label="Example text with autocomplete"
+    />
+    <ng-select
+      class="form-control df-selectno-arrow w-50"
+      labelForId="inputgroup-typeahead1"
+      dfManageNavSelect
+      [items]="airportsData"
+      [multiple]="false"
+      placeholder="Select airports"
+      bindLabel="airportName"
+      groupBy="cityName"
+      [groupValue]="groupValueFn"
+      [selectableGroupAsModel]="false"
+      [selectableGroup]="false"
+      [closeOnSelect]="true"
+      bindValue="iataCode"
+      [searchable]="true"
+      [clearSearchOnAdd]="true"
+      [(ngModel)]="selectedAirport"
+      name="inputgroup-typeahead1"
+    >
+      <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <span [dfOptionHighlight]="search">{{ item.airportName }}</span>
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <span [dfOptionHighlight]="search" class="ms-3">{{ item.airportName }}</span>
+      </ng-template>
+    </ng-select>
+  </div>
+  <div class="input-group mb-5">
+    <ng-select
+      class="form-control df-selectno-arrow w-50"
+      labelForId="inputgroup-typeahead2"
+      dfManageNavSelect
+      [items]="airportsData"
+      [multiple]="false"
+      placeholder="Select airports"
+      bindLabel="airportName"
+      groupBy="cityName"
+      [groupValue]="groupValueFn"
+      [selectableGroupAsModel]="false"
+      [selectableGroup]="false"
+      [closeOnSelect]="true"
+      bindValue="iataCode"
+      [searchable]="true"
+      [clearSearchOnAdd]="true"
+      [(ngModel)]="selectedAirport2"
+      name="inputgroup-typeahead2"
+    >
+      <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <span [dfOptionHighlight]="search">{{ item.airportName }}</span>
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <span [dfOptionHighlight]="search" class="ms-3">{{ item.airportName }}</span>
+      </ng-template>
+    </ng-select>
+    <input
+      type="text"
+      class="form-control w-50"
+      placeholder="Type an input"
+      aria-label="Example text with autocomplete"
+    />
+  </div>
+
+  <h3>With dropdown</h3>
+  <div class="input-group mb-5">
+    <button [dfDropdownToggle]="inputDropdown1">Dropdown</button>
+    <df-dropdown #inputDropdown1>
+      @for (label of options; track label) {
+        <button dfDropdownItem>{{ label }}</button>
+      }
+    </df-dropdown>
+    <input type="text" class="form-control" aria-label="Example text with dropdown button" />
+  </div>
+  <div class="input-group">
+    <input type="text" class="form-control" aria-label="Example text with dropdown button" />
+    <button [dfDropdownToggle]="inputDropdown2" appearance="outline">Dropdown</button>
+    <df-dropdown #inputDropdown2>
+      @for (label of options; track label) {
+        <button dfDropdownItem>{{ label }}</button>
+      }
+    </df-dropdown>
+  </div>
+</form>

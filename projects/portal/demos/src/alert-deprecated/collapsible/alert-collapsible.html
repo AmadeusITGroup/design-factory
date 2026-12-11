@@ -1,0 +1,18 @@
+<ngb-alert dfInsertAlertIcon [dismissible]="true">
+  <div class="df-alert-collapse-main-text">
+    <span><strong>Warning!</strong> check yourself, you're not looking too good.</span>
+    <button
+      class="df-collapse"
+      (click)="toggleCollapse()"
+      [attr.aria-expanded]="!isCollapsed()"
+      aria-controls="alert-collapse-example"
+    >
+      {{ isCollapsed() ? 'See more' : 'See less' }}
+      <span [class.fa-chevron-down]="isCollapsed()" [class.fa-chevron-up]="!isCollapsed()" class="fa-light"></span>
+    </button>
+  </div>
+  <div [ngbCollapse]="isCollapsed()" id="alert-collapse-example" class="df-alert-collapsed-text">
+    Amadeus Selling Platform Connect is the next-generation booking and fullfilment for travel agencies that's designed
+    to free you from technology constraints so you can put your passion to work.
+  </div>
+</ngb-alert>

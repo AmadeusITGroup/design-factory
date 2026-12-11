@@ -1,0 +1,18 @@
+- group "Basic links example":
+    - link "Main Action":
+        - /url: /buttongroup/links
+    - link "Left":
+        - /url: /buttongroup/links
+    - link "Middle":
+        - /url: /buttongroup/links
+    - link "Right":
+        - /url: /buttongroup/links
+- group "Basic vertical links example":
+    - link "Main Action":
+        - /url: /buttongroup/links
+    - link "Top":
+        - /url: /buttongroup/links
+    - link "Middle":
+        - /url: /buttongroup/links
+    - link "Bottom":
+        - /url: /buttongroup/links

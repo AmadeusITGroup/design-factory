@@ -1,0 +1,25 @@
+<p>This isolated viewport is narrow enough to activate the mobile modal layout.</p>
+<button dfButton (click)="modal.open()">Open mobile modal</button>
+
+<df-modal #modal>
+  <ng-template>
+    <df-modal-header>Review itinerary</df-modal-header>
+
+    <df-modal-body>
+      <p>Review the following details before confirming your trip.</p>
+      <h3>Outbound flight</h3>
+      <p>BKK to SIN<br />Monday, 4 May<br />09:40–10:10</p>
+      <h3>Return flight</h3>
+      <p>SIN to BKK<br />Wednesday, 6 May<br />18:25–20:50</p>
+      <h3>Passenger</h3>
+      <p>Marko Oleksiyenko<br />Economy class<br />One cabin bag</p>
+    </df-modal-body>
+
+    <df-modal-actions>
+      <df-modal-secondary-actions>
+        <button dfButton dfModalDismiss appearance="outline">Go back</button>
+      </df-modal-secondary-actions>
+      <button dfButton dfModalClose autofocus>Confirm trip</button>
+    </df-modal-actions>
+  </ng-template>
+</df-modal>

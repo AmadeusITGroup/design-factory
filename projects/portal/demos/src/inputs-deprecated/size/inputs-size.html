@@ -1,0 +1,53 @@
+<form>
+  <h3>Small</h3>
+  <div class="mb-5 form-sm">
+    <label for="exampleSmallText" class="form-label">Small text input example</label>
+    <input class="form-control form-control-sm" id="exampleSmallText" type="text" placeholder=".form-control-sm" />
+  </div>
+  <div class="input-group input-group-sm mb-5">
+    <span class="input-group-text" id="inputgroup-size-small-prepend">&#64;</span>
+    <input
+      type="text"
+      class="form-control"
+      aria-label="Example input group"
+      placeholder="Type an input"
+      aria-describedby="inputgroup-size-small-prepend"
+    />
+  </div>
+  <h3>Default</h3>
+  <div class="mb-5">
+    <label for="exampleNormalText" class="form-label">Normal text input example</label>
+    <input class="form-control" type="text" id="exampleNormalText" placeholder="Default input" />
+  </div>
+  <div class="mb-5">
+    <div class="input-group">
+      <input
+        type="text"
+        class="form-control"
+        aria-label="Example input group"
+        placeholder="Type an input"
+        aria-describedby="inputgroup-size-default-append"
+      />
+      <span class="input-group-text" id="inputgroup-size-default-append">&#64;</span>
+    </div>
+  </div>
+  <h3>Large</h3>
+  <div class="mb-5 form-lg">
+    <label for="exampleLargeText" class="form-label">Large text input example</label>
+    <input class="form-control form-control-lg" type="text" id="exampleLargeText" placeholder=".form-control-lg" />
+  </div>
+  <div class="mb-5">
+    <div class="input-group input-group-lg">
+      <input type="text" class="form-control" placeholder="Type an input" aria-label="Example large input group text" />
+      <ng-select
+        placeholder="Type a number"
+        labelForId="groupSelectNgSelect3"
+        name="groupSelectNgSelect3"
+        [items]="defaultBindingsList"
+        [(ngModel)]="selectedNumber"
+        [clearable]="false"
+        class="form-control form-control-lg df-selectno-arrow"
+      />
+    </div>
+  </div>
+</form>

@@ -1,0 +1,43 @@
+name: Figma Bug Report
+description: File a Design Factory figma file bug report.
+labels: ['bug', 'figma', 'pending review']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to fill out this bug report! Please provide as much information as you can, so we can address the issue quickly.  
+        Issue is pending review, to be checked by @AmadeusITGroup/design-factory-designers
+  - type: textarea
+    id: base-description
+    attributes:
+      label: Description
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Figma library Version
+      description: Give the version of the Figma file facing the issue. It needs to respect our [Support policy](https://amadeusworkplace.sharepoint.com/sites/AmadeusDesignFactory/SitePages/Design-Factory---Release-management.aspx?&OR=Teams-HL&CT=1738054335895&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNDEyMDEwMDIyMSIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D).
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Impacted component / variant
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: Reproduction
+      description: A clear and concise description of how to reproduce the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: additional-info
+    attributes:
+      label: Additional information / context
+      description: Any additional information or context that might be helpful in understanding the issue (screenshots, Figma used in browser or desktop app...).
+    validations:
+      required: false

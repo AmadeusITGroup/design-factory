@@ -1,0 +1,108 @@
+@use 'sass:map';
+@use '@design-factory/styles/scss/mixins/transitions' as transitions;
+
+@mixin df-sizes($size) {
+  $accordion-sizing: (
+    'sm': (
+      'icon-width': var(--df-icons-sizing-small),
+      'font-size': var(--df-typo-sizing-small),
+      'padding-y': 0.65625rem,
+      'border-radius': var(--df-borderRadius-main-small),
+      'line-height': 1.25
+    ),
+    'md': (
+      'icon-width': var(--df-icons-sizing-default),
+      'font-size': var(--df-typo-sizing-default),
+      'padding-y': 0.75rem,
+      'border-radius': var(--df-borderRadius-main-medium),
+      'line-height': 1.25
+    ),
+    'lg': (
+      'icon-width': var(--df-icons-sizing-large),
+      'font-size': var(--df-typo-sizing-large),
+      'padding-y': 0.84375rem,
+      'border-radius': var(--df-borderRadius-main-large),
+      'line-height': 1.5
+    )
+  ) !default;
+  $icon-with: map.get($accordion-sizing, $size, 'icon-width');
+  $border-radius: map.get($accordion-sizing, $size, 'border-radius');
+
+  .df-accordion-button {
+    padding-block: map.get($accordion-sizing, $size, 'padding-y');
+    font-size: map.get($accordion-sizing, $size, 'font-size');
+
+    > .df-accordion-chevron {
+      font-size: $icon-with;
+    }
+  }
+
+  .df-accordion-body {
+    font-size: map.get($accordion-sizing, $size, 'font-size');
+    line-height: map.get($accordion-sizing, $size, 'line-height');
+  }
+
+  :is(.df-accordion-subtitle-block, .df-accordion-subtitle-inline) {
+    line-height: map.get($accordion-sizing, $size, 'line-height');
+  }
+
+  .df-accordion-item {
+    &:first-of-type {
+      border-top-left-radius: $border-radius;
+      border-top-right-radius: $border-radius;
+
+      .df-accordion-button {
+        border-top-left-radius: calc($border-radius - 1px);
+        border-top-right-radius: calc($border-radius - 1px);
+      }
+    }
+
+    &:last-of-type {
+      border-bottom-left-radius: $border-radius;
+      border-bottom-right-radius: $border-radius;
+
+      > .df-accordion-header .df-accordion-button {
+        &.collapsed {
+          border-bottom-left-radius: calc($border-radius - 1px);
+          border-bottom-right-radius: calc($border-radius - 1px);
+        }
+      }
+
+      > .df-accordion-collapse {
+        border-bottom-left-radius: $border-radius;
+        border-bottom-right-radius: $border-radius;
+      }
+    }
+  }
+
+  &.df-accordion-radio {
+    .df-accordion-item:last-of-type {
+      > .df-accordion-header.collapsed > .df-accordion-button {
+        border-bottom-left-radius: calc($border-radius - 1px);
+        border-bottom-right-radius: calc($border-radius - 1px);
+      }
+    }
+  }
+}
+
+@mixin chevron-rotation($chevron) {
+  #{$chevron} {
+    @include transitions.df-transition(transform 0.2s ease-in-out);
+  }
+
+  &:not(.df-collapsed) #{$chevron} {
+    transform: rotate(-180deg);
+  }
+}
+
+@mixin button-hover {
+  cursor: pointer;
+  background-color: var(--df-color-primary-alt-hovered-background);
+  color: var(--df-color-neutral-alt-hovered-foreground);
+}
+
+@mixin button-disabled {
+  cursor: not-allowed;
+  color: var(--df-color-disabled-main-foreground);
+  background-color: var(--df-color-disabled-main-background);
+}

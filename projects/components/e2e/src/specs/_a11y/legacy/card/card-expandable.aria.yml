@@ -1,0 +1,8 @@
+- button "Featured" [expanded]: 
+- text: Featured
+- button "My action in header"
+- heading "Boot Polish" [level=3]
+- paragraph: Boot polish is a waxy paste, cream, or liquid used to polish, shine, and waterproof leather shoes or boots.
+- button "Featured": 
+- text: Featured
+- button "My action in header"

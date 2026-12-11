@@ -1,0 +1,30 @@
+@use './font-awesome.mixin' as font-awesome;
+
+/**
+  * Mixin for shared external link selector
+  * Usage:
+  * @include external-link-selector {
+  *   // styles for external links
+  * }
+  */
+@mixin external-link-selector {
+  &:is([href*='//'], [href*='mailto'], &.df-link-external) {
+    .fa-external-link {
+      display: none;
+    }
+
+    @content;
+  }
+}
+
+// TODO: remove df-link-icononly when the legacy link css is removed
+/**
+  * Mixin for shared external link icon
+  * Usage:
+  * @include external-link-icon('\f08e');
+  */
+@mixin external-link-icon($content) {
+  &:not(.df-btn-icononly, .df-link-icononly, .df-footer-brand)::after {
+    @include font-awesome.font-awesome-pseudo-class-icon($content);
+  }
+}

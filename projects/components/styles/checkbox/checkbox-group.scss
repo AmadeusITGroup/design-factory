@@ -1,0 +1,12 @@
+.df-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-spacing-3);
+
+  .df-nested-checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--df-spacing-3);
+    margin-inline-start: var(--df-spacing-6);
+  }
+}

@@ -1,0 +1,47 @@
+<p>
+  The Hebrew or Jewish calendar is a lunisolar calendar. In Israel it is used for religious purposes and frequently as
+  an official calendar for civil purposes.
+</p>
+
+<ngb-datepicker
+  class="hebrew rtl"
+  [firstDayOfWeek]="7"
+  #dp
+  [(ngModel)]="model"
+  [dayTemplate]="dt"
+  [dayTemplateData]="dayTemplateData"
+  [displayMonths]="1"
+  [navigation]="'arrows'"
+  [outsideDays]="'collapsed'"
+  [showWeekNumbers]="false"
+/>
+
+<ng-template
+  #dt
+  let-date
+  let-data="data"
+  let-disabled="disabled"
+  let-focused="focused"
+  let-selected="selected"
+  let-currentMonth="currentMonth"
+>
+  <div
+    class="hebrew-day df-datepicker-date"
+    [class.outside]="date.month !== currentMonth"
+    [class.df-datepicker-date-disabled]="disabled"
+    [class.df-datepicker-date-focused]="focused"
+    [class.df-datepicker-date-selected]="selected"
+  >
+    <div class="gregorian-num">{{ data.gregorian.day + '/' + data.gregorian.month }}</div>
+    <div class="hebrew-num">{{ i18n.getDayNumerals(date) }}</div>
+  </div>
+</ng-template>
+
+<df-separator class="my-6" />
+
+<button dfButton appearance="outline" size="sm" class="me-2" (click)="selectToday()">Select Today</button>
+<button dfButton appearance="outline" size="sm" class="me-2" (click)="dp.navigateTo()">To current month</button>
+
+<df-separator class="my-6" />
+
+<pre>Model: {{ model() | json }}</pre>

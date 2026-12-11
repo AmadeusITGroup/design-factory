@@ -1,0 +1,97 @@
+@use 'sass:map';
+
+$tag-types: (
+  'success': 'success',
+  'info': 'info',
+  'warning': 'warning',
+  'danger': 'danger',
+  'neutral': 'neutral',
+  'tip': 'tip',
+  'chromatic1': 'chromatic1',
+  'chromatic2': 'chromatic2',
+  'white': 'neutral-alt'
+) !default;
+$tag-sizes: (
+  'default': (
+    'height': 1.5rem,
+    'font-size': var(--df-typo-sizing-xsmall),
+    'padding-inline': var(--df-spacing-3)
+  ),
+  'lg': (
+    'height': 2rem,
+    'font-size': var(--df-typo-sizing-small),
+    'padding-inline': var(--df-spacing-4)
+  )
+) !default;
+
+@mixin df-tag-content-spacing {
+  gap: var(--df-spacing-2);
+}
+
+@mixin df-tag-size($size) {
+  $size-settings: map.get($tag-sizes, $size);
+
+  height: map.get($size-settings, 'height');
+  font-size: map.get($size-settings, 'font-size');
+}
+
+@mixin df-tag-colors($type, $appearance) {
+  $token-type: map.get($tag-types, $type);
+  $token-appearance: $appearance;
+
+  @if $type == 'white' and $token-appearance == 'outline' {
+    $token-type: 'neutral';
+  }
+
+  @if $token-appearance == 'soft' and $type == 'white' {
+    color: var(--df-badge-solid-color-#{$token-type}-default-foreground);
+    background-color: var(--df-badge-solid-color-#{$token-type}-default-background);
+    border: 0;
+  } @else if $token-appearance == 'soft' {
+    color: var(--df-badge-soft-color-#{$token-type}-default-foreground);
+    background-color: var(--df-badge-soft-color-#{$token-type}-default-background);
+    border: 1px solid var(--df-badge-soft-color-#{$token-type}-default-border);
+  } @else if $token-appearance == 'outline' {
+    color: var(--df-badge-outline-color-#{$token-type}-default-foreground);
+    background-color: transparent;
+    border: 1px solid var(--df-badge-outline-color-#{$token-type}-default-border);
+  }
+}
+
+@mixin df-tag-button-state-colors($type, $appearance, $state) {
+  $token-type: map.get($tag-types, $type);
+  $token-appearance: $appearance;
+
+  @if $type == 'white' and $appearance == 'soft' {
+    $token-appearance: 'solid';
+  }
+
+  @if $type == 'white' and $appearance == 'outline' {
+    $token-type: 'neutral';
+  }
+
+  color: var(--df-badge-#{$token-appearance}-color-#{$token-type}-#{$state}-foreground);
+  background-color: var(--df-badge-#{$token-appearance}-color-#{$token-type}-#{$state}-background);
+}
+
+@mixin df-tag-disabled-colors($type, $appearance) {
+  $token-appearance: $appearance;
+
+  @if $type == 'white' and $appearance == 'soft' {
+    $token-appearance: 'solid';
+  }
+
+  @if $token-appearance == 'solid' {
+    color: var(--df-badge-solid-color-disabled-default-foreground);
+    background-color: var(--df-badge-solid-color-disabled-default-background);
+    border: 0;
+  } @else if $token-appearance == 'soft' {
+    color: var(--df-badge-soft-color-disabled-default-foreground);
+    background-color: var(--df-badge-soft-color-disabled-default-background);
+    border: 1px solid var(--df-badge-soft-color-disabled-default-border);
+  } @else if $token-appearance == 'outline' {
+    color: var(--df-badge-outline-color-disabled-default-foreground);
+    background-color: transparent;
+    border: 1px solid var(--df-badge-outline-color-disabled-default-border);
+  }
+}

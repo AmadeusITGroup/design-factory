@@ -1,0 +1,99 @@
+{
+  "name": "@design-factory/design-factory",
+  "exports": {
+    ".": "./index.ts",
+    "./accessibility": "./accessibility/index.ts",
+    "./advanced-input": "./advanced-input/index.ts",
+    "./alert": "./alert/index.ts",
+    "./amadeus-logo": "./amadeus-logo/index.ts",
+    "./card": "./card/index.ts",
+    "./datepicker": "./datepicker/index.ts",
+    "./footer": "./footer/index.ts",
+    "./icon": "./icon/index.ts",
+    "./media": "./media/index.ts",
+    "./popover": "./popover/index.ts",
+    "./progressbar": "./progressbar/index.ts",
+    "./progressindicator": "./progressindicator/index.ts",
+    "./rtl": "./rtl/index.ts",
+    "./select": "./select/index.ts",
+    "./slider": "./slider/index.ts",
+    "./stepper": "./stepper/index.ts",
+    "./table": "./table/index.ts",
+    "./toast": "./toast/index.ts",
+    "./tooltip": "./tooltip/index.ts",
+    "./waves": "./waves/index.ts"
+  },
+  "description": "Amadeus design system",
+  "license": "BSD-3-Clause",
+  "version": "0.0.0-SNAPSHOT",
+  "type": "module",
+  "scripts": {
+    "generate-ai-docs": "wireit",
+    "build": "wireit",
+    "test": "npm run test:components && npm run test:schematics:coverage",
+    "test:components": "ng test design-factory --coverage",
+    "test:schematics": "node --import tsx --test \"schematics/**/*.spec.ts\"",
+    "typecheck:schematics": "tsc -p tsconfig.schematics.spec.json",
+    "test:schematics:coverage": "cd ../.. && mkdir -p coverage/design-factory-schematics && node --import tsx --test --experimental-test-coverage --test-coverage-include=\"projects/design-factory/schematics/**/*.ts\" --test-coverage-exclude=\"projects/design-factory/schematics/**/*.spec.ts\" --test-coverage-exclude=\"projects/design-factory/schematics/**/files/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/design-factory-schematics/lcov.info \"projects/design-factory/schematics/**/*.spec.ts\"",
+    "test:schematics:watch": "node --import tsx --test --watch \"schematics/**/*.spec.ts\""
+  },
+  "wireit": {
+    "generate-ai-docs": {
+      "command": "node --import tsx ../../scripts/generate-ai-docs.ts --package design-factory",
+      "dependencies": [
+        "../portal/portal-app:docs"
+      ],
+      "files": [
+        "../../scripts/generate-ai-docs.ts",
+        "../../scripts/ai-docs/**",
+        "../portal/portal-app/pages/components/**",
+        "../portal/demos/src/demo-list.json",
+        "../portal/demos/src/iframe-demo-list.json",
+        "../portal/demos/src/csr-demo-list.json",
+        "../portal/demos/src/**/*.ts",
+        "../portal/demos/src/**/*.html",
+        "!../portal/demos/src/*.gen/**"
+      ],
+      "output": [
+        ".ai/**"
+      ]
+    },
+    "build": {
+      "command": "node ../../scripts/generate-component-migration-help.js && ng build design-factory --configuration production && copyfiles -f ../../LICENSE dist && tsc -p tsconfig.schematics.json && copyfiles schematics/*/schema.json schematics/**/files/** schematics/collection.json schematics/migrations/migration.json schematics/package.json dist && node ../../scripts/cleanPackageJson.js dist/package.json",
+      "dependencies": [
+        "generate-ai-docs"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@agnos-ui/angular-bootstrap": "~0.11.0",
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/localize": "^22.0.0",
+    "@angular/router": "^22.0.0",
+    "@angular-devkit/core": "^22.0.0",
+    "@ng-bootstrap/ng-bootstrap": "~21.0.0",
+    "@ng-select/ng-select": "^23.0.0",
+    "ag-grid-angular": "^35.0.0",
+    "ag-grid-community": "^35.0.0",
+    "@design-factory/styles": "0.0.0-SNAPSHOT"
+  },
+  "peerDependenciesMeta": {
+    "ag-grid-angular": {
+      "optional": true
+    },
+    "@agnos-ui/angular-bootstrap": {
+      "optional": true
+    }
+  },
+  "schematics": "./schematics/collection.json",
+  "ng-add": {
+    "save": true
+  },
+  "ng-update": {
+    "requirements": {
+      "@design-factory/design-factory": ">= 14"
+    },
+    "migrations": "./schematics/migrations/migration.json"
+  }
+}

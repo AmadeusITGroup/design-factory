@@ -1,0 +1,8 @@
+- checkbox "Disconnected" [disabled]
+- text: Disconnected
+- checkbox "Connected" [checked] [disabled]
+- text: Connected
+- checkbox "Disconnected" [disabled]
+- text: Disconnected
+- checkbox "Connected" [checked] [disabled]
+- text: Connected

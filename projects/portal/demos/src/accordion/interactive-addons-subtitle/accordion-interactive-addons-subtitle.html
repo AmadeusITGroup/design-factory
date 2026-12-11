@@ -1,0 +1,86 @@
+<df-accordion itemHeadingLevel="3" [subtitleType]="subtitleType()" [addon]="addon()" arrowPosition="start">
+  <df-accordion-item-interactive
+    expanded
+    subtitle="Additional info about first item"
+    number="01"
+    iconClass="fa-light fa-home"
+  >
+    <ng-template dfAccordionItemTitle>First item</ng-template>
+    <ng-template dfAccordionItemInteractiveSection>
+      @if (interactiveType() === 'button') {
+        <button dfButton appearance="outline">Button label</button>
+      } @else {
+        <df-toggle [(checked)]="toggle1" aria-label="First item">
+          {{ toggle1() ? 'On' : 'Off' }}
+        </df-toggle>
+      }
+    </ng-template>
+    <ng-template dfAccordionItemBody>Content of the first accordion item.</ng-template>
+  </df-accordion-item-interactive>
+
+  <df-accordion-item-interactive subtitle="Additional info about second item" number="02" iconClass="fa-light fa-user">
+    <ng-template dfAccordionItemTitle>Second item</ng-template>
+    <ng-template dfAccordionItemInteractiveSection>
+      @if (interactiveType() === 'button') {
+        <button dfButton appearance="outline">Button label</button>
+      } @else {
+        <df-toggle [(checked)]="toggle2" aria-label="Second item">
+          {{ toggle2() ? 'On' : 'Off' }}
+        </df-toggle>
+      }
+    </ng-template>
+    <ng-template dfAccordionItemBody>Content of the second accordion item.</ng-template>
+  </df-accordion-item-interactive>
+
+  <df-accordion-item-interactive
+    disabled
+    subtitle="Additional info about third item"
+    number="03"
+    iconClass="fa-light fa-cog"
+  >
+    <ng-template dfAccordionItemTitle>Disabled item</ng-template>
+    <ng-template dfAccordionItemInteractiveSection>
+      @if (interactiveType() === 'button') {
+        <button dfButton appearance="outline" disabled>Button label</button>
+      } @else {
+        <df-toggle [(checked)]="toggle3" aria-label="Third item" disabled>
+          {{ toggle3() ? 'On' : 'Off' }}
+        </df-toggle>
+      }
+    </ng-template>
+    <ng-template dfAccordionItemBody>Content of the third accordion item.</ng-template>
+  </df-accordion-item-interactive>
+</df-accordion>
+
+<df-separator class="my-6" />
+
+<div class="d-inline-grid gap-4 align-items-center demo-grid-columns">
+  <df-label id="combined-interactive-options">Interactive element</df-label>
+  <df-radio-button-group
+    appearance="outline"
+    size="sm"
+    [(value)]="interactiveType"
+    aria-labelledby="combined-interactive-options"
+  >
+    <df-radio-button value="button">Button</df-radio-button>
+    <df-radio-button value="toggle">Toggle</df-radio-button>
+  </df-radio-button-group>
+
+  <df-label id="combined-subtitle-options">Subtitle</df-label>
+  <df-radio-button-group
+    appearance="outline"
+    size="sm"
+    [(value)]="subtitleType"
+    aria-labelledby="combined-subtitle-options"
+  >
+    <df-radio-button value="none">None</df-radio-button>
+    <df-radio-button value="block">Block</df-radio-button>
+  </df-radio-button-group>
+
+  <df-label id="combined-addon-options">Addon</df-label>
+  <df-radio-button-group appearance="outline" size="sm" [(value)]="addon" aria-labelledby="combined-addon-options">
+    <df-radio-button value="none">None</df-radio-button>
+    <df-radio-button value="number">Numbers</df-radio-button>
+    <df-radio-button value="icon">Icon</df-radio-button>
+  </df-radio-button-group>
+</div>

@@ -1,0 +1,73 @@
+// Required to allow container="body" on a datepicker input
+// Users would use this like this: <input ngbDatepicker container="body" datepickerClass="THE_NAMESPACE_CLASS" />
+
+@use '../../common.variables' as df;
+
+ngb-datepicker#{$df-css-namespace-selector} {
+  // From DF datepicker.scss
+  border-radius: var(--df-borderRadius-main-medium);
+  padding: var(--df-spacing-5);
+  box-shadow: df.$df-box-shadow;
+  background-color: var(--df-color-inert-neutral-main-background);
+
+  &.dropdown-menu.show {
+    padding: var(--df-spacing-5);
+    box-shadow: df.$df-box-shadow;
+  }
+
+  .ngb-dp-header {
+    background-color: inherit;
+    padding-top: 0;
+  }
+
+  .ngb-dp-month {
+    &:first-child .ngb-dp-week {
+      padding-inline-start: 0;
+    }
+
+    &:last-child .ngb-dp-week {
+      padding-inline-end: 0;
+    }
+
+    .ngb-dp-week:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  .ngb-dp-month-name {
+    background-color: inherit;
+    font-size: var(--df-typo-sizing-large);
+    font-weight: var(--df-typo-weight-medium);
+    flex: 1 0 auto;
+  }
+
+  .ngb-dp-arrow {
+    flex: 0 1 auto;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .ngb-dp-weekday {
+    color: inherit;
+    width: 100%;
+    font-style: normal;
+    font-size: var(--df-typo-sizing-small);
+    text-transform: uppercase;
+  }
+
+  .ngb-dp-week-number {
+    min-width: 2.25rem;
+  }
+
+  .ngb-dp-day {
+    width: 100%;
+    height: 100%;
+    outline: none;
+
+    &.disabled {
+      // override the default look
+      cursor: initial;
+      pointer-events: initial;
+    }
+  }
+}

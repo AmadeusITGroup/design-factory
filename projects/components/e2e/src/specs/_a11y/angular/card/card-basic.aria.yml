@@ -1,0 +1,15 @@
+- heading "Booking details" [level=3]
+- paragraph: Review your itinerary and travel documents before departure.
+- text: Updated today Confirmation available
+- heading "Travel notes" [level=3]
+- paragraph: Keep your plans and reminders in one place.
+- img "Illustrated mountain landscape"
+- heading "Mountain escape" [level=3]
+- text: A short subtitle
+- paragraph: Explore the trails and plan your next trip.
+- text: Updated yesterday More information
+- button "Read article"
+- button "Share article"
+- img "Illustrated mountain landscape"
+- heading "Padded image" [level=3]
+- paragraph: Content below the padded image.

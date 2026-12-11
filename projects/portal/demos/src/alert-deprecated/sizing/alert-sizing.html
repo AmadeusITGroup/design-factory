@@ -1,0 +1,48 @@
+<h3>Small</h3>
+@for (alert of alerts(); track alert) {
+  @if (alert.size === 'small' && alert.displayAlert) {
+    <ngb-alert dfInsertAlertIcon [class]="alert.class || ''" [type]="alert.type" (closed)="closeAlert(alert)"
+      >{{ alert.message }}—<strong>check it out!</strong></ngb-alert
+    >
+  }
+}
+<h3>Default</h3>
+@for (alert of alerts(); track alert) {
+  @if (alert.size === 'default' && alert.displayAlert) {
+    <ngb-alert dfInsertAlertIcon [type]="alert.type" (closed)="closeAlert(alert)"
+      >{{ alert.message }}—<strong>check it out!</strong></ngb-alert
+    >
+  }
+}
+<h3>Large</h3>
+@for (alert of alerts(); track alert) {
+  @if (alert.size === 'large' && alert.displayAlert) {
+    <ngb-alert dfInsertAlertIcon [class]="alert.class || ''" [type]="alert.type" (closed)="closeAlert(alert)"
+      >{{ alert.message }}—<strong>check it out!</strong></ngb-alert
+    >
+  }
+}
+
+<h3>Page alert</h3>
+@for (alert of alertsPage(); track alert) {
+  @if (alert.displayAlert) {
+    <ngb-alert
+      [class]="alert.class || ''"
+      dfInsertAlertIcon
+      class="df-page-alert df-superheader"
+      [type]="alert.type"
+      (closed)="closePageAlert(alert)"
+      >{{ alert.message }}</ngb-alert
+    >
+  }
+}
+<button type="button" class="btn btn-outline-primary me-2 mb-2 mb-md-0" (click)="displayAlertWithGivenSize('default')">
+  Display default alert
+</button>
+<button type="button" class="btn btn-outline-primary me-2 mb-2 mb-md-0" (click)="displayAlertWithGivenSize('small')">
+  Display small alert
+</button>
+<button type="button" class="btn btn-outline-primary me-2 mb-2 mb-md-0" (click)="displayAlertWithGivenSize('large')">
+  Display large alert
+</button>
+<button type="button" class="btn btn-primary me-2 mb-2 mb-md-0" (click)="reset()">Reset</button>

@@ -1,0 +1,17 @@
+.btn-group,
+.btn-group-vertical {
+  gap: 0.25rem;
+}
+
+.df-btn-group-spaced > .btn {
+  margin-inline-end: 0.5rem;
+}
+
+.btn-toolbar .btn-group-toggle {
+  display: flex;
+}
+
+.btn-group-sm,
+.btn-group-lg {
+  min-height: 2rem;
+}

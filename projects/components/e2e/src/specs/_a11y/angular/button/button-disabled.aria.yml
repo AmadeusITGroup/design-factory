@@ -1,0 +1,30 @@
+- button "Before"
+- button "Solid" [disabled]
+- button "Outline" [disabled]
+- button "Text" [disabled]
+- button "Solid" [disabled]
+- button "Outline" [disabled]
+- button "Text" [disabled]
+- button "Disabled" [disabled]
+- button "Disabled outline" [disabled]
+- button "Disabled link" [disabled]
+- button "Solid" [disabled]
+- button "Outline" [disabled]
+- button "Text" [disabled]
+- button "Disabled transparent icon" [disabled]
+- link "Solid" [disabled]:
+    - /url: /
+- link "Outline" [disabled]:
+    - /url: '#'
+- link "Text" [disabled]:
+    - /url: '#'
+- button "Solid" [disabled]
+- button "Outline" [disabled]
+- button "Disabled mirror icon" [disabled]
+- link "Outline link" [disabled]:
+    - /url: '#'
+- button "Solid" [disabled]
+- button "Outline" [disabled]
+- button "Text" [disabled]
+- button "Disabled mirror transparent icon" [disabled]
+- button "After"

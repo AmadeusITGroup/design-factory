@@ -1,0 +1,32 @@
+An autocomplete example that gets values from the <code>WikipediaService</code>
+<ul>
+  <li>remote data retrieval</li>
+  <li><code>debounceTime</code> operator</li>
+  <li><code>do</code> operator</li>
+  <li><code>distinctUntilChanged</code> operator</li>
+  <li><code>switchMap</code> operator</li>
+  <li><code>catch</code> operator to display an error message in case of connectivity issue</li>
+</ul>
+
+<df-form-field orientation="horizontal">
+  <df-label>Search for a Wikipedia page:</df-label>
+  <input
+    dfInput
+    [class.is-invalid]="searchFailed()"
+    [(ngModel)]="model"
+    [ngbTypeahead]="search"
+    placeholder="Wikipedia search"
+    [attr.aria-describedby]="searching() ? 'status-loading' : null"
+  />
+  @if (searching()) {
+    <df-hint class="spinner-border spinner-border-sm text-primary">
+      <span class="visually-hidden">Loading...</span>
+    </df-hint>
+  }
+  @if (searchFailed()) {
+    <df-error>Sorry, suggestions could not be loaded.</df-error>
+  }
+</df-form-field>
+
+<df-separator class="my-6" />
+<pre>Model: {{ model() }}</pre>

@@ -1,0 +1,21 @@
+.modal-header,
+.modal-body,
+.modal-footer {
+  padding: 1rem;
+}
+
+.modal-dialog.modal-xl .modal-content {
+  min-height: 20rem;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.modal-static {
+  transform: none;
+}
+
+.application-modal-content {
+  display: block;
+}

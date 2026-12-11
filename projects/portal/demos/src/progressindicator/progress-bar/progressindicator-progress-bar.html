@@ -1,0 +1,16 @@
+<div class="d-flex flex-column gap-6">
+  <df-progress-bar [value]="3" [max]="8">
+    Uploading files
+    <df-progress-bar-description>3 of 8 files</df-progress-bar-description>
+  </df-progress-bar>
+
+  <div>
+    <df-progress-bar [value]="value()">Uploading… {{ value() }}%</df-progress-bar>
+    <div class="d-flex gap-2 mt-4">
+      <button dfButton [disabled]="running()" (click)="start()">Start</button>
+      <button dfButton appearance="outline" [disabled]="!running()" (click)="stop()">Stop</button>
+    </div>
+  </div>
+
+  <df-progress-bar [value]="5" [max]="8" aria-label="Upload progress" aria-valuetext="5 of 8 files" />
+</div>

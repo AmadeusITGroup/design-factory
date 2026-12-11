@@ -1,0 +1,22 @@
+<div class="d-flex flex-column flex-sm-row align-items-start gap-3">
+  <button [dfDropdownToggle]="solidMenu" appearance="solid">Solid</button>
+  <df-dropdown #solidMenu>
+    <button dfDropdownItem>Primary action</button>
+    <button dfDropdownItem>Secondary action</button>
+  </df-dropdown>
+
+  <button [dfDropdownToggle]="outlineMenu" appearance="outline">Outline</button>
+  <df-dropdown #outlineMenu>
+    <button dfDropdownItem>Primary action</button>
+    <button dfDropdownItem>Secondary action</button>
+  </df-dropdown>
+
+  <button [dfDropdownToggle]="iconMenu" appearance="outline">
+    <span class="icon-df-bluetooth"></span>
+    With icon
+  </button>
+  <df-dropdown #iconMenu>
+    <button dfDropdownItem>Primary action</button>
+    <button dfDropdownItem>Secondary action</button>
+  </df-dropdown>
+</div>

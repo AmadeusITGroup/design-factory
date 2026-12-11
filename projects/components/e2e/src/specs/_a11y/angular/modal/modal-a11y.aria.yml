@@ -1,0 +1,6 @@
+- dialog "Basic modal":
+    - heading "Basic modal" [level=2]
+    - button "Close"
+    - paragraph: Modal body text.
+    - button "Cancel"
+    - button "Save changes"

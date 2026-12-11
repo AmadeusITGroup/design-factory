@@ -1,0 +1,61 @@
+<div class="d-flex align-items-center mb-3">
+  <span class="h3 mb-0 rating-label">{{ currentRating() | number: '1.1' }}</span>
+  <ngb-rating
+    (hover)="hovered.set($event)"
+    (leave)="hovered.set(0)"
+    [(rate)]="currentRating"
+    [ariaValueText]="ariaText"
+    [max]="5"
+    aria-label="rating with binding"
+    class="my-0"
+  >
+    <ng-template let-fill="fill">
+      <span class="df-rating-decimal fa-light fa-star">
+        <span [style.width.%]="fill" class="df-rating-decimal-half fa-solid fa-star"></span>
+      </span>
+    </ng-template>
+  </ngb-rating>
+  (enabled)
+</div>
+<pre>
+  Current Rating: <strong>{{currentRating()}}</strong>
+  Hovered: <strong>{{hovered()}}</strong>
+</pre>
+<div class="d-flex align-items-center mb-3">
+  <span class="h3 mb-0 rating-label">{{ readonlyRating | number: '1.1' }}</span>
+  <ngb-rating
+    [ariaValueText]="ariaText"
+    [attr.tabindex]="-1"
+    [max]="5"
+    [rate]="readonlyRating"
+    [readonly]="true"
+    aria-label="readonly rating"
+    class="my-0"
+  >
+    <ng-template let-fill="fill">
+      <span class="df-rating-decimal fa-light fa-star">
+        <span [style.width.%]="fill" class="df-rating-decimal-half fa-solid fa-star"></span>
+      </span>
+    </ng-template>
+  </ngb-rating>
+  (readonly)
+</div>
+
+<div class="d-flex align-items-center">
+  <span class="h3 mb-0 rating-label">{{ readonlyRating | number: '1.1' }}</span>
+  <ngb-rating
+    [ariaValueText]="ariaText"
+    [max]="5"
+    [rate]="readonlyRating"
+    [disabled]="true"
+    aria-label="readonly rating"
+    class="my-0"
+  >
+    <ng-template let-fill="fill">
+      <span class="df-rating-decimal fa-light fa-star">
+        <span [style.width.%]="fill" class="df-rating-decimal-half fa-solid fa-star"></span>
+      </span>
+    </ng-template>
+  </ngb-rating>
+  (disabled)
+</div>

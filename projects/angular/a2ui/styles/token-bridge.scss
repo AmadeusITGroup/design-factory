@@ -1,0 +1,47 @@
+// Shared A2UI to Design Factory token bridge.
+//
+// Aliases the A2UI shared CSS variables that every upstream basic-catalog component reads
+// to Design Factory token CSS variables. Apply the .df-a2ui-theme class on a container that
+// wraps an <a2ui-v09-surface>, so all 18 upstream components inherit DF colors, spacing, and
+// typography, and follow DF dark mode automatically (DF tokens switch under
+// html:root[data-df-theme='dark']).
+//
+// This partial sets SHARED variables only. Component-specific variables (--a2ui-button-*,
+// --a2ui-textfield-*, and the rest) are added per component when it needs them.
+.df-a2ui-theme {
+  // Colors.
+  --a2ui-color-primary: var(--df-color-primary-main-default-background);
+  --a2ui-color-on-primary: var(--df-color-primary-main-default-foreground);
+  --a2ui-color-secondary: var(--df-color-inert-neutral-subtle-background);
+  --a2ui-color-on-secondary: var(--df-color-inert-neutral-main-foreground);
+  --a2ui-color-surface: var(--df-color-inert-neutral-main-background);
+  --a2ui-color-background: var(--df-color-inert-neutral-main-background);
+  --a2ui-color-on-background: var(--df-color-inert-neutral-main-foreground);
+  --a2ui-color-border: var(--df-color-inert-neutral-main-border);
+  --a2ui-color-error: var(--df-color-danger-main-default-background);
+  --a2ui-color-input: var(--df-color-inert-neutral-main-background);
+  --a2ui-color-on-input: var(--df-color-inert-neutral-main-foreground);
+
+  // Spacing.
+  --a2ui-spacing-xs: var(--df-spacing-1);
+  --a2ui-spacing-s: var(--df-spacing-2);
+  --a2ui-spacing-m: var(--df-spacing-3);
+  --a2ui-spacing-l: var(--df-spacing-5);
+
+  // Divider spacing (margin applied directly on df-separator by DfDividerComponent).
+  --a2ui-divider-spacing: var(--df-spacing-3);
+
+  // Typography sizing.
+  --a2ui-font-size-xs: var(--df-typo-sizing-xsmall);
+  --a2ui-font-size-s: var(--df-typo-sizing-small);
+  --a2ui-font-size-m: var(--df-typo-sizing-default);
+  --a2ui-font-size-l: var(--df-typo-sizing-large);
+  --a2ui-font-size-xl: var(--df-typo-sizing-2xlarge);
+  --a2ui-font-size-2xl: var(--df-typo-sizing-3xlarge);
+  // No DF typography token for line-height yet; 1.5 is the value DF uses. Revisit when typography tokens land.
+  --a2ui-line-height-headings: 1.5;
+  --a2ui-line-height-body: 1.5;
+
+  // Borders. A2UI expects a width; DF resolves the color via --a2ui-color-border above.
+  --a2ui-border-width: 1px;
+}

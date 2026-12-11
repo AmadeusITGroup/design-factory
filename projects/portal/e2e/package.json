@@ -1,0 +1,30 @@
+{
+  "name": "@design-factory/portal-e2e",
+  "version": "0.0.0-SNAPSHOT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "e2e": "wireit",
+    "e2e:ui": "wireit",
+    "tdd": "npm run e2e:ui --",
+    "test": "npm run e2e --",
+    "typecheck": "tsc"
+  },
+  "wireit": {
+    "e2e:ui": {
+      "command": "playwright test --ui",
+      "dependencies": [
+        "../portal-app:start"
+      ]
+    },
+    "e2e": {
+      "command": "playwright test",
+      "dependencies": [
+        "../portal-app:start:e2e"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@amadeus-it-group/kassette": "^1.7.6"
+  }
+}

@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-center start-0 position-absolute end-0">
+  <ngb-pagination
+    [attr.qa-id]="id() + '-pagination'"
+    [pageSize]="pageSize()"
+    [collectionSize]="collectionSize()"
+    [page]="page()"
+    (pageChange)="ngbPageChanged.emit($event)"
+    [boundaryLinks]="true"
+    [class.with-boundary-links]="true"
+    class="df-custom-pages"
+    size="sm">
+    <ng-template ngbPaginationPages let-page let-pages="pages">
+      @if (pages.length > 0) {
+        <ul>
+          <li class="ngb-custom-pages-item">
+            <div class="d-flex flex-nowrap px-2">
+              <label id="pagination-paginationInputLabel" for="pagination-paginationInput" class="col-form-label me-4 ms-1">
+                {{ 'COMMON.PAGINATION.PAGE' | translate }}
+              </label>
+              <input
+                #i
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                size="2"
+                class="form-control df-custom-pages-input px-2 text-center"
+                id="pagination-paginationInput"
+                [attr.qa-id]="id() + '-pagination-current-page-input'"
+                [value]="page"
+                (keyup.enter)="ngbPageChanged.emit(+i.value)"
+                (blur)="ngbPageChanged.emit(+i.value)"
+                (input)="formatInput($event.target)" />
+              <span id="pagination-paginationDescription" class="col-form-label text-nowrap px-4">
+                {{ 'COMMON.PAGINATION.OF_ITEMS' | translate: { totalNumberOfPages: pages.length } }}
+              </span>
+            </div>
+          </li>
+        </ul>
+      }
+    </ng-template>
+  </ngb-pagination>
+</div>

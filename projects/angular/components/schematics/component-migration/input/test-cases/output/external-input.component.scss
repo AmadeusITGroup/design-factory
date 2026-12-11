@@ -1,0 +1,19 @@
+/* TODO(df-migration input.style): [human] Legacy input selector uses .form-control, label. Review the style mapping in .df-migration/input/guide.md. */
+.field > label,
+.form-control:focus {
+  width: 100%;
+}
+
+/* TODO(df-migration input.style): [human] Legacy input selector uses .input-group, .df-input-withicon. Review the style mapping in .df-migration/input/guide.md. */
+.input-group .df-input-withicon {
+  border: 0;
+}
+
+/* TODO(df-migration input.style): [human] Legacy input selector uses .form-text. Review the style mapping in .df-migration/input/guide.md. */
+.form-text {
+  margin-bottom: 0;
+}
+
+.unrelated {
+  display: block;
+}

@@ -1,0 +1,52 @@
+.progress {
+  border: 0.5px solid var(--df-color-progressIndicator-main-border);
+}
+
+.progress-bar {
+  position: relative;
+  border-radius: $progress-border-radius;
+
+  &.infinite-animation {
+    width: 20%;
+    animation: 2.2s linear infinite-animation infinite;
+  }
+}
+
+@keyframes infinite-animation {
+  //The progressbar is hidden at the beginning because it is too far on the left
+  0% {
+    inset-inline-start: -35%;
+  }
+  // At 75% of the animation time frame, the progressbar is hidden because it is too far on the right
+  75% {
+    inset-inline-start: 100%;
+  }
+  // Between 75% and 100% of the time frame, the progressbar stays hidden
+  100% {
+    inset-inline-start: 100%;
+  }
+}
+
+.df-dark-background-version {
+  .progress {
+    --df-progress-bg: var(--df-color-inert-neutral-alt-background);
+    border-color: var(--df-color-progressIndicator-alt-border);
+  }
+  .progress-bar {
+    --df-progress-bar-bg: var(--df-color-primary-alt-default-background);
+  }
+}
+
+.progressbar-text {
+  color: var(--df-color-subtext-foreground);
+}
+
+// Flag angular
+.df-progressindicator-container {
+  df-progressbar {
+    flex-grow: 1;
+    .progress {
+      border-radius: 0;
+    }
+  }
+}

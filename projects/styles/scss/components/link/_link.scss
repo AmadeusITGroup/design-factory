@@ -1,0 +1,95 @@
+@use '../../common.variables' as df;
+
+a {
+  // Link styled as button
+  &.btn {
+    &:visited {
+      color: var(--df-btn-color);
+      border-color: var(--df-btn-border-color);
+
+      &:hover {
+        color: var(--df-btn-hover-color);
+        background-color: var(--df-btn-hover-bg);
+        border-color: var(--df-btn-hover-border-color);
+      }
+
+      &:active {
+        color: var(--df-btn-active-color);
+        background-color: var(--df-btn-active-bg);
+        border-color: var(--df-btn-active-border-color);
+      }
+    }
+
+    &:is(:hover, :active) {
+      border-width: var(--df-btn-border-width);
+    }
+  }
+
+  &:is([href*='//'], [href*='mailto'], &.df-link-external) {
+    .fa-external-link {
+      display: none;
+    }
+
+    &:not(.df-link-icononly):not(.df-btn-icononly):after {
+      content: '\00a0\f08e'; // Empty space + .fa-external-link
+      font-family: 'Font Awesome 6 Pro', sans-serif;
+      position: relative;
+    }
+    // no need of empty space when inside a layout with gap provided (.btn, .df-btn, .df-sidenav-button)
+    &:not(.df-btn-icononly).df-btn:after {
+      content: '\f08e'; // .fa-external-link
+    }
+    &:not(.df-link-icononly).btn:after {
+      content: '\f08e'; // .fa-external-link
+    }
+    &:not(.df-link-icononly).df-sidenav-button:after {
+      content: '\f08e'; // .fa-external-link
+    }
+  }
+}
+
+a.df-link-icononly {
+  border-bottom: 0;
+  text-decoration: none;
+  border-radius: var(--df-borderRadius-main-medium);
+  text-align: center;
+  display: flex;
+  color: var(--df-link-color-neutral-default-foreground);
+  align-items: center;
+  justify-content: center;
+  //overridden by sizing sm and lg
+  font-size: var(--df-typo-sizing-2xlarge);
+  line-height: 2.25rem;
+  height: 2.25rem;
+  width: 2.25rem;
+
+  &:hover {
+    color: var(--df-link-color-neutral-hovered-foreground);
+    background-color: var(--df-link-color-neutral-hovered-background);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    --df-box-shadow-color: var(--df-link-color-neutral-default-foreground);
+    box-shadow: df.$df-focus-box-shadow;
+  }
+
+  &:active {
+    color: var(--df-link-color-neutral-pressed-foreground);
+    background-color: var(--df-link-color-neutral-pressed-background);
+  }
+
+  &.df-link-sm {
+    line-height: 1.875rem;
+    height: 1.875rem;
+    width: 1.875rem;
+    font-size: var(--df-typo-sizing-large);
+  }
+
+  &.df-link-lg {
+    line-height: 3rem;
+    height: 3rem;
+    width: 3rem;
+    font-size: var(--df-typo-sizing-3xlarge);
+  }
+}

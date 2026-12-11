@@ -1,0 +1,31 @@
+- heading "Label Associations without a form field" [level=3]
+- text: Custom input
+- textbox "Custom input"
+- text: DF input
+- textbox "DF input"
+- text: DF input FormControl
+- textbox "DF input FormControl"
+- text: DF input SignalForm
+- textbox "DF input SignalForm"
+- text: Custom checkbox
+- checkbox "Custom checkbox"
+- text: Do you accept the terms? Custom checkbox FormControl
+- checkbox "Custom checkbox FormControl"
+- text: Do you accept the terms? Custom checkbox SignalForm
+- checkbox "Custom checkbox SignalForm"
+- text: Do you accept the terms?
+- separator
+- heading "Label Associations with a form field" [level=3]
+- text: DF input
+- textbox "DF input"
+- text: DF input Form Control
+- textbox "DF input Form Control"
+- text: DF input SignalForm
+- textbox "DF input SignalForm"
+- text: Custom checkbox
+- checkbox "Custom checkbox"
+- text: Do you accept the terms? Custom checkbox FormControl
+- checkbox "Custom checkbox FormControl"
+- text: Do you accept the terms? Custom checkbox SignalForm
+- checkbox "Custom checkbox SignalForm"
+- text: Do you accept the terms?

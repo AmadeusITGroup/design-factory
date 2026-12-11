@@ -1,0 +1,271 @@
+@use '@design-factory/styles/scss/mixins/transitions' as transitions;
+
+.df-card {
+  // Border radius per inline side, so joined cards in a group can square the sides they share.
+  // we use css vars because we need to calculate the inner radius for the media flush to the card edge, which is the card radius minus the border width
+  // both change
+  --card-radius-start: var(--df-borderRadius-main-large);
+  --card-radius-end: var(--df-borderRadius-main-large);
+  --card-border-width: 1px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-spacing-5);
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--df-typo-sizing-default);
+  line-height: 1.25;
+  color: var(--df-color-neutral-alt-default-foreground);
+  background: var(--df-color-inert-neutral-main-background);
+  border: var(--card-border-width) solid var(--df-color-inert-neutral-main-border);
+  border-start-start-radius: var(--card-radius-start);
+  border-end-start-radius: var(--card-radius-start);
+  border-start-end-radius: var(--card-radius-end);
+  border-end-end-radius: var(--card-radius-end);
+
+  @include transitions.df-transition(
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    outline-color 0.15s ease-in-out
+  );
+
+  &.df-card-borderless {
+    --card-border-width: 0px;
+  }
+
+  .df-card-media {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    // Flush media follows the inner edge of the card border, which is the card radius minus the border width
+    &:first-child {
+      border-start-start-radius: calc(var(--card-radius-start) - var(--card-border-width));
+      border-start-end-radius: calc(var(--card-radius-end) - var(--card-border-width));
+    }
+
+    &:last-child {
+      border-end-start-radius: calc(var(--card-radius-start) - var(--card-border-width));
+      border-end-end-radius: calc(var(--card-radius-end) - var(--card-border-width));
+    }
+  }
+
+  // A tabset placed directly in the card rounds the tabs touching its top corners: the first one and, when justified, the last one
+  > .df-tabset > .df-tabset-list {
+    > .df-tabset-tab:first-child {
+      border-start-start-radius: calc(var(--card-radius-start) - var(--card-border-width));
+    }
+
+    &.df-tabset-justified > .df-tabset-tab:last-child {
+      border-start-end-radius: calc(var(--card-radius-end) - var(--card-border-width));
+    }
+  }
+
+  .df-card-media.df-card-media-padded {
+    width: calc(100% - 2 * var(--df-spacing-5));
+    margin-inline: var(--df-spacing-5);
+    border-radius: var(--df-borderRadius-main-medium);
+  }
+
+  .df-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--df-spacing-3);
+    padding-inline: var(--df-spacing-5);
+    font-size: var(--df-typo-sizing-2xlarge);
+    font-weight: var(--df-typo-weight-medium);
+    line-height: 1.3;
+
+    > :where(h1, h2, h3, h4, h5, h6) {
+      font: inherit;
+      margin-block: 0;
+    }
+  }
+
+  :is(.df-card-subtitle, .df-card-caption) {
+    font-weight: var(--df-typo-weight-regular);
+    color: var(--df-color-subtext-foreground);
+
+    // Fades with the card when its states set `color: inherit`
+    @include transitions.df-transition(color 0.15s ease-in-out);
+  }
+
+  .df-card-subtitle {
+    font-size: var(--df-typo-sizing-large);
+    line-height: 1.5;
+  }
+
+  .df-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--df-spacing-5);
+    padding-inline: var(--df-spacing-5);
+
+    // Elements like p, ul and ol come with a margin from Bootstrap that would disrupt the gap spacing, so reset it
+    > * {
+      margin-block: 0;
+    }
+  }
+
+  .df-card-caption {
+    font-size: var(--df-typo-sizing-small);
+    line-height: 1.125rem;
+  }
+
+  .df-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--df-spacing-5);
+    padding-inline: var(--df-spacing-5);
+  }
+
+  // Sections pad themselves inline and the card's gap separates them, so the first and last one add the outer spacing.
+  // Flush media is left out because it touches the card edges.
+  > :is(.df-card-header, .df-card-body, .df-card-actions, .df-card-media-padded) {
+    &:first-child {
+      margin-block-start: var(--df-spacing-5);
+    }
+
+    &:last-child {
+      margin-block-end: var(--df-spacing-5);
+    }
+  }
+
+  // The card is the native button itself
+  &.df-card-button {
+    position: relative;
+    width: 100%;
+    padding: 0;
+    font-family: inherit;
+    font-weight: inherit;
+    text-align: start;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    cursor: pointer;
+
+    &:enabled:hover {
+      color: var(--df-color-neutral-alt-hovered-foreground);
+      background-color: var(--df-color-primary-alt-hovered-background);
+    }
+
+    &:enabled:active {
+      color: var(--df-color-neutral-alt-active-foreground);
+      background-color: var(--df-color-primary-alt-active-background);
+
+      :is(.df-card-subtitle, .df-card-caption) {
+        color: inherit;
+      }
+    }
+
+    &:disabled {
+      color: var(--df-color-disabled-main-foreground);
+      background-color: var(--df-color-disabled-main-background);
+      transition: none;
+      cursor: not-allowed;
+
+      :is(.df-card-subtitle, .df-card-caption) {
+        color: inherit;
+        transition: none;
+      }
+    }
+
+    // Bootstrap reboot sets `outline: 0` on mouse focus, which resets outline-color and makes the transition flash on blur.
+    &:focus:not(:focus-visible) {
+      outline-color: transparent;
+    }
+
+    &:focus-visible {
+      outline-color: var(--df-color-focus-main-border);
+    }
+  }
+
+  // The card is the native anchor itself. It reuses the button-card layout, but an anchor does not match
+  // :enabled / :disabled, so its states are keyed on aria-disabled instead.
+  &.df-card-link {
+    text-decoration: none;
+    box-shadow: none;
+
+    &:is(:link, :visited) {
+      color: var(--df-color-neutral-alt-default-foreground);
+      border-color: var(--df-color-inert-neutral-main-border);
+    }
+
+    &[href]::after {
+      display: none;
+    }
+
+    &:not([aria-disabled='true']):hover {
+      color: var(--df-color-neutral-alt-hovered-foreground);
+      background-color: var(--df-color-primary-alt-hovered-background);
+    }
+
+    &:not([aria-disabled='true']):active {
+      color: var(--df-color-neutral-alt-active-foreground);
+      background-color: var(--df-color-primary-alt-active-background);
+
+      :is(.df-card-subtitle, .df-card-caption) {
+        color: inherit;
+      }
+    }
+
+    &[aria-disabled='true'] {
+      color: var(--df-color-disabled-main-foreground);
+      background-color: var(--df-color-disabled-main-background);
+      transition: none;
+      cursor: not-allowed;
+
+      :is(.df-card-subtitle, .df-card-caption) {
+        color: inherit;
+        transition: none;
+      }
+    }
+  }
+}
+
+.df-card-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-spacing-5);
+
+  // Static cards sit directly in the group; choice cards wrap their own `.df-card`.
+  > :is(.df-card, .df-card-checkbox, .df-card-radio) {
+    flex: 1 0 0%;
+  }
+
+  > .df-card > .df-card-body {
+    flex: 1 1 auto;
+  }
+
+  // Lift the focused card above its neighbours so its full focus ring stays visible. It must beat the choice cards'
+  // inner `.df-card`, which sits at z-index 1.
+  > :is(.df-card-button:focus-visible, :has(:focus-visible)) {
+    z-index: 2;
+  }
+}
+
+@media (width >= 576px) {
+  .df-card-group {
+    flex-direction: row;
+    gap: 0;
+
+    // Overlap the shared border and square only the shared corners. A choice card draws its inner `.df-card`.
+    > :is(.df-card, .df-card-checkbox, .df-card-radio) {
+      &:not(:first-child) {
+        margin-inline-start: -1px;
+
+        &,
+        > .df-card {
+          --card-radius-start: 0px;
+        }
+      }
+
+      &:not(:last-child) {
+        &,
+        > .df-card {
+          --card-radius-end: 0px;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+- banner:
+    - navigation "Main":
+        - link "Amadeus Design Factory":
+            - /url: /
+        - button "Support"
+        - button "Notifications" [disabled]
+        - button "Login"
+- main: Content

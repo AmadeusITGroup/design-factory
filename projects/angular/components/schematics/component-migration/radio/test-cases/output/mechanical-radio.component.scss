@@ -1,0 +1,6 @@
+/* TODO(df-migration radio.style): [human] Legacy radio selector uses .form-check, .form-check-label, .form-check-input. Review the style mapping in .df-migration/radio/guide.md. */
+.form-check,
+.form-check-label,
+.form-check-input {
+  display: block;
+}

@@ -1,0 +1,140 @@
+{
+  "name": "@design-factory/angular",
+  "description": "Amadeus design system Angular implementation",
+  "license": "BSD-3-Clause",
+  "exports": {
+    ".": "./src/index.ts",
+    "./accordion": "./src/accordion/index.ts",
+    "./alert": "./src/alert/index.ts",
+    "./badge": "./src/badge/index.ts",
+    "./breadcrumb": "./src/breadcrumb/index.ts",
+    "./breakpoints": "./src/breakpoints/index.ts",
+    "./button": "./src/button/index.ts",
+    "./buttongroup": "./src/buttongroup/index.ts",
+    "./card": "./src/card/index.ts",
+    "./checkbox": "./src/checkbox/index.ts",
+    "./drawer": "./src/drawer/index.ts",
+    "./dropdown": "./src/dropdown/index.ts",
+    "./form-field": "./src/form-field/index.ts",
+    "./icon": "./src/icon/index.ts",
+    "./input": "./src/input/index.ts",
+    "./internals": "./src/internals/index.ts",
+    "./link": "./src/link/index.ts",
+    "./list-group": "./src/list-group/index.ts",
+    "./modal": "./src/modal/index.ts",
+    "./pagination": "./src/pagination/index.ts",
+    "./popover": "./src/popover/index.ts",
+    "./radio": "./src/radio/index.ts",
+    "./rating": "./src/rating/index.ts",
+    "./scrollspy": "./src/scrollspy/index.ts",
+    "./select": "./src/select/index.ts",
+    "./separator": "./src/separator/index.ts",
+    "./sidenav": "./src/sidenav/index.ts",
+    "./skeleton": "./src/skeleton/index.ts",
+    "./slider": "./src/slider/index.ts",
+    "./tabset": "./src/tabset/index.ts",
+    "./tag": "./src/tag/index.ts",
+    "./theme": "./src/theme/index.ts",
+    "./toast": "./src/toast/index.ts",
+    "./toggle": "./src/toggle/index.ts",
+    "./tooltip": "./src/tooltip/index.ts",
+    "./topnav": "./src/topnav/index.ts",
+    "./buttongroup/checkbox": "./src/buttongroup/checkbox/index.ts",
+    "./buttongroup/radiobutton": "./src/buttongroup/radiobutton/index.ts",
+    "./internals/option": "./src/internals/option/index.ts",
+    "./progressindicator/loader": "./src/progressindicator/loader/index.ts",
+    "./progressindicator/progressbar": "./src/progressindicator/progressbar/index.ts",
+    "./tooltip/overflow": "./src/tooltip/overflow/index.ts"
+  },
+  "version": "0.0.0-SNAPSHOT",
+  "type": "module",
+  "scripts": {
+    "build": "wireit",
+    "generate-ai-docs": "wireit",
+    "generate-icons": "wireit",
+    "test": "wireit",
+    "test:schematics": "node --import tsx --test \"schematics/**/*.spec.ts\"",
+    "typecheck:schematics": "tsc -p tsconfig.schematics.spec.json",
+    "test:schematics:watch": "node --import tsx --test --watch \"schematics/**/*.spec.ts\""
+  },
+  "dependencies": {
+    "@design-factory/core": "0.0.0-SNAPSHOT",
+    "postcss": "^8.5.16",
+    "postcss-scss": "^4.0.9",
+    "postcss-selector-parser": "^7.1.4"
+  },
+  "devDependencies": {
+    "@design-factory/components-styles": "0.0.0-SNAPSHOT",
+    "esbuild": "^0.28.1"
+  },
+  "peerDependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "@angular/localize": "^22.0.0",
+    "@angular/router": "^22.0.0",
+    "@design-factory/styles": "0.0.0-SNAPSHOT",
+    "@amadeus-it-group/tansu": "^2.0.0",
+    "@floating-ui/dom": "^1.6.12",
+    "embla-carousel": "^8.5.2",
+    "esm-env": "^1.2.1",
+    "rxjs": "^7.4.0"
+  },
+  "peerDependenciesMeta": {
+    "@angular/forms": {
+      "optional": true
+    },
+    "@angular/router": {
+      "optional": true
+    },
+    "@floating-ui/dom": {
+      "optional": true
+    },
+    "embla-carousel": {
+      "optional": true
+    }
+  },
+  "schematics": "./schematics/collection.json",
+  "ng-add": {
+    "save": true
+  },
+  "ng-update": {
+    "migrations": "./schematics/migrations/migration.json"
+  },
+  "wireit": {
+    "generate-ai-docs": {
+      "command": "node --import tsx ../../../scripts/generate-ai-docs.ts --package angular",
+      "dependencies": [
+        "../../portal/portal-app:docs"
+      ],
+      "files": [
+        "../../../scripts/generate-ai-docs.ts",
+        "../../../scripts/ai-docs/**",
+        "../../portal/portal-app/pages/components/**",
+        "../../portal/demos/src/demo-list.json",
+        "../../portal/demos/src/iframe-demo-list.json",
+        "../../portal/demos/src/csr-demo-list.json",
+        "../../portal/demos/src/**/*.ts",
+        "../../portal/demos/src/**/*.html",
+        "!../../portal/demos/src/*.gen/**"
+      ],
+      "output": [
+        ".ai/**"
+      ]
+    },
+    "generate-icons": {
+      "command": "node scripts/generate-icons.js"
+    },
+    "build": {
+      "dependencies": [
+        "../../components/core:build",
+        "generate-ai-docs",
+        "generate-icons"
+      ],
+      "command": "ng build df-angular --configuration production && copyfiles -f ../../../LICENSE dist && tsc -p tsconfig.schematics.json && copyfiles \"schematics/**/*.md\" \"schematics/**/schema.json\" \"schematics/**/files/**\" schematics/collection.json schematics/migrations/migration.json schematics/package.json dist && node ../../../scripts/cleanPackageJson.js dist/package.json"
+    },
+    "test": {
+      "command": "ng test df-angular --coverage"
+    }
+  }
+}

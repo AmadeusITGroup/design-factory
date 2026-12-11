@@ -1,0 +1,20 @@
+$pagination-padding-y: 0 !default;
+$pagination-padding-x: var(--df-spacing-3) !default;
+$pagination-padding-y-sm: 0 !default;
+$pagination-padding-x-sm: var(--df-spacing-3) !default;
+$pagination-padding-y-lg: 0 !default;
+$pagination-padding-x-lg: var(--df-spacing-3) !default;
+
+$pagination-bg: var(--df-color-neutral-alt-default-background) !default;
+$pagination-color: var(--df-color-neutral-alt-default-foreground) !default;
+
+$pagination-focus-bg: var(--df-color-inert-neutral-main-pageBackground) !default;
+
+$pagination-hover-color: var(--df-color-primary-alt-hovered-foreground) !default;
+$pagination-hover-bg: var(--df-color-primary-alt-hovered-background) !default;
+
+$pagination-disabled-color: var(--df-color-disabled-main-foreground) !default;
+$pagination-disabled-bg: var(--df-color-inert-neutral-main-pageBackground) !default;
+
+$pagination-active-color: var(--df-color-primary-alt-active-foreground) !default;
+$pagination-active-bg: var(--df-color-primary-alt-active-background) !default;

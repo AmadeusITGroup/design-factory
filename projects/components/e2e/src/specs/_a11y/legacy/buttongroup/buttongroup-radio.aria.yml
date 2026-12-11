@@ -1,0 +1,28 @@
+- radiogroup "Basic radio group example":
+    - radio "one" [checked]
+    - text: one
+    - radio "two"
+    - text: two
+    - radio "three" [disabled]
+    - text: three
+    - radio "four"
+    - text: four
+- radiogroup "Basic radio group example":
+    - radio "one" [checked]
+    - text: one
+    - radio "two"
+    - text: two
+    - radio "three" [disabled]
+    - text: three
+    - radio "four"
+    - text: four
+- radiogroup "Basic radio group example":
+    - radio "one" [checked]
+    - text: one
+    - radio "two"
+    - text: two
+    - radio "three" [disabled]
+    - text: three
+    - radio "four"
+    - text: four
+- button "Reset"

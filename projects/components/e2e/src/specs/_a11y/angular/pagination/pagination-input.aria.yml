@@ -1,0 +1,11 @@
+- navigation "Default pagination":
+    - list:
+        - listitem:
+            - button "Go to previous page"
+        - listitem:
+            - text: Page
+            - textbox "Page": '2'
+            - text: of 5
+        - listitem:
+            - button "Go to next page"
+    - text: Current page is 2 of 5

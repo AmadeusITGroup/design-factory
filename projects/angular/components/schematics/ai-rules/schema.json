@@ -1,0 +1,7 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "$id": "SchematicsAiRules",
+  "title": "AI Rules Schema",
+  "type": "object",
+  "properties": {}
+}

@@ -1,0 +1,24 @@
+<ngb-timepicker
+  [(ngModel)]="time"
+  [seconds]="true"
+  [hourStep]="hourStep"
+  [minuteStep]="minuteStep"
+  [secondStep]="secondStep"
+/>
+
+<div class="row">
+  <df-form-field class="col-sm-3" size="sm">
+    <df-label>Hour Step</df-label>
+    <input dfInput type="number" [(ngModel)]="hourStep" />
+  </df-form-field>
+  <df-form-field class="col-sm-3" size="sm">
+    <df-label>Minute Step</df-label>
+    <input dfInput type="number" [(ngModel)]="minuteStep" />
+  </df-form-field>
+  <df-form-field class="col-sm-3" size="sm">
+    <df-label>Second Step</df-label>
+    <input dfInput type="number" [(ngModel)]="secondStep" />
+  </df-form-field>
+</div>
+<df-separator class="my-6" />
+<pre>Selected time: {{ time | json }}</pre>

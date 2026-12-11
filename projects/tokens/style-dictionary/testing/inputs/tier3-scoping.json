@@ -1,0 +1,32 @@
+{
+  "df": {
+    "link": {
+      "color": {
+        "primary": {
+          "default": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.1}"
+            }
+          }
+        }
+      }
+    },
+    "theme": {
+      "neutral": {
+        "0": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "1": {
+          "$type": "color",
+          "$value": "#f8f9fa"
+        }
+      }
+    }
+  }
+}

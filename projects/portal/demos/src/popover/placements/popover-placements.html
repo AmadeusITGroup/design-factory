@@ -1,0 +1,49 @@
+<p>Recommended (don't specify a placement):</p>
+<div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+  <button dfButton appearance="outline" [dfPopover]="defaultPopover">default</button>
+  <df-popover #defaultPopover>
+    <ng-template>
+      <df-popover-header>default</df-popover-header>
+      <df-popover-body>This popover is placed relative to its trigger.</df-popover-body>
+    </ng-template>
+  </df-popover>
+</div>
+
+<p><code>'auto'</code>, <code>'vertical'</code> and <code>'horizontal'</code> shortcuts:</p>
+<div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+  @for (placement of shortcuts; track placement) {
+    <button dfButton appearance="outline" [dfPopover]="popover">{{ placement }}</button>
+    <df-popover #popover [placement]="placement">
+      <ng-template>
+        <df-popover-header>{{ placement }}</df-popover-header>
+        <df-popover-body>This popover is placed relative to its trigger.</df-popover-body>
+      </ng-template>
+    </df-popover>
+  }
+</div>
+
+<p>Vertical placements:</p>
+<div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+  @for (placement of verticalPlacements; track placement) {
+    <button dfButton appearance="outline" [dfPopover]="popover">{{ placement }}</button>
+    <df-popover #popover [placement]="placement">
+      <ng-template>
+        <df-popover-header>{{ placement }}</df-popover-header>
+        <df-popover-body>This popover is placed relative to its trigger.</df-popover-body>
+      </ng-template>
+    </df-popover>
+  }
+</div>
+
+<p>Horizontal placements:</p>
+<div class="d-flex flex-column align-items-center gap-3">
+  @for (placement of horizontalPlacements; track placement) {
+    <button dfButton appearance="outline" [dfPopover]="popover">{{ placement }}</button>
+    <df-popover #popover [placement]="placement">
+      <ng-template>
+        <df-popover-header>{{ placement }}</df-popover-header>
+        <df-popover-body>This popover is placed relative to its trigger.</df-popover-body>
+      </ng-template>
+    </df-popover>
+  }
+</div>

@@ -1,0 +1,16 @@
+<div class="d-flex flex-column gap-5">
+  <div>
+    <df-label class="mb-2" [for]="smallRating">Small</df-label>
+    <df-rating #smallRating showValue size="sm" [value]="3" />
+  </div>
+
+  <div>
+    <df-label class="mb-2" [for]="mediumRating">Medium (default)</df-label>
+    <df-rating #mediumRating showValue size="md" [value]="3" />
+  </div>
+
+  <div>
+    <df-label class="mb-2" [for]="largeRating">Large</df-label>
+    <df-rating #largeRating showValue size="lg" [value]="3" />
+  </div>
+</div>

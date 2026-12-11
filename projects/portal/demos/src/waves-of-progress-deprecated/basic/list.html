@@ -1,0 +1,32 @@
+<div class="container">
+  @for (wave of wavesOfProgress; track wave) {
+    @let waveName = wave.split(waveNameRegex).join('-').toLocaleLowerCase();
+    <div class="row">
+      @for (waveEntry of wavesColorMapEntries; track waveEntry[0]) {
+        @let color = waveEntry[0];
+        @let waveColors = waveEntry[1];
+        @let bg = waveColors[0];
+        @let line = waveColors[1];
+        <div class="col-12 mb-4 col-lg-4">
+          <div class="d-flex flex-column">
+            <div
+              style="max-width: 25rem; height: 15rem"
+              class="rounded-2"
+              [dfWavesOfProgress]="wave"
+              [color]="color"
+            ></div>
+            <div class="d-flex flex-column justify-content-center mt-5 mb-lg-7 mb-6">
+              <span>${{ color }}-{{ waveName }}</span>
+              <span class="color-value"
+                >background: <code>{{ bg }}</code></span
+              >
+              <span class="color-value"
+                >line: <code>{{ line }}</code></span
+              >
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

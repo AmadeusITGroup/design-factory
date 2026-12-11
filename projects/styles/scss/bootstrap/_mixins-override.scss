@@ -1,0 +1,25 @@
+@mixin border-end-radius($radius: $border-radius) {
+  border-start-end-radius: valid-radius($radius);
+  border-end-end-radius: valid-radius($radius);
+}
+
+@mixin border-start-radius($radius: $border-radius) {
+  border-start-start-radius: valid-radius($radius);
+  border-end-start-radius: valid-radius($radius);
+}
+
+@mixin border-top-start-radius($radius: $border-radius) {
+  border-start-start-radius: valid-radius($radius);
+}
+
+@mixin border-top-end-radius($radius: $border-radius) {
+  border-start-end-radius: valid-radius($radius);
+}
+
+@mixin border-bottom-end-radius($radius: $border-radius) {
+  border-end-end-radius: valid-radius($radius);
+}
+
+@mixin border-bottom-start-radius($radius: $border-radius) {
+  border-end-start-radius: valid-radius($radius);
+}

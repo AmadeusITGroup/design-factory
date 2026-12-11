@@ -1,0 +1,78 @@
+@use './mixins/shadows' as shadows;
+@use './mixins/transitions' as transitions;
+@use './mixins/external-link' as external-link;
+
+a {
+  color: var(--df-link-color-primary-default-foreground);
+  text-decoration: none;
+  border-bottom: 1px solid var(--df-link-color-primary-default-foreground);
+
+  @include transitions.df-transition(
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out
+  );
+
+  &:focus-visible {
+    --df-box-shadow-color: var(--df-link-color-primary-default-border);
+    @include shadows.focus-box-shadow(var(--df-color-inert-neutral-main-pageBackground), var(--df-box-shadow-color));
+    outline: none;
+  }
+
+  &:hover {
+    --df-box-shadow-color: var(--df-link-color-primary-hovered-border);
+    color: var(--df-link-color-primary-hovered-foreground);
+    border-bottom-color: var(--df-link-color-primary-hovered-foreground);
+    background-color: var(--df-link-color-primary-hovered-background);
+  }
+
+  &:active {
+    --df-box-shadow-color: var(--df-link-color-primary-pressed-border);
+    color: var(--df-link-color-primary-pressed-foreground);
+    border-bottom-color: var(--df-link-color-primary-pressed-foreground);
+    background-color: var(--df-link-color-primary-pressed-background);
+  }
+
+  &:visited {
+    color: var(--df-link-color-visited-default-foreground);
+    border-bottom-color: var(--df-link-color-visited-default-foreground);
+
+    &:hover {
+      color: var(--df-link-color-visited-hovered-foreground);
+      background-color: var(--df-link-color-visited-hovered-background);
+      border-bottom-color: var(--df-link-color-visited-hovered-foreground);
+    }
+
+    &:active {
+      color: var(--df-link-color-visited-pressed-foreground);
+      background-color: var(--df-link-color-visited-pressed-background);
+      border-bottom-color: var(--df-link-color-visited-pressed-foreground);
+    }
+  }
+
+  // Disabled Link
+  &[aria-disabled='true'] {
+    color: var(--df-link-color-disabled-foreground);
+    border-bottom-color: var(--df-link-color-disabled-foreground);
+    background: unset;
+    cursor: not-allowed;
+    outline: none;
+    box-shadow: none;
+
+    &:is(:hover, :visited, :active) {
+      color: var(--df-link-color-disabled-foreground);
+      border-bottom-color: var(--df-link-color-disabled-foreground);
+      background: unset;
+    }
+  }
+
+  @include external-link.external-link-selector {
+    @include external-link.external-link-icon('\00a0\f08e');
+
+    // no need of empty space when inside a layout with gap provided (.df-sidenav-button)
+    &.df-sidenav-button {
+      @include external-link.external-link-icon('\f08e');
+    }
+  }
+}

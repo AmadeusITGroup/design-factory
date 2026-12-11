@@ -1,0 +1,190 @@
+@use 'pagination.mixins' as pagination-mixins;
+@use '../../common.variables' as df;
+
+.pagination {
+  $df-pagination-previous-icon-code: '\f053'; // .fa-chevron-left
+  $df-pagination-next-icon-code: '\f054'; // .fa-chevron-right
+
+  margin-bottom: 0; // reset the ul margin.
+  align-items: center;
+
+  @include pagination-mixins.pagination-sizing(
+    2.25rem,
+    var(--df-borderRadius-main-medium),
+    var(--df-typo-sizing-default),
+    calc(2.125rem + 2px)
+  );
+
+  .page-item {
+    &.active > .page-link {
+      font-weight: var(--df-typo-weight-bold);
+    }
+
+    .page-link {
+      color: var(--df-pagination-color); //override link behaviour (visited stuff)
+      border: none;
+      text-align: center;
+      margin: 0;
+      --df-box-shadow-color: var(--df-color-focus-main-border);
+
+      &:hover {
+        z-index: 1;
+        color: var(--df-pagination-hover-color); //override link behaviour
+        background-color: var(--df-pagination-hover-bg); //override link behaviour
+        border-color: var(--df-pagination-hover-border-color); //override link behaviour
+      }
+
+      &:active {
+        color: var(--df-color-primary-alt-pressed-foreground); //override link behaviour
+        background-color: var(--df-color-primary-alt-pressed-background); //override link behaviour
+      }
+
+      &:focus {
+        box-shadow: none;
+        outline: none;
+      }
+
+      &:focus-visible {
+        z-index: 3;
+        box-shadow: df.$df-focus-box-shadow;
+        outline: none;
+      }
+
+      z-index: initial; // overides z-index: 2 so that it is below the active page link
+
+      &:has(span:not(.visually-hidden)) {
+        border-radius: 50% !important;
+        font-family: 'Font Awesome 6 Pro', sans-serif;
+
+        span {
+          font-size: 0px; // trick to hide default ng-bootstrap icons until we implement wrappers
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &:after {
+            color: var(--df-color-primary-alt-default-foreground);
+            position: absolute;
+          }
+        }
+
+        &:hover {
+          span:after {
+            color: var(--df-color-primary-alt-hovered-foreground);
+          }
+        }
+        &:active {
+          span:after {
+            color: var(--df-color-primary-alt-pressed-foreground);
+          }
+        }
+      }
+    }
+
+    &.disabled {
+      cursor: not-allowed;
+
+      & > .page-link {
+        color: var(--df-pagination-disabled-color);
+        pointer-events: none;
+        background-color: var(--df-pagination-disabled-bg);
+        border-color: var(--df-pagination-disabled-border-color);
+        font-weight: inherit;
+        --df-link-disabled-display: block;
+      }
+    }
+  }
+
+  .page-item.active .page-link {
+    z-index: 2;
+  }
+
+  .page-item.disabled .page-link span:after {
+    color: $pagination-disabled-color !important;
+  }
+
+  // TODO: drop support of with-boundary-links class once wrappers are implemented
+  // first case: boundaryLinks = false
+  li.page-item:nth-of-type(1) {
+    @include ltr {
+      @include pagination-mixins.replace-span-innertext-with-icon($df-pagination-previous-icon-code);
+    }
+    @include rtl {
+      @include pagination-mixins.replace-span-innertext-with-icon($df-pagination-next-icon-code);
+    }
+  }
+
+  li.page-item:nth-last-of-type(1) {
+    @include ltr {
+      @include pagination-mixins.replace-span-innertext-with-icon($df-pagination-next-icon-code);
+    }
+    @include rtl {
+      @include pagination-mixins.replace-span-innertext-with-icon($df-pagination-previous-icon-code);
+    }
+  }
+
+  .page-item + .page-item {
+    margin-inline-start: var(--df-spacing-2);
+  }
+
+  &.pagination-lg {
+    @include pagination-mixins.pagination-sizing(
+      3rem,
+      var(--df-borderRadius-main-large),
+      var(--df-typo-sizing-large),
+      calc(2.875rem + 2px)
+    );
+  }
+
+  &.pagination-sm {
+    @include pagination-mixins.pagination-sizing(
+      1.875rem,
+      var(--df-borderRadius-main-small),
+      var(--df-typo-sizing-small),
+      calc(1.75rem + 2px)
+    );
+  }
+}
+
+.with-boundary-links .pagination {
+  $df-pagination-first-icon-code: '\f323'; // .fa-chevrons-left
+  $df-pagination-last-icon-code: '\f324'; // .fa-chevrons-right
+  $df-pagination-previous-icon-code: '\f053'; // .fa-chevron-left
+  $df-pagination-next-icon-code: '\f054'; // .fa-chevron-right
+
+  .page-item:nth-of-type(1) {
+    @include ltr {
+      @include pagination-mixins.replace-span-innertext-with-icon($df-pagination-first-icon-code);
+    }
+    @include rtl {
+      @include pagination-mixins.replace-span-innertext-with-icon($df-pagination-last-icon-code);
+    }
+  }
+
+  .page-item:nth-of-type(2) {
+    @include ltr {
+      @include pagination-mixins.replace-span-innertext-with-icon($df-pagination-previous-icon-code);
+    }
+    @include rtl {
+      @include pagination-mixins.replace-span-innertext-with-icon($df-pagination-next-icon-code);
+    }
+  }
+
+  .page-item:nth-last-of-type(2) {
+    @include ltr {
+      @include pagination-mixins.replace-span-innertext-with-icon($df-pagination-next-icon-code);
+    }
+    @include rtl {
+      @include pagination-mixins.replace-span-innertext-with-icon($df-pagination-previous-icon-code);
+    }
+  }
+
+  .page-item:nth-last-of-type(1) {
+    @include ltr {
+      @include pagination-mixins.replace-span-innertext-with-icon($df-pagination-last-icon-code);
+    }
+    @include rtl {
+      @include pagination-mixins.replace-span-innertext-with-icon($df-pagination-first-icon-code);
+    }
+  }
+}

@@ -1,0 +1,4 @@
+- switch [disabled]
+- text: Disconnected
+- switch [checked] [disabled]
+- text: Connected

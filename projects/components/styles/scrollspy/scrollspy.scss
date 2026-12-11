@@ -1,0 +1,108 @@
+@use '@design-factory/styles/scss/mixins/shadows' as shadows;
+@use '@design-factory/styles/scss/mixins/utility' as utility;
+
+.df-scrollspy-menu {
+  display: flex;
+  flex-direction: column;
+
+  .df-scrollspy-item {
+    display: flex;
+    align-items: center;
+    padding: 4.5px var(--df-spacing-3);
+    margin-block-end: 1px;
+    color: var(--df-color-neutral-alt-default-foreground);
+    font-size: var(--df-typo-sizing-small);
+    text-decoration: none;
+    border: 0;
+    border-radius: var(--df-borderRadius-main-medium);
+
+    &:hover:not(:active) {
+      color: var(--df-color-neutral-alt-hovered-foreground);
+      background-color: var(--df-color-primary-alt-hovered-background);
+
+      :is(.df-scrollspy-item-error, .df-scrollspy-item-warning) {
+        color: var(--df-color-neutral-alt-hovered-foreground);
+      }
+    }
+
+    &.df-active {
+      color: var(--df-color-neutral-alt-active-foreground);
+      font-weight: var(--df-typo-weight-bold);
+      background-color: var(--df-color-primary-alt-active-background);
+
+      :is(.df-scrollspy-item-error, .df-scrollspy-item-warning) {
+        color: var(--df-color-neutral-alt-active-foreground);
+      }
+
+      &:hover:not(:active) {
+        color: var(--df-color-neutral-alt-activeHovered-foreground);
+        background-color: var(--df-color-primary-alt-activeHovered-background);
+
+        :is(.df-scrollspy-item-error, .df-scrollspy-item-warning) {
+          color: var(--df-color-neutral-alt-activeHovered-foreground);
+        }
+      }
+    }
+
+    &:active {
+      color: var(--df-color-primary-alt-pressed-foreground);
+      background-color: var(--df-color-primary-alt-pressed-background);
+
+      :is(.df-scrollspy-item-error, .df-scrollspy-item-warning) {
+        color: var(--df-color-neutral-alt-pressed-foreground);
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      @include shadows.focus-inset-box-shadow(
+        var(--df-color-neutral-alt-default-background),
+        var(--df-color-focus-main-border)
+      );
+    }
+
+    &:hover:focus-visible {
+      @include shadows.focus-inset-box-shadow(
+        var(--df-color-primary-alt-hovered-background),
+        var(--df-color-focus-main-border)
+      );
+    }
+
+    &.df-active:focus-visible {
+      @include shadows.focus-inset-box-shadow(
+        var(--df-color-primary-alt-active-background),
+        var(--df-color-focus-main-border)
+      );
+    }
+
+    &.df-active:hover:focus-visible {
+      @include shadows.focus-inset-box-shadow(
+        var(--df-color-primary-alt-activeHovered-background),
+        var(--df-color-focus-main-border)
+      );
+    }
+  }
+
+  .df-scrollspy-nested-item {
+    margin-inline-start: var(--df-spacing-5);
+  }
+
+  .df-scrollspy-item-error,
+  .df-scrollspy-item-warning {
+    margin-inline-start: auto;
+  }
+
+  // The status icon is decorative, this text is what announces the status to assistive technologies.
+  .df-scrollspy-item-status-label {
+    @include utility.df-visually-hidden;
+  }
+
+  .df-scrollspy-item-error {
+    color: var(--df-color-danger-alt-default-foreground);
+  }
+
+  .df-scrollspy-item-warning {
+    color: var(--df-color-icon-warning-foreground);
+  }
+}

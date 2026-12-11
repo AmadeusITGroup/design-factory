@@ -1,0 +1,16 @@
+<div>
+  <ul class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a class="df-breadcrumb-icon" href="javascript:void(0);" (click)="onArrowClick()">Previous Level</a>
+    </li>
+    @for (item of hierarchy(); track item; let lastItem = $last) {
+      @if (!lastItem) {
+        <li class="breadcrumb-item">
+          <a href="javascript:void(0);" (click)="onItemClick(item)">{{ item }}</a>
+        </li>
+      } @else {
+        <li class="breadcrumb-item active" aria-current="page">{{ item }}</li>
+      }
+    }
+  </ul>
+</div>

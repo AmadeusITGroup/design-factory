@@ -1,0 +1,59 @@
+@use 'badge.mixins' as badge-mixin;
+
+.df-badge {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--df-borderRadius-main-rounded);
+  font-weight: var(--df-typo-weight-medium);
+  line-height: 1.5;
+  white-space: nowrap;
+
+  @include badge-mixin.df-badge-content-spacing;
+  @include badge-mixin.df-badge-size('default');
+  @include badge-mixin.df-badge-dot-size('default');
+
+  @each $size in ('sm', 'lg') {
+    &.df-badge-#{$size} {
+      @include badge-mixin.df-badge-size($size);
+      @include badge-mixin.df-badge-dot-size($size);
+    }
+  }
+
+  &.df-badge-dot > .df-badge-dot-indicator {
+    flex-grow: 0;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+
+  @each $type, $token-type in badge-mixin.$badge-types {
+    &.df-badge-#{$type} {
+      &.df-badge-solid {
+        @include badge-mixin.df-badge-colors($type);
+      }
+
+      &.df-badge-dot {
+        color: inherit;
+        background-color: transparent;
+
+        > .df-badge-dot-indicator {
+          background-color: var(--df-badge-solid-color-#{$token-type}-default-background);
+        }
+      }
+    }
+  }
+}
+
+// A badge has no interaction of its own: it looks disabled when it sits inside a disabled element.
+// Declared after the type rules so it wins at equal specificity.
+:is(button:disabled, :is(a, [role='button'], [role='tab'])[aria-disabled='true'], .df-card-disabled, .df-disabled)
+  .df-badge {
+  &.df-badge-solid {
+    @include badge-mixin.df-badge-disabled-colors;
+  }
+
+  &.df-badge-dot > .df-badge-dot-indicator {
+    background-color: var(--df-badge-solid-color-disabled-default-background);
+  }
+}

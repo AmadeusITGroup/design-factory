@@ -1,0 +1,18 @@
+- heading "Without radius" [level=3]
+- list:
+    - listitem: These Boots Are Made For Walking
+    - listitem: Eleanor, Put Your Boots On
+    - listitem: Puss 'n' Boots
+    - listitem: Die With Your Boots On
+- heading "Without border" [level=3]
+- list:
+    - listitem: These Boots Are Made For Walking
+    - listitem: Eleanor, Put Your Boots On
+    - listitem: Puss 'n' Boots
+    - listitem: Die With Your Boots On
+- heading "Without border and x-padding" [level=3]
+- list:
+    - listitem: These Boots Are Made For Walking
+    - listitem: Eleanor, Put Your Boots On
+    - listitem: Puss 'n' Boots
+    - listitem: Die With Your Boots On

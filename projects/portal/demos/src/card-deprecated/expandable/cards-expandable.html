@@ -1,0 +1,112 @@
+<h3>Left card expandable</h3>
+<div class="df-accordion-card">
+  <div class="card">
+    <div class="card-header d-flex align-items-center">
+      <button
+        dfIconButton
+        appearance="text"
+        aria-labelledby="card-expandable-title-1"
+        (click)="isCollapsed = !isCollapsed"
+        [attr.aria-expanded]="!isCollapsed"
+        aria-controls="df-accordion-card-body-1"
+        class="fal"
+        [class.fa-chevron-right]="isCollapsed"
+        [class.fa-chevron-down]="!isCollapsed"
+      ></button>
+      <span class="ms-3" id="card-expandable-title-1">Featured</span>
+      <button dfButton appearance="outline" class="ms-auto">My action in header</button>
+    </div>
+    <div [ngbCollapse]="isCollapsed" id="df-accordion-card-body-1">
+      <div class="card-body">
+        <h3 class="card-title">Boot Polish</h3>
+        <p class="card-text">
+          Boot polish is a waxy paste, cream, or liquid used to polish, shine, and waterproof leather shoes or boots to
+          extend the footwear's life, and restore, maintain and improve their appearance.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header d-flex align-items-center">
+      <button
+        dfIconButton
+        appearance="text"
+        aria-labelledby="card-expandable-title-2"
+        (click)="isCollapsed2 = !isCollapsed2"
+        [attr.aria-expanded]="!isCollapsed2"
+        aria-controls="df-accordion-card-body-2"
+        class="fal"
+        [class.fa-chevron-right]="isCollapsed2"
+        [class.fa-chevron-down]="!isCollapsed2"
+      ></button>
+      <span class="ms-3" id="card-expandable-title-2">Featured</span>
+      <button dfButton appearance="outline" class="ms-auto">My action in header</button>
+    </div>
+    <div [ngbCollapse]="isCollapsed2" id="df-accordion-card-body-2">
+      <div class="card-body">
+        <h3 class="card-title">Boot Polish</h3>
+        <p class="card-text">
+          Boot polish is a waxy paste, cream, or liquid used to polish, shine, and waterproof leather shoes or boots to
+          extend the footwear's life, and restore, maintain and improve their appearance.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3 class="mt-3">Right card expandable</h3>
+
+<div class="df-accordion-card">
+  <div class="card">
+    <div class="card-header d-flex align-items-center df-card-header-end">
+      <span id="card-expandable-title-3">Featured</span>
+      <button dfButton appearance="outline" class="ms-auto">My action in header</button>
+      <button
+        dfIconButton
+        appearance="text"
+        class="ms-3 fal"
+        aria-labelledby="card-expandable-title-3"
+        (click)="isCollapsed3 = !isCollapsed3"
+        [attr.aria-expanded]="!isCollapsed3"
+        aria-controls="df-accordion-card-body-3"
+        [class.fa-chevron-down]="isCollapsed3"
+        [class.fa-chevron-up]="!isCollapsed3"
+      ></button>
+    </div>
+    <div [ngbCollapse]="isCollapsed3" id="df-accordion-card-body-3">
+      <div class="card-body">
+        <h3 class="card-title">Boot Polish</h3>
+        <p class="card-text">
+          Boot polish is a waxy paste, cream, or liquid used to polish, shine, and waterproof leather shoes or boots to
+          extend the footwear's life, and restore, maintain and improve their appearance.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header d-flex align-items-center df-card-header-end">
+      <span id="card-expandable-title-4">Featured</span>
+      <button dfButton appearance="outline" class="ms-auto">My action in header</button>
+      <button
+        dfIconButton
+        appearance="text"
+        class="ms-3 fal"
+        aria-labelledby="card-expandable-title-4"
+        (click)="isCollapsed4 = !isCollapsed4"
+        [attr.aria-expanded]="!isCollapsed4"
+        aria-controls="df-accordion-card-body-4"
+        [class.fa-chevron-down]="isCollapsed4"
+        [class.fa-chevron-up]="!isCollapsed4"
+      ></button>
+    </div>
+    <div [ngbCollapse]="isCollapsed4" id="df-accordion-card-body-4">
+      <div class="card-body">
+        <h3 class="card-title">Boot Polish</h3>
+        <p class="card-text">
+          Boot polish is a waxy paste, cream, or liquid used to polish, shine, and waterproof leather shoes or boots to
+          extend the footwear's life, and restore, maintain and improve their appearance.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

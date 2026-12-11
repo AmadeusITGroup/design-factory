@@ -1,0 +1,11 @@
+- navigation "Disabled pagination input":
+    - list:
+        - listitem:
+            - button "Go to previous page" [disabled]
+        - listitem:
+            - text: Page
+            - textbox "Page" [disabled]: '3'
+            - text: of 7
+        - listitem:
+            - button "Go to next page" [disabled]
+    - text: Current page is 3 of 7

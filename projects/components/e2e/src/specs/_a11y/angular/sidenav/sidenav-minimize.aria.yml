@@ -1,0 +1,18 @@
+- banner:
+    - navigation "Main":
+        - button "Toggle navigation menu"
+        - link "Amadeus Design Factory":
+            - /url: /
+- main:
+    - complementary:
+        - navigation:
+            - list:
+                - listitem:
+                    - button "Active parent"
+                - listitem:
+                    - button "Non active parent"
+                - listitem:
+                    - link "Link":
+                        - /url: /sidenav/minimize/home
+            - button "Toggle minimized sidenav"
+        - button "Resize drawer"

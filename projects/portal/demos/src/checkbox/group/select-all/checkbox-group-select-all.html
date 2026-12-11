@@ -1,0 +1,10 @@
+<df-form-field>
+  <df-label required>Select notification preferences</df-label>
+  <df-checkbox-group [formField]="preferences.channels">
+    <df-checkbox-group-parent>Select all</df-checkbox-group-parent>
+    <df-checkbox [formField]="preferences.channels.option1">Option 1</df-checkbox>
+    <df-checkbox [formField]="preferences.channels.option2">Option 2</df-checkbox>
+    <df-checkbox [formField]="preferences.channels.option3">Option 3</df-checkbox>
+  </df-checkbox-group>
+  <df-error on="atLeastOneChecked">Select at least one option.</df-error>
+</df-form-field>

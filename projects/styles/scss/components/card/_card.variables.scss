@@ -1,0 +1,13 @@
+@use '../../common.variables' as df;
+
+$card-spacer-y: var(--df-spacing-5) !default;
+$card-spacer-x: var(--df-spacing-5) !default;
+$card-title-spacer-y: var(--df-spacing-5) !default;
+$card-border-width: 1px !default;
+$card-border-radius: var(--df-border-radius-lg) !default;
+$card-border-color: var(--df-color-inert-neutral-main-border) !default;
+$card-box-shadow: none !default;
+$card-inner-border-radius: var(--df-borderRadius-main-medium) !default;
+$card-cap-padding-y: var(--df-spacing-3) !default;
+$card-cap-padding-x: var(--df-spacing-5) !default;
+$card-bg: var(--df-color-inert-neutral-main-background) !default;

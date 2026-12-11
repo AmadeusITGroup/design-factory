@@ -1,0 +1,4 @@
+- status:
+    - text: This is a closable toast
+    - button "Close"
+- button "Reset"

@@ -1,0 +1,27 @@
+/* TODO(df-migration button.style): [human] Legacy button selector uses .btn, .btn-outline-neutral. Review the style mapping in .df-migration/button/guide.md. */
+.btn.btn-outline-neutral {
+  min-width: 8rem;
+}
+
+.disabled {
+  opacity: 0.8;
+}
+
+/* TODO(df-migration button.style): [human] Legacy button selector uses .df-btn-primary-mirror. Review the style mapping in .df-migration/button/guide.md. */
+.df-btn-primary-mirror {
+  border-width: 2px;
+}
+
+/* TODO(df-migration button.style): [human] Legacy button selector uses .btn-link. Review the style mapping in .df-migration/button/guide.md. */
+.btn-link {
+  text-decoration-thickness: 2px;
+}
+
+.btn-close {
+  opacity: 0.8;
+}
+
+/* TODO(df-migration button.style): [human] Legacy button selector uses .btn-success. Review the style mapping in .df-migration/button/guide.md. */
+.btn-success {
+  font-weight: 600;
+}

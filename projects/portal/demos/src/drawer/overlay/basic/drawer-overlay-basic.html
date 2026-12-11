@@ -1,0 +1,25 @@
+<df-drawer #drawer resizable [position]="drawerPosition()">
+  <ng-template dfDrawerHeader>
+    <h2>Title goes here</h2>
+    <button
+      dfIconButton
+      appearance="text"
+      class="ms-auto fa-xmark"
+      (click)="drawer.close()"
+      aria-label="Close Drawer"
+    ></button>
+  </ng-template>
+
+  <ng-template dfDrawerFooter>
+    <button dfButton appearance="outline" class="m-3">Secondary</button>
+    <button dfButton class="m-3">Primary</button>
+  </ng-template>
+</df-drawer>
+<div class="p-7">
+  <div class="d-flex align-items-center">
+    <df-label [for]="positionSelect" class="me-3">Position:</df-label>
+    <df-select #positionSelect class="w-auto" [options]="drawerPositions" [formField]="drawerPositionForm" />
+  </div>
+
+  <button dfButton class="mt-3" (click)="drawer.open()">Toggle Drawer</button>
+</div>

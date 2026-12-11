@@ -1,0 +1,62 @@
+@use '../../common.variables' as df;
+
+// All bootstrap sass var overrides are found in the file _tabs.variables.scss
+
+// Todo should we wrap this into a class specific for scrollspy ?
+.nav.nav-pills .nav-link {
+  --df-inner-box-shadow-color: var(--df-color-neutral-alt-default-background);
+
+  padding-inline-start: var(--df-spacing-3);
+  padding-top: 0.28125rem; // 4.5px not a token in Figma
+  padding-bottom: 0.28125rem; // 4.5px not a token in Figma
+  margin-block-end: 1px;
+  font-size: var(--df-typo-sizing-small);
+
+  &.active:not([aria-disabled='true']) {
+    --df-inner-box-shadow-color: var(--df-color-primary-alt-active-background);
+
+    font-weight: var(--df-typo-weight-bold);
+
+    .df-icon-inlink {
+      color: var(--df-color-neutral-alt-active-foreground) !important;
+    }
+
+    &:hover:not(:active) {
+      .df-icon-inlink {
+        color: var(--df-color-neutral-alt-activeHovered-foreground) !important;
+      }
+    }
+  }
+
+  &:active:not([aria-disabled='true']) {
+    background-color: var(--df-color-primary-alt-pressed-background);
+    color: var(--df-color-primary-alt-pressed-foreground);
+
+    .df-icon-inlink {
+      color: var(--df-color-neutral-alt-pressed-foreground) !important;
+    }
+  }
+
+  &:hover:not(:active) {
+    .df-icon-inlink {
+      color: var(--df-color-neutral-alt-hovered-foreground) !important;
+    }
+  }
+
+  &:focus-visible {
+    --df-box-shadow-color: var(--df-color-focus-main-border);
+
+    outline: none;
+    box-shadow: df.$df-focus-inset-box-shadow;
+
+    &:hover {
+      --df-inner-box-shadow-color: var(--df-color-primary-alt-hovered-background);
+    }
+  }
+}
+.nav.nav-pills:not([role='tablist']) {
+  // remove default link color
+  a.nav-link {
+    border-bottom: 0;
+  }
+}

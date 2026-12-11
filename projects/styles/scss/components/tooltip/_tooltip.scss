@@ -1,0 +1,24 @@
+.tooltip {
+  &.tooltip-inner-sm {
+    .tooltip-inner {
+      border-radius: var(--df-borderRadius-main-small);
+      font-size: var(--df-typo-sizing-small);
+      padding: var(--df-spacing-2) var(--df-spacing-3);
+    }
+  }
+  &.tooltip-inner-lg {
+    .tooltip-inner {
+      border-radius: var(--df-borderRadius-main-large);
+      font-size: var(--df-typo-sizing-large);
+      // TODO vertical padding of tooltip lg is not mapped to a token yet in Figma
+      padding: 0.375rem var(--df-spacing-6);
+    }
+  }
+}
+
+.df-font-sm .tooltip .tooltip-inner {
+  font-size: var(--df-typo-sizing-small);
+}
+.df-font-lg .tooltip .tooltip-inner {
+  font-size: var(--df-typo-sizing-large);
+}

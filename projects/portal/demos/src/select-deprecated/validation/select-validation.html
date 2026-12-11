@@ -1,0 +1,136 @@
+<h3 class="mt-3">Angular select</h3>
+<form>
+  <h4>Success</h4>
+  <div class="mb-5">
+    <df-label for="exampleSelectNgSelectValidation1" class="mb-3">Label</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectValidation1"
+      name="exampleSelectNgSelectValidation1"
+      [(ngModel)]="selectedNumber"
+      [items]="defaultBindingsList"
+      [searchable]="false"
+      [clearable]="false"
+      [closeOnSelect]="true"
+    />
+  </div>
+  <h4>Error</h4>
+  <div class="mb-5">
+    <df-label for="exampleSelectNgSelectValidation2" class="mb-3">Label</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectValidation2"
+      name="exampleSelectNgSelectValidation2"
+      class="is-invalid"
+      [(ngModel)]="selectedNumber"
+      [items]="defaultBindingsList"
+      [searchable]="false"
+      [clearable]="false"
+      [closeOnSelect]="true"
+      aria-describedby="ng-select-error"
+    />
+    <div class="invalid-feedback d-block" id="ng-select-error">Please provide a valid selection.</div>
+  </div>
+</form>
+
+<h3 class="mt-3">Multiple select with badges</h3>
+<form>
+  <h4>Success</h4>
+  <div class="mb-5">
+    <df-label for="exampleSelectNgSelectValidation4" class="mb-3">Label</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectValidation4"
+      dfManageNavSelect
+      [items]="people()"
+      [multiple]="true"
+      placeholder="Multi select"
+      bindLabel="name"
+      bindValue="id"
+      [(ngModel)]="selectedPeople1"
+      name="exampleSelectNgSelectValidation4"
+      [closeOnSelect]="true"
+      [clearSearchOnAdd]="true"
+    >
+      <ng-template ng-label-tmp let-item="item" let-clear="clear">
+        <!-- You can put logic here on the class depending on item status to display differents badges -->
+        <div class="badge rounded-pill df-closable bg-neutral-soft mw-100">
+          <span [ngbTooltip]="item.name" dfTooltipTruncate="x" container="body">{{ item.name }}</span>
+          <button type="button" attr.aria-label="Remove {{ item.name }}" [dfManageBadgeEventsSelect]="[clear, item]">
+            <span aria-hidden="true" class="fa-light fa-times"></span>
+          </button>
+        </div>
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <div class="form-check">
+          <input
+            name="exampleSelectNgSelectValidation4-{{ index }}"
+            type="checkbox"
+            [ngModel]="item$.selected"
+            class="form-check-input"
+            aria-hidden="true"
+          />
+          <span class="form-check-label" [dfOptionHighlight]="search">{{ item.name }}</span>
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+  <h4>Error</h4>
+  <div class="mb-5">
+    <df-label for="exampleSelectNgSelectValidation5" class="mb-3">Label</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectValidation5"
+      dfManageNavSelect
+      [items]="people()"
+      [multiple]="true"
+      placeholder="Multi select"
+      bindLabel="name"
+      bindValue="id"
+      [(ngModel)]="selectedPeople2"
+      name="exampleSelectNgSelectValidation5"
+      class="is-invalid"
+      [closeOnSelect]="true"
+      [clearSearchOnAdd]="true"
+      aria-describedby="multi-select-error"
+    >
+      <ng-template ng-label-tmp let-item="item" let-clear="clear">
+        <!-- You can put logic here on the class depending on item status to display differents badges -->
+        <div class="badge rounded-pill df-closable bg-danger mw-100">
+          <span [ngbTooltip]="item.name" dfTooltipTruncate="x" container="body">{{ item.name }}</span>
+          <button type="button" attr.aria-label="Remove {{ item.name }}" [dfManageBadgeEventsSelect]="[clear, item]">
+            <span aria-hidden="true" class="fa-light fa-times"></span>
+          </button>
+        </div>
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <div class="form-check">
+          <input
+            name="exampleSelectNgSelectValidation5-{{ index }}"
+            type="checkbox"
+            [ngModel]="item$.selected"
+            class="form-check-input"
+            aria-hidden="true"
+          />
+          <span class="form-check-label" [dfOptionHighlight]="search">{{ item.name }}</span>
+        </div>
+      </ng-template>
+    </ng-select>
+    <div class="invalid-feedback d-block" id="multi-select-error">Please provide a valid state.</div>
+  </div>
+</form>
+
+<h3>Native select</h3>
+<form>
+  <h4>Success</h4>
+  <div class="mb-5">
+    <df-label for="exampleSelectNativeValidation1" class="mb-3">Label</df-label>
+    <select class="form-select" id="exampleSelectNativeValidation1">
+      <option>1</option>
+    </select>
+  </div>
+  <h4>Error</h4>
+  <div class="mb-5">
+    <df-label for="exampleSelectNativeValidation2" class="mb-3">Label</df-label>
+    <select class="form-select is-invalid" id="exampleSelectNativeValidation2" aria-describedby="select-error">
+      <option>1</option>
+    </select>
+    <div class="invalid-feedback" id="select-error">Please provide a valid selection.</div>
+  </div>
+</form>

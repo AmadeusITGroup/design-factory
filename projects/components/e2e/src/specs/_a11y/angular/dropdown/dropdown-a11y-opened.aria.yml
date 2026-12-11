@@ -1,0 +1,10 @@
+- button "Open"
+- button "Close"
+- button "Basic dropdown" [expanded]
+- listbox:
+    - option "Link active" [selected]
+    - option "Button not active with a long text"
+    - separator
+    - option "Disabled link" [disabled]
+    - option "Disabled button" [disabled]
+- button "After"

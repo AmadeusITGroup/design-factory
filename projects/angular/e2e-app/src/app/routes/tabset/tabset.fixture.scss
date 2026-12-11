@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  padding: var(--df-spacing-3);
+}
+
+input {
+  width: 8rem;
+  border: 1px solid var(--df-color-input-border);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--df-spacing-2);
+}
+
+.example + .example {
+  margin-top: var(--df-spacing-5);
+}

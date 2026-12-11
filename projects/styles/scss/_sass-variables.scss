@@ -1,0 +1,36 @@
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/functions';
+
+// Load DF overrides before Bootstrap evaluates its variable defaults.
+@import 'bootstrap/variables';
+@import 'components/fonts/fonts.variables';
+@import 'components/accordion/accordion.variables';
+@import 'components/alert/alert.variables';
+@import 'components/badge/badge.variables';
+@import 'components/breadcrumbs/breadcrumbs.variables';
+@import 'components/button/button.variables';
+@import 'components/card/card.variables';
+@import 'components/carousel/carousel.variables';
+@import 'components/checkbox/checkbox.variables';
+@import 'components/dropdown/dropdown.variables';
+@import 'components/image/image.variables';
+@import 'components/inputs/inputs.variables';
+@import 'components/fieldset/fieldset.variables';
+@import 'components/form/form.variables';
+@import 'components/list-group/list-group.variables';
+@import 'components/modal/modal.variables';
+@import 'components/navbar-deprecated/navbar.variables';
+@import 'components/pagination/pagination.variables';
+@import 'components/popover/popover.variables';
+@import 'components/progressbar/progressbar.variables';
+@import 'components/select/select.variables';
+@import 'components/separator/separator.variables';
+@import 'components/spinner/spinner.variables';
+@import 'components/table/table.variables';
+@import 'components/tabs/tabs.variables';
+@import 'components/toast/toast.variables';
+@import 'components/toggle/toggle.variables';
+@import 'components/tooltip/tooltip.variables';
+
+@import 'bootstrap/scss/variables';
+@import 'common.variables';

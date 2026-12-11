@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "paths": {
+      "@design-factory/core": ["./projects/components/core/dist/index.d.ts"],
+      "@design-factory/core/*": ["./projects/components/core/dist/*"]
+    },
+    "outDir": "dist",
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.spec.tsx"]
+}

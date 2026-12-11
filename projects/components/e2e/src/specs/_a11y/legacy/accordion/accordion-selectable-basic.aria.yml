@@ -1,0 +1,10 @@
+- radiogroup:
+    - heading "First" [level=3]:
+        - radio "First"
+        - text: ''
+    - heading "Second" [level=3]:
+        - radio "Second"
+        - text: ''
+    - heading "Disabled" [level=3]:
+        - radio "Disabled" [disabled]
+        - text: ''

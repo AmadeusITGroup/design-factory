@@ -1,0 +1,5 @@
+:root {
+  // have to set the body colors as CSS variables unfortunately as bootstrap has mixin based on $body-bg and $body-color
+  --df-body-bg: var(--df-color-inert-neutral-main-pageBackground);
+  --df-body-color: var(--df-color-inert-neutral-main-foreground);
+}

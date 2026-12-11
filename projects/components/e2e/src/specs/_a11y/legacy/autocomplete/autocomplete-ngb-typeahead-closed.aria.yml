@@ -1,0 +1,2 @@
+- text: "Search for an airport ('Atlanta' for example):"
+- combobox "Search for an airport ('Atlanta' for example):"

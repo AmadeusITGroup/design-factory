@@ -1,0 +1,38 @@
+.badge {
+  color: red;
+}
+
+.badge.bg-success {
+  color: green;
+}
+
+.df-badge-outline-success,
+.df-badge-outline-custom {
+  border: 1px solid;
+}
+
+.df-badge-dot {
+  display: inline-flex;
+}
+
+.df-badge-sm,
+.df-badge-lg,
+.df-badge-xl {
+  font-size: 0.75rem;
+}
+
+.df-badge-icon {
+  margin-inline-end: 0.25rem;
+}
+
+.df-closable {
+  padding-inline-end: 0.5rem;
+}
+
+.bg-success {
+  color: green;
+}
+
+.floating-badge {
+  display: block;
+}

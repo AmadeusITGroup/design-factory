@@ -1,0 +1,16 @@
+<div class="d-flex flex-column gap-5">
+  <div>
+    <df-label class="mb-2" [for]="hiddenValue">Hidden (default)</df-label>
+    <df-rating #hiddenValue [max]="7" [value]="3" />
+  </div>
+
+  <div>
+    <df-label class="mb-2" [for]="visibleValue">Visible</df-label>
+    <df-rating #visibleValue [max]="7" [value]="3" showValue />
+  </div>
+
+  <div>
+    <df-label class="mb-2" [for]="decimalRating">Read-only decimal</df-label>
+    <df-rating #decimalRating readonly [value]="2.5" />
+  </div>
+</div>

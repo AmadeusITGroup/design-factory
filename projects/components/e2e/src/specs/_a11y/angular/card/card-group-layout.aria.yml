@@ -1,0 +1,11 @@
+- img "Blue mountains beneath a yellow sun"
+- heading "First card" [level=3]
+- paragraph: A wider card with more supporting text to demonstrate varying heights.
+- text: Updated today
+- img "Blue mountains beneath a yellow sun"
+- heading "Second card" [level=3]
+- paragraph: A short card with the same image height.
+- img "Blue mountains beneath a yellow sun"
+- heading "Third card" [level=3]
+- paragraph: Another card with an image and a longer paragraph that wraps onto several lines.
+- text: Updated last week

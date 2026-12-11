@@ -1,0 +1,13 @@
+/* TODO(df-migration tabset.style): [human] Legacy tabset selector uses .nav-tabs, .nav-link. Review the style mapping in .df-migration/tabset/guide.md. */
+.nav-tabs .nav-link {
+  font-weight: 600;
+}
+
+/* TODO(df-migration tabset.style): [human] Legacy tabset selector uses .tab-content. Review the style mapping in .df-migration/tabset/guide.md. */
+.tab-content {
+  padding: 1rem;
+}
+
+.page-title {
+  margin: 0;
+}

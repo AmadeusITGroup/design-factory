@@ -1,0 +1,110 @@
+.breadcrumb {
+  &.breadcrumb-sm {
+    --df-breadcrumb-font-size: var(--df-typo-sizing-small);
+
+    .df-breadcrumb-item-icon {
+      margin-inline-end: var(--df-spacing-1);
+    }
+
+    .df-breadcrumb-icon {
+      &:before {
+        font-size: var(--df-icons-sizing-small);
+      }
+    }
+  }
+
+  &.breadcrumb-lg {
+    --df-breadcrumb-font-size: var(--df-typo-sizing-large);
+
+    .df-breadcrumb-item-icon {
+      margin-inline-end: var(--df-spacing-3);
+    }
+
+    .df-breadcrumb-icon {
+      &:before {
+        font-size: var(--df-icons-sizing-small);
+      }
+    }
+  }
+
+  .breadcrumb-item {
+    & + .breadcrumb-item + .breadcrumb-item:before {
+      @include rtl {
+        content: $breadcrumb-divider-flipped;
+      }
+    }
+
+    &:before {
+      width: 1.25rem; //divider spacing
+      text-align: center;
+      margin-inline: var(--df-spacing-2);
+      font-family: 'Font Awesome 6 Pro', sans-serif;
+      float: inline-start;
+    }
+
+    a {
+      border-bottom: 0;
+    }
+
+    .df-breadcrumb-item-icon {
+      margin-inline-end: var(--df-spacing-2);
+    }
+
+    &:nth-of-type(2):before {
+      // first item after arrow should not have slash char before text
+      content: none;
+    }
+
+    &.active {
+      // active item in bold
+      font-weight: var(--df-typo-weight-medium);
+    }
+
+    &.active:before {
+      // no bold for the slash before active item
+      font-weight: var(--df-typo-weight-regular);
+    }
+  }
+
+  .df-breadcrumb-icon {
+    // hidden by default
+    display: none;
+
+    &:before {
+      @extend .fa-light;
+      margin-inline-end: var(--df-spacing-2);
+
+      @include ltr {
+        @extend .fa-arrow-left;
+      }
+      @include rtl {
+        @extend .fa-arrow-right;
+      }
+    }
+  }
+
+  // Mobile breakpoint
+  @include media-breakpoint-only(xs) {
+    .breadcrumb-item {
+      &:not(:nth-of-type(1)) {
+        // items are hidden
+        display: none;
+      }
+
+      &:nth-last-of-type(1) {
+        // only last items is displayed
+        display: inline;
+      }
+
+      &:nth-last-of-type(2):before {
+        // first item after arrow should not have slash char before text
+        content: none;
+      }
+    }
+    .df-breadcrumb-icon {
+      // arrow displayed
+      display: flex;
+      align-items: center;
+    }
+  }
+}

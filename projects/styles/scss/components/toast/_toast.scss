@@ -1,0 +1,79 @@
+@use '../button/button.mixins' as btn-mixins;
+
+.toast {
+  width: unset;
+  max-width: var(--df-toast-max-width);
+  position: relative;
+  padding-top: var(--df-toast-padding-y);
+  padding-bottom: var(--df-toast-padding-y);
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+
+  --df-inner-box-shadow-color: var(--df-toast-bg); // To make sure inner box shadow does not use body-bg
+
+  .toast-body {
+    padding: 0 var(--df-toast-padding-x);
+
+    &:has(.df-toast-action) {
+      padding-inline-end: var(--df-spacing-3);
+    }
+
+    &:has(.fa-xmark) {
+      padding-inline-end: var(--df-spacing-2);
+    }
+
+    .fa-xmark:not(:hover):not(:active) {
+      color: var(--df-toast-color);
+    }
+
+    .df-toast-action {
+      gap: var(--df-spacing-1);
+    }
+  }
+
+  &.df-toast-subtle {
+    border-inline-start-width: 0.25rem;
+  }
+
+  span.df-insert-icon {
+    position: absolute;
+    top: 0.843rem;
+    padding-inline-start: var(--df-toast-padding-x);
+  }
+
+  &[dfInsertToastIcon] {
+    .toast-body {
+      padding-inline-start: calc(var(--df-toast-padding-x) + var(--df-toast-font-size) + var(--df-spacing-3));
+    }
+  }
+
+  @each $state in ('success', 'danger', 'info', 'warning', 'tip') {
+    &.toast-#{$state} {
+      --df-toast-color: var(--df-color-#{$state}-main-default-foreground);
+      --df-toast-bg: var(--df-color-#{$state}-main-default-background);
+      --df-toast-border-color: var(--df-color-#{$state}-main-default-background);
+
+      // Override toast subtle
+      &.df-toast-subtle {
+        --df-toast-color: var(--df-color-inert-neutral-main-foreground);
+        --df-toast-bg: var(--df-color-#{$state}-subtle-background);
+
+        span.df-insert-icon {
+          color: var(--df-color-#{$state}-alt-default-foreground);
+        }
+      }
+    }
+  }
+
+  // set bg to toast bg of buttons
+  .df-btn-tertiary {
+    --df-btn-bg: var(--df-toast-bg);
+  }
+
+  &.toast-warning.df-toast-subtle {
+    span.df-insert-icon {
+      color: var(--df-color-icon-warning-foreground);
+    }
+  }
+}

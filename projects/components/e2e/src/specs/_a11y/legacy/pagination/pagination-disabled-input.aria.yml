@@ -1,0 +1,10 @@
+- navigation:
+    - list:
+        - listitem:
+            - link "Previous" [disabled]:
+                - /url: ''
+        - listitem:
+            - textbox "Enter a number to navigate to a specific page" [disabled]: '3'
+        - listitem:
+            - link "Next" [disabled]:
+                - /url: ''

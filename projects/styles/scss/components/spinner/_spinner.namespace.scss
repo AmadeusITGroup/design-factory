@@ -1,0 +1,43 @@
+// Required to use a global progress indicator
+
+// Maintaining this requires writing by hand all css that was put by DfProgressIndicatorService and copy css from _spinner.scss
+
+body.df-progressindicator-open {
+  overflow: hidden;
+}
+
+#{$df-css-namespace-selector} {
+  &.df-progressindicator-backdrop,
+  &.df-progressindicator-container {
+    position: fixed;
+    inset: 0;
+    z-index: 1080;
+  }
+
+  &.df-progressindicator-backdrop {
+    opacity: 0.5;
+
+    &.df-progressindicator-backdrop-global {
+      background-color: var(--df-color-backdrop-background);
+    }
+    &.df-progressindicator-backdrop-contextual {
+      background-color: var(--df-color-neutral-alt-default-background);
+    }
+  }
+
+  &.df-progressindicator-container {
+    display: flex;
+    background-color: transparent;
+    justify-content: center;
+
+    &.align-items-center {
+      align-items: center;
+    }
+    &.align-items-start {
+      align-items: flex-start;
+    }
+    &.align-items-end {
+      align-items: flex-end;
+    }
+  }
+}

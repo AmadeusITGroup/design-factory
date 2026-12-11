@@ -1,0 +1,6 @@
+<ngb-timepicker [(ngModel)]="time" [meridian]="meridian" />
+<button dfButton appearance="outline" size="sm" [variant]="meridian ? 'primary' : 'danger'" (click)="toggleMeridian()">
+  Meridian - {{ meridian ? 'ON' : 'OFF' }}
+</button>
+<df-separator class="my-6" />
+<pre>Selected time: {{ time | json }}</pre>

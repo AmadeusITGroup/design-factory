@@ -1,0 +1,77 @@
+@use '../button/button.mixins' as button;
+
+@mixin button-toggle {
+  position: relative;
+
+  &:has(> input:focus-visible) {
+    outline-color: var(--df-button-focus-ring-color);
+  }
+
+  &:has(> input:disabled) {
+    pointer-events: auto;
+    opacity: 1;
+    outline-color: transparent;
+    transition: none;
+    cursor: not-allowed;
+  }
+
+  @each $style in ('basic', 'mirror') {
+    $style-selector: if(sass($style == 'mirror'): '.df-btn-mirror'; else: '');
+    $variant: 'primary';
+
+    @each $appearance in ('solid', 'outline') {
+      $input-state-args: (
+        'disabled-selector': ':has(> input:disabled)',
+        'focus-visible-selector': ':has(> input:focus-visible)',
+        'active-selector': ':has(> input:active)'
+      );
+
+      &.df-btn.df-btn-#{$appearance}.df-btn-#{$variant}#{$style-selector}:not(:has(> input:checked)) {
+        @include button.button-all-states($style, $variant, $appearance, $input-state-args...);
+      }
+
+      &.df-btn.df-btn-#{$appearance}.df-btn-#{$variant}#{$style-selector}:has(> input:checked) {
+        @include button.button-all-states(
+          $style,
+          $variant,
+          $appearance,
+          'active',
+          'activeHovered',
+          'activePressed',
+          $input-state-args...
+        );
+
+        .df-btn-group > &:not(:has(> input:focus-visible)) {
+          z-index: 1;
+        }
+
+        &:has(> input:checked:disabled) {
+          @include button.disabled-state($style, 'solid');
+        }
+      }
+    }
+  }
+
+  // Hide the native input itself, but keep it accessible to assistive technologies and keyboard navigation.
+  > input {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+    position: absolute;
+  }
+
+  > label {
+    cursor: inherit;
+
+    // Make the label fill the button so that clicking anywhere on the button toggles the native input.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+}

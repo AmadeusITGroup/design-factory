@@ -1,0 +1,5 @@
+@for (alert of alerts(); track alert.type) {
+  <df-alert class="mb-5" [type]="alert.type" dismissible (closed)="close(alert.type)">{{ alert.message }}</df-alert>
+}
+
+<button dfButton appearance="outline" (click)="reset()">Reset</button>

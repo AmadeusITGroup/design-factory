@@ -1,0 +1,17 @@
+<p>You can optionally pass in a context when manually triggering a popover.</p>
+
+<ng-template #tipContent let-greeting="greeting"
+  >{{ greeting }}, <strong>{{ name }}</strong>!</ng-template
+>
+<p>How would you like to greet <strong [ngbTooltip]="tipContent" triggers="manual">me</strong>?</p>
+<div class="row g-3">
+  <div class="col-auto">
+    <button type="button" class="btn btn-outline-neutral" (click)="changeGreeting('Bonjour')">French</button>
+  </div>
+  <div class="col-auto">
+    <button type="button" class="btn btn-outline-neutral" (click)="changeGreeting('Guten Tag')">German</button>
+  </div>
+  <div class="col-auto">
+    <button type="button" class="btn btn-outline-neutral" (click)="changeGreeting('Hello')">English</button>
+  </div>
+</div>

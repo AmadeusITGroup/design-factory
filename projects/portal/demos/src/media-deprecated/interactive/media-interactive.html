@@ -1,0 +1,82 @@
+<div class="row">
+  <div class="col">
+    <button
+      type="button"
+      class="df-media-button-interactive d-flex p-3 border-0 rounded text-start w-100"
+      (click)="modal.open()"
+    >
+      <div class="flex-shrink-0">
+        <img
+          class="rounded me-3"
+          ngSrc="assets/img/components/media-object-1x1.webp"
+          height="64"
+          width="64"
+          alt="Generic placeholder image"
+        />
+      </div>
+      <div class="flex-grow-1">
+        <time datetime="2024-08-07">7 August 2024</time>
+        <h3 class="fs-3 my-2">Media heading</h3>
+        <span>Example link</span>
+      </div>
+    </button>
+  </div>
+  <div class="col">
+    <button
+      type="button"
+      class="df-media-button-interactive d-flex p-3 border-0 rounded text-start w-100"
+      (click)="modal.open()"
+    >
+      <div class="flex-shrink-0">
+        <img
+          class="rounded me-3"
+          ngSrc="assets/img/components/media-object-1x1.webp"
+          height="64"
+          width="64"
+          alt="Generic placeholder image"
+        />
+      </div>
+      <div class="flex-grow-1">
+        <time datetime="2024-08-07">7 August 2024</time>
+        <h3 class="fs-3 my-2">Media heading</h3>
+        <span>Example link</span>
+      </div>
+    </button>
+  </div>
+  <div class="col">
+    <button
+      type="button"
+      class="df-media-button-interactive d-flex p-3 border-0 rounded text-start w-100"
+      (click)="modal.open()"
+    >
+      <div class="flex-shrink-0">
+        <img
+          class="rounded me-3"
+          ngSrc="assets/img/components/media-object-1x1.webp"
+          height="64"
+          width="64"
+          alt="Generic placeholder image"
+        />
+      </div>
+      <div class="flex-grow-1">
+        <time datetime="2024-08-07">7 August 2024</time>
+        <h3 class="fs-3 my-2">Media heading</h3>
+        <span>Example link</span>
+      </div>
+    </button>
+  </div>
+</div>
+
+<df-modal #modal>
+  <ng-template>
+    <df-modal-header>Temporary modal</df-modal-header>
+    <df-modal-body>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium adipisci aliquam aspernatur consectetur
+        consequuntur cupiditate facilis minima molestias officia placeat porro qui, quos recusandae repellat sed sequi
+        soluta tempore tenetur vero voluptatum! Aut corporis ipsum neque qui rerum sint, sunt voluptates. Earum eum
+        expedita maxime natus placeat saepe soluta, tempore!
+      </p>
+    </df-modal-body>
+  </ng-template>
+</df-modal>

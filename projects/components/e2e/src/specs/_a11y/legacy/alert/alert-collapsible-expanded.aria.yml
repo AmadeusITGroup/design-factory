@@ -1,0 +1,6 @@
+- alert:
+    - strong: Warning!
+    - text: check yourself, you're not looking too good.
+    - button "See less" [expanded]
+    - text: Amadeus Selling Platform Connect is the next-generation booking and fullfilment for travel agencies that's designed to free you from technology constraints so you can put your passion to work.
+    - button "Close"

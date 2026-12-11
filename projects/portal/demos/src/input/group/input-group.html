@@ -1,0 +1,32 @@
+<div class="d-flex flex-column gap-5" style="max-width: 300px">
+  <df-input-group>
+    <input dfInput type="search" aria-label="Airport search" placeholder="City" [(value)]="search" />
+    <df-input-clear />
+  </df-input-group>
+
+  <df-input-group>
+    <df-addon-text dfAddonStart aria-hidden="true">€</df-addon-text>
+    <input
+      dfNumberInput
+      inputmode="numeric"
+      aria-label="Price in euros"
+      placeholder="0"
+      [(value)]="price"
+      class="text-end"
+    />
+    <df-addon-text dfAddonEnd aria-hidden="true">.00</df-addon-text>
+  </df-input-group>
+
+  <df-input-group>
+    <button dfAddonStart [dfDropdownToggle]="countryCodeMenu" appearance="outline">{{ selectedCountry().code }}</button>
+    <df-dropdown dfAddonStart #countryCodeMenu>
+      @for (country of countries; track country.name) {
+        <button dfDropdownItem (click)="selectedCountry.set(country)" [active]="selectedCountry() === country">
+          <span class="flag" [innerHTML]="domSanitizer.bypassSecurityTrustHtml(country.flag)"></span>
+          <span class="ms-3">{{ country.name }} ({{ country.code }})</span>
+        </button>
+      }
+    </df-dropdown>
+    <input dfInput type="tel" aria-label="Telephone" placeholder="Phone number" [(value)]="phone" />
+  </df-input-group>
+</div>

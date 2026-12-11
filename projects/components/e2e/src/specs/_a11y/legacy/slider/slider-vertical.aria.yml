@@ -1,0 +1,4 @@
+- text: Label Label
+- slider "Label"
+- slider "Label minimum value"
+- slider "Label maximum value"

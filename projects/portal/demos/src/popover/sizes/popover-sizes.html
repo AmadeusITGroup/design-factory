@@ -1,0 +1,11 @@
+<div class="d-flex flex-column flex-sm-row align-items-start gap-3">
+  @for (demo of sizes; track demo.size) {
+    <button dfButton appearance="outline" [dfPopover]="popover">{{ demo.label }}</button>
+    <df-popover #popover [size]="demo.size">
+      <ng-template>
+        <df-popover-header>{{ demo.label }} popover</df-popover-header>
+        <df-popover-body>Popover content with several words.</df-popover-body>
+      </ng-template>
+    </df-popover>
+  }
+</div>

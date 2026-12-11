@@ -1,0 +1,55 @@
+@use 'sass:color';
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:string';
+@use 'sass:list';
+@use 'sass:meta';
+
+@function to-rgb($value) {
+  @if meta.type-of($value) != color {
+    @return str-replace($value, ')', '-rgb)');
+  }
+  @return color.red($value), color.green($value), color.blue($value);
+}
+
+@function rgba-css-var($identifier, $target) {
+  @if not list.index(neutral primary danger warning success info tip accent chromatic1 chromatic2, $identifier) {
+    @error "#{$identifier} not managed, called with #{$target}";
+  }
+  @if $target == 'focus-ring' or $target == 'border' {
+    @return var(--df-color-#{$identifier}-main-default-border);
+  }
+  @if $target == 'text' {
+    @return var(--df-color-#{$identifier}-alt-default-foreground);
+  } @else {
+    @return var(--df-color-#{$identifier}-main-default-background);
+  }
+}
+
+@function color-contrast(
+  $background,
+  $color-contrast-dark: $color-contrast-dark,
+  $color-contrast-light: $color-contrast-light,
+  $min-contrast-ratio: $min-contrast-ratio
+) {
+  @if meta.type-of($background) != color {
+    @return str-replace($background, ')', '-color)');
+  }
+  $foregrounds: $color-contrast-light, $color-contrast-dark, $white, $black;
+  $max-ratio: 0;
+  $max-ratio-color: null;
+
+  @each $color in $foregrounds {
+    $contrast-ratio: contrast-ratio($background, $color);
+    @if $contrast-ratio > $min-contrast-ratio {
+      @return $color;
+    } @else if $contrast-ratio > $max-ratio {
+      $max-ratio: $contrast-ratio;
+      $max-ratio-color: $color;
+    }
+  }
+
+  @warn "Found no color leading to #{$min-contrast-ratio}:1 contrast ratio against #{$background}...";
+
+  @return $max-ratio-color;
+}

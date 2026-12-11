@@ -1,0 +1,88 @@
+# See http://help.github.com/ignore-files/ for more about ignoring files.
+
+# compiled output
+dist
+/tmp
+/out-tsc
+publish-version.txt
+**/target/
+projects/portal/portal-app/public
+projects/portal/portal-app/app/help/faq/index.ts
+projects/portal/portal-app/api-docs.ts
+*.gen
+generated
+projects/design-factory/out-tsc
+projects/portal/common/tags
+projects/portal/demos/tags
+.angular/
+.react-router/
+projects/react/components/src/icon/component-icons.gen.tsx
+
+/projects/portal/portal-app/assets/releases
+/projects/portal/portal-app/assets/versions.json
+/projects/portal/portal-app/downloads
+
+# dependencies
+node_modules
+/projects/design-factory/node_modules
+/projects/portal/common/node_modules
+/projects/portal/demos/node_modules
+/scss
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+*.iml
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+
+# misc
+.wireit
+.codex
+/.angular/cache
+/.sass-cache
+/connect.lock
+coverage
+/libpeerconnection.log
+npm-debug.log
+testem.log
+/typings
+debug.log
+__screenshots__
+/projects/components/styles/scripts/validation.gen.css
+.vitest
+
+# e2e
+test-results
+/playwright-report
+/snapshot-report
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# style-dictionary test output files
+projects/design-factory/tokens/style-dictionary/testing/outputs
+
+# eslint
+.eslintcache
+
+projects/design-factory/.ai/
+projects/angular/components/.ai/
+
+# Claude Code worktrees
+.claude/worktrees/
+
+# Release notes working artifacts
+release-notes/*.analysis.json

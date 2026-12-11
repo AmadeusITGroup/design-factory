@@ -1,0 +1,12 @@
+[
+  {
+    "tag": "df-demo-get-started-contribution-process",
+    "importFile": "./contribute/contribution-process",
+    "importName": "DfdGetStartedContributionProcess"
+  },
+  {
+    "tag": "df-demo-get-started-contribution-type",
+    "importFile": "./contribute/contribution-type",
+    "importName": "DfdGetStartedContributionType"
+  }
+]

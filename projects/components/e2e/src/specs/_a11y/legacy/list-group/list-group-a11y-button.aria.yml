@@ -1,0 +1,20 @@
+- heading "As links" [level=3]
+- link "Paris - All Airports":
+    - /url: javascript:void(0);
+- link "Beauvais Tille":
+    - /url: javascript:void(0);
+- link "Chalons Vatry":
+    - /url: javascript:void(0);
+- link "Charles De Gaulle":
+    - /url: javascript:void(0);
+- link "Le Bourget" [disabled]:
+    - /url: javascript:void(0);
+- link "Orly":
+    - /url: javascript:void(0);
+- heading "As buttons" [level=3]
+- button "Paris - All Airports"
+- button "Beauvais Tille"
+- button "Chalons Vatry"
+- button "Charles De Gaulle"
+- button "Le Bourget" [disabled]
+- button "Orly"

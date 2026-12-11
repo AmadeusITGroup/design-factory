@@ -1,0 +1,8 @@
+<button [dfDropdownToggle]="menu">Actions</button>
+<df-dropdown #menu>
+  <button dfDropdownItem>Refresh</button>
+  <button dfDropdownItem>Duplicate</button>
+  <df-separator />
+  <a dfDropdownItem href="/components/dropdown" active>Dropdown documentation</a>
+  <button dfDropdownItem disabled>Unavailable action</button>
+</df-dropdown>

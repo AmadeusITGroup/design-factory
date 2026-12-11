@@ -1,0 +1,105 @@
+import { isBrowserHTMLElement } from '../../utils/directive';
+import { addClasses, reflow, removeClasses } from '../../utils/internal/dom';
+import type { TransitionFn } from './baseTransitions';
+import { createCSSTransition } from './cssTransitions';
+
+/**
+ * Represents the context for a collapsible element.
+ */
+export interface CollapseContext {
+  /**
+   * Whether the previous transition using this context was interrupted.
+   */
+  interrupted?: boolean;
+  /**
+   * the maximum size of the collapseable content.
+   */
+  maxSize?: string;
+  /**
+   * the minimum size of the collapseable content
+   */
+  minSize?: string;
+}
+
+/**
+ * Configuration options for the collapse transition.
+ */
+export interface CollapseConfig {
+  /**
+   * the direction in which the collapsing is performed
+   */
+  dimension?: 'width' | 'height';
+  /**
+   * the list of classes to add to the collapsable element when shown
+   */
+  showClasses?: string[];
+  /**
+   * the list of classes to add to the collapsable element when collapsed
+   */
+  hideClasses?: string[];
+  /**
+   * the list of classes to add to the collapsable element while transitioning
+   */
+  animationPendingClasses?: string[];
+}
+
+/**
+ * Create a collapse transition.
+ *
+ * The transition attaches / removes classes during the different states of the collapse transition.
+ * It also updates the dimension value when reaching a non-pending state.
+ *
+ * @param config - the collapse config
+ * @param config.dimension - the dimension, `height` or `width`, on which the collapse applies
+ * @param config.showClasses - the classes to attach when the element is fully visible
+ * @param config.hideClasses - the classes to attach when the element is fully collapsed
+ * @param config.animationPendingClasses - the classes to attach when the transition is pending
+ * @returns the collapse transition
+ */
+export const createCollapseTransition = ({
+  dimension = 'height',
+  showClasses,
+  hideClasses,
+  animationPendingClasses
+}: CollapseConfig = {}): TransitionFn =>
+  createCSSTransition((element, direction, animated, context: CollapseContext) => {
+    if (animated && isBrowserHTMLElement(element)) {
+      const interrupted = context.interrupted;
+
+      if (!context.maxSize || !context.minSize) {
+        element.style[dimension] = '';
+
+        // measure the element in its show state
+        removeClasses(element, animationPendingClasses);
+        removeClasses(element, hideClasses);
+        addClasses(element, showClasses);
+        context.maxSize = element.getBoundingClientRect()[dimension] + 'px';
+
+        // measure the element in its hide state
+        removeClasses(element, animationPendingClasses);
+        removeClasses(element, showClasses);
+        addClasses(element, hideClasses);
+        context.minSize = element.getBoundingClientRect()[dimension] + 'px';
+
+        removeClasses(element, showClasses);
+        removeClasses(element, hideClasses);
+      }
+
+      const values = direction === 'show' ? [context.minSize, context.maxSize] : [context.maxSize, context.minSize];
+      if (!interrupted) {
+        element.style[dimension] = values[0];
+        reflow(element); // explicitly applies the initial state
+        addClasses(element, animationPendingClasses);
+        reflow(element);
+      }
+      element.style[dimension] = values[1];
+      context.interrupted = true;
+    } else {
+      removeClasses(element, direction === 'show' ? hideClasses : showClasses);
+    }
+    return () => {
+      removeClasses(element, animationPendingClasses);
+      addClasses(element, direction === 'show' ? showClasses : hideClasses);
+      element.style[dimension] = '';
+    };
+  });

@@ -1,0 +1,13 @@
+- checkbox "Checkbox card 1" [checked]
+- text: Checkbox card 1
+- paragraph: This is a card that can be selected as checkbox.
+- checkbox "Checkbox card 2"
+- text: Checkbox card 2
+- paragraph: This is a card that can be selected as checkbox.
+- radiogroup:
+    - radio "Radio card 1" [checked]
+    - text: Radio card 1
+    - paragraph: This is a card that can be selected as a radio button.
+    - radio "Radio card 2"
+    - text: Radio card 2
+    - paragraph: This is a card that can be selected as a radio button.

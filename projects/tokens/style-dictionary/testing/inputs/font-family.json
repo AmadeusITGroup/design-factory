@@ -1,0 +1,16 @@
+{
+  "df": {
+    "typo": {
+      "font": {
+        "primaryFamily": {
+          "$type": "string",
+          "$value": "Amadeus Neue Web"
+        },
+        "secondaryFamily": {
+          "$type": "string",
+          "$value": "/"
+        }
+      }
+    }
+  }
+}

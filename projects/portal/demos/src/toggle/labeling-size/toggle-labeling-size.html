@@ -1,0 +1,9 @@
+<!-- [for] associates the label with the toggle, so size is set once on the toggle -->
+<df-label class="mb-2" [for]="smallToggle">Connection</df-label>
+<df-toggle class="mb-6" #smallToggle size="sm" [(checked)]="small">{{ small() ? 'Enabled' : 'Disabled' }}</df-toggle>
+
+<!-- aria-labelledby does not associate anything, so size has to be repeated on the label -->
+<df-label class="mb-2" id="toggle-labeling-size-large" size="lg">Connection</df-label>
+<df-toggle size="lg" [(checked)]="large" aria-labelledby="toggle-labeling-size-large">
+  {{ large() ? 'Enabled' : 'Disabled' }}
+</df-toggle>

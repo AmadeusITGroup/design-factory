@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": false,
+    "emitDeclarationOnly": true,
+    "outDir": "dist",
+    "declaration": true,
+    "isolatedDeclarations": true,
+    "types": ["node"]
+  },
+  "include": ["style-dictionary/**/*.ts"],
+  "exclude": ["style-dictionary/testing/**"]
+}

@@ -1,0 +1,43 @@
+<div class="api-doc-component" [class.deprecated]="apiDocs().deprecated">
+  <h2 class="title position-relative" [dfScrollSpyFragment]="apiDocs().className">
+    <a class="anchor-link" id="anchor-{{ apiDocs().className }}" aria-hidden="true"></a>
+    <a
+      [routerLink]="[]"
+      fragment="{{ apiDocs().className }}"
+      class="title-fragment"
+      title="Anchor link to: {{ apiDocs().className }}"
+    >
+      <span aria-hidden="true" class="fa fa-link"></span>
+    </a>
+    <span
+      >{{ apiDocs().className }}
+      @if (apiDocs().typeParameter) {
+        <span class="text-muted fw-light">{{ apiDocs().typeParameter }}</span>
+      }
+    </span>
+    <a
+      dfIconButton
+      class="fa-brands fa-github"
+      size="lg"
+      variant="neutral"
+      appearance="text"
+      href="https://github.com/AmadeusITGroup/design-factory/tree/main/{{ apiDocs().fileName }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="View source for {{ apiDocs().className }}"
+    ></a>
+  </h2>
+  <df-demo-api-docs-badge [type]="apiDocs().type" [deprecated]="apiDocs().deprecated" [since]="apiDocs().since" />
+  @if (apiDocs().deprecated; as deprecated) {
+    <p>{{ deprecated.description }}</p>
+  }
+  <div class="lead" [innerHTML]="apiDocs().description"></div>
+
+  @if (apiDocs().properties && apiDocs().properties.length) {
+    <df-demo-api-properties [properties]="apiDocs().properties!" />
+  }
+
+  @if (apiDocs().methods && apiDocs().methods.length) {
+    <df-demo-api-methods [methods]="apiDocs().methods!" />
+  }
+</div>

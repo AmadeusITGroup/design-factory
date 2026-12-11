@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../node_modules/@angular-devkit/schematics/collection-schema.json",
+  "schematics": {
+    "install-angular-package": {
+      "description": "Install the new Design Factory Angular package used by optional component migrations.",
+      "version": "22.0.0",
+      "factory": "./22_0_0/install-angular-package"
+    },
+    "component-migration-help": {
+      "description": "Show available optional Design Factory component migration schematics.",
+      "version": "22.0.0",
+      "factory": "./22_0_0/component-migration-help"
+    },
+    "component-migration-help-22-1": {
+      "description": "Show optional Design Factory component migration schematics available in version 22.1.",
+      "version": "22.1.0",
+      "factory": "./22_1_0/component-migration-help"
+    }
+  }
+}

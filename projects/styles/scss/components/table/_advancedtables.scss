@@ -1,0 +1,290 @@
+@use 'ag-grid-community/styles' as ag;
+@use '../../common.variables' as df;
+
+// TODO check new checkbox look and border radius
+@include ag.grid-styles(
+  (
+    theme: alpine
+  )
+);
+
+// See issue https://github.com/ag-grid/ag-grid/issues/4095
+.df-table:not(.df-aggrid-filtered) {
+  .ag-layout-auto-height .ag-center-cols-clipper,
+  .ag-layout-auto-height .ag-center-cols-container,
+  .ag-layout-print .ag-center-cols-clipper,
+  .ag-layout-print .ag-center-cols-container {
+    min-height: 0 !important;
+  }
+}
+
+.df-table.df-aggrid-filtered {
+  .ag-layout-auto-height .ag-center-cols-clipper,
+  .ag-layout-auto-height .ag-center-cols-container,
+  .ag-layout-print .ag-center-cols-clipper,
+  .ag-layout-print .ag-center-cols-container {
+    min-height: 100px !important;
+  }
+}
+
+.ag-overlay-loading-center {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.df-table-icon {
+  @extend .fa-light;
+}
+
+.df-table.ag-theme-alpine {
+  --ag-background-color: var(--df-color-neutral-alt-default-background);
+  --ag-checkbox-border-radius: #{$form-check-input-border-radius};
+  --ag-font-size: var(--df-typo-sizing-default);
+  --ag-alpine-active-color: var(--df-color-primary-alt-active-background);
+  --ag-header-height: 42px;
+  --ag-row-height: 44px;
+  --ag-data-color: var(--df-color-neutral-alt-default-foreground);
+  --ag-font-family: var(--df-typo-font-primaryFamily), var(--df-typo-font-secondaryFamily);
+  --ag-header-background-color: var(--df-color-primary-subtle-background);
+  --ag-header-cell-hover-background-color: var(--df-color-primary-alt-hovered-background);
+  --ag-selected-row-background-color: var(--df-color-primary-alt-active-background);
+  --ag-row-hover-color: var(--df-color-primary-alt-hovered-background);
+  --ag-row-border-color: var(--df-color-inert-neutral-main-border);
+  --ag-input-focus-border-color: var(--df-color-focus-main-border);
+  --ag-checkbox-indeterminate-color: var(--df-color-primary-main-default-background);
+  --ag-odd-row-background-color: var(--ag-background-color);
+  --ag-wrapper-border-radius: 0;
+  --ag-header-foreground-color: var(--df-color-neutral-alt-default-foreground);
+  --ag-icon-font-color: var(--df-color-primary-alt-default-foreground); //using T2 because not a button
+
+  .ag-menu {
+    --ag-control-panel-background-color: var(--df-color-inert-neutral-main-background);
+  }
+
+  .ag-row {
+    font-size: var(--ag-font-size);
+  }
+
+  .ag-popup {
+    --ag-background-color: var(--df-color-inert-neutral-main-background);
+    --ag-foreground-color: var(--df-color-inert-neutral-main-foreground);
+
+    --ag-checkbox-checked-color: var(--df-color-primary-main-default-border);
+  }
+
+  &.df-table-striped-odd {
+    --ag-odd-row-background-color: var(--df-color-primary-subtle-background);
+  }
+
+  &.df-table-striped-even .ag-row-even {
+    background-color: var(--df-color-primary-subtle-background);
+  }
+
+  &.df-table-neutral-alt-header {
+    --ag-header-background-color: var(--df-color-neutral-alt-default-background);
+
+    .ag-header {
+      --ag-header-cell-hover-background-color: var(--df-color-neutral-alt-hovered-background);
+
+      &:hover {
+        background-color: var(--ag-header-cell-hover-background-color);
+      }
+    }
+  }
+
+  .ag-icon.ag-icon-asc {
+    @extend .df-table-icon;
+    @extend .fa-sort-amount-up;
+  }
+
+  .ag-root-wrapper {
+    border-inline: none;
+    border-top: 0;
+    border-bottom: 1px solid var(--df-color-neutral-main-default-border);
+  }
+
+  .df-table-expand-icon {
+    color: var(--df-color-primary-alt-default-foreground);
+  }
+
+  .ag-row-hover .df-table-expand-icon {
+    color: var(--df-color-primary-alt-hovered-foreground);
+  }
+
+  .ag-row-selected .df-table-expand-icon {
+    color: var(--df-color-primary-alt-active-foreground);
+  }
+
+  //Override ag-grid hover + selected to use hover background-color
+  .ag-row-hover.ag-row-selected::before {
+    background-image: linear-gradient(var(--ag-row-hover-color), var(--ag-row-hover-color));
+  }
+
+  .ag-icon.ag-icon-desc {
+    @extend .df-table-icon;
+    @extend .fa-sort-amount-down;
+  }
+
+  .ag-icon.ag-icon-menu {
+    @extend .df-table-icon;
+    @extend .fa-filter;
+  }
+
+  .ag-icon.ag-icon-none {
+    @extend .df-table-icon;
+    @extend .fa-sort-up-down;
+  }
+
+  .ag-icon.ag-icon-filter {
+    @extend .df-table-icon;
+    @extend .fa-filter;
+  }
+
+  .ag-input-field-input.ag-text-field-input {
+    @extend .form-control;
+    @extend .form-control-sm;
+    @extend .ms-1;
+    @extend .mt-3;
+    @extend .mb-3;
+    @extend .me-1;
+  }
+
+  .ag-row-last {
+    border-bottom: none;
+  }
+
+  .ag-header {
+    border-bottom: 1px solid var(--df-color-neutral-main-default-border);
+  }
+
+  .ag-header-row {
+    font-weight: var(--df-typo-weight-medium);
+
+    .ag-header-cell.ag-header-active {
+      .df-table-icon:before {
+        color: var(--df-color-primary-alt-hovered-foreground);
+      }
+    }
+  }
+
+  .ag-header-cell:not(.ag-cell-inline-editing),
+  .ag-cell:not(.ag-cell-inline-editing) {
+    padding-inline: var(--df-spacing-3);
+  }
+
+  .ag-header-cell.ag-header-cell-sortable,
+  .ag-header-cell.ag-floating-filter {
+    padding-right: 0px;
+  }
+
+  .ag-header-cell-label {
+    justify-content: space-between;
+  }
+
+  .ag-header-cell:focus-visible::after {
+    border: 2px solid var(--ag-input-focus-border-color);
+  }
+
+  .ag-header-icon,
+  .ag-sort-indicator-icon {
+    // todo RTL elements
+    margin-right: var(--ag-font-size);
+  }
+
+  .ag-header-row.ag-header-row-floating-filter {
+    .ag-column-hover {
+      background-color: var(--df-color-inert-neutral-main-background);
+    }
+
+    .ag-header-cell:hover {
+      background-color: var(--df-color-inert-neutral-main-background);
+    }
+  }
+
+  .df-tables-aggrid-overlay-withfilter {
+    background-color: transparent;
+    padding-top: 2rem;
+  }
+
+  .ag-floating-filter-body {
+    align-items: center;
+  }
+
+  // custom checkbox to have the same look as the DF one.
+  // TODO change this globaly with a CSS variable global
+  .ag-checkbox-input-wrapper:focus-within,
+  .ag-checkbox-input-wrapper:active {
+    box-shadow: none;
+  }
+
+  .ag-checkbox-input-wrapper:has(.ag-checkbox-input:focus-visible) {
+    box-shadow: df.$df-focus-box-shadow;
+  }
+
+  .ag-checkbox-input,
+  .ag-cell {
+    cursor: pointer;
+  }
+
+  // TODO do this change in the PR about form...
+  // Or should we create some CSS variables for this?
+  .ag-checkbox-input-wrapper {
+    cursor: pointer;
+    width: $form-check-input-width;
+    height: $form-check-input-width;
+    background-color: $form-check-input-bg;
+
+    &::after {
+      @include border-radius($form-check-input-border-radius);
+      content: '';
+      width: $form-check-input-width;
+      height: $form-check-input-width;
+      vertical-align: top;
+      background-color: $form-check-input-bg;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      border: $form-check-input-border;
+      appearance: none;
+    }
+
+    &.ag-indeterminate,
+    &.ag-checked {
+      background-image: none;
+      background-color: var(--df-color-primary-main-default-background);
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: var(--df-color-primary-main-default-foreground);
+        mask-repeat: no-repeat;
+        mask-size: contain;
+        mask-position: center center;
+      }
+    }
+
+    &.ag-indeterminate::after {
+      // TODO: export properly from a common place the SVGs, this is duplication of checkbox
+      mask-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 0 14 4'%3e%3crect x='3' y='6.75' width='10' height='2.5' rx='1.25' transform='translate%28-3 -6%29' fill='%23fff' fill-rule='nonzero'/%3e%3c/svg%3e");
+    }
+
+    &.ag-checked::after {
+      // TODO: export properly from a common place the SVGs, this is duplication of checkbox
+      mask-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 14 12'%3e%3cpath d='M3.265 8a.995.995 0 0 1-.717-.306L.297 5.369a1.071 1.071 0 0 1 0-1.48.99.99 0 0 1 1.434 0l1.534 1.584L8.27.307a.99.99 0 0 1 1.433 0 1.07 1.07 0 0 1 0 1.482l-5.72 5.905A.995.995 0 0 1 3.266 8' fill='%23fff' stroke-width='0' fill-rule='evenodd'/%3e%3c/svg%3e");
+    }
+  }
+
+  .ag-list-item.ag-active-item {
+    --ag-row-hover-color: var(--df-color-primary-alt-hovered-background);
+  }
+
+  .ag-cell-focus:not(.ag-cell-range-selected):focus-within {
+    border: 2px solid var(--ag-input-focus-border-color);
+  }
+}
+
+.df-pagination-secondary-elements {
+  font-size: var(--df-typo-sizing-small);
+}

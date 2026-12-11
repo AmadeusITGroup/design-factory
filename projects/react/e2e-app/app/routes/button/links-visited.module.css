@@ -1,0 +1,8 @@
+.section {
+  padding: 1rem;
+}
+
+.section a:visited {
+  color: lime;
+  border-color: lime;
+}

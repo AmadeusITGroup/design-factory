@@ -1,0 +1,125 @@
+<div class="container-fluid p-0">
+  <h3>Simple slider with input</h3>
+  <label id="labelHorizontalInputSimpleSlider" for="inputHorizontalSimpleSlider">Label</label>
+  <div class="row form-row align-items-center">
+    <div class="col">
+      <ngx-slider
+        [formControl]="simpleHorizontalInputSlider.controlSlider"
+        #s1
+        [options]="simpleHorizontalInputSlider.options"
+        [dfSliderDirection]="s1"
+      />
+    </div>
+    <div class="col-auto">
+      <input
+        [formControl]="simpleHorizontalInputSlider.controlInput"
+        type="number"
+        min="0"
+        max="100"
+        style="width: 80px"
+        class="form-control"
+        id="inputHorizontalSimpleSlider"
+        [attr.aria-invalid]="!simpleHorizontalInputSlider.controlInput.valid"
+        aria-errormessage="errorHorizontalInputSimpleSlider"
+      />
+    </div>
+  </div>
+  @if (!simpleHorizontalInputSlider.controlInput.valid) {
+    <div id="errorHorizontalInputSimpleSlider" role="alert" class="invalid-feedback">Please enter a valid value.</div>
+  }
+  <h3 class="mt-3">Double slider with inputs</h3>
+  <form [formGroup]="doubleHorizontalInputSlider.sliderForm">
+    <span>Label</span>
+    <div class="row form-row align-items-center">
+      <div class="col-auto d-none d-md-block">
+        <input
+          formControlName="controlInputMin"
+          type="number"
+          style="width: 80px"
+          class="form-control"
+          aria-label="Label minimum value"
+          [attr.aria-errormessage]="
+            !doubleControlInputMin.valid && !doubleControlInputMax.valid
+              ? 'errorDoubleHorizontalInputSliderBoth'
+              : 'errorDoubleHorizontalInputSliderMin'
+          "
+          [attr.aria-invalid]="!doubleControlInputMin.valid"
+        />
+      </div>
+      <div class="col">
+        <ngx-slider
+          formControlName="sliderControl"
+          #s2
+          [options]="doubleHorizontalInputSlider.options"
+          [dfSliderDirection]="s2"
+        />
+      </div>
+      <div class="col-auto d-none d-md-block">
+        <input
+          formControlName="controlInputMax"
+          type="number"
+          style="width: 80px"
+          class="form-control"
+          aria-label="Label maximum value"
+          [attr.aria-errormessage]="
+            !doubleControlInputMin.valid && !doubleControlInputMax.valid
+              ? 'errorDoubleHorizontalInputSliderBoth'
+              : 'errorDoubleHorizontalInputSliderMax'
+          "
+          [attr.aria-invalid]="!doubleControlInputMax.valid"
+        />
+      </div>
+    </div>
+    <div class="row d-md-none form-row">
+      <div class="col-auto">
+        <input
+          formControlName="controlInputMin"
+          type="number"
+          style="width: 80px"
+          class="form-control"
+          aria-label="Label minimum value"
+          [attr.aria-errormessage]="
+            !doubleControlInputMin.valid && !doubleControlInputMax.valid
+              ? 'errorDoubleHorizontalInputSliderBoth'
+              : 'errorDoubleHorizontalInputSliderMin'
+          "
+          [attr.aria-invalid]="!doubleControlInputMin.valid"
+        />
+      </div>
+      <div class="col-auto align-self-center">
+        <span> - </span>
+      </div>
+      <div class="col-auto">
+        <input
+          formControlName="controlInputMax"
+          type="number"
+          style="width: 80px"
+          class="form-control"
+          aria-label="Label maximum value"
+          [attr.aria-errormessage]="
+            !doubleControlInputMin.valid && !doubleControlInputMax.valid
+              ? 'errorDoubleHorizontalInputSliderBoth'
+              : 'errorDoubleHorizontalInputSliderMax'
+          "
+          [attr.aria-invalid]="!doubleControlInputMax.valid"
+        />
+      </div>
+    </div>
+    @if (!doubleControlInputMin.valid && !doubleControlInputMax.valid) {
+      <div id="errorDoubleHorizontalInputSliderBoth" role="alert" class="invalid-feedback">
+        Please enter a valid minimum and maximum value
+      </div>
+    } @else {
+      @if (!doubleControlInputMin.valid) {
+        <div id="errorDoubleHorizontalInputSliderMin" role="alert" class="invalid-feedback">
+          Please enter a valid minimun value.
+        </div>
+      }
+      @if (!doubleControlInputMax.valid) {
+        <div id="errorDoubleHorizontalInputSliderMax" role="alert" class="invalid-feedback">
+          Please enter a valid maximum value.
+        </div>
+      }
+    }
+  </form>
+</div>

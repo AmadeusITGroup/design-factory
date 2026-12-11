@@ -1,0 +1,15 @@
+#{$df-css-namespace-selector} {
+  // Re-write of the page-link utility, from bootstrap _pagination.scss
+  .active > .page-link {
+    z-index: 3;
+    color: var(--df-pagination-active-color);
+    background-color: var(--#{$prefix}pagination-active-bg);
+    border-color: var(--df-pagination-active-border-color);
+  }
+  .disabled > .page-link {
+    color: var(--df-pagination-disabled-color);
+    pointer-events: none;
+    background-color: var(--df-pagination-disabled-bg);
+    border-color: var(--df-pagination-disabled-border-color);
+  }
+}

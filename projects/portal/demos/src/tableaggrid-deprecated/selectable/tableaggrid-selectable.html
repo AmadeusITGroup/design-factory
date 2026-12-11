@@ -1,0 +1,17 @@
+<ag-grid-angular
+  id="df-myGrid-selectable"
+  style="width: 700px; height: 240px"
+  class="df-table ag-theme-alpine"
+  [rowData]="rowData"
+  [columnDefs]="columnDefs"
+  [defaultColDef]="defaultColDef"
+  [gridOptions]="gridOptions"
+  [rowSelection]="rowSelectionOptions"
+  (selectionChanged)="updateSelection()"
+  theme="legacy"
+  [modules]="modules"
+/>
+<br />
+Data of the Rows selected:
+<br />
+{{ selectedRows() | json }}

@@ -1,0 +1,15 @@
+@use 'sass:map';
+
+@mixin df-bg-color-css-var($utility) {
+  @if map.has-key($utility, class) and map.get($utility, class) == 'bg' {
+    $values: map.get($utility, values);
+    @each $color, $value in $values {
+      .bg-#{$color} {
+        .btn,
+        .nav-tabs {
+          --df-inner-box-shadow-color: #{$value};
+        }
+      }
+    }
+  }
+}

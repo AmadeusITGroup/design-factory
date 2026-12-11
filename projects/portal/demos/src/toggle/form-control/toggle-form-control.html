@@ -1,0 +1,6 @@
+<div class="d-flex flex-column gap-2">
+  <df-label [for]="connectionToggle">Connection</df-label>
+  <df-toggle #connectionToggle [formControl]="connected">
+    {{ connected.value ? 'On' : 'Off' }}
+  </df-toggle>
+</div>

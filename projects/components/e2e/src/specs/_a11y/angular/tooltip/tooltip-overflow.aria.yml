@@ -1,0 +1,5 @@
+- button "Before"
+- paragraph:
+    - text: Very very long text that would need a tooltip for displaying the full text when the text container is too small
+    - button "Show full text"
+- paragraph: Smaller text

@@ -1,0 +1,123 @@
+.form-inline {
+  .form-group {
+    label {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.form-control {
+  --df-box-shadow-color: var(--df-color-input-border);
+  outline: none;
+
+  &:disabled {
+    cursor: not-allowed;
+
+    &::placeholder {
+      color: var(--df-color-disabled-main-foreground);
+    }
+  }
+
+  &::placeholder {
+    font-style: var(--df-typo-style-italic);
+  }
+
+  &[readonly] {
+    background-color: var(--df-color-disabled-main-background);
+    // iOS fix for unreadable disabled content; see https://github.com/twbs/bootstrap/issues/11655.
+    opacity: 1;
+  }
+
+  @each $state, $name in ('valid': 'success', 'invalid': 'danger', 'warning': 'warning') {
+    &.is-#{$state} {
+      --df-box-shadow-color: var(--df-color-#{$name}-main-default-border);
+    }
+  }
+}
+
+@each $state, $name in ('valid': 'success', 'invalid': 'danger', 'warning': 'warning') {
+  .form-check-input.is-#{$state}:not(:disabled) {
+    ~ .form-check-label {
+      color: var(--df-color-neutral-alt-default-foreground);
+    }
+  }
+}
+
+.invalid-feedback:before {
+  content: '\f056';
+  font-family: 'Font Awesome 6 Pro', sans-serif;
+  font-weight: 300;
+  margin-inline-end: var(--df-spacing-2);
+  display: inline-block;
+}
+
+.form-control-sm {
+  & ~ .invalid-feedback,
+  & ~ .valid-feedback,
+  & ~ .warning-feedback {
+    font-size: var(--df-typo-sizing-xsmall);
+  }
+}
+
+.form-row {
+  // add
+  & ~ .invalid-feedback {
+    display: block;
+  }
+}
+
+// forms size small
+.form-sm {
+  .form-control,
+  .ng-select {
+    @extend .form-control-sm;
+  }
+
+  label {
+    font-size: var(--df-typo-sizing-small);
+  }
+
+  .input-group:has(input.df-input-withicon):has(.input-group-prepend) .input-group-prepend {
+    border-radius: var(--df-border-radius-sm); //needed to override common bootstrap file
+  }
+
+  .invalid-feedback,
+  .valid-feedback,
+  .warning-feedback {
+    font-size: var(--df-typo-sizing-xsmall);
+  }
+
+  .form-text {
+    font-size: var(--df-typo-sizing-xsmall);
+  }
+}
+
+// forms size large
+.form-lg {
+  .form-control,
+  .ng-select {
+    @extend .form-control-lg;
+  }
+
+  label {
+    font-size: var(--df-typo-sizing-large);
+  }
+
+  .input-group:has(input.df-input-withicon):has(.input-group-prepend) .input-group-prepend {
+    border-radius: var(--df-border-radius-lg);
+  }
+
+  .invalid-feedback,
+  .valid-feedback,
+  .warning-feedback {
+    font-size: var(--df-typo-sizing-default);
+  }
+
+  .form-text {
+    font-size: var(--df-typo-sizing-default);
+  }
+}
+
+.ng-invalid.ng-touched {
+  @extend .is-invalid;
+}

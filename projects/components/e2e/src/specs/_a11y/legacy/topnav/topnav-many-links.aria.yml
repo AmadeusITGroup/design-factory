@@ -1,0 +1,25 @@
+- banner:
+    - link "Amadeus Product name":
+        - /url: /
+    - search:
+        - searchbox "Search"
+    - navigation:
+        - list:
+            - listitem:
+                - link "Home":
+                    - /url: /
+            - listitem:
+                - link "Features":
+                    - /url: /features
+            - listitem:
+                - link "Pricing":
+                    - /url: /pricing
+            - listitem:
+                - link "Showcase":
+                    - /url: /showcase
+            - listitem:
+                - link "Blog":
+                    - /url: /blog
+            - listitem:
+                - link "About":
+                    - /url: /about

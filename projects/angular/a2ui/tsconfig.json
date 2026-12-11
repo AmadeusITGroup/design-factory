@@ -1,0 +1,14 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "outDir": "../../../out-tsc/lib-a2ui",
+    "declarationMap": true,
+    "declaration": true,
+    "experimentalDecorators": true,
+    "inlineSources": true,
+    "types": ["node", "@angular/localize"]
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["**/*.spec.ts"]
+}

@@ -1,0 +1,21 @@
+.form-switch {
+  display: inline-block;
+}
+
+.df-form-switch-container {
+  gap: 0.5rem;
+}
+
+.df-form-switch-name,
+.df-form-switch-name-disabled {
+  font-weight: 600;
+}
+
+.df-switch-success,
+.df-toggle-primary {
+  color: green;
+}
+
+.form-switch-sm {
+  min-height: 1rem;
+}

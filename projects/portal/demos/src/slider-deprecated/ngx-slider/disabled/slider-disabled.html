@@ -1,0 +1,15 @@
+<span id="disabledSimpleSliderId">Label</span>
+<ngx-slider
+  [(value)]="simpleDisabledSlider.value"
+  #s1
+  [options]="simpleDisabledSlider.options"
+  [dfSliderDirection]="s1"
+/>
+<span>Label</span>
+<ngx-slider
+  [(value)]="doubleDisabledSlider.minValue"
+  #s2
+  [(highValue)]="doubleDisabledSlider.maxValue"
+  [options]="doubleDisabledSlider.options"
+  [dfSliderDirection]="s2"
+/>

@@ -1,0 +1,25 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "plugins": ["@design-factory/stylelint-plugins", "stylelint-declaration-strict-value"],
+  "rules": {
+    "color-no-invalid-hex": true,
+    "custom-property-pattern": null,
+    "number-max-precision": null,
+    "selector-type-no-unknown": true,
+    "@design-factory/df-token-validation": [
+      true,
+      {
+        "cssVarOnly": true,
+        "ignore": ["--df-drawer-*size", "--df-button-focus-ring-color", "--df-internal-*", "--df-navbar-height"]
+      }
+    ],
+    "scale-unlimited/declaration-strict-value": [
+      ["/color$/", "font-size", "font-weight"],
+      {
+        "expandShorthand": true,
+        "ignoreValues": ["transparent", "inherit", "initial", "unset", "auto", "currentcolor"],
+        "message": "Please avoid hardcoding values. Instead use design tokens or variables."
+      }
+    ]
+  }
+}

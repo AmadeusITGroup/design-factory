@@ -1,0 +1,41 @@
+- text: Cities
+- combobox "Cities" [expanded]
+- text: BiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiot, Nice, Vallauris, and Grasse
+- group "BiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiot. Press Delete to remove"
+- button "+3. Show all selected values"
+- button "Clear selection"
+- listbox "Cities":
+    - option "BiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiotBiot" [selected]
+    - option "Nice" [selected]
+    - option "Antibes" [disabled]
+    - option "Cannes"
+    - option "Grasse" [selected]
+    - option "Vallauris" [selected]
+    - option "City A"
+    - option "City B"
+    - option "City C"
+    - option "City D"
+    - option "City E"
+    - option "City F"
+    - option "City G"
+    - option "City H"
+    - option "City I"
+    - option "City J"
+    - option "City K"
+    - option "City L"
+    - option "City M"
+    - option "City N"
+    - option "City O"
+    - option "City P"
+    - option "City Q"
+    - option "City R"
+    - option "City S"
+    - option "City T"
+    - option "City U"
+    - option "City V"
+    - option "City W"
+    - option "City X"
+    - option "City Y"
+    - option "City Z"
+- button "After select"
+- status "Model": biot,nice,vallauris,grasse

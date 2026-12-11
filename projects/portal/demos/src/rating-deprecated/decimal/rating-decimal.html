@@ -1,0 +1,13 @@
+<p>Custom rating template provided via a variable. Shows fine-grained rating display</p>
+<ngb-rating [(rate)]="currentRate" [max]="5" aria-label="decimal rating" [ariaValueText]="ariaText">
+  <ng-template let-fill="fill" let-index="index">
+    <span class="df-rating-decimal fa-light fa-star">
+      <span class="df-rating-decimal-half fa-solid fa-star" [style.width.%]="fill"></span>
+    </span>
+  </ng-template>
+</ngb-rating>
+
+<df-separator class="my-6" />
+<pre>Rate: <strong>{{currentRate()}}</strong></pre>
+<button dfButton appearance="outline" size="sm" class="me-2" (click)="currentRate.set(1.35)">1.35</button>
+<button dfButton appearance="outline" size="sm" class="me-2" (click)="currentRate.set(4.51)">4.51</button>

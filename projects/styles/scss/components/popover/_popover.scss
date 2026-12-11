@@ -1,0 +1,65 @@
+@use 'popover.mixins' as popover-mixins;
+
+.popover {
+  // have to set this as $enable-shadows is false
+  box-shadow: var(--df-popover-box-shadow);
+
+  @include media-breakpoint-down(sm) {
+    --df-popover-max-width: 270px;
+  }
+
+  @include popover-mixins.popover-sizing(
+    var(--df-spacing-5),
+    var(--df-spacing-3),
+    var(--df-typo-sizing-2xlarge),
+    var(--df-typo-sizing-default),
+    var(--df-borderRadius-main-medium)
+  );
+
+  .popover-header {
+    border-bottom: none;
+    line-height: 1.3;
+  }
+
+  .popover-body {
+    line-height: 1.25;
+  }
+
+  &.popover-sm {
+    @include popover-mixins.popover-sizing(
+      var(--df-spacing-5),
+      var(--df-spacing-3),
+      var(--df-typo-sizing-large),
+      var(--df-typo-sizing-small),
+      var(--df-borderRadius-main-small)
+    );
+  }
+
+  &.popover-lg {
+    @include popover-mixins.popover-sizing(
+      var(--df-spacing-6),
+      var(--df-spacing-4),
+      var(--df-typo-sizing-3xlarge),
+      var(--df-typo-sizing-large),
+      var(--df-borderRadius-main-large)
+    );
+  }
+}
+
+// BS override
+.bs-popover-top > .popover-arrow {
+  bottom: -1 * $popover-arrow-height;
+}
+
+.bs-popover-end > .popover-arrow {
+  left: -1 * $popover-arrow-height;
+}
+
+.bs-popover-bottom > .popover-arrow {
+  top: -1 * $popover-arrow-height;
+}
+
+.bs-popover-start > .popover-arrow {
+  right: -1 * $popover-arrow-height;
+}
+// End of override

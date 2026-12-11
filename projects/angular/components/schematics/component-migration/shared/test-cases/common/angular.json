@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "projects": {
+    "app": {
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "options": {
+            "tsConfig": "./tsconfig.app.json",
+            "styles": ["src/styles.css"]
+          }
+        }
+      }
+    }
+  }
+}

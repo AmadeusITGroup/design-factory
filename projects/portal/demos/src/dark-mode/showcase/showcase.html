@@ -1,0 +1,22 @@
+<div class="p-3">
+  <df-toggle [(checked)]="darkMode" aria-label="Theme">
+    {{ darkMode() ? 'Dark Mode' : 'Light Mode' }}
+  </df-toggle>
+
+  <df-separator class="my-6" />
+
+  <h3>Body</h3>
+  <p>Body background and text colors will adapt to the dark mode setting.</p>
+
+  <df-separator class="my-6" />
+
+  <h3>Design Factory Components</h3>
+  <p>Design Factory Components will also adapt to the dark mode setting.</p>
+  <button dfButton>Primary action</button>
+
+  <df-separator class="my-6" />
+
+  <h3>Custom Components</h3>
+  <p>Custom components need to explicitly support dark mode by using the Design Factory Tier 2 CSS variables.</p>
+  <my-app-hello message="Hello from my custom component!" />
+</div>

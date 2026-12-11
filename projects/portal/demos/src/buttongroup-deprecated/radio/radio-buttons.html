@@ -1,0 +1,302 @@
+<h3>Basic radio group</h3>
+<form [formGroup]="radioButtonsGroup1">
+  <div aria-label="Basic radio group example" class="btn-group" role="radiogroup">
+    <input
+      class="btn-check"
+      formControlName="radioButtons1"
+      id="radio-buttons-basic-group-left"
+      name="radioButtons1"
+      type="radio"
+      value="left"
+    />
+    <label class="btn btn-primary" for="radio-buttons-basic-group-left">Left (pre-checked)</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons1"
+      id="radio-buttons-basic-group-middle"
+      name="radioButtons1"
+      type="radio"
+      value="middle"
+    />
+    <label class="btn btn-primary" for="radio-buttons-basic-group-middle">Middle</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons1"
+      id="radio-buttons-basic-group-right"
+      name="radioButtons1"
+      type="radio"
+      value="right"
+    />
+    <label class="btn btn-primary" for="radio-buttons-basic-group-right">Right</label>
+  </div>
+</form>
+<pre>{{ radioButtonsGroup1.value.radioButtons1 }}</pre>
+<h3>Button group outlined</h3>
+<form [formGroup]="radioButtonsGroup2">
+  <div aria-label="Outlined radio group example" class="btn-group" role="radiogroup">
+    <input
+      class="btn-check"
+      formControlName="radioButtons2"
+      id="radio-buttons-outlined-left"
+      name="radioButtons2"
+      type="radio"
+      value="left"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-outlined-left">Left (pre-checked)</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons2"
+      id="radio-buttons-outlined-middle"
+      name="radioButtons2"
+      type="radio"
+      value="middle"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-outlined-middle">Middle</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons2"
+      id="radio-buttons-outlined-right"
+      name="radioButtons2"
+      type="radio"
+      value="right"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-outlined-right">Right</label>
+  </div>
+</form>
+<pre>{{ radioButtonsGroup2.value.radioButtons2 }}</pre>
+<h3>Spaced radio group</h3>
+<h4>Default size</h4>
+<form [formGroup]="radioButtonsGroup3">
+  <div aria-label="Default spaced radio group example" class="btn-group df-btn-group-spaced" role="radiogroup">
+    <input
+      class="btn-check"
+      formControlName="radioButtons3"
+      id="radio-buttons-default-spaced-1"
+      name="radioButtons3"
+      type="radio"
+      value="1"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-default-spaced-1">06:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons3"
+      id="radio-buttons-default-spaced-2"
+      name="radioButtons3"
+      type="radio"
+      value="2"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-default-spaced-2">07:30</label>
+
+    <input
+      [disabled]="true"
+      class="btn-check"
+      formControlName="radioButtons3"
+      id="radio-buttons-default-spaced-3"
+      name="radioButtons3"
+      type="radio"
+      value="3"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-default-spaced-3">08:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons3"
+      id="radio-buttons-default-spaced-4"
+      name="radioButtons3"
+      type="radio"
+      value="4"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-default-spaced-4">09:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons3"
+      id="radio-buttons-default-spaced-5"
+      name="radioButtons3"
+      type="radio"
+      value="5"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-default-spaced-5">10:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons3"
+      id="radio-buttons-default-spaced-6"
+      name="radioButtons3"
+      type="radio"
+      value="6"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-default-spaced-6">11:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons3"
+      id="radio-buttons-default-spaced-7"
+      name="radioButtons3"
+      type="radio"
+      value="7"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-default-spaced-7">12:30</label>
+  </div>
+</form>
+<h4>Small size</h4>
+<form [formGroup]="radioButtonsGroup4">
+  <div
+    aria-label="Small spaced radio group example"
+    class="btn-group btn-group-sm df-btn-group-spaced"
+    role="radiogroup"
+  >
+    <input
+      class="btn-check"
+      formControlName="radioButtons4"
+      id="radio-buttons-small-spaced-1"
+      name="radioButtons4"
+      type="radio"
+      value="1"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-small-spaced-1">06:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons4"
+      id="radio-buttons-small-spaced-2"
+      name="radioButtons4"
+      type="radio"
+      value="2"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-small-spaced-2">07:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons4"
+      id="radio-buttons-small-spaced-3"
+      name="radioButtons4"
+      type="radio"
+      value="3"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-small-spaced-3">08:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons4"
+      id="radio-buttons-small-spaced-4"
+      name="radioButtons4"
+      type="radio"
+      value="4"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-small-spaced-4">09:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons4"
+      id="radio-buttons-small-spaced-5"
+      name="radioButtons4"
+      type="radio"
+      value="5"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-small-spaced-5">10:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons4"
+      id="radio-buttons-small-spaced-6"
+      name="radioButtons4"
+      type="radio"
+      value="6"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-small-spaced-6">11:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons4"
+      id="radio-buttons-small-spaced-7"
+      name="radioButtons4"
+      type="radio"
+      value="7"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-small-spaced-7">12:30</label>
+  </div>
+</form>
+<h4>Large size</h4>
+<form [formGroup]="radioButtonsGroup5">
+  <div
+    aria-label="Large spaced radio group example"
+    class="btn-group btn-group-lg df-btn-group-spaced"
+    role="radiogroup"
+  >
+    <input
+      class="btn-check"
+      formControlName="radioButtons5"
+      id="radio-buttons-large-spaced-1"
+      name="radioButtons5"
+      type="radio"
+      value="1"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-large-spaced-1">06:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons5"
+      id="radio-buttons-large-spaced-2"
+      name="radioButtons5"
+      type="radio"
+      value="2"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-large-spaced-2">07:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons5"
+      id="radio-buttons-large-spaced-3"
+      name="radioButtons5"
+      type="radio"
+      value="3"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-large-spaced-3">08:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons5"
+      id="radio-buttons-large-spaced-4"
+      name="radioButtons5"
+      type="radio"
+      value="4"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-large-spaced-4">09:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons5"
+      id="radio-buttons-large-spaced-5"
+      name="radioButtons5"
+      type="radio"
+      value="5"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-large-spaced-5">10:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons5"
+      id="radio-buttons-large-spaced-6"
+      name="radioButtons5"
+      type="radio"
+      value="6"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-large-spaced-6">11:30</label>
+
+    <input
+      class="btn-check"
+      formControlName="radioButtons5"
+      id="radio-buttons-large-spaced-7"
+      name="radioButtons5"
+      type="radio"
+      value="7"
+    />
+    <label class="btn btn-outline-primary" for="radio-buttons-large-spaced-7">12:30</label>
+  </div>
+</form>

@@ -1,0 +1,3 @@
+- text: Label
+- searchbox "Label": Initial value
+- button "Clear text"

@@ -1,0 +1,11 @@
+<div class="form-group mb-3">
+  <label class="form-label" for="external" i18n="@@external.label">External field</label>
+  <div class="input-group">
+    <input class="form-control" id="external" [formControl]="control" aria-describedby="external-help" />
+    <div class="input-group-append">
+      <button class="input-group-text fa-xmark" type="button" aria-label="Clear" (click)="control.setValue('')"></button>
+    </div>
+  </div>
+  <div class="form-text" id="external-help">Enter your search query.</div>
+</div>
+<textarea class="form-control" rows="3" placeholder="Description"></textarea>

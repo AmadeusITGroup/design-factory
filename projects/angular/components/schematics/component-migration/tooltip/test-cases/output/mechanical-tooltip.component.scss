@@ -1,0 +1,23 @@
+/* TODO(df-migration tooltip.style): [human] Legacy tooltip selector uses .tooltip, .tooltip-inner, ngb-tooltip-window. Review the style mapping in .df-migration/tooltip/guide.md. */
+ngb-tooltip-window.tooltip .tooltip-inner {
+  overflow-wrap: anywhere;
+}
+
+.show {
+  opacity: 1;
+}
+
+/* TODO(df-migration tooltip.style): [human] Legacy tooltip selector uses [ngbTooltip]. Review the style mapping in .df-migration/tooltip/guide.md. */
+[ngbTooltip] {
+  cursor: help;
+}
+
+/* TODO(df-migration tooltip.style): [human] Legacy tooltip selector uses .bs-tooltip-top, .tooltip-arrow. Review the style mapping in .df-migration/tooltip/guide.md. */
+.bs-tooltip-top .tooltip-arrow {
+  margin-block-end: 0.25rem;
+}
+
+/* TODO(df-migration tooltip.style): [human] Legacy tooltip selector uses [dfTooltipTruncate]. Review the style mapping in .df-migration/tooltip/guide.md. */
+[dfTooltipTruncate] {
+  display: block;
+}

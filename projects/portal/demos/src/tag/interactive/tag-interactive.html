@@ -1,0 +1,14 @@
+<div class="d-flex flex-wrap gap-3 mb-4">
+  @for (filter of filters; track filter) {
+    <df-tag-button
+      [appearance]="selected() === filter ? 'soft' : 'outline'"
+      type="info"
+      [aria-label]="filter + '. Press Enter to select'"
+      (click)="selected.set(filter)"
+    >
+      {{ filter }}
+    </df-tag-button>
+  }
+</div>
+
+<p class="mb-0">Selected: {{ selected() }}</p>

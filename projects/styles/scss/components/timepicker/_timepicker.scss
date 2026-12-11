@@ -1,0 +1,9 @@
+ngb-timepicker {
+  .ngb-tp-spacer {
+    width: var(--df-spacing-5);
+  }
+  .btn-link {
+    @extend .btn-outline-primary, .df-btn-icononly, .df-btn-tertiary;
+    background-color: transparent;
+  }
+}

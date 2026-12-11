@@ -1,0 +1,48 @@
+<div class="p-5 d-flex flex-column align-items-center">
+  <p class="pb-3 mb-3 text-break border-bottom">
+    <strong>Current URL:</strong> <code class="ms-2">{{ url() }}</code>
+  </p>
+  <h2 class="h4 mb-5">User directory (fake data from DummyJSON.com)</h2>
+
+  <div
+    style="min-height: 200px"
+    class="position-relative"
+    [dfProgressIndicator]="showLoading()"
+    [dfProgressIndicatorConfig]="progressIndicatorConfig"
+  >
+    @if (userResource.error()) {
+      <df-alert type="danger">The user list could not be loaded.</df-alert>
+    } @else if (data(); as data) {
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">First name</th>
+            <th scope="col">Last name</th>
+            <th scope="col">Age</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of data.users; track user.id) {
+            <tr>
+              <th scope="row">{{ user.id }}</th>
+              <td>{{ user.firstName }}</td>
+              <td>{{ user.lastName }}</td>
+              <td>{{ user.age }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+
+  @if (!userResource.error() && data(); as data) {
+    <df-pagination-routed
+      aria-label="User directory pages"
+      [collectionSize]="data.total"
+      [pageSize]="pageSize"
+      [pageRoute]="pageRoute"
+      boundaryLinks
+    />
+  }
+</div>

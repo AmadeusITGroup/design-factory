@@ -1,0 +1,12 @@
+<df-modal-header>{{ heading() }}</df-modal-header>
+
+<df-modal-body>
+  <p>Your changes have not been saved. Save them before continuing.</p>
+</df-modal-body>
+
+<df-modal-actions>
+  <df-modal-secondary-actions>
+    <button dfButton dfModalDismiss appearance="outline">Cancel</button>
+  </df-modal-secondary-actions>
+  <button dfButton [dfModalClose]="result" autofocus>Save changes</button>
+</df-modal-actions>

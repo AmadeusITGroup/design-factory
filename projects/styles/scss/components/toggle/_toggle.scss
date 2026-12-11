@@ -1,0 +1,140 @@
+@use '../../common.variables.scss' as df;
+
+.form-switch {
+  display: flex;
+  align-items: center;
+  padding-inline-start: 0;
+
+  @each $state in ('primary', 'success') {
+    .df-switch-#{$state} {
+      &:checked:not(:disabled) {
+        background-color: var(--df-color-#{$state}-main-default-background);
+        border-color: var(--df-color-#{$state}-main-default-border);
+      }
+
+      &.form-check-input {
+        --df-box-shadow-color: var(--df-color-#{$state}-main-default-border);
+      }
+    }
+  }
+
+  .form-check-input[type='checkbox'] {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: var(--df-color-toggle-background);
+      mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='3' fill='black'/></svg>");
+      mask-repeat: no-repeat;
+      mask-size: contain;
+      mask-position: left center;
+      @include rtl {
+        mask-position: right center;
+      }
+      @include transition(mask-position 0.15s ease-in-out);
+    }
+
+    &:checked {
+      &::after {
+        mask-position: right center;
+        background-color: var(--df-color-primary-main-default-foreground);
+        @include rtl {
+          mask-position: left center;
+        }
+      }
+    }
+
+    margin-top: 0;
+    margin-inline-start: 0;
+    height: 1.5em;
+    border-width: 0.09375rem;
+
+    @include rtl {
+      background-position: right center;
+      &:checked {
+        background-position: left center;
+      }
+    }
+
+    &:not(:checked):not(:disabled) {
+      border-color: var(--df-color-toggle-border);
+    }
+
+    &:focus-visible:not(:checked):not(:disabled):not(.is-invalid):not(.ng-invalid.ng-touched) {
+      --df-box-shadow-color: var(--df-color-toggle-border);
+    }
+
+    &:disabled {
+      border-color: var(--df-color-disabled-main-border);
+
+      &:checked {
+        background-color: var(--df-color-disabled-alt-background);
+
+        &::after {
+          background-color: var(--df-color-disabled-main-background);
+        }
+      }
+
+      &:not(:checked) {
+        background-color: var(--df-color-disabled-main-background);
+
+        &::after {
+          background-color: var(--df-color-disabled-alt-background);
+        }
+      }
+
+      ~ .form-check-label {
+        color: var(--df-color-inert-neutral-main-foreground);
+      }
+    }
+  }
+
+  .form-check-label {
+    padding-inline-start: var(--df-spacing-3);
+    font-weight: var(--df-typo-weight-medium);
+  }
+
+  .df-form-switch-name {
+    font-weight: var(--df-typo-weight-medium);
+    padding-inline-start: 0;
+
+    &.df-form-switch-name-disabled {
+      color: var(--df-color-inert-neutral-main-foreground);
+      cursor: not-allowed;
+    }
+
+    .df-form-switch-container {
+      display: flex;
+      align-items: center;
+      margin-top: var(--df-spacing-3);
+    }
+  }
+}
+
+.form-lg {
+  .form-switch {
+    padding-inline-start: 0;
+
+    .form-check-input {
+      margin-top: 0;
+      margin-inline-start: 0;
+      width: 3.375em;
+      height: 1.6875em;
+    }
+  }
+}
+
+.form-sm {
+  .form-switch {
+    padding-inline-start: 0;
+
+    .form-check-input {
+      margin-top: 0;
+      margin-inline-start: 0;
+      width: 2.625em;
+      height: 1.3125em;
+    }
+  }
+}

@@ -1,0 +1,98 @@
+@use 'input.mixins' as input-mixins;
+@use '@design-factory/styles/scss/mixins/transitions' as df-transitions;
+
+// When not inside an input-container, the input should be styled as a control container (border, focus and more).
+*:not(.df-input-container) > .df-input {
+  @include input-mixins.control-container;
+
+  min-height: 2.25rem;
+
+  &.df-input-sm {
+    min-height: 1.875rem;
+  }
+
+  &.df-input-lg {
+    min-height: 3rem;
+  }
+
+  &:focus-visible {
+    outline-color: var(--df-color-input-border);
+  }
+
+  &.df-input-invalid {
+    border-color: var(--df-color-danger-main-default-border);
+
+    &:focus-visible {
+      outline-color: var(--df-color-danger-main-default-border);
+    }
+  }
+}
+
+.df-input {
+  appearance: none;
+  box-shadow: none;
+  outline: none;
+  border: none;
+  border-radius: var(--df-borderRadius-main-medium);
+  background-clip: padding-box;
+  padding: 0.3125rem 0;
+  background-color: inherit;
+  color: inherit;
+  width: 100%;
+
+  &::placeholder {
+    font-style: var(--df-typo-style-italic);
+    color: var(--df-color-subtext-foreground);
+    opacity: 1;
+  }
+
+  &:disabled {
+    background-color: var(--df-color-disabled-main-background);
+    color: var(--df-color-disabled-main-foreground);
+    border-color: var(--df-color-disabled-main-border);
+    cursor: not-allowed;
+
+    &::placeholder {
+      color: var(--df-color-disabled-main-foreground);
+    }
+  }
+
+  &[readonly] {
+    background-color: var(--df-color-disabled-main-background);
+
+    // iOS fix for unreadable disabled content; see https://github.com/twbs/bootstrap/issues/11655.
+    opacity: 1;
+  }
+
+  &.df-input-sm {
+    padding-block: 0.21875rem;
+    border-radius: var(--df-borderRadius-main-small);
+    font-size: var(--df-typo-sizing-small);
+  }
+
+  &.df-input-lg {
+    padding-block: 0.59375rem;
+    border-radius: var(--df-borderRadius-main-large);
+    font-size: var(--df-typo-sizing-large);
+  }
+
+  &[type='search']::-webkit-search-cancel-button,
+  &[type='search']::-webkit-search-decoration {
+    display: none;
+  }
+
+  // Fix height of inputs with a type of datetime-local, date, month, week, or time
+  &::-webkit-datetime-edit-fields-wrapper,
+  &::-webkit-datetime-edit-text,
+  &::-webkit-datetime-edit-minute-field,
+  &::-webkit-datetime-edit-hour-field,
+  &::-webkit-datetime-edit-day-field,
+  &::-webkit-datetime-edit-month-field,
+  &::-webkit-datetime-edit-year-field {
+    padding: 0;
+  }
+}
+
+.df-form-field.df-form-field-horizontal .df-input {
+  width: auto;
+}

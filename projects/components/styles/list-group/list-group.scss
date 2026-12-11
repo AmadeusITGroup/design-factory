@@ -1,0 +1,150 @@
+@use '@design-factory/styles/scss/mixins/shadows' as shadows;
+
+.df-list-group {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-size: var(--df-typo-sizing-default);
+  line-height: 1.5;
+  list-style: none;
+  border: 1px solid var(--df-color-inert-neutral-main-border);
+  border-radius: var(--df-borderRadius-main-medium);
+
+  // Separators sit on the direct children, so items and their optional `li` wrappers render the same.
+  // This selector is more specific than the border reset of button and link items, so it also applies to them.
+  > :not(:first-child) {
+    border-block-start: 1px solid var(--df-color-inert-neutral-main-border);
+  }
+
+  &.df-list-group-borderless {
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+.df-list-group-item {
+  display: block;
+  padding: var(--df-spacing-4) var(--df-spacing-5);
+  color: var(--df-color-neutral-alt-default-foreground);
+  background-color: var(--df-color-primary-alt-default-background);
+}
+
+// Structured item: set by `df-list-group-item-content`, siblings before / after it are the leading / trailing slots
+.df-list-group-item-structured {
+  display: flex;
+  gap: var(--df-spacing-2);
+  align-items: flex-start;
+}
+
+.df-list-group-item-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--df-spacing-2);
+  min-width: 0;
+}
+
+// The weight is inherited, so the title of an active item is bold
+.df-list-group-item-title {
+  display: block;
+  line-height: 1.25;
+}
+
+.df-list-group-item-description {
+  display: block;
+  font-size: var(--df-typo-sizing-small);
+  font-weight: var(--df-typo-weight-regular);
+  line-height: 1.2857;
+  color: var(--df-color-subtext-foreground);
+}
+
+.df-list-group-item-trailing {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--df-spacing-2);
+  align-items: center;
+}
+
+// Button and link items fill the row and drop the native button and global link styling
+.df-list-group-item-action {
+  width: 100%;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: start;
+  text-decoration: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+// Two classes so states beat the global link rules such as `a:visited:hover`
+.df-list-group-item.df-list-group-item-action {
+  color: var(--df-color-neutral-alt-default-foreground);
+  background-color: var(--df-color-primary-alt-default-background);
+
+  &:is(:disabled, [aria-disabled='true']) {
+    color: var(--df-color-disabled-main-foreground);
+    background-color: var(--df-color-disabled-main-background);
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled, [aria-disabled='true']) {
+    &:hover {
+      color: var(--df-color-neutral-alt-hovered-foreground);
+      background-color: var(--df-color-primary-alt-hovered-background);
+    }
+
+    &:is(.df-active, :active) {
+      color: var(--df-color-neutral-alt-active-foreground);
+      background-color: var(--df-color-primary-alt-active-background);
+
+      // The subtext color does not contrast enough with the active background
+      .df-list-group-item-description {
+        color: inherit;
+      }
+    }
+
+    // The bold weight is the non-color cue of the active item
+    &.df-active {
+      font-weight: var(--df-typo-weight-bold);
+      color: var(--df-color-neutral-alt-default-foreground);
+
+      &:hover {
+        background-color: var(--df-color-primary-alt-hovered-background);
+      }
+
+      &:active {
+        background-color: var(--df-color-primary-alt-active-background);
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      @include shadows.focus-inset-box-shadow(
+        var(--df-color-inert-neutral-main-pageBackground),
+        var(--df-color-focus-main-border)
+      );
+
+      &:is(.df-active, :active) {
+        @include shadows.focus-inset-box-shadow(
+          var(--df-color-primary-alt-active-background),
+          var(--df-color-focus-main-border)
+        );
+      }
+
+      // Declared last: when hovered and active, hover wins, as in the legacy list group
+      &:hover {
+        background-color: var(--df-color-primary-alt-hovered-background);
+
+        @include shadows.focus-inset-box-shadow(
+          var(--df-color-primary-alt-hovered-background),
+          var(--df-color-focus-main-border)
+        );
+      }
+    }
+  }
+}

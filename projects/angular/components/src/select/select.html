@@ -1,0 +1,113 @@
+<button
+  #trigger
+  type="button"
+  role="combobox"
+  class="df-select-trigger"
+  [id]="id()"
+  [disabled]="disabled()"
+  [attr.aria-expanded]="state.opened()"
+  [attr.aria-controls]="state.opened() ? id() + '-listbox' : null"
+  [attr.aria-activedescendant]="active() ? optionId(active()!) : null"
+  [attr.aria-label]="labelledByApplied() ? null : ariaLabel()"
+  [attr.aria-labelledby]="labelledByApplied()"
+  [attr.aria-describedby]="ariaDescribedByApplied()"
+  [attr.aria-required]="requiredApplied() || null"
+  [attr.aria-invalid]="touchedInvalid() || null"
+  [attr.aria-readonly]="readonly() || null"
+  (click)="toggle()"
+  (keydown)="onKeydown($event)"
+>
+  <span class="df-select-value" [class.df-select-placeholder]="!selected()">
+    @if (selected(); as option) {
+      @if (valueTemplate(); as template) {
+        <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="context(option, true)" />
+      } @else {
+        {{ option.label }}
+      }
+    } @else {
+      {{ placeholder() }}
+    }
+  </span>
+  <span class="df-select-chevron" aria-hidden="true">
+    <df-icon [icon]="state.opened() ? chevronUpIcon : chevronDownIcon" />
+  </span>
+</button>
+@if (clearable() && value() !== null && !disabled() && !readonly()) {
+  <button
+    dfIconButton
+    type="button"
+    class="df-select-clear"
+    variant="neutral"
+    appearance="text"
+    transparent
+    [size]="sizeApplied()"
+    [icon]="xmarkIcon"
+    [attr.aria-label]="state.ariaClearButtonLabel()"
+    (click)="clear()"
+  ></button>
+}
+
+<ng-template #popup>
+  <div
+    class="df-select-popup"
+    [class.df-select-sm]="sizeApplied() === 'sm'"
+    [class.df-select-lg]="sizeApplied() === 'lg'"
+    (mousedown)="$event.preventDefault()"
+    (focusout)="onFocusOut($event)"
+  >
+    @if (headerTemplate(); as template) {
+      <div class="df-select-header"><ng-container [ngTemplateOutlet]="template" /></div>
+    }
+    <div
+      role="listbox"
+      tabindex="-1"
+      class="df-select-options"
+      [id]="id() + '-listbox'"
+      [attr.aria-label]="labelledByApplied() ? null : ariaLabel()"
+      [attr.aria-labelledby]="labelledByApplied()"
+    >
+      @for (entry of entries().entries; track $index) {
+        @if ('options' in entry) {
+          <div role="group" [attr.aria-label]="entry.label" class="df-select-group">
+            <div class="df-select-group-label" aria-hidden="true">{{ entry.label }}</div>
+            @for (option of entry.options; track option.index) {
+              <ng-container [ngTemplateOutlet]="optionRow" [ngTemplateOutletContext]="{ $implicit: option }" />
+            }
+          </div>
+        } @else {
+          <ng-container [ngTemplateOutlet]="optionRow" [ngTemplateOutletContext]="{ $implicit: entry }" />
+        }
+      }
+    </div>
+    @if (footerTemplate(); as template) {
+      <div class="df-select-footer"><ng-container [ngTemplateOutlet]="template" /></div>
+    }
+  </div>
+</ng-template>
+
+<ng-template #optionRow let-option>
+  <!-- Options use aria-activedescendant; keyboard interaction and DOM focus stay on the trigger. -->
+  <!-- eslint-disable @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+  <div
+    role="option"
+    class="df-select-option"
+    [class.df-select-option-active]="keyboardNavigation() && active() === option"
+    [id]="optionId(option)"
+    [attr.aria-label]="option.label"
+    [attr.aria-selected]="isSelected(option)"
+    [attr.aria-disabled]="option.disabled || null"
+    (pointermove)="keyboardNavigation.set(false); !option.disabled && activeTarget.set(option)"
+    (click)="commit(option)"
+  >
+    <span class="df-select-option-content">
+      @if (option.declaration?.hasContent()) {
+        <span [dfOptionContent]="option.declaration"></span>
+      } @else if (optionTemplate(); as template) {
+        <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="context(option)" />
+      } @else {
+        {{ option.label }}
+      }
+    </span>
+  </div>
+  <!-- eslint-enable @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+</ng-template>

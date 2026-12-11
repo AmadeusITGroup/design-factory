@@ -1,0 +1,62 @@
+<div class="row">
+  <div class="col">
+    <div ngbDropdown class="d-inline-block">
+      <button
+        type="button"
+        class="btn btn-primary df-standalone-dropdown-toggle"
+        id="dropdownStandalone"
+        ngbDropdownToggle
+      >
+        Toggle dropdown
+      </button>
+      <div ngbDropdownMenu aria-labelledby="dropdownStandalone">
+        @for (label of options; track label; let id = $index) {
+          <button type="button" ngbDropdownItem class="dropdown-item" [disabled]="label === 'Disabled'">
+            {{ label }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+<hr />
+
+<h3>Icon Button Toggle</h3>
+<div class="row">
+  <div class="col">
+    <div ngbDropdown class="d-inline-block">
+      <button
+        class="btn btn-outline-primary df-btn-icononly fa-light fa-ellipsis-v df-standalone-dropdown-toggle df-btn-tertiary"
+        id="dropdownStandalone2"
+        ngbDropdownToggle
+        type="button"
+        aria-label="More options"
+      ></button>
+      <div ngbDropdownMenu aria-labelledby="dropdownStandalone2">
+        @for (label of options; track label; let id = $index) {
+          <button type="button" ngbDropdownItem class="dropdown-item" [disabled]="label === 'Disabled'">
+            {{ label }}
+          </button>
+        }
+      </div>
+    </div>
+    <div class="col">
+      <div ngbDropdown class="d-inline-block">
+        <button
+          type="button"
+          class="btn btn-outline-neutral df-btn-icononly fa-light fa-ellipsis-v df-standalone-dropdown-toggle df-btn-tertiary"
+          id="dropdownStandalone3"
+          ngbDropdownToggle
+          aria-label="More options"
+        ></button>
+        <div ngbDropdownMenu aria-labelledby="dropdownStandalone3">
+          @for (label of options; track label; let id = $index) {
+            <button type="button" ngbDropdownItem class="dropdown-item" [disabled]="label === 'Disabled'">
+              {{ label }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

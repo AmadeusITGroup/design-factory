@@ -1,0 +1,19 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="32" height="32" rx="8" fill="#F8FAFC"/>
+
+  <rect x="7" y="8" width="18" height="7" rx="2" fill="#EAF8F4" stroke="#0F8A77" stroke-width="1.5"/>
+  <circle cx="10" cy="11.5" r="1" fill="#0F8A77"/>
+  <path d="M12 11.5H17.5" stroke="#0F8A77" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M21.25 10.75L22.75 12.25L24.25 10.75" stroke="#0F8A77" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="7" y="16.5" width="18" height="7.5" rx="2" fill="#FFFFFF" stroke="#7BCBB9" stroke-width="1.2"/>
+
+  <rect x="8.5" y="18" width="6.5" height="2.6" rx="1.3" fill="#0E7A69"/>
+  <path d="M10.1 19.3L10.9 20.1L12.3 18.7" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13.5 19.3H13.9" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round"/>
+
+  <path d="M16.8 20.2H20.8" stroke="#239D88" stroke-width="1.3" stroke-linecap="round"/>
+
+  <circle cx="22" cy="19.3" r="1.3" stroke="#0F8A77" stroke-width="1.2"/>
+  <path d="M22.95 20.25L24 21.3" stroke="#0F8A77" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

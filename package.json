@@ -1,0 +1,218 @@
+{
+  "name": "@design-factory/design-factory",
+  "license": "MIT",
+  "version": "0.0.0-SNAPSHOT",
+  "type": "module",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26.13.0",
+      "onFail": "warn"
+    },
+    "packageManager": {
+      "name": "npm",
+      "onFail": "warn"
+    }
+  },
+  "scripts": {
+    "ci:pr:plan": "node scripts/ci/ci-pr-plan.js",
+    "ng": "ng",
+    "start": "npm run start -w projects/portal/portal-app",
+    "startp": "ng serve demo --open --configuration production",
+    "build": "wireit",
+    "test:df-portal-common": "ng test df-portal-common --coverage",
+    "test:demo": "npm run test -w projects/portal/portal-app && npm run test -w projects/portal/demos",
+    "test:angular": "ng test df-angular",
+    "test:a2ui": "ng test df-a2ui",
+    "test:core": "npm run test -w projects/components/core",
+    "build:react": "npm run build -w projects/react/components",
+    "test:react": "npm run test -w projects/react/components",
+    "typecheck:react": "npm run typecheck -w projects/react/components && npm run typecheck -w projects/react/e2e-app",
+    "test:ci": "wireit",
+    "test:ci:libraries": "wireit",
+    "typecheck": "wireit",
+    "typecheck:scripts": "tsc -p scripts/tsconfig.json",
+    "lint": "eslint --cache --color",
+    "stylelint": "stylelint \"projects/styles/**/*.scss\" --config projects/styles/.stylelintrc",
+    "stylelint:demo": "stylelint \"projects/portal/portal-app/**/*.scss\" --config projects/portal/portal-app/.stylelintrc",
+    "stylelint:components": "npm run stylelint -w projects/components/styles",
+    "stylelint:a2ui": "stylelint \"projects/angular/a2ui/styles/**/*.scss\" --config projects/styles/.stylelintrc",
+    "demo:deps": "npm run deps -w projects/portal/portal-app",
+    "build:demo": "npm run build -w projects/portal/portal-app --",
+    "build:df-portal-common": "npm run build -w projects/portal/common",
+    "build:df-portal-demo": "npm run build -w projects/portal/demos",
+    "e2e:components": "npm run e2e -w projects/components/e2e --",
+    "e2e:components:ui": "npm run e2e:ui -w projects/components/e2e --",
+    "e2e:components:react": "npm run e2e:react -w projects/components/e2e --",
+    "e2e:components:react:ui": "npm run e2e:react:ui -w projects/components/e2e --",
+    "e2e:portal": "npm run e2e -w projects/portal/e2e --",
+    "e2e:portal:ui": "npm run e2e:ui -w projects/portal/e2e --",
+    "e2e:styles": "npm run e2e -w projects/styles/e2e --",
+    "e2e:generate-snapshots:components": "node scripts/generate-snapshots.js components",
+    "e2e:generate-snapshots:react:verify": "node scripts/generate-snapshots.js react",
+    "e2e:generate-snapshots:portal": "node scripts/generate-snapshots.js portal",
+    "e2e:snapshot-report": "node scripts/generate-snapshot-report.js",
+    "postinstall": "husky",
+    "font-awesome-extract": "node --import tsx scripts/font-awesome-extract.ts",
+    "format:check": "prettier . --check --cache .",
+    "format:fix": "prettier . --write --cache .",
+    "test:ai-docs": "wireit"
+  },
+  "lint-staged": {
+    "*": "prettier --write --ignore-unknown --cache"
+  },
+  "wireit": {
+    "build": {
+      "dependencies": [
+        "./projects/tokens:build",
+        "./projects/styles:build",
+        "./projects/stylelint:build",
+        "./projects/design-factory:build",
+        "./projects/components/core:build",
+        "./projects/components/page-objects:build",
+        "./projects/angular/components:build",
+        "./projects/portal/common:build",
+        "./projects/angular/a2ui:build"
+      ]
+    },
+    "test:ci": {
+      "dependencies": [
+        "test:ci:libraries",
+        "./projects/portal/common:test",
+        "./projects/portal/portal-app:test:scripts"
+      ]
+    },
+    "test:ci:libraries": {
+      "dependencies": [
+        "./projects/angular/components:test:schematics",
+        "./projects/angular/components:test",
+        "./projects/design-factory:test",
+        "./projects/components/core:test",
+        "./projects/tokens:test",
+        "./projects/stylelint:test",
+        "./projects/angular/a2ui:test",
+        "test:ai-docs"
+      ]
+    },
+    "typecheck": {
+      "dependencies": [
+        "./projects/components/e2e:typecheck",
+        "./projects/components/page-objects:typecheck",
+        "./projects/portal/e2e:typecheck",
+        "typecheck:scripts",
+        "./projects/portal/portal-app:typecheck:scripts",
+        "./projects/angular/e2e-app:typecheck:scripts",
+        "./projects/stylelint:typecheck:scripts",
+        "./projects/design-factory:typecheck:schematics",
+        "./projects/angular/components:typecheck:schematics",
+        "./projects/tokens:typecheck",
+        "./projects/stylelint:typecheck",
+        "./projects/components/core:typecheck"
+      ]
+    },
+    "test:ai-docs": {
+      "command": "vitest run scripts/ai-docs/verify-ai-docs.spec.ts",
+      "dependencies": [
+        "./projects/design-factory:generate-ai-docs",
+        "./projects/angular/components:generate-ai-docs"
+      ],
+      "files": [
+        "scripts/ai-docs/verify-ai-docs.spec.ts"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@a2ui/angular": "0.16.0",
+    "@agnos-ui/angular-bootstrap": "~0.11.0",
+    "@amadeus-it-group/angular-markdown-builder": "^3.2.0",
+    "@angular-devkit/architect": "^0.2203.0",
+    "@angular-devkit/core": "^22.0.1",
+    "@angular-devkit/schematics": "^22.0.1",
+    "@angular/build": "^22.0.1",
+    "@angular/cli": "^22.0.1",
+    "@angular/common": "^22.0.1",
+    "@angular/compiler": "^22.0.1",
+    "@angular/compiler-cli": "^22.0.1",
+    "@angular/core": "^22.0.1",
+    "@angular/forms": "^22.0.1",
+    "@angular/language-service": "^22.0.1",
+    "@angular/localize": "^22.0.1",
+    "@angular/platform-browser": "^22.0.1",
+    "@angular/platform-server": "^22.0.1",
+    "@angular/router": "^22.0.1",
+    "@angular/ssr": "^22.0.1",
+    "@axe-core/playwright": "^4.7.3",
+    "@eslint/js": "^10.0.0",
+    "@ng-bootstrap/ng-bootstrap": "~21.0.0",
+    "@ng-select/ng-select": "^23.0.1",
+    "@playwright/test": "1.65.1",
+    "@popperjs/core": "^2.11.8",
+    "@stackblitz/sdk": "^1.11.0",
+    "@types/node": "~26.6.0",
+    "@vitest/browser-playwright": "^5.0.0",
+    "@vitest/coverage-v8": "^5.0.0",
+    "@vitest/ui": "^5.0.0",
+    "ag-grid-angular": "^35.0.0",
+    "ag-grid-community": "^35.0.0",
+    "angular-eslint": "^22.0.0",
+    "bootstrap": "5.3.9",
+    "copyfiles": "^2.4.1",
+    "entities": "^6.0.1",
+    "eslint": "^10.0.0",
+    "eslint-config-prettier": "^10.1.5",
+    "fs-extra": "^11.0.0",
+    "fuzzball": "^2.2.2",
+    "glob": "^14.0.0",
+    "globals": "^17.4.0",
+    "gray-matter": "^4.0.3",
+    "husky": "^9.0.0",
+    "jsdom": "^31.0.0",
+    "lint-staged": "^17.0.7",
+    "marked": "^18.0.5",
+    "parse5-html-rewriting-stream": "^8.0.0",
+    "pixelmatch": "^8.0.0",
+    "playwright": "1.65.1",
+    "playwright-core": "1.65.1",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.2.2",
+    "rxjs": "^7.4.0",
+    "shiki": "^4.0.0",
+    "style-dictionary": "^5.0.0",
+    "stylelint": "^18.0.0",
+    "stylelint-config-recommended-scss": "^18.0.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "stylelint-declaration-strict-value": "^1.13.0",
+    "stylelint-scss": "^7.5.0",
+    "tslib": "^2.0.0",
+    "tsx": "^4.20.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.35.1",
+    "vitest": "^5.0.0",
+    "wireit": "^0.15.0"
+  },
+  "optionalDependencies": {
+    "@esbuild/win32-x64": "^0.28.0",
+    "@rollup/rollup-darwin-arm64": "^4.30.1"
+  },
+  "workspaces": [
+    "projects/tokens",
+    "projects/styles",
+    "projects/styles/e2e",
+    "projects/design-factory",
+    "projects/angular/components",
+    "projects/react/components",
+    "projects/react/e2e-app",
+    "projects/angular/a2ui",
+    "projects/components/styles",
+    "projects/portal/common",
+    "projects/portal/demos",
+    "projects/portal/portal-app",
+    "projects/portal/e2e",
+    "projects/angular/e2e-app",
+    "projects/components/e2e",
+    "projects/components/page-objects",
+    "projects/components/core",
+    "projects/testing/playwright",
+    "projects/stylelint"
+  ]
+}

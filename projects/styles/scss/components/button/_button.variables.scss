@@ -1,0 +1,15 @@
+@use '../../common.variables' as df;
+
+$btn-font-family: var(--df-typo-font-primaryFamily), var(--df-typo-font-secondaryFamily) !default;
+$btn-font-weight: var(--df-typo-weight-medium) !default;
+$btn-disabled-opacity: 1 !default;
+$btn-link-focus-shadow-rgb: unset !default;
+$btn-border-radius: var(--df-button-borderRadius-main-medium) !default;
+// Cannot be set as CSS var due to bootstrap _button-group.scss
+$btn-padding-x: $df-spacing-4 !default;
+$btn-padding-x-sm: $df-spacing-3 !default;
+$btn-padding-x-lg: $df-spacing-5 !default;
+$btn-padding-y: 0.3125rem !default;
+$btn-padding-y-sm: 0.21875rem !default;
+$btn-padding-y-lg: 0.59375rem !default;
+$btn-focus-box-shadow: df.$df-focus-box-shadow !default;

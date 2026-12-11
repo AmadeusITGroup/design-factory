@@ -1,0 +1,42 @@
+// Rewrite of the btn-check utility. Coming from bootstrap _buttons.scss
+#{$df-css-namespace-selector} {
+  .btn-check + .btn:hover {
+    color: var(--df-btn-color);
+    background-color: var(--df-btn-bg);
+    border-color: var(--df-btn-border-color);
+  }
+
+  .btn-check:focus-visible + .btn {
+    border-color: var(--df-btn-hover-border-color);
+    outline: 0;
+    box-shadow: var(--df-btn-focus-box-shadow);
+  }
+
+  .btn-check:checked + .btn,
+  :not(.btn-check) + .btn:active {
+    color: var(--df-btn-active-color);
+    background-color: var(--df-btn-active-bg);
+    border-color: var(--df-btn-active-border-color);
+
+    &:focus-visible {
+      box-shadow: var(--df-btn-focus-box-shadow);
+    }
+  }
+
+  .btn-check:checked:focus-visible + .btn {
+    box-shadow: var(--df-btn-focus-box-shadow);
+  }
+
+  fieldset:disabled .btn {
+    @extend .disabled;
+  }
+
+  // Split button dropdowns re-write, from _button-group.scss
+  .dropup .dropdown-toggle-split::after,
+  .dropend .dropdown-toggle-split::after {
+    margin-inline-start: 0;
+  }
+  .dropstart .dropdown-toggle-split::before {
+    margin-inline-end: 0;
+  }
+}

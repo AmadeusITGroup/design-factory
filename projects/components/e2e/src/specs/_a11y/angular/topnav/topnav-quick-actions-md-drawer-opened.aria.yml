@@ -1,0 +1,11 @@
+- banner:
+    - navigation "Main":
+        - link "Amadeus Design Factory":
+            - /url: /
+        - button "Toggle quick actions menu"
+- main: Content
+- dialog:
+    - button "Choose theme. Current theme is auto": Auto
+    - button "Login"
+    - button "Notifications" [disabled]
+    - button "Support"

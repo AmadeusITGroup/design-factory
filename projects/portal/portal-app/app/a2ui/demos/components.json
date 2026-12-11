@@ -1,0 +1,37 @@
+[
+  {
+    "tag": "df-demo-a2ui-component-category",
+    "importName": "DfA2uiComponentCategory",
+    "importFile": "./df-a2ui-component-category"
+  },
+  {
+    "tag": "df-demo-a2ui-divider",
+    "importName": "DfA2uiDemoDivider",
+    "importFile": "./df-demo-a2ui-divider"
+  },
+  {
+    "tag": "df-demo-a2ui-card",
+    "importName": "DfA2uiDemoCard",
+    "importFile": "./df-demo-a2ui-card"
+  },
+  {
+    "tag": "df-demo-a2ui-catalog-json-source",
+    "importName": "DfA2uiCatalogJsonSource",
+    "importFile": "./df-a2ui-catalog-json-source"
+  },
+  {
+    "tag": "df-demo-a2ui-alert",
+    "importName": "DfA2uiDemoAlert",
+    "importFile": "./df-demo-a2ui-alert"
+  },
+  {
+    "tag": "df-demo-a2ui-accordion",
+    "importName": "DfA2uiDemoAccordion",
+    "importFile": "./df-demo-a2ui-accordion"
+  },
+  {
+    "tag": "df-demo-a2ui-standalone-catalog-link",
+    "importName": "DfA2uiStandaloneCatalogLink",
+    "importFile": "./df-a2ui-standalone-catalog-link"
+  }
+]

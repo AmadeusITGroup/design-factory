@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-df-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design Factory styles fixtures</title>
+    <link rel="stylesheet" href="/fixture.css" />
+    <link id="styles-under-test" rel="stylesheet" href="/bundle.css" />
+  </head>
+  <body>
+    <main class="container py-4">
+      <section id="colors" aria-label="Color utilities" class="p-3">
+        <h2 class="h5">Text and background</h2>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="swatch text-bg-neutral">Neutral</span>
+          <span class="swatch text-bg-primary">Primary</span>
+          <span class="swatch text-bg-success">Success</span>
+          <span class="swatch text-bg-danger">Danger</span>
+          <span class="swatch text-bg-warning">Warning</span>
+          <span class="swatch text-bg-info">Info</span>
+          <span class="swatch text-bg-tip">Tip</span>
+          <span class="swatch text-bg-chromatic1">Chromatic 1</span>
+          <span class="swatch text-bg-chromatic2">Chromatic 2</span>
+          <span class="swatch text-bg-neutral-alt">Neutral alt</span>
+          <span class="swatch text-bg-neutral-soft">Neutral soft</span>
+        </div>
+        <h2 class="h5 mt-3">Text</h2>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="text-primary">Primary</span>
+          <span class="text-success">Success</span>
+          <span class="text-info">Info</span>
+          <span class="text-warning">Warning</span>
+          <span class="text-danger">Danger</span>
+          <span class="text-neutral">Neutral</span>
+          <span class="text-tip">Tip</span>
+          <span class="text-chromatic1">Chromatic 1</span>
+          <span class="text-chromatic2">Chromatic 2</span>
+          <span class="text-black contrast-sample">Black</span>
+          <span class="text-white contrast-sample">White</span>
+          <span class="text-body">Body</span>
+          <span class="text-alt-body">Alt body</span>
+          <span class="text-neutral-alt">Neutral alt</span>
+        </div>
+        <h2 class="h5 mt-3">Background</h2>
+        <div class="d-flex flex-wrap gap-2">
+          <div>
+            <div class="swatch border bg-primary"></div>
+            Primary
+          </div>
+          <div>
+            <div class="swatch border bg-success"></div>
+            Success
+          </div>
+          <div>
+            <div class="swatch border bg-info"></div>
+            Info
+          </div>
+          <div>
+            <div class="swatch border bg-warning"></div>
+            Warning
+          </div>
+          <div>
+            <div class="swatch border bg-danger"></div>
+            Danger
+          </div>
+          <div>
+            <div class="swatch border bg-neutral"></div>
+            Neutral
+          </div>
+          <div>
+            <div class="swatch border bg-tip"></div>
+            Tip
+          </div>
+          <div>
+            <div class="swatch border bg-chromatic1"></div>
+            Chromatic 1
+          </div>
+          <div>
+            <div class="swatch border bg-chromatic2"></div>
+            Chromatic 2
+          </div>
+          <div>
+            <div class="swatch border bg-black"></div>
+            Black
+          </div>
+          <div>
+            <div class="swatch border bg-white"></div>
+            White
+          </div>
+          <div>
+            <div class="swatch border bg-body"></div>
+            Body
+          </div>
+          <div>
+            <div class="swatch border bg-alt-body"></div>
+            Alt body
+          </div>
+          <div>
+            <div class="swatch border bg-neutral-alt"></div>
+            Neutral alt
+          </div>
+          <div>
+            <div class="swatch border bg-neutral-soft"></div>
+            Neutral soft
+          </div>
+        </div>
+        <div class="mt-3">
+          <span class="bg-primary bg-opacity-25 border border-primary rounded px-2">Tinted background</span>
+        </div>
+      </section>
+
+      <section id="layout" aria-label="Layout utilities" class="p-3">
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <div class="col"><div class="bg-primary-subtle border p-3">Column 1</div></div>
+          <div class="col"><div class="bg-primary-subtle border p-3">Column 2</div></div>
+          <div class="col"><div class="bg-primary-subtle border p-3">Column 3</div></div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center bg-body-tertiary border p-3 mt-3">
+          <div class="d-flex flex-column flex-md-row gap-2">
+            <span class="bg-secondary-subtle p-2">First</span>
+            <span class="bg-secondary-subtle p-2">Second</span>
+          </div>
+          <span class="d-none d-md-block bg-secondary-subtle p-2">Desktop only</span>
+          <span class="bg-secondary-subtle p-2">End</span>
+        </div>
+      </section>
+
+      <section id="links" aria-label="Link states" class="p-3">
+        <div class="d-flex gap-4 mb-3">
+          <a href="#typography">Internal link</a>
+          <a href="https://example.com">External link</a>
+        </div>
+        <div class="d-flex gap-4">
+          <a href="#typography" aria-disabled="true" tabindex="-1">Disabled internal link</a>
+          <a href="https://example.com" aria-disabled="true" tabindex="-1">Disabled external link</a>
+        </div>
+      </section>
+
+      <section id="font-assets" aria-label="Amadeus fonts and icon fonts" class="p-3">
+        <h2 class="h5">Amadeus Neue Web</h2>
+        <div class="d-flex flex-column gap-2 fs-4 mb-3">
+          <div style="font-weight: 100">100 Light / <em>Light italic</em></div>
+          <div style="font-weight: 400">400 Regular / <em>Regular italic</em></div>
+          <div style="font-weight: 500">500 Medium / <em>Medium italic</em></div>
+          <div style="font-weight: 700">700 Bold / <em>Bold italic</em></div>
+        </div>
+        <h2 class="h5">Icon fonts</h2>
+        <div class="d-flex flex-wrap gap-3">
+          <span><span class="icon-df-transfers" aria-hidden="true"></span> DF Light</span>
+          <span><span class="icon-df-transfers df-icon-solid" aria-hidden="true"></span> DF Solid</span>
+          <span><span class="fa-light fa-plane" aria-hidden="true"></span> FA Light</span>
+          <span><span class="fa-solid fa-plane" aria-hidden="true"></span> FA Solid</span>
+          <span><span class="fa-brands fa-github" aria-hidden="true"></span> FA Brands</span>
+          <span><span class="fal fa-plane" aria-hidden="true"></span> fal</span>
+          <span><span class="fas fa-plane" aria-hidden="true"></span> fas</span>
+          <span><span class="fab fa-github" aria-hidden="true"></span> fab</span>
+        </div>
+      </section>
+
+      <section id="typography" aria-label="Typography" class="p-3">
+        <h1>Heading level one</h1>
+        <h2>Heading level two</h2>
+        <p class="display-6">Display heading</p>
+        <p class="lead">Lead paragraph</p>
+        <p>
+          Body copy with <strong>bold</strong>, <em>italic</em>, <small>small text</small> and <code>inline code</code>.
+        </p>
+        <p class="text-uppercase fw-light">Uppercase and light weight</p>
+        <p class="text-center fw-semibold">Centered, semibold text</p>
+        <ul class="list-unstyled">
+          <li>Unstyled list item</li>
+          <li>Another list item</li>
+        </ul>
+        <ol>
+          <li>Choose your destination</li>
+          <li>Review your itinerary</li>
+        </ol>
+        <figure>
+          <blockquote class="blockquote"><p>The journey starts with a single step.</p></blockquote>
+          <figcaption class="blockquote-footer">Travel notes</figcaption>
+        </figure>
+        <p class="text-truncate w-25">A long line of itinerary details that does not fit in the available space.</p>
+        <div class="d-flex gap-3">
+          <figure class="figure w-25 mb-0">
+            <img class="figure-img img-fluid" src="/landscape.svg" alt="Sunrise over the mountains" />
+            <figcaption class="figure-caption">Responsive figure image</figcaption>
+          </figure>
+          <figure class="figure w-25 mb-0">
+            <img class="figure-img img-thumbnail" src="/landscape.svg" alt="Sunrise over the mountains" />
+            <figcaption class="figure-caption">Thumbnail image</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

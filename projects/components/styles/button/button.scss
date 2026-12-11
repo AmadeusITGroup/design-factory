@@ -1,0 +1,154 @@
+@use 'button.mixins' as btn-mixins;
+@use '@design-factory/styles/scss/mixins/transitions' as transitions;
+@use '@design-factory/styles/scss/mixins/external-link' as external-link;
+
+%df-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--df-spacing-3);
+  padding-block: 0.3125rem;
+  padding-inline: var(--df-spacing-4);
+  font-size: var(--df-typo-sizing-default);
+  font-weight: var(--df-typo-weight-medium);
+  line-height: 1.5;
+  color: inherit;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  user-select: none;
+  text-decoration: none;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--df-button-borderRadius-main-medium);
+  box-shadow: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  cursor: pointer;
+  min-height: 2.25rem;
+
+  @include transitions.df-transition(
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    outline-color 0.15s ease-in-out
+  );
+
+  &:focus-visible {
+    outline-color: var(--df-button-focus-ring-color);
+  }
+
+  // bootstrap reboot introduces a button:focus:not(:focus-visible) { outline: 0; } rule
+  // this results in a visual flicker of the outline when clicking on a button then clicking out
+  // the following rule overrides the bootstrap reboot rule to ensure the outline is transparent instead of removed
+  &:focus:not(:focus-visible) {
+    outline: 2px solid transparent;
+  }
+
+  &:is(:disabled, [aria-disabled='true']) {
+    pointer-events: auto;
+    opacity: 1;
+    outline-color: transparent;
+    transition: none;
+    cursor: not-allowed;
+  }
+
+  &.df-btn-sm {
+    gap: var(--df-spacing-2);
+    padding-block: 0.21875rem;
+    padding-inline: var(--df-spacing-3);
+    font-size: var(--df-typo-sizing-small);
+    border-radius: var(--df-button-borderRadius-main-small);
+    min-height: 1.875rem;
+  }
+
+  &.df-btn-lg {
+    gap: var(--df-spacing-4);
+    padding-block: 0.59375rem;
+    padding-inline: var(--df-spacing-5);
+    font-size: var(--df-typo-sizing-large);
+    border-radius: var(--df-button-borderRadius-main-large);
+    min-height: 3rem;
+  }
+}
+
+.df-btn {
+  @extend %df-btn;
+}
+
+@each $style in ('basic', 'mirror') {
+  @each $variant in ('primary', 'danger', 'neutral') {
+    @each $appearance in ('solid', 'outline', 'text') {
+      @include btn-mixins.style-button($style, $variant, $appearance);
+    }
+  }
+}
+
+@each $style in ('basic', 'mirror') {
+  $style-selector: if(sass($style == 'mirror'): '.df-btn-mirror'; else: '');
+
+  @each $variant in ('primary', 'danger', 'neutral') {
+    .df-btn.df-btn-outline.df-btn-#{$variant}#{$style-selector}.df-btn-transparent:not(:disabled):not(
+        [aria-disabled='true']
+      ),
+    .df-btn.df-btn-text.df-btn-#{$variant}#{$style-selector}.df-btn-transparent:not(:disabled):not(
+        [aria-disabled='true']
+      ) {
+      &:not(:hover, :active) {
+        background-color: transparent;
+      }
+    }
+  }
+}
+
+@each $style in ('basic', 'mirror') {
+  $style-selector: if(sass($style == 'mirror'): '.df-btn-mirror'; else: '');
+
+  @each $variant in ('primary', 'danger', 'neutral') {
+    .df-btn.df-btn-text.df-btn-#{$variant}#{$style-selector}.df-btn-transparent:is(:disabled, [aria-disabled='true']) {
+      background-color: transparent;
+    }
+  }
+}
+
+.df-btn-icononly {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  font-size: var(--df-icons-sizing-default);
+
+  &.df-btn-sm {
+    width: 1.875rem;
+    height: 1.875rem;
+    padding: 0;
+    font-size: var(--df-icons-sizing-small);
+  }
+
+  &.df-btn-lg {
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    font-size: var(--df-icons-sizing-large);
+  }
+}
+
+a.df-btn {
+  @extend %df-btn;
+
+  @include external-link.external-link-selector {
+    @include external-link.external-link-icon('\f08e');
+  }
+}
+
+a.df-btn-icononly {
+  font-size: var(--df-icons-sizing-2xlarge);
+  padding: 0;
+
+  &.df-btn-sm {
+    font-size: var(--df-icons-sizing-large);
+  }
+
+  &.df-btn-lg {
+    font-size: var(--df-icons-sizing-3xlarge);
+  }
+}

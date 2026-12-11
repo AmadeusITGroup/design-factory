@@ -1,0 +1,31 @@
+@use '@design-factory/styles/scss/mixins/transitions' as transitions;
+@include transitions.df-fade;
+@include transitions.df-hidden;
+
+.df-tooltip-window {
+  z-index: 2020;
+  display: block;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 2 * var(--df-spacing-4)));
+  padding: var(--df-spacing-2) var(--df-spacing-5);
+  font-size: var(--df-typo-sizing-default);
+  line-height: 1.25;
+  color: var(--df-color-inert-neutral-alt-foreground);
+  text-align: center;
+  background-color: var(--df-color-tooltip-background);
+  border-radius: var(--df-borderRadius-main-medium);
+  overflow-wrap: break-word;
+
+  &.df-tooltip-sm {
+    border-radius: var(--df-borderRadius-main-small);
+    font-size: var(--df-typo-sizing-small);
+    padding: var(--df-spacing-2) var(--df-spacing-3);
+  }
+
+  &.df-tooltip-lg {
+    border-radius: var(--df-borderRadius-main-large);
+    font-size: var(--df-typo-sizing-large);
+    line-height: 1.5;
+    padding: var(--df-spacing-3) var(--df-spacing-6);
+  }
+}

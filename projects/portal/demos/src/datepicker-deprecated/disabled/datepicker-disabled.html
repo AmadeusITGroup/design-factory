@@ -1,0 +1,35 @@
+<p>Disabled datepicker</p>
+
+<ngb-datepicker
+  #dp
+  [(ngModel)]="model"
+  [disabled]="disabled()"
+  [dayTemplate]="t"
+  [displayMonths]="1"
+  [navigation]="'arrows'"
+  [outsideDays]="'collapsed'"
+  [showWeekNumbers]="false"
+>
+  <ng-template #t let-date let-disabled="disabled" let-focused="focused" let-selected="selected">
+    <div
+      class="df-datepicker-date"
+      [class.df-datepicker-date-disabled]="disabled"
+      [class.df-datepicker-date-focused]="focused"
+      [class.df-datepicker-date-selected]="selected"
+    >
+      {{ date.day }}
+    </div>
+  </ng-template>
+</ngb-datepicker>
+
+<df-separator class="my-6" />
+
+<button
+  dfButton
+  appearance="outline"
+  size="sm"
+  [variant]="disabled() ? 'danger' : 'primary'"
+  (click)="toggleDisabled()"
+>
+  {{ disabled() ? 'disabled' : 'enabled' }}
+</button>

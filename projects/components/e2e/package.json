@@ -1,0 +1,42 @@
+{
+  "name": "@design-factory/components-e2e",
+  "version": "0.0.0-SNAPSHOT",
+  "private": true,
+  "scripts": {
+    "e2e": "wireit",
+    "e2e:ui": "wireit",
+    "e2e:react": "wireit",
+    "e2e:react:ui": "wireit",
+    "tdd": "npm run e2e:ui --",
+    "test": "npm run e2e --",
+    "test:react": "npm run e2e:react --",
+    "tdd:react": "npm run e2e:react:ui --",
+    "typecheck": "tsc"
+  },
+  "wireit": {
+    "e2e:ui": {
+      "command": "playwright test --ui",
+      "dependencies": [
+        "../../angular/e2e-app:start"
+      ]
+    },
+    "e2e": {
+      "command": "playwright test",
+      "dependencies": [
+        "../../angular/e2e-app:start:ssr"
+      ]
+    },
+    "e2e:react": {
+      "command": "playwright test --config=playwright.react.config.ts --project=react",
+      "dependencies": [
+        "../../react/e2e-app:start:ssr"
+      ]
+    },
+    "e2e:react:ui": {
+      "command": "playwright test --config=playwright.react.config.ts --project=react --ui",
+      "dependencies": [
+        "../../react/e2e-app:start"
+      ]
+    }
+  }
+}

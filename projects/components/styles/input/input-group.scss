@@ -1,0 +1,154 @@
+@use 'input.mixins' as input-mixins;
+
+.df-input-group {
+  display: flex;
+  min-height: 2.25rem;
+
+  > .df-addon {
+    position: relative;
+    z-index: 2;
+  }
+
+  .df-addon-text {
+    z-index: 0;
+  }
+
+  .df-input-container {
+    @include input-mixins.control-container;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    z-index: 1;
+    padding-inline: var(--df-spacing-3) 0;
+    min-width: 0;
+    flex: 1 1 auto;
+
+    > * {
+      margin-inline-end: var(--df-spacing-3);
+    }
+
+    .df-input:has(+ :is(.df-input-clear, .df-btn)) {
+      margin-inline-end: 0;
+    }
+
+    .df-input {
+      min-width: 0;
+      width: auto;
+      flex: 1 1 auto;
+    }
+
+    :is(.df-btn, .df-input-clear) {
+      margin-inline-end: 0;
+      align-self: stretch;
+      aspect-ratio: 1 / 1;
+    }
+
+    &:has(> :is(.df-btn, .df-input-clear):first-child) {
+      padding-inline-start: 0;
+    }
+
+    .df-input-clear {
+      display: flex;
+
+      // the minus 2px is to account for the border width of the input container
+      flex-basis: calc(2.25rem - 2px);
+      flex-shrink: 0;
+    }
+
+    .df-btn {
+      position: relative;
+      z-index: 2;
+      width: auto;
+      height: auto;
+      padding: 0;
+      min-height: auto;
+    }
+
+    &:has(.df-input:focus-visible) {
+      z-index: 3;
+      outline-color: var(--df-color-input-border);
+    }
+
+    &:has(.df-input-invalid) {
+      border-color: var(--df-color-danger-main-default-border);
+
+      &:has(.df-input:focus-visible) {
+        outline-color: var(--df-color-danger-main-default-border);
+      }
+    }
+
+    &:has(.df-input:disabled) {
+      background-color: var(--df-color-disabled-main-background);
+      color: var(--df-color-disabled-main-foreground);
+      border-color: var(--df-color-disabled-main-border);
+      cursor: not-allowed;
+    }
+
+    &:has(.df-input[readonly]) {
+      background-color: var(--df-color-disabled-main-background);
+    }
+  }
+
+  > :is(.df-addon, .df-input-container):not(:first-child) {
+    margin-inline-start: -1px;
+    border-start-start-radius: 0 !important;
+    border-end-start-radius: 0 !important;
+  }
+
+  > :is(.df-addon, .df-input-container):not(:last-child) {
+    border-start-end-radius: 0 !important;
+    border-end-end-radius: 0 !important;
+  }
+
+  &.df-input-group-sm {
+    font-size: var(--df-typo-sizing-small);
+    min-height: 1.875rem;
+
+    .df-input-container {
+      font-size: var(--df-typo-sizing-small);
+      border-radius: var(--df-borderRadius-main-small);
+    }
+
+    .df-input-clear {
+      // the minus 2px is to account for the border width of the input container
+      flex-basis: calc(1.875rem - 2px);
+    }
+  }
+
+  &.df-input-group-lg {
+    font-size: var(--df-typo-sizing-large);
+    min-height: 3rem;
+
+    .df-input-container {
+      font-size: var(--df-typo-sizing-large);
+      border-radius: var(--df-borderRadius-main-large);
+    }
+
+    .df-input-clear {
+      // the minus 2px is to account for the border width of the input container
+      flex-basis: calc(3rem - 2px);
+    }
+  }
+}
+
+.df-addon-text {
+  background-color: var(--df-color-addon-background);
+  border: 1px solid var(--df-color-input-border);
+  border-radius: var(--df-borderRadius-main-medium);
+  padding: 0.3125rem var(--df-spacing-3);
+}
+
+.df-addon-text-sm {
+  border-radius: var(--df-borderRadius-main-small);
+  padding: 0.21875rem var(--df-spacing-3);
+}
+
+.df-addon-text-lg {
+  border-radius: var(--df-borderRadius-main-large);
+  padding: 0.59375rem var(--df-spacing-3);
+}
+
+.df-form-field.df-form-field-horizontal .df-input-group .df-input-container {
+  flex-grow: 0;
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "tag": "df-md-accordion",
+    "importName": "MdAccordion",
+    "importFile": "./df-md-accordion"
+  },
+  {
+    "tag": "df-md-accordion-item",
+    "importName": "MdAccordionItem",
+    "importFile": "./df-md-accordion-item"
+  },
+  {
+    "tag": "df-md-alert",
+    "importName": "MdAlert",
+    "importFile": "./df-md-alert"
+  },
+  {
+    "tag": "df-md-component-migration-alert",
+    "importName": "MdComponentMigrationAlert",
+    "importFile": "./df-md-component-migration-alert"
+  },
+  {
+    "tag": "df-md-caption",
+    "importName": "MdCaptionComponent",
+    "importFile": "./df-md-caption"
+  },
+  {
+    "tag": "df-md-card",
+    "importName": "MdCardComponent",
+    "importFile": "./df-md-card"
+  },
+  {
+    "tag": "df-md-col-2",
+    "importName": "MdCol2Component",
+    "importFile": "./df-md-col-2"
+  },
+  {
+    "tag": "df-md-col-3",
+    "importName": "MdCol3Component",
+    "importFile": "./df-md-col-3"
+  },
+  {
+    "tag": "df-md-col-item",
+    "importName": "MdColItemComponent",
+    "importFile": "./df-md-col-item"
+  },
+  {
+    "tag": "df-md-dos",
+    "importName": "MdDosComponent",
+    "importFile": "./df-md-dos"
+  },
+  {
+    "tag": "df-md-donts",
+    "importName": "MdDontsComponent",
+    "importFile": "./df-md-donts"
+  },
+  {
+    "tag": "df-md-token-value",
+    "importName": "MdTokenValueComponent",
+    "importFile": "./df-md-token-value"
+  },
+  {
+    "tag": "df-md-warning",
+    "importName": "MdWarningComponent",
+    "importFile": "./df-md-warning"
+  },
+  {
+    "tag": "df-md-iframe",
+    "importName": "MdIframeComponent",
+    "importFile": "./df-md-iframe"
+  },
+  {
+    "tag": "df-md-layout-header",
+    "importName": "MdLayoutHeaderComponent",
+    "importFile": "./df-md-layout-header"
+  },
+  {
+    "tag": "df-md-img",
+    "importName": "MdImg",
+    "importFile": "./df-md-img"
+  },
+  {
+    "tag": "df-md-button",
+    "importName": "MdButton",
+    "importFile": "./df-md-button"
+  },
+  {
+    "tag": "df-md-icon-button",
+    "importName": "MdIconButton",
+    "importFile": "./df-md-icon-button"
+  },
+  {
+    "tag": "df-md-release-notes-badge",
+    "importName": "MdReleaseNotesBadge",
+    "importFile": "./df-md-release-notes-badge"
+  },
+  {
+    "tag": "df-md-badge",
+    "importName": "MdBadge",
+    "importFile": "./df-md-badge"
+  },
+  {
+    "tag": "df-md-tabset",
+    "importName": "MdTabset",
+    "importFile": "./df-md-tabset"
+  },
+  {
+    "tag": "df-md-tab",
+    "importName": "MdTab",
+    "importFile": "./df-md-tab"
+  }
+]

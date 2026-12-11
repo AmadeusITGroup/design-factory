@@ -1,0 +1,37 @@
+/* TODO(df-migration alert.style): [human] Legacy alert selector uses .alert-warning, ngb-alert. Review the style mapping in .df-migration/alert/guide.md. */
+ngb-alert.alert-warning {
+  border-width: 2px;
+}
+
+/* TODO(df-migration alert.style): [human] Legacy alert selector uses .alert. Review the style mapping in .df-migration/alert/guide.md. */
+.alert .btn-close {
+  opacity: 1;
+}
+
+.custom-alert {
+  display: block;
+}
+
+/* TODO(df-migration alert.style): [human] Legacy alert selector uses .df-alert-collapsed-text, [dfInsertAlertIcon]. Review the style mapping in .df-migration/alert/guide.md. */
+[dfInsertAlertIcon] .df-alert-collapsed-text {
+  margin-block-start: 1rem;
+}
+
+/* TODO(df-migration alert.style): [human] Legacy alert selector uses .df-page-alert. Review the style mapping in .df-migration/alert/guide.md. */
+.df-page-alert {
+  position: fixed;
+}
+
+/* TODO(df-migration alert.style): [human] Legacy alert selector uses .alert-link. Review the style mapping in .df-migration/alert/guide.md. */
+.alert-link {
+  text-decoration: underline;
+}
+
+.btn-close {
+  opacity: 0.8;
+}
+
+/* TODO(df-migration alert.style): [human] Legacy alert selector uses .alert-success. Review the style mapping in .df-migration/alert/guide.md. */
+.alert-success {
+  font-weight: 600;
+}

@@ -1,0 +1,29 @@
+@use '../../common.variables' as df;
+
+.df-logo-dim {
+  height: 0.8125rem;
+  width: 6.125rem;
+}
+
+.df-rond-icon-only-focusable {
+  outline: none;
+
+  &:focus-visible {
+    &::before {
+      --df-box-shadow-color: var(--df-color-neutral-alt-default-border);
+      box-shadow: df.$df-focus-box-shadow;
+      border-radius: 50%;
+    }
+  }
+}
+
+.df-square-icon-only-focusable {
+  outline: none;
+
+  &:focus-visible {
+    &::before {
+      --df-box-shadow-color: var(--df-color-neutral-alt-default-border);
+      box-shadow: df.$df-focus-box-shadow;
+    }
+  }
+}

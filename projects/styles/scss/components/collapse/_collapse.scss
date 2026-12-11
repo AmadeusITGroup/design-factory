@@ -1,0 +1,48 @@
+@use '../../common.variables' as df;
+
+button.df-collapse {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  border-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--df-spacing-2);
+  color: var(--df-link-color-primary-default-foreground);
+
+  &:focus-visible {
+    box-shadow: df.$df-focus-box-shadow;
+    outline: none;
+
+    &:not(:hover):not(:active) {
+      color: var(--df-link-color-primary-default-foreground);
+      --df-box-shadow-color: var(--df-link-color-primary-default-border);
+      background-color: transparent;
+    }
+  }
+
+  &:hover:not(:disabled):not(.disabled):not(:active) {
+    color: var(--df-link-color-primary-hovered-foreground);
+    background-color: var(--df-link-color-primary-hovered-background);
+
+    &:focus-visible {
+      --df-box-shadow-color: var(--df-link-color-primary-hovered-border);
+    }
+  }
+
+  &:active:not(:disabled):not(.disabled) {
+    color: var(--df-link-color-primary-pressed-foreground);
+    background-color: var(--df-link-color-primary-pressed-background);
+
+    &:focus-visible {
+      color: var(--df-link-color-primary-pressed-foreground); //override btn
+      --df-box-shadow-color: var(--df-link-color-primary-pressed-border);
+    }
+  }
+
+  &:disabled {
+    color: var(--df-link-color-disabled-foreground);
+    background-color: inherit;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,9 @@
+@mixin df-badge-sizing($height, $font-size, $padding-inline, $close-btn-width) {
+  font-size: $font-size;
+  height: $height;
+  --df-badge-padding-x: #{$padding-inline};
+
+  button {
+    width: $close-btn-width;
+  }
+}

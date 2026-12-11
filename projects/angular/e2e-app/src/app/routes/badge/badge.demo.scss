@@ -1,0 +1,39 @@
+.demo-container {
+  --badge-demo-visual-background: chartreuse;
+  --badge-demo-background: var(--badge-demo-visual-background);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-spacing-5);
+  padding: 0.75rem;
+  background-color: var(--badge-demo-background);
+}
+
+:host-context([data-df-theme='dark']) .demo-container {
+  --badge-demo-visual-background: #3f5f00;
+}
+
+.demo-container[data-surface='default'] {
+  --badge-demo-background: var(--df-color-inert-neutral-main-background);
+}
+
+.demo-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.demo-cell {
+  display: inline-flex;
+  padding: 8px;
+}
+
+.demo-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#df-badge-disabled .demo-group {
+  align-items: flex-start;
+}

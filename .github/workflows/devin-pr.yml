@@ -1,0 +1,78 @@
+name: Devin PR
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: devin-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  label:
+    name: Devin label
+    if: >-
+      github.event.action != 'synchronize' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'devin/')
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Add Devin labels
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const labels = ['devin:authored'];
+            if (context.payload.pull_request.head.ref.startsWith('devin/react/')) {
+              labels.push('react');
+            }
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.pull_request.number,
+              labels
+            });
+
+  react-scope:
+    name: React scope
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'devin/react/')
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      # Uses the API only: never check out pull request code in a pull_request_target workflow.
+      - name: Check changed files
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const isAllowed = (path) =>
+              path.startsWith('projects/react/') ||
+              path === 'projects/components/e2e/react-components.json' ||
+              (path.startsWith('projects/components/e2e/src/specs/') &&
+                path.endsWith('.spec.ts') &&
+                !path.startsWith('projects/components/e2e/src/specs/_snapshots/') &&
+                !path.startsWith('projects/components/e2e/src/specs/_a11y/')) ||
+              path === 'package-lock.json';
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.payload.pull_request.number,
+              per_page: 100
+            });
+            const paths = files.flatMap((file) => [file.filename, file.previous_filename].filter(Boolean));
+            const outOfScope = [...new Set(paths.filter((path) => !isAllowed(path)))];
+
+            if (outOfScope.length > 0) {
+              core.setFailed(
+                `devin/react/ branches may only change projects/react/**, ` +
+                  `projects/components/e2e/react-components.json, ` +
+                  `projects/components/e2e/src/specs/**/*.spec.ts and package-lock.json. ` +
+                  `Out of scope:\n${outOfScope.join('\n')}`
+              );
+            }

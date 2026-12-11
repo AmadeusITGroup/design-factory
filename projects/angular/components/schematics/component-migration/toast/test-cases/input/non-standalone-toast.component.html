@@ -1,0 +1,19 @@
+<div class="toast-anchor">
+  @if (warningMessage) {
+    <ngb-toast
+      dfInsertToastIcon
+      class="df-toast-subtle toast-warning d-flex"
+      [autohide]="false"
+      (hidden)="warningMessage = ''"
+    >
+      {{ warningMessage }}
+      <button type="button" class="btn btn-sm df-toast-action" (click)="warningMessage = ''">Dismiss</button>
+      <button
+        type="button"
+        aria-label="Close"
+        class="btn btn-sm btn-outline-neutral df-btn-tertiary df-btn-icononly fal fa-xmark ms-5"
+        (click)="warningMessage = ''"
+      ></button>
+    </ngb-toast>
+  }
+</div>

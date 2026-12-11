@@ -1,0 +1,152 @@
+@use '@design-factory/styles/scss/mixins/shadows' as shadows;
+@use '@design-factory/styles/scss/mixins/transitions' as transitions;
+
+.df-tabset,
+.df-tabset-outlet,
+.df-tabset-nav-panel {
+  display: block;
+}
+
+.df-tabset-list {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 1px;
+  border-bottom: 1px solid var(--df-color-inert-neutral-main-border);
+}
+
+.df-tabset-justified > .df-tabset-tab {
+  flex: 1 1 0;
+}
+
+.df-tabset a.df-tabset-tab {
+  min-inline-size: 0;
+  text-align: center;
+  text-decoration: none;
+}
+
+// Keep global anchor styles and transitions from overriding routed tab appearance.
+.df-tabset-tab,
+.df-tabset a.df-tabset-tab {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: var(--df-spacing-3);
+  min-block-size: 3rem;
+  padding: var(--df-spacing-3) var(--df-spacing-5);
+  border: 0;
+  border-bottom-color: transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--df-color-neutral-alt-default-foreground);
+  font: inherit;
+  cursor: pointer;
+
+  @include transitions.df-transition(
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out
+  );
+
+  // Retain the outgoing underline without shrinking unselected tabs' inset focus rings.
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    border-bottom: 3px solid transparent;
+    pointer-events: none;
+
+    @include transitions.df-transition(border-color 0.15s ease-in-out);
+  }
+
+  &[aria-selected='true'] {
+    // Only the selected tab covers the list's bottom line; the reduced padding keeps its label aligned with other tabs.
+    margin-bottom: -1px;
+    padding-bottom: calc(var(--df-spacing-3) - 2px);
+    border-bottom: 3px solid var(--df-color-primary-alt-active-border);
+    background: var(--df-color-neutral-alt-default-background);
+    color: var(--df-color-neutral-alt-active-foreground);
+    font-weight: var(--df-typo-weight-bold);
+
+    &::before {
+      border-bottom-color: var(--df-color-primary-alt-active-border);
+      visibility: hidden;
+    }
+
+    &:hover,
+    &:hover::before {
+      border-bottom-color: var(--df-color-primary-alt-activeHovered-border);
+    }
+  }
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background: var(--df-color-primary-alt-hovered-background);
+    color: var(--df-color-neutral-alt-hovered-foreground);
+  }
+
+  &:active:not(:disabled, [aria-disabled='true'], :has(> .df-tabset-close:active)) {
+    background: var(--df-color-primary-alt-pressed-background);
+    color: var(--df-color-primary-alt-pressed-foreground);
+  }
+
+  &:focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: -4px;
+
+    @include shadows.focus-inset-box-shadow(
+      var(--df-color-neutral-alt-default-background),
+      var(--df-color-neutral-alt-default-foreground)
+    );
+
+    &:hover {
+      @include shadows.focus-inset-box-shadow(
+        var(--df-color-primary-alt-hovered-background),
+        var(--df-color-neutral-alt-default-foreground)
+      );
+    }
+
+    &:active:not(:disabled, [aria-disabled='true'], :has(> .df-tabset-close:active)) {
+      @include shadows.focus-inset-box-shadow(
+        var(--df-color-primary-alt-pressed-background),
+        var(--df-color-neutral-alt-default-foreground)
+      );
+    }
+  }
+}
+
+.df-tabset-tab:disabled,
+.df-tabset-tab[aria-disabled='true'],
+.df-tabset a.df-tabset-tab[aria-disabled='true'] {
+  color: var(--df-color-disabled-main-foreground);
+  cursor: not-allowed;
+}
+
+.df-tabset-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--df-spacing-3);
+}
+
+.df-tabset-close {
+  // Overlap the tab padding without growing the tab, with the icon aligned on the end padding.
+  margin-block: calc(var(--df-spacing-3) * -1);
+  margin-inline-end: calc((var(--df-icons-sizing-small) - 1.875rem) / 2);
+}
+
+.df-tabset-panel {
+  padding: var(--df-spacing-6) var(--df-spacing-5);
+
+  &.df-tabset-animated {
+    @include transitions.df-transition(opacity 0.15s linear);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  &.df-tabset-leaving {
+    opacity: 0;
+  }
+}

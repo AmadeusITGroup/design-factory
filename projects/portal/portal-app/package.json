@@ -1,0 +1,106 @@
+{
+  "name": "@design-factory/portal-app",
+  "private": true,
+  "scripts": {
+    "start": "wireit",
+    "start:e2e": "wireit",
+    "test": "wireit",
+    "typecheck:scripts": "tsc -p scripts/tsconfig.json",
+    "deps": "wireit",
+    "build": "wireit",
+    "docs": "wireit",
+    "generate-md": "wireit",
+    "validate-image-ratios": "node --import tsx scripts/validate-image-ratios.ts",
+    "validate-no-unused-images": "node --import tsx scripts/validate-no-unused-images.ts",
+    "test:scripts": "vitest --dir scripts"
+  },
+  "wireit": {
+    "start": {
+      "command": "ng serve demo",
+      "dependencies": [
+        "docs",
+        "watch:generate-md",
+        "../../tokens:build"
+      ],
+      "service": {
+        "readyWhen": {
+          "lineMatches": "Watch mode enabled. Watching for file changes..."
+        }
+      }
+    },
+    "start:e2e": {
+      "command": "ng serve demo --configuration e2e-portal",
+      "dependencies": [
+        "docs",
+        "generate-md",
+        "../../tokens:build"
+      ],
+      "service": {
+        "readyWhen": {
+          "lineMatches": "Local.*https?://"
+        }
+      }
+    },
+    "test": {
+      "command": "ng test demo",
+      "dependencies": [
+        "deps"
+      ]
+    },
+    "deps": {
+      "dependencies": [
+        "generate-md",
+        "docs"
+      ]
+    },
+    "build": {
+      "command": "ng build demo --configuration production",
+      "dependencies": [
+        "deps"
+      ]
+    },
+    "docs": {
+      "command": "node --import tsx scripts/generate-docs.ts",
+      "files": [
+        "scripts/generate-docs.ts",
+        "scripts/api-doc.ts",
+        "scripts/api-doc-types.ts",
+        "scripts/fold-members.ts",
+        "scripts/tsconfig.json",
+        "../../design-factory/**/*.ts",
+        "!../../design-factory/schematics/**",
+        "!../../design-factory/**/*.spec.ts",
+        "!../../design-factory/dist/**",
+        "!../../design-factory/.ai/**",
+        "!../../design-factory/.wireit/**",
+        "../../angular/components/src/**/*.ts",
+        "!../../angular/components/src/**/*.spec.ts"
+      ],
+      "output": [
+        "api-docs.ts"
+      ]
+    },
+    "generate-md": {
+      "command": "ng run demo:generate-md",
+      "dependencies": [
+        "../common:build:entrypoints",
+        "../demos:build:entrypoints"
+      ],
+      "files": [
+        "pages/**/*.md"
+      ]
+    },
+    "watch:generate-md": {
+      "command": "ng run demo:generate-md --watch",
+      "dependencies": [
+        "../common:watch:build:entrypoints",
+        "../demos:watch:build:entrypoints"
+      ],
+      "service": {
+        "readyWhen": {
+          "lineMatches": "Generated .*"
+        }
+      }
+    }
+  }
+}

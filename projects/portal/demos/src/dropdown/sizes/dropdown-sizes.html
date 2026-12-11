@@ -1,0 +1,9 @@
+<div class="d-flex flex-column flex-sm-row align-items-start gap-3">
+  @for (demo of sizes; track demo.size) {
+    <button [dfDropdownToggle]="menu" [size]="demo.size">{{ demo.label }}</button>
+    <df-dropdown #menu [size]="demo.size">
+      <button dfDropdownItem>First item</button>
+      <button dfDropdownItem>Second item</button>
+    </df-dropdown>
+  }
+</div>

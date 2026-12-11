@@ -1,0 +1,37 @@
+<form>
+  <div class="mb-5">
+    <label for="readOnlyTextInput" class="form-label">Readonly input</label>
+    <input class="form-control" id="readOnlyTextInput" type="text" value="Readonly input" readonly />
+  </div>
+  <div class="mb-5">
+    <label for="readOnlyPlainTextColumn" class="form-label">Readonly plaintext</label>
+    <input
+      class="form-control"
+      class="form-control-plaintext"
+      id="readOnlyPlainTextColumn"
+      type="text"
+      value="Plain text example"
+      readonly
+    />
+  </div>
+  <div class="mb-5 row">
+    <label for="readOnlyPlainText" class="col-sm-3 col-form-label">Readonly plaintext inline</label>
+    <div class="col-sm-9">
+      <input type="text" readonly class="form-control-plaintext" id="readOnlyPlainText" value="Plain text example" />
+    </div>
+  </div>
+  <div class="mb-5">
+    <label for="inputgroup-readonly-text" class="form-label">Readonly input group</label>
+    <div class="input-group mb-3">
+      <span class="input-group-text" id="inputgroup-readonly">&#64;</span>
+      <input
+        type="text"
+        readonly
+        id="inputgroup-readonly-text"
+        class="form-control"
+        aria-label="Readonly example input group"
+        aria-describedby="inputgroup-readonly"
+      />
+    </div>
+  </div>
+</form>

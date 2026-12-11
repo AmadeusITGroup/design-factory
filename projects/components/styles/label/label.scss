@@ -1,0 +1,58 @@
+@use '@design-factory/styles/scss/mixins/shadows' as shadows;
+
+.df-label-container {
+  display: block;
+}
+
+.df-label {
+  font-size: var(--df-typo-sizing-default);
+  font-weight: var(--df-typo-weight-medium);
+}
+
+.df-label-sm {
+  font-size: var(--df-typo-sizing-small);
+}
+
+.df-label-lg {
+  font-size: var(--df-typo-sizing-large);
+}
+
+.df-label-mandatory-indicator {
+  color: var(--df-color-danger-alt-default-foreground);
+  font-weight: var(--df-typo-weight-regular);
+  margin-inline: var(--df-spacing-1);
+  user-select: none;
+}
+
+.df-label-info-tooltip-icon {
+  position: relative;
+  border-radius: var(--df-borderRadius-main-rounded);
+  width: var(--df-icons-sizing-default);
+  height: var(--df-icons-sizing-default);
+  font-size: var(--df-typo-sizing-default);
+  display: inline-flex;
+  background-color: var(--df-color-inert-neutral-main-pageBackground);
+  margin-inline-start: var(--df-spacing-2);
+
+  .df-icon {
+    line-height: 1;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    @include shadows.focus-box-shadow(var(--df-color-inert-neutral-main-pageBackground), var(--df-color-input-border));
+  }
+}
+
+.df-label-info-tooltip-icon-sm {
+  width: var(--df-icons-sizing-small);
+  height: var(--df-icons-sizing-small);
+  font-size: var(--df-typo-sizing-small);
+}
+
+.df-label-info-tooltip-icon-lg {
+  width: var(--df-icons-sizing-large);
+  height: var(--df-icons-sizing-large);
+  font-size: var(--df-typo-sizing-large);
+}

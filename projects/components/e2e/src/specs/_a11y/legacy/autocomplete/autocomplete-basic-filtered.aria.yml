@@ -1,0 +1,7 @@
+- text: Cities
+- combobox "Cities" [expanded]: lo
+- button "Clear selection": 
+- text: 
+- listbox "Cities":
+    - option "London"
+- status: London

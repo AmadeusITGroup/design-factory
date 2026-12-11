@@ -1,0 +1,80 @@
+<h3>Small</h3>
+<form class="form-sm mb-7">
+  <fieldset>
+    <legend>Legend</legend>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="" id="defaultControlSizes0" checked />
+      <label class="form-check-label" for="defaultControlSizes0">Default checkbox</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="" id="defaultControlSizes1" />
+      <label class="form-check-label" for="defaultControlSizes1">Default checkbox</label>
+    </div>
+    <!-- Logic for the indeterminate state should be handle by the application (todo put this in doc part)-->
+    <div class="form-check">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        value=""
+        id="defaultControlSizes2"
+        checked
+        (click)="inder.set(false)"
+        [indeterminate]="inder()"
+      />
+      <label class="form-check-label" for="defaultControlSizes2">Default partial checkbox (in checked state)</label>
+    </div>
+    <!-- Indeterminate can be in both checked or not, this is up to the dev to know what they need in their app -->
+    <div class="form-check">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        value=""
+        id="defaultControlSizes3"
+        (click)="inder2.set(false)"
+        [indeterminate]="inder2()"
+      />
+      <label class="form-check-label" for="defaultControlSizes3">Default partial checkbox</label>
+    </div>
+    <button dfButton class="mt-2" (click)="inder.set(true); inder2.set(true)">Clear indeterminate</button>
+  </fieldset>
+</form>
+<h3>Large</h3>
+<form class="form-lg">
+  <fieldset>
+    <legend>Legend</legend>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="" id="defaultControlSizes4" checked />
+      <label class="form-check-label" for="defaultControlSizes4">Default checkbox</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="" id="defaultControlSizes5" />
+      <label class="form-check-label" for="defaultControlSizes5">Default checkbox</label>
+    </div>
+    <!-- Logic for the indeterminate state should be handle by the application (todo put this in doc part)-->
+    <div class="form-check">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        value=""
+        id="defaultControlSizes6"
+        checked
+        (click)="inder3.set(false)"
+        [indeterminate]="inder3()"
+      />
+      <label class="form-check-label" for="defaultControlSizes6">Default partial checkbox (in checked state)</label>
+    </div>
+    <!-- Indeterminate can be in both checked or not, this is up to the dev to know what they need in their app -->
+    <div class="form-check">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        value=""
+        id="defaultControlSizes7"
+        (click)="inder4.set(false)"
+        [indeterminate]="inder4()"
+      />
+      <label class="form-check-label" for="defaultControlSizes7">Default partial checkbox</label>
+    </div>
+    <button dfButton class="mt-3" (click)="inder3.set(true); inder4.set(true)">Clear indeterminate</button>
+  </fieldset>
+</form>

@@ -1,0 +1,98 @@
+{
+  "name": "@design-factory/styles",
+  "description": "Amadeus design system styles",
+  "license": "BSD-3-Clause",
+  "version": "0.0.0-SNAPSHOT",
+  "type": "module",
+  "scripts": {
+    "build": "wireit",
+    "build:css": "wireit"
+  },
+  "peerDependencies": {
+    "bootstrap": "5.3.9",
+    "@design-factory/tokens": "0.0.0-SNAPSHOT",
+    "ag-grid-community": "^35.0.0",
+    "@ng-select/ng-select": "^23.0.0"
+  },
+  "peerDependenciesMeta": {
+    "bootstrap": {
+      "optional": true
+    },
+    "ag-grid-community": {
+      "optional": true
+    },
+    "@design-factory/tokens": {
+      "optional": true
+    },
+    "@ng-select/ng-select": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "copyfiles": "^2.4.1"
+  },
+  "wireit": {
+    "build": {
+      "dependencies": [
+        "build:css"
+      ],
+      "command": "copyfiles \"scss/**/*\" \"assets/**\" README.md package.json dist && copyfiles -f ../../LICENSE dist && node ../../scripts/cleanPackageJson.js dist/package.json",
+      "files": [
+        "assets/**",
+        "scss/**",
+        "README.md",
+        "package.json",
+        "../../LICENSE",
+        "../../scripts/cleanPackageJson.js"
+      ],
+      "output": [
+        "dist/scss/**",
+        "dist/assets/**",
+        "dist/README.md",
+        "dist/package.json",
+        "dist/LICENSE"
+      ]
+    },
+    "build:css": {
+      "dependencies": [
+        "../tokens:build"
+      ],
+      "command": "node ./scripts/build-css.js",
+      "files": [
+        "scripts/build-css.js",
+        "scss/**"
+      ],
+      "output": [
+        "dist/bundle.css",
+        "dist/amadeus-font.css",
+        "dist/source-sans-pro-font.css",
+        "dist/core.css",
+        "dist/icons.css",
+        "dist/bootstrap.css"
+      ]
+    }
+  },
+  "exports": {
+    "./assets/*": "./assets/*",
+    "./scss/mixins/transitions": "./scss/mixins/_transitions.scss",
+    "./scss/mixins/shadows": "./scss/mixins/_shadows.scss",
+    "./scss/mixins/external-link": "./scss/mixins/_external-link.scss",
+    "./scss/mixins/utility": "./scss/mixins/_utility.scss",
+    "./scss/mixins/font-awesome.mixin": "./scss/mixins/_font-awesome.mixin.scss",
+    "./scss/link": "./scss/_link.scss",
+    "./scss/*": "./scss/*.scss",
+    "./scss/*.scss": "./scss/*.scss",
+    "./bundle": "./dist/bundle.css",
+    "./bundle.css": "./dist/bundle.css",
+    "./amadeus-font": "./dist/amadeus-font.css",
+    "./amadeus-font.css": "./dist/amadeus-font.css",
+    "./source-sans-pro-font": "./dist/source-sans-pro-font.css",
+    "./source-sans-pro-font.css": "./dist/source-sans-pro-font.css",
+    "./core": "./dist/core.css",
+    "./core.css": "./dist/core.css",
+    "./icons": "./dist/icons.css",
+    "./icons.css": "./dist/icons.css",
+    "./bootstrap": "./dist/bootstrap.css",
+    "./bootstrap.css": "./dist/bootstrap.css"
+  }
+}

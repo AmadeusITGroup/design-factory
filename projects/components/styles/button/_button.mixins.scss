@@ -1,0 +1,95 @@
+@function button-token($style, $variant, $appearance, $state, $property) {
+  @return var(--df-button-#{$appearance}-#{$style}-color-#{$variant}-#{$state}-#{$property});
+}
+
+@function state-border-color($style, $variant, $appearance, $state) {
+  @return if(
+    sass($appearance == 'text'): transparent; else: button-token($style, $variant, $appearance, $state, 'border')
+  );
+}
+
+@function disabled-token($style, $appearance, $property) {
+  @return var(--df-button-#{$appearance}-#{$style}-color-disabled-#{$property});
+}
+
+@function disabled-border-color($style, $appearance) {
+  @return if(
+    sass($appearance == 'solid'): disabled-token($style, $appearance, 'background');
+      else: if(sass($appearance == 'text'): transparent; else: disabled-token($style, $appearance, 'border'))
+  );
+}
+
+@mixin button-state($style, $variant, $appearance, $state) {
+  color: button-token($style, $variant, $appearance, $state, 'foreground');
+  background-color: button-token($style, $variant, $appearance, $state, 'background');
+  border-color: state-border-color($style, $variant, $appearance, $state);
+}
+
+@mixin focus-ring-color($style, $variant, $appearance, $state) {
+  --df-button-focus-ring-color: #{button-token($style, $variant, $appearance, $state, 'border')};
+}
+
+@mixin disabled-state($style, $appearance) {
+  color: disabled-token($style, $appearance, 'foreground');
+  background-color: disabled-token($style, $appearance, 'background');
+  border-color: disabled-border-color($style, $appearance);
+}
+
+@mixin button-all-states(
+  $style,
+  $variant,
+  $appearance,
+  $default-state: 'default',
+  $hovered-state: 'hovered',
+  $pressed-state: 'pressed',
+  $disabled-selector: ":disabled, [aria-disabled='true']",
+  $focus-visible-selector: ':focus-visible',
+  $active-selector: ':active'
+) {
+  @include button-state($style, $variant, $appearance, $default-state);
+
+  &:not(#{$disabled-selector}) {
+    &:hover {
+      @include button-state($style, $variant, $appearance, $hovered-state);
+    }
+
+    &#{$focus-visible-selector} {
+      @include button-state($style, $variant, $appearance, $hovered-state);
+
+      // A focused-but-idle button shows its default appearance. The :not(:hover, :active)
+      // guard only expresses "idle"; it must not inflate specificity, otherwise this reset would
+      // outrank component-level state overrides that share this button (e.g. an open dropdown
+      // toggle, see dropdown.scss). Wrapping it in :where() keeps the condition at zero added
+      // specificity so those later, equally-specific overrides win by source order.
+      &:where(:not(:hover, :active)) {
+        @include button-state($style, $variant, $appearance, $default-state);
+      }
+
+      @include focus-ring-color($style, $variant, $appearance, $default-state);
+
+      &:hover:not(#{$active-selector}) {
+        @include focus-ring-color($style, $variant, $appearance, $hovered-state);
+      }
+
+      &#{$active-selector} {
+        @include focus-ring-color($style, $variant, $appearance, $pressed-state);
+      }
+    }
+
+    &#{$active-selector} {
+      @include button-state($style, $variant, $appearance, $pressed-state);
+    }
+  }
+
+  &:is(#{$disabled-selector}) {
+    @include disabled-state($style, $appearance);
+  }
+}
+
+@mixin style-button($style, $variant, $appearance) {
+  $style-selector: if(sass($style == 'mirror'): '.df-btn-mirror'; else: '');
+
+  .df-btn.df-btn-#{$appearance}.df-btn-#{$variant}#{$style-selector} {
+    @include button-all-states($style, $variant, $appearance);
+  }
+}

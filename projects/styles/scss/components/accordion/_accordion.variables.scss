@@ -1,0 +1,14 @@
+@use '../../common.variables' as df;
+
+$accordion-padding-y: var(--df-spacing-4) !default;
+$accordion-padding-x: var(--df-spacing-5) !default;
+$accordion-color: var(--df-color-neutral-alt-default-foreground) !default;
+$accordion-bg: var(--df-color-neutral-alt-default-background) !default;
+$accordion-border-radius: var(--df-borderRadius-main-medium) !default;
+$accordion-body-padding-y: var(--df-spacing-5) !default;
+$accordion-body-padding-x: var(--df-spacing-5) !default;
+$accordion-button-active-bg: $accordion-bg !default;
+$accordion-button-active-color: $accordion-color !default;
+$accordion-button-focus-box-shadow: df.$df-focus-inset-box-shadow !default;
+$accordion-icon-width: 1.15rem !default;
+$accordion-button-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'><path d='m2 5 6 6 6-6'/></svg>") !default;

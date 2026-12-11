@@ -1,0 +1,97 @@
+[class^='icon-'],
+[class*=' icon-'] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'Design-Factory-icon' !important;
+  speak: none;
+  font-weight: 300;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  vertical-align: -10%;
+
+  &.df-icon-solid {
+    font-weight: 900;
+  }
+}
+
+[class^='fa-'],
+[class*=' fa-'] {
+  font-family: 'Font Awesome 6 Pro', sans-serif;
+
+  &.fa-solid {
+    font-weight: 900;
+  }
+}
+
+.icon-df-logo:before {
+  content: '\efa1';
+}
+.icon-df-transfers:before {
+  content: '\efa2';
+}
+.icon-df-insurance:before {
+  content: '\ef1f';
+}
+.icon-df-no-camera:before {
+  content: '\ef20';
+}
+.icon-df-safety:before {
+  content: '\ef21';
+}
+.icon-df-first-item:before {
+  content: '\ef22';
+}
+.icon-df-last-item:before {
+  content: '\ef23';
+}
+.icon-df-lookup:before {
+  content: '\ef24';
+}
+.icon-df-facebook:before {
+  content: '\ef1a';
+}
+.icon-df-linkedin:before {
+  content: '\ef1b';
+}
+.icon-df-twitter:before {
+  content: '\ef1c';
+}
+.icon-df-youtube:before {
+  content: '\ef1d';
+}
+.icon-df-bluetooth:before {
+  content: '\ef1e';
+}
+.icon-df-corporate:before {
+  content: '\e900';
+}
+.icon-df-download:before {
+  content: '\e901';
+}
+.icon-df-filter:before {
+  content: '\e902';
+}
+.icon-df-hotel:before {
+  content: '\e903';
+}
+.icon-df-amadeus-mob:before {
+  content: '\e904';
+}
+.icon-df-mobility:before {
+  content: '\e905';
+}
+.icon-df-railways:before {
+  content: '\e906';
+}
+.icon-df-apps:before {
+  content: '\e907';
+}
+.icon-df-caps-lock:before {
+  content: '\e908';
+}
+.icon-df-paper-plane:before {
+  content: '\e909';
+}
+.icon-df-plane-seat:before {
+  content: '\e90a';
+}

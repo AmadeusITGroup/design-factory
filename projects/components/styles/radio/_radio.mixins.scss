@@ -1,0 +1,52 @@
+@use '@design-factory/styles/scss/mixins/transitions' as transitions;
+
+// Box, focus ring and checked state of a DF radio input.
+@mixin input-base {
+  appearance: none;
+  flex: none;
+  cursor: pointer;
+  width: 1rem; // 16px
+  height: 1rem; // 16px
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--df-color-input-border);
+  border-radius: 50%;
+  background-color: var(--df-color-neutral-alt-default-background);
+  position: relative;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+
+  @include transitions.df-transition(
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    outline-color 0.15s ease-in-out,
+    border-width 0.15s ease-in-out
+  );
+
+  &:focus-visible {
+    outline-color: var(--df-color-input-border);
+  }
+
+  &:checked {
+    border-color: var(--df-color-primary-main-default-border);
+    border-width: 4px;
+
+    &:focus-visible {
+      outline-color: var(--df-color-primary-main-default-border);
+    }
+  }
+}
+
+// Disabled state of a DF radio input.
+@mixin input-disabled {
+  &:disabled {
+    border-color: var(--df-color-disabled-main-border);
+    background-color: var(--df-color-disabled-main-background);
+    cursor: not-allowed;
+
+    &:checked {
+      border-color: var(--df-color-disabled-main-border);
+      background-color: var(--df-color-inert-neutral-main-background);
+    }
+  }
+}

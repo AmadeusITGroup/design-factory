@@ -1,0 +1,29 @@
+- navigation:
+    - list:
+        - listitem:
+            - link "Previous" [disabled]:
+                - /url: ''
+        - listitem:
+            - link "1" [disabled]:
+                - /url: ''
+        - listitem:
+            - link "2" [disabled]:
+                - /url: ''
+        - listitem:
+            - link "3" [disabled]:
+                - /url: ''
+        - listitem:
+            - link "4" [disabled]:
+                - /url: ''
+        - listitem:
+            - link "5" [disabled]:
+                - /url: ''
+        - listitem:
+            - link "6" [disabled]:
+                - /url: ''
+        - listitem:
+            - link "7" [disabled]:
+                - /url: ''
+        - listitem:
+            - link "Next" [disabled]:
+                - /url: ''

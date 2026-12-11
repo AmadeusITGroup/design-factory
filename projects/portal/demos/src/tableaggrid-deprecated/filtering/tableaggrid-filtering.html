@@ -1,0 +1,12 @@
+<ag-grid-angular
+  id="df-myGrid-filtering"
+  style="width: 700px; height: 240px"
+  class="df-table ag-theme-alpine"
+  [rowData]="rowData"
+  [columnDefs]="columnDefs"
+  [gridOptions]="gridOptions"
+  (gridReady)="onGridReady($event)"
+  (filterChanged)="filterChanged($event)"
+  theme="legacy"
+  [modules]="modules"
+/>

@@ -1,0 +1,45 @@
+<table class="table">
+  <caption class="visually-hidden">
+    Expandable table
+  </caption>
+  <thead>
+    <tr>
+      <th>Header 1</th>
+      <th>Header 2</th>
+      <th>Header 3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Click on the plus</td>
+      <td>to "expand" the row</td>
+      <td>
+        <button
+          dfIconButton
+          appearance="outline"
+          (click)="toggleRow()"
+          aria-label="expand row below"
+          aria-controls="expandableRow"
+          [attr.aria-expanded]="isExpanded()"
+          class="fal fa-plus"
+        ></button>
+      </td>
+    </tr>
+    <tr [class.d-none]="!isExpanded()" id="expandableRow">
+      <!-- TODO here put a picture of Cell from Dragon Ball -->
+      <td colspan="3">Hidden cell is now visible</td>
+    </tr>
+    <tr>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th>Footer 1</th>
+      <th>Footer 2</th>
+      <th>Footer 3</th>
+    </tr>
+  </tfoot>
+</table>

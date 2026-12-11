@@ -1,0 +1,17 @@
+{
+  "extends": ["stylelint-config-recommended-scss"],
+  "rules": {
+    "scss/at-extend-no-missing-placeholder": null,
+    "scss/comment-no-empty": null,
+    "color-hex-length": null,
+    "color-named": null,
+    "color-no-invalid-hex": true,
+    "font-family-no-missing-generic-family-keyword": [
+      true,
+      {
+        "ignoreFontFamilies": ["Design-Factory-icon"]
+      }
+    ],
+    "scss/operator-no-newline-after": null
+  }
+}

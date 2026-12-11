@@ -1,0 +1,38 @@
+<div class="d-flex gap-4 p-5">
+  <df-scrollspy-menu class="scrollspy-menu" [scrollSpy]="spy" aria-label="On this page">
+    <df-scrollspy-item fragment="basic-overview">Overview</df-scrollspy-item>
+    <df-scrollspy-item fragment="basic-features">Features</df-scrollspy-item>
+    <df-scrollspy-item fragment="basic-configuration" nested>Configuration</df-scrollspy-item>
+    <df-scrollspy-item fragment="basic-accessibility">Accessibility</df-scrollspy-item>
+  </df-scrollspy-menu>
+
+  <div dfScrollSpy #spy="dfScrollSpy" class="p-3 rounded-2 scrollspy-content">
+    <h3 dfScrollSpyFragment="basic-overview">Overview</h3>
+    <p>
+      Scrollspy provides in-page navigation for long content. The active menu item follows the section currently visible
+      in the scrollable container.
+    </p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna fermentum iaculis.</p>
+
+    <h3 dfScrollSpyFragment="basic-features">Features</h3>
+    <p>
+      Each item links to a fragment and keeps the URL in sync. Use nested items to represent subsections with a second
+      visual level.
+    </p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna fermentum iaculis.</p>
+
+    <h4 dfScrollSpyFragment="basic-configuration">Configuration</h4>
+    <p>
+      Configure the observer with the root margin and threshold inputs. You can also choose smooth or automatic
+      scrolling.
+    </p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna fermentum iaculis.</p>
+
+    <h3 dfScrollSpyFragment="basic-accessibility">Accessibility</h3>
+    <p>
+      Give every menu a descriptive accessible name and keep each item label consistent with the corresponding section
+      heading.
+    </p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna fermentum iaculis.</p>
+  </div>
+</div>

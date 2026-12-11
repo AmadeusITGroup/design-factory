@@ -1,0 +1,178 @@
+@use 'sass:map';
+@use 'stepper.mixins' as stepper-mixins;
+
+.df-stepper {
+  @include stepper-mixins.stepper-size(1.75rem, 1.5rem, 0.75rem, 0.3125rem);
+
+  .df-stepper-outline-icon.fa-exclamation-triangle::before {
+    font-size: 1.5rem;
+  }
+
+  .df-stepper-step-circle {
+    width: 1.75rem;
+    height: 1.75rem;
+    min-width: 1.75rem;
+    line-height: 1.75rem;
+    border-radius: 50%;
+  }
+
+  // Stepper sizing
+  &.df-stepper-sm {
+    @include stepper-mixins.stepper-size(1.53125rem, 1.3125rem, 0.65625rem, 0.21875rem);
+
+    .df-stepper-step {
+      --df-btn-font-size: var(--df-typo-sizing-small);
+      --df-btn-border-radius: var(--df-borderRadius-main-small);
+    }
+  }
+
+  &.df-stepper-lg {
+    @include stepper-mixins.stepper-size(1.96875rem, 1.6875rem, 0.84375rem, 0.59375rem);
+
+    .df-stepper-step {
+      --df-btn-font-size: var(--df-typo-sizing-large);
+      --df-btn-border-radius: var(--df-borderRadius-main-large);
+    }
+  }
+
+  .df-stepper-step {
+    min-width: 5.625rem; // TODO work with the negative margin even in mobile version
+    // put it depending of the button padding and as the btn-sm size
+    background-color: var(--df-color-inert-neutral-main-pageBackground);
+    border: 1px solid transparent; // override to have same border as btn
+    gap: 0;
+    // position relative to be above the line when the focus box-shadow is active
+    position: relative;
+
+    --df-box-shadow-color: currentColor;
+    --df-btn-active-border-color: transparent;
+    --df-btn-disabled-bg: transparent;
+    --df-btn-disabled-border-color: transparent;
+  }
+
+  $stepper-states: (
+    'visited': (
+      'text-color': var(--df-color-primary-alt-default-foreground),
+      'border-color': var(--df-color-primary-alt-default-border),
+      'text-hover-color': var(--df-color-primary-alt-hovered-foreground),
+      'border-hover-color': var(--df-color-primary-alt-hovered-border),
+      'text-active-color': var(--df-color-primary-alt-active-foreground),
+      'border-active-color': var(--df-color-primary-alt-active-border),
+      'bg-hover-color': var(--df-color-primary-alt-hovered-background)
+    ),
+    'future': (
+      'text-color': var(--df-color-subtext-foreground),
+      'border-color': var(--df-color-subtext-border),
+      'text-hover-color': var(--df-color-neutral-alt-hovered-foreground),
+      'border-hover-color': var(--df-color-subtext-border),
+      'text-active-color': var(--df-color-neutral-alt-active-foreground),
+      'border-active-color': var(--df-color-primary-alt-active-border),
+      'bg-hover-color': var(--df-color-neutral-alt-hovered-background)
+    ),
+    'completed': (
+      'text-color': var(--df-color-primary-alt-default-foreground),
+      'border-color': var(--df-color-primary-alt-default-border),
+      'text-hover-color': var(--df-color-primary-alt-hovered-foreground),
+      'border-hover-color': var(--df-color-primary-alt-hovered-border),
+      'text-active-color': var(--df-color-primary-alt-active-foreground),
+      'border-active-color': var(--df-color-primary-alt-active-border),
+      'bg-hover-color': var(--df-color-primary-alt-hovered-background)
+    ),
+    'warning': (
+      'text-color': var(--df-color-danger-alt-default-foreground),
+      'border-color': var(--df-color-danger-alt-default-border),
+      'text-hover-color': var(--df-color-danger-alt-hovered-foreground),
+      'border-hover-color': var(--df-color-danger-alt-hovered-border),
+      'text-active-color': var(--df-color-danger-alt-active-foreground),
+      'border-active-color': var(--df-color-danger-alt-active-border),
+      'bg-hover-color': var(--df-color-danger-alt-hovered-background)
+    )
+  );
+
+  /* stepper icon color */
+  @each $state, $value in $stepper-states {
+    .df-stepper-step-#{$state} {
+      $stepper-step-color: map.get($value, 'text-color');
+      $stepper-step-hover-color: map.get($value, 'text-hover-color');
+      $stepper-step-active-color: map.get($value, 'text-active-color');
+      $stepper-step-hover-bg-color: map.get($value, 'bg-hover-color');
+      $stepper-step-border-color: map.get($value, 'border-color');
+      $stepper-step-border-hover-color: map.get($value, 'border-hover-color');
+      $stepper-step-border-active-color: map.get($value, 'border-active-color');
+
+      --df-btn-disabled-color: #{$stepper-step-color};
+
+      &:not(:disabled) {
+        :is(.df-stepper-outline-number, .df-stepper-outline-icon) {
+          border-color: #{$stepper-step-border-color};
+        }
+
+        &:hover:not(:active) {
+          color: #{$stepper-step-hover-color};
+          background-color: #{$stepper-step-hover-bg-color};
+
+          :is(.df-stepper-outline-number, .df-stepper-outline-icon) {
+            border-color: #{$stepper-step-border-hover-color};
+          }
+        }
+
+        &:active {
+          color: #{$stepper-step-active-color};
+          background-color: #{$stepper-step-hover-bg-color};
+
+          :is(.df-stepper-outline-number, .df-stepper-outline-icon) {
+            border-color: #{$stepper-step-border-active-color};
+          }
+        }
+
+        &.active {
+          color: #{$stepper-step-active-color};
+
+          :is(.df-stepper-outline-number, .df-stepper-outline-icon) {
+            border-color: #{$stepper-step-border-active-color};
+          }
+        }
+      }
+
+      color: #{$stepper-step-color};
+    }
+  }
+}
+
+.df-stepper-step-circle {
+  border-radius: 50%;
+}
+
+.df-stepper-label {
+  max-width: 13.75rem;
+}
+
+.df-stepper-horizontal-line {
+  height: 0;
+}
+
+.df-vertical-stepper-panel {
+  margin-inline-start: 1.6796875rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    border-inline-start: 1px solid var(--df-color-inert-neutral-main-border);
+    inset-inline-start: 0;
+    top: -1rem;
+    bottom: -1rem;
+  }
+}
+
+.df-stepper-outline-number {
+  border: 1px solid currentColor;
+}
+
+.df-stepper-icon {
+  background-color: currentColor;
+}
+
+.df-stepper-icon::before {
+  color: var(--df-color-inert-neutral-main-pageBackground);
+  vertical-align: middle;
+}

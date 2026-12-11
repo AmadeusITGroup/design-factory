@@ -1,0 +1,16 @@
+.demo-grid {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.demo-cell {
+  padding: 8px;
+}

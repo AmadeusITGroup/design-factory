@@ -1,0 +1,55 @@
+<form class="form-sm" [formGroup]="pageNbrOfItemsGroup" novalidate>
+  <df-card>
+    <df-card-header>
+      <h3>Project</h3>
+    </df-card-header>
+    <ng-template #myItemsPerPage>
+      <div class="form-group ms-auto d-flex flex-nowrap">
+        <df-label [for]="pageSizeSelect" class="d-flex align-items-center text-nowrap" size="sm"
+          >Items per page</df-label
+        >
+        <df-select #pageSizeSelect class="ms-3" size="sm" [options]="pageSizeOptions" formControlName="list" />
+      </div>
+    </ng-template>
+    <ag-grid-angular
+      id="df-myGrid-in-card"
+      class="df-table ag-theme-alpine df-in-card-table"
+      [rowData]="rowData"
+      [columnDefs]="columnDefs"
+      [defaultColDef]="defaultColDef"
+      [gridOptions]="gridOptions"
+      [paginationPageSize]="paginationPageSize()"
+      [pagination]="true"
+      domLayout="autoHeight"
+      [suppressPaginationPanel]="true"
+      (modelUpdated)="update($event)"
+      (paginationChanged)="update($event)"
+      theme="legacy"
+      [modules]="modules"
+    />
+    <df-card-body>
+      <div class="d-flex justify-content-between align-items-center w-100">
+        <span class="d-flex align-items-center df-pagination-secondary-elements me-auto">
+          {{ tableItemsNumber() }} of {{ collectionSize }} items</span
+        >
+        @if (collectionSize > paginationPageSize()) {
+          <df-pagination-input
+            [pageSize]="paginationPageSize()"
+            [collectionSize]="collectionSize"
+            [page]="page"
+            aria-label="Default pagination"
+            (pageChange)="onBtPage($event)"
+            [boundaryLinks]="!isSmallScreen()"
+            size="sm"
+          />
+        }
+        @if (!isSmallScreen()) {
+          <ng-container [ngTemplateOutlet]="myItemsPerPage" />
+        }
+      </div>
+      @if (isSmallScreen()) {
+        <ng-container [ngTemplateOutlet]="myItemsPerPage" />
+      }
+    </df-card-body>
+  </df-card>
+</form>

@@ -1,0 +1,16 @@
+@use '../../common.variables' as df;
+
+$dropdown-border-width: 1px !default;
+$dropdown-border-color: var(--df-color-inert-neutral-main-border) !default;
+$dropdown-link-hover-bg: var(--df-color-primary-alt-hovered-background) !default;
+$dropdown-link-hover-color: var(--df-color-neutral-alt-hovered-foreground) !default;
+$dropdown-link-active-bg: var(--df-color-primary-alt-active-background) !default;
+$dropdown-link-active-color: var(--df-color-neutral-alt-active-foreground) !default;
+$dropdown-link-disabled-color: var(--df-color-disabled-main-foreground) !default;
+$dropdown-padding-y: var(--df-spacing-3) !default;
+$dropdown-divider-margin-y: var(--df-spacing-3) !default;
+$dropdown-item-padding-y: 0.5rem !default;
+$dropdown-item-padding-x: var(--df-spacing-4) !default;
+$dropdown-divider-bg: var(--df-color-inert-neutral-main-border) !default;
+$dropdown-box-shadow: df.$df-box-shadow !default;
+$dropdown-bg: var(--df-color-inert-neutral-main-background) !default;

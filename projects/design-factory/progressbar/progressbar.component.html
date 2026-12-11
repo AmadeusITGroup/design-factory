@@ -1,0 +1,29 @@
+@if (displayProgressBar()) {
+  @if (computedText(); as computedText) {
+    <div class="progressbar-text mb-3">{{ computedText }}</div>
+  }
+  @if (infiniteAnimation()) {
+    <div
+      class="progress"
+      role="progressbar"
+      aria-valuetext="indeterminate"
+      [attr.aria-labelledby]="ariaLabelledBy() || null"
+      [attr.aria-label]="!ariaLabelledBy() && ariaLabel() ? ariaLabel() : null"
+    >
+      <div class="progress-bar infinite-animation"></div>
+    </div>
+  } @else {
+    <div
+      class="progress"
+      role="progressbar"
+      [attr.aria-valuenow]="innerValue()"
+      aria-valuemin="0"
+      [attr.aria-valuemax]="maxValue()"
+      [attr.aria-valuetext]="computedText() || null"
+      [attr.aria-labelledby]="ariaLabelledBy() || null"
+      [attr.aria-label]="!ariaLabelledBy() && ariaLabel() ? ariaLabel() : null"
+    >
+      <div [style.width.%]="percentageValue()" class="progress-bar"></div>
+    </div>
+  }
+}

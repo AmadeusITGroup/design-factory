@@ -1,0 +1,80 @@
+<form class="row">
+  <div class="col-lg-3">
+    <div class="input-group">
+      <input
+        class="form-control df-input-withicon"
+        placeholder="YYYY-MM-DD"
+        name="dp"
+        ngbDatepicker
+        #dp="ngbDatepicker"
+        [displayMonths]="displayMonths"
+        [navigation]="navigation"
+        [outsideDays]="outsideDays"
+        [showWeekNumbers]="showWeekNumbers"
+        [dayTemplate]="dpdt"
+        aria-label="multiple months date picker"
+      />
+      <ng-template #dpdt let-date let-disabled="disabled" let-focused="focused" let-selected="selected">
+        <div
+          class="df-datepicker-date"
+          [class.df-datepicker-date-disabled]="disabled"
+          [class.df-datepicker-date-focused]="focused"
+          [class.df-datepicker-date-selected]="selected"
+        >
+          {{ date.day }}
+        </div>
+      </ng-template>
+      <div class="input-group-append">
+        <button class="input-group-text fa-light fa-calendar" (click)="dp.toggle()" type="button">
+          <span class="visually-hidden">Toggle datepicker</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</form>
+
+<df-separator class="my-6" />
+
+<div class="row align-items-center gy-2 gx-3">
+  <div class="col-auto">
+    <label class="visually-hidden" for="datepicker-multiple-select-month"
+      >Select number of month to display of the example</label
+    >
+    <select class="form-select" [(ngModel)]="displayMonths" id="datepicker-multiple-select-month">
+      <option [ngValue]="1">One month</option>
+      <option [ngValue]="2">Two months</option>
+      <option [ngValue]="3">Three months</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <label class="visually-hidden" for="datepicker-multiple-select-navigation"
+      >Select navigation type of the example</label
+    >
+    <select class="form-select" [(ngModel)]="navigation" id="datepicker-multiple-select-navigation">
+      <option value="none">Without navigation</option>
+      <option value="select">With select boxes</option>
+      <option value="arrows">Without select boxes</option>
+    </select>
+  </div>
+
+  <div class="col-auto">
+    <label class="visually-hidden" for="datepicker-multiple-select-week"
+      >Select if the week numbers of the example has to be displayed</label
+    >
+    <select class="form-select" [(ngModel)]="showWeekNumbers" id="datepicker-multiple-select-week">
+      <option [ngValue]="true">Week numbers</option>
+      <option [ngValue]="false">No week numbers</option>
+    </select>
+  </div>
+
+  <div class="col-auto">
+    <label class="visually-hidden" for="datepicker-multiple-select-days"
+      >Select display type of the outside days of the example</label
+    >
+    <select class="form-select" [(ngModel)]="outsideDays" id="datepicker-multiple-select-days">
+      <option value="visible">Visible outside days</option>
+      <option value="hidden">Hidden outside days</option>
+      <option value="collapsed">Collapsed outside days</option>
+    </select>
+  </div>
+</div>

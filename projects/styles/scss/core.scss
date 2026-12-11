@@ -1,0 +1,40 @@
+// Minimal global prerequisites for rendering encapsulated DF components
+@use '@design-factory/tokens/css/root-light.css';
+@use '@design-factory/tokens/css/root-dark.css';
+
+// TODO: merge links with core.scss when the refactor is done and core is sufficiently light
+// extracted reworked link styles
+@use '@design-factory/styles/scss/link';
+
+// Global page baseline.
+body {
+  margin: 0;
+  font-family: var(--df-typo-font-primaryFamily), var(--df-typo-font-secondaryFamily);
+  font-size: var(--df-typo-sizing-default);
+  font-weight: var(--df-typo-weight-regular);
+  line-height: 1.5;
+  color: var(--df-color-inert-neutral-main-foreground);
+  background-color: var(--df-color-inert-neutral-main-pageBackground);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+
+// Form/control inheritance baseline. Without this, native controls (like
+// alert close buttons) can keep browser-default fonts/line-height and look
+// different from DF-styled text.
+button,
+input,
+optgroup,
+select,
+textarea {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}

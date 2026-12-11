@@ -1,0 +1,29 @@
+- navigation "Default pagination":
+    - list:
+        - listitem:
+            - link "Go to previous page" [disabled]:
+                - /url: /pagination/routed?theme=light&page=1
+        - listitem:
+            - link "Go to page 1 of 5":
+                - /url: /pagination/routed?theme=light&page=1
+                - text: ''
+        - listitem:
+            - link "Go to page 2 of 5":
+                - /url: /pagination/routed?theme=light&page=2
+                - text: ''
+        - listitem:
+            - link "Go to page 3 of 5":
+                - /url: /pagination/routed?theme=light&page=3
+                - text: ''
+        - listitem:
+            - link "Go to page 4 of 5":
+                - /url: /pagination/routed?theme=light&page=4
+                - text: ''
+        - listitem:
+            - link "Go to page 5 of 5":
+                - /url: /pagination/routed?theme=light&page=5
+                - text: ''
+        - listitem:
+            - link "Go to next page":
+                - /url: /pagination/routed?theme=light&page=2
+    - text: Current page is 1 of 5

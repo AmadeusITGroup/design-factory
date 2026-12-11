@@ -1,0 +1,365 @@
+<aside
+  class="welcome-section aside-bg text-primary-100 container-fluid d-flex flex-column container-animation position-relative overflow-hidden p-0"
+>
+  <div [class.paused]="!animationPlaying()" class="to-rotate position-relative h-100">
+    @for (i of squares; track i) {
+      <div class="position-absolute square s{{ i }}"></div>
+    }
+  </div>
+
+  <div
+    class="position-relative my-7 mt-md-10 mb-mb-8 mx-5 mx-md-7 d-flex flex-column justify-content-between flex-grow-1"
+  >
+    <div class="row">
+      <div class="col-md-8">
+        <h1 class="display-1">Simple, modern, collaborative</h1>
+        <h3>
+          A design system that helps you create great digital experiences in less time. Built and shared by passionate
+          people to inspire product, design and development teams alike.
+        </h3>
+      </div>
+    </div>
+    <div class="mt-6 d-flex justify-content-between">
+      <div class="d-flex align-items-end mb-0">
+        <div class="d-flex align-items-center">
+          <button
+            dfIconButton
+            appearance="outline"
+            (click)="toggleAnimation()"
+            aria-label="Toggle animation"
+            class="me-4 fal"
+            [class.fa-pause]="animationPlaying()"
+            [class.fa-play]="!animationPlaying()"
+          ></button>
+          <span class="mb-0 h4 welcome-tagline"> It's how travel works </span>
+        </div>
+      </div>
+      <div class="d-flex justify-content-end">
+        <div class="position-relative df-logo-2d">
+          <svg width="204" height="214" viewBox="0 0 204 214" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M132.981 214C132.55 214 132.118 213.857 131.831 213.714C130.968 213.285 130.537 212.426 130.537 211.568V184.961L103.653 201.698C103.222 201.984 102.791 202.127 102.359 202.127C101.928 202.127 101.497 201.984 101.209 201.841L73.7505 187.679V211.425C73.7505 212.283 73.1755 213.142 72.4566 213.571C72.0254 213.714 71.7378 213.857 71.3065 213.857C70.8753 213.857 70.3002 213.714 69.8689 213.428L1.1501 169.369C0.431289 168.94 0 168.082 0 167.223V87.4024C0 86.5441 0.431289 85.6858 1.29387 85.2567C1.72516 85.1136 2.15645 84.9706 2.44397 84.9706C2.87526 84.9706 3.45031 85.1136 3.73784 85.3997L35.3657 105.14V80.5361C35.3657 79.6778 35.797 78.8195 36.6596 78.3904L55.7801 67.5187L26.5962 49.4946C25.8774 49.0655 25.4461 48.2072 25.4461 47.3489C25.4461 46.4906 25.8774 45.6323 26.5962 45.2032L100.778 0.429145C101.209 0.143048 101.641 0 102.072 0C102.503 0 103.078 0.143048 103.366 0.429145L176.254 46.2045C176.973 46.6337 177.404 47.492 177.404 48.3503C177.404 49.2086 176.973 50.0668 176.254 50.496L148.651 67.6618L167.484 78.3904C168.203 78.8195 168.778 79.6778 168.778 80.5361V104.854L200.118 85.2567C200.55 84.9706 200.981 84.8275 201.412 84.8275C201.844 84.8275 202.275 84.9706 202.706 85.1136C203.569 85.5428 204 86.4011 204 87.2594V167.08C204 167.938 203.569 168.797 202.85 169.226L134.275 213.428C133.987 213.857 133.556 214 132.981 214ZM135.569 206.848L199.112 165.936V91.9799L135.569 131.604V206.848ZM68.5751 206.848V131.604L5.03171 91.9799V165.936L68.5751 206.848ZM102.072 196.691L130.393 178.953V130.174C130.393 129.316 130.825 128.457 131.543 128.028L163.746 108.001V81.9666L143.763 70.6658L103.51 95.5561C103.078 95.8422 102.647 95.9853 102.216 95.9853C101.784 95.9853 101.209 95.8422 100.922 95.5561L60.6681 70.5227L40.5412 81.9666V108.001L72.4566 128.028C73.1755 128.457 73.6068 129.316 73.6068 130.174V181.957L102.072 196.691ZM102.216 90.5495L170.216 48.3503L102.072 5.43583L32.778 47.3489L102.216 90.5495Z"
+              fill="currentColor"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+<div class="main overflow-hidden" id="content" role="main" tabindex="-1">
+  <div class="d-flex flex-column flex-md-row">
+    <div class="col-md-7 my-7 my-md-10 mx-5 mx-md-7">
+      <h1>Introducing the DNA of Amadeus applications</h1>
+      <p>With the Design Factory, you get:</p>
+      <ul>
+        <li><strong>A set of guidelines</strong> to build Amadeus applications</li>
+        <li><strong>A component library</strong> with user centric, responsive and accessible standards</li>
+        <li><strong>A community</strong> to share design and coding best practices</li>
+      </ul>
+      <p>
+        Design Factory is made with the Angular framework, and is based on Bootstrap, AgnosUI and ng-bootstrap
+        libraries.
+      </p>
+      <p>Discover all our resources for designers, developers and product teams.</p>
+      <div class="d-flex ms-0 mb-5 gap-3">
+        <div class="dna-logo d-flex align-items-center justify-content-center rounded-3">
+          <img alt="Angular logo" height="32" ngSrc="assets/img/home/svg/logo_angular.svg" width="32" />
+        </div>
+        <div class="dna-logo d-flex align-items-center justify-content-center rounded-3">
+          <img alt="agnosui logo" height="32" ngSrc="assets/img/home/svg/logo_agnosui.svg" width="32" />
+        </div>
+        <div class="dna-logo d-flex align-items-center justify-content-center rounded-3">
+          <img
+            alt="ng-bootstrap logo"
+            class="h-auto w-auto"
+            height="32"
+            ngSrc="assets/img/home/svg/logo_ng-bootstrap.svg"
+            width="32"
+          />
+        </div>
+        <div class="dna-logo d-flex align-items-center justify-content-center rounded-3">
+          <img
+            alt="Bootstrap logo"
+            class="h-auto w-auto"
+            height="26"
+            ngSrc="assets/img/home/svg/logo_bootstrap.svg"
+            width="32"
+          />
+        </div>
+        <div class="dna-logo d-flex align-items-center justify-content-center rounded-3">
+          <img
+            alt="Figma logo"
+            class="h-auto w-auto"
+            height="32"
+            ngSrc="assets/img/home/svg/logo_figma.svg"
+            width="22"
+          />
+        </div>
+      </div>
+      <a dfButton href="/get-started"> Get started </a>
+    </div>
+    <div class="col-md-5 overflow-hidden text-end">
+      <img
+        alt="Two colleagues laughing"
+        class="h-100 object-fit-cover"
+        height="524"
+        ngSrc="assets/img/home/two_women_colleagues_laughing_1_1x.webp"
+        priority
+        width="708"
+      />
+    </div>
+  </div>
+
+  <div class="light-section py-7 py-md-10">
+    <div class="mx-5 mx-md-7">
+      <h1 id="design-factory-pillars">The 4 pillars of Design Factory</h1>
+      <div class="row">
+        <div class="col-sm-3">
+          <div class="pillar-img position-relative w-100 mb-3 rounded-1">
+            <img alt="User centric design" fill ngSrc="assets/img/home/pillars_user_centric.webp" />
+          </div>
+          <h2>User-centric</h2>
+          <p>
+            All our components are carefully thought through, keep users in mind and include guidelines and how-to's.
+            <a href="https://amadeus.atlassian.net/wiki/spaces/UFSCD/pages/1691021743/1-+User+centric" target="_blank"
+              >Read our guidelines (Amadeus only)</a
+            >
+          </p>
+        </div>
+        <div class="col-sm-3">
+          <div class="pillar-img position-relative w-100 mb-3 rounded-1">
+            <img alt="Accessible" fill ngSrc="assets/img/home/pillars_accessible.webp" />
+          </div>
+          <h2>Accessible</h2>
+          <p>
+            Our applications should be accessible for everyone, so our goal is to reach WCAG Level AA standards.
+            <a
+              href="https://amadeus.atlassian.net/wiki/spaces/UFSCD/pages/1690993450/3-+Accessibility+standards"
+              target="_blank"
+              >Check our standards (Amadeus only)</a
+            >
+          </p>
+        </div>
+        <div class="col-sm-3">
+          <div class="pillar-img position-relative w-100 mb-3 rounded-1">
+            <img alt="Brand compliant" fill ngSrc="assets/img/home/pillars_brand_compliant.webp" />
+          </div>
+          <h2>Brand compliant</h2>
+          <p>
+            Our visual guidelines are approved by Brand, so users can recognize Amadeus applications instantly.
+            <a
+              href="https://amadeus.atlassian.net/wiki/spaces/UFSCD/pages/1691021749/4-+Brand+and+Visual+Guidelines"
+              target="_blank"
+              >Browse visual guidelines (Amadeus only)</a
+            >
+          </p>
+        </div>
+        <div class="col-sm-3">
+          <div class="pillar-img position-relative w-100 mb-3 rounded-1">
+            <img alt="Responsive" fill ngSrc="assets/img/home/pillars_responsive.webp" />
+          </div>
+          <h2>Responsive</h2>
+          <p>
+            Our solutions are responsive and compliant with any kind of browser or device.
+            <a
+              href="https://amadeus.atlassian.net/wiki/spaces/UFSCD/pages/1690993452/2-+Responsive+and+cross+OS+device+standards"
+              target="_blank"
+              >Find our solutions (Amadeus only)</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="py-7 text-primary-100" dfWavesOfProgress="arrowUp">
+    <div
+      class="d-flex align-items-start align-items-md-center flex-column flex-md-row justify-content-start justify-content-md-center mx-5"
+    >
+      <div class="circle-figma-logo rounded-circle d-flex align-items-center justify-content-center position-relative">
+        <img alt="Figma logo" height="32" ngSrc="assets/img/home/svg/logo_figma.svg" width="22" />
+      </div>
+      <h1 class="mx-md-5 my-7 my-md-0 text-md-center">A Figma Library to ensure a global design across Amadeus</h1>
+      <a
+        dfButton
+        mirror
+        size="lg"
+        href="https://www.figma.com/design/5rTtoMohtSaVkPGkLdswkj/Design-Factory-v22.1"
+        target="_blank"
+      >
+        Design Factory Library
+      </a>
+    </div>
+  </div>
+
+  <div class="py-md-10 py-7 px-5 px-md-7">
+    <div class="row mb-6">
+      <div class="col-sm-6 mb-6 mb-sm-0">
+        <div class="p-5 p-md-6 home-card h-100 d-flex rounded-1">
+          <div class="home-card-img rounded-1 d-flex align-items-center p-3">
+            <svg
+              alt="Folder"
+              width="48"
+              height="43.2"
+              viewBox="0 0 40 36"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M39.9 12.56V12.58C39.9635 12.7111 39.9977 12.8544 40 13V35C40 35.5523 39.5523 36 39 36H1.00001C0.447724 36 8.37691e-06 35.5523 8.37691e-06 35V13C-0.000615249 12.8476 0.0335887 12.6971 0.100008 12.56L6.10001 0.560002C6.26826 0.216611 6.61761 -0.000763254 7.00001 2.01401e-06H33C33.3824 -0.000763254 33.7318 0.216611 33.9 0.560002L39.9 12.56ZM32.3801 2H7.62006L2.62006 12H37.3801L32.3801 2ZM38 34H2V14H38V34ZM14 18V21C14 21.5523 14.4477 22 15 22H25C25.5523 22 26 21.5523 26 21V18H24V20H16V18H14ZM32 9C32 9.55229 31.5523 10 31 10H9C8.44772 10 8 9.55229 8 9C8 8.44771 8.44772 8 9 8H31C31.5523 8 32 8.44771 32 9ZM11 4C10.4477 4 10 4.44772 10 5C10 5.55228 10.4477 6 11 6H29C29.5523 6 30 5.55228 30 5C30 4.44772 29.5523 4 29 4H11Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+          <div class="card-content ms-6">
+            <h3>Components and guidelines</h3>
+            <p>Get examples, guidelines, and useful tips to choose the best components for your product.</p>
+            <a dfButton appearance="outline" routerLink="./components">View components and guidelines</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 mb-6 mb-sm-0">
+        <div class="p-5 p-md-6 home-card h-100 d-flex rounded-1">
+          <div class="home-card-img rounded-1 d-flex align-items-center p-3">
+            <svg
+              alt="Lightbulb"
+              width="48"
+              height="48"
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M32.038 28.186C30.67 30.008 29.37 31.742 29.068 34H25V24H27C27.554 24 28 23.554 28 23C28 22.448 27.554 22 27 22H21C20.448 22 20 22.448 20 23C20 23.554 20.448 24 21 24H23V34H18.934C18.632 31.742 17.33 30.008 15.964 28.186C14.016 25.588 12 22.9 12 18C12 11.272 17.272 6 24 6C30.73 6 36 11.272 36 18C36 22.9 33.986 25.588 32.038 28.186ZM29 37C29 39.758 26.758 42 24 42C21.244 42 19 39.758 19 37V36H29V37ZM24 4C16.15 4 10 10.15 10 18C10 23.566 12.42 26.794 14.364 29.386C15.836 31.35 17 32.902 17 35V37C17 40.86 20.142 44 24 44C27.86 44 31 40.86 31 37V35C31 32.902 32.164 31.35 33.638 29.386C35.58 26.794 38 23.566 38 18C38 10.15 31.85 4 24 4Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+          <div class="card-content ms-6">
+            <h3>How to use</h3>
+            <p>Find out how to best use Design Factory with our guides on all the major topics.</p>
+            <a dfButton appearance="outline" href="/get-started">Read our documentation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-6">
+        <div class="p-5 p-md-6 home-card h-100 d-flex rounded-1">
+          <div class="home-card-img rounded-1 d-flex align-items-center p-3">
+            <svg
+              alt="Group of people"
+              width="48"
+              height="48"
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M24 14C26.7615 14 29 11.7614 29 9C29 6.23858 26.7615 4 24 4C21.2386 4 19 6.23858 19 9C19 11.7614 21.2386 14 24 14ZM42 12C42 14.2091 40.2092 16 38 16C35.7909 16 34 14.2091 34 12C34 9.79086 35.7909 8 38 8C40.2092 8 42 9.79086 42 12ZM40 12C40 10.8954 39.1046 10 38 10C36.8955 10 36 10.8954 36 12C36 13.1046 36.8955 14 38 14C39.1046 14 40 13.1046 40 12ZM44.0001 24V29C44.0001 29.5522 43.5524 30 43.0001 30H42.0001V39C42.0001 39.5522 41.5524 40 41.0001 40H35.0001C34.4478 40 34.0001 39.5522 34.0001 39V33C34.0001 32.4477 34.4478 32 35.0001 32C35.5524 32 36.0001 32.4477 36.0001 33V38H40.0001V29C40.0001 28.4477 40.4478 28 41.0001 28H42.0001V24C42.0001 21.7908 40.2092 20 38.0001 20C35.7909 20 34.0001 21.7908 34.0001 24V29C34.0001 29.5522 33.5524 30 33.0001 30C32.4478 30 32.0001 29.5522 32.0001 29V26C32.0001 21.5817 28.4184 18 24.0001 18C19.5818 18 16.0001 21.5817 16.0001 26V29C16.0001 29.5522 15.5524 30 15.0001 30C14.4478 30 14.0001 29.5522 14.0001 29V24C14.0001 21.7908 12.2092 20 10.0001 20C7.79094 20 6.00008 21.7908 6.00008 24V28H7.00008C7.55236 28 8.00008 28.4477 8.00008 29V38H12.0001V33C12.0001 32.4477 12.4478 32 13.0001 32C13.5524 32 14.0001 32.4477 14.0001 33V39C14.0001 39.5522 13.5524 40 13.0001 40H7.00008C6.44779 40 6.00008 39.5522 6.00008 39V30H5.00008C4.44779 30 4.00008 29.5522 4.00008 29V24C3.98596 21.2408 5.86143 18.8302 8.53933 18.1655C11.2172 17.5008 14.0023 18.7545 15.2801 21.2C17.0057 17.9898 20.3555 15.9873 24.0001 15.9873C27.6446 15.9873 30.9945 17.9898 32.7201 21.2C33.9979 18.7545 36.7829 17.5008 39.4608 18.1655C42.1387 18.8302 44.0142 21.2408 44.0001 24ZM14 12C14 14.2091 12.2092 16 10 16C7.7909 16 6.00004 14.2091 6.00004 12C6.00004 9.79086 7.7909 8 10 8C12.2092 8 14 9.79086 14 12ZM10 10C11.1046 10 12 10.8954 12 12C12 13.1046 11.1046 14 10 14C8.89547 14 8.00004 13.1046 8.00004 12C8.00004 10.8954 8.89547 10 10 10ZM30 43V31C30 30.4477 29.5523 30 29 30C28.4478 30 28 30.4477 28 31V42H20V31C20 30.4477 19.5523 30 19 30C18.4478 30 18 30.4477 18 31V43C18 43.5523 18.4478 44 19 44H29C29.5523 44 30 43.5523 30 43ZM27 9C27 7.34315 25.6569 6 24 6C22.3432 6 21 7.34315 21 9C21 10.6569 22.3432 12 24 12C25.6569 12 27 10.6569 27 9Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+          <div class="card-content ms-6">
+            <h3>Accessibility</h3>
+            <p>Make sure that your content is accessible to everyone with our best practices.</p>
+            <a
+              dfButton
+              appearance="outline"
+              href="https://amadeus.atlassian.net/wiki/spaces/UFSCD/pages/1690993450/3-+Accessibility+standards"
+              target="_blank"
+              >Check our standards (Amadeus only)</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 mb-6 mb-sm-0">
+        <div class="p-5 p-md-6 home-card h-100 d-flex rounded-1">
+          <div class="home-card-img rounded-1 d-flex align-items-center p-3">
+            <svg alt="Photo" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M44 29.2848V37C44 38.6569 42.6569 40 41 40H7C5.34315 40 4 38.6569 4 37V33.5044V33.4966V11C4 9.34315 5.34315 8 7 8H41C42.6569 8 44 9.34315 44 11V29.275V29.2848ZM42 29.6861V37C42 37.5523 41.5523 38 41 38H7C6.44772 38 6 37.5523 6 37V33.9625L15.0368 26.2812L22.3371 31.7978C22.7621 32.119 23.3642 32.0506 23.7063 31.6425L33.0551 20.4908L42 29.6861ZM42 26.8178V11C42 10.4477 41.5523 10 41 10H7C6.44772 10 6 10.4477 6 11V31.3376L14.3524 24.2381C14.7093 23.9346 15.2291 23.9197 15.6029 24.2022L22.7844 29.629L32.2337 18.3576C32.6142 17.9036 33.3038 17.8781 33.7168 18.3027L42 26.8178ZM15 22C12.2386 22 10 19.7614 10 17C10 14.2386 12.2386 12 15 12C17.7614 12 20 14.2386 20 17C20 19.7614 17.7614 22 15 22ZM18 17C18 18.6569 16.6569 20 15 20C13.3431 20 12 18.6569 12 17C12 15.3431 13.3431 14 15 14C16.6569 14 18 15.3431 18 17Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+          <div class="card-content ms-6">
+            <h3>Gallery</h3>
+            <p>Check out some examples of how to build or improve your products with Design Factory.</p>
+            <a
+              dfButton
+              appearance="outline"
+              href="https://amadeusworkplace.sharepoint.com/sites/AmadeusDesignFactory/SitePages/Product-gallery.aspx"
+              target="_blank"
+              >Browse our gallery (Amadeus only)</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="py-7 py-md-10 text-center" color="light-violet" dfWavesOfProgress="circleDiagonal">
+    <h1>Want to contribute?</h1>
+    <h3 class="mb-6">Join the community</h3>
+    <div class="d-flex flex-wrap justify-content-center gap-4 mb-6">
+      <a
+        dfButton
+        appearance="outline"
+        class="social-link"
+        href="https://github.com/AmadeusITGroup/design-factory"
+        target="_blank"
+      >
+        <df-icon [icon]="githubSvg" />
+        Contribute on GitHub
+      </a>
+      <a
+        dfButton
+        appearance="outline"
+        class="social-link"
+        href="https://amadeusworkplace.sharepoint.com/sites/AmadeusDesignFactory/"
+        target="_blank"
+      >
+        <img alt="Sharepoint logo" height="24" ngSrc="assets/img/home/svg/logo_sharepoint.svg" width="24" />SharePoint
+        (Amadeus only)</a
+      ><a
+        dfButton
+        appearance="outline"
+        class="social-link"
+        href="https://teams.microsoft.com/l/channel/19%3a62d392ad248d42cd96e82b19fefded61%40thread.skype/General?groupId=1ff908fc-ef5f-4666-8c63-b564173731d0&tenantId=b3f4f7c2-72ce-4192-aba4-d6c7719b5766"
+        target="_blank"
+      >
+        <img alt="Teams logo" height="24" ngSrc="assets/img/home/svg/logo_teams.svg" width="24" /> Teams (Amadeus only)
+      </a>
+    </div>
+    <p class="col-sm-6 offset-sm-3 mt-6" style="text-wrap: balance">
+      Design Factory is the official design system for Amadeus applications. It includes a set of guidelines and
+      resources for designers, developers and product teams. Supported by a strong community, it's committed to building
+      solutions that are user-centric, responsive, accessible and brand compliant.
+    </p>
+  </div>
+</div>
+
+<div class="df-app-footer bg-dark-primary text-primary-100 py-6 px-5">
+  <div class="df-app-footer-line flex-md-row flex-column">
+    <a class="df-footer-brand mb-3 mb-md-0 text-neutral-alt" href="https://amadeus.com" target="_blank">
+      <df-amadeus-logo svgClass="df-logo-dim" />
+    </a>
+    <div class="text-neutral-alt ms-md-2">© Amadeus IT Group SA</div>
+    <div class="d-flex flex-row ms-md-auto">
+      <a class="text-neutral-alt" href="https://amadeus.com/en/policies/amadeus-policies" target="_blank"
+        >Legal Notices & Privacy</a
+      >
+    </div>
+  </div>
+</div>

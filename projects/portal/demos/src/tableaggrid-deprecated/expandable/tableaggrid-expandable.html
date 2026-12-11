@@ -1,0 +1,18 @@
+<df-alert class="mb-5" type="info">
+  <strong>Info!</strong> The multi expandable feature is a paid one. Have a look at ag-grid
+  <a target="_blank" href="https://www.ag-grid.com/">website</a>.
+</df-alert>
+
+<ag-grid-angular
+  id="df-myGrid-expandable"
+  style="width: 700px; height: 240px"
+  class="df-table ag-theme-alpine"
+  [rowData]="rowData"
+  [columnDefs]="columnDefs"
+  [gridOptions]="gridOptions"
+  [postSortRows]="postSortRows"
+  [defaultColDef]="defaultColDef"
+  (cellKeyDown)="launchToggleWithEnter($event)"
+  theme="legacy"
+  [modules]="modules"
+/>

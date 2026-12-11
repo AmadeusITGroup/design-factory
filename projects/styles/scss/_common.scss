@@ -1,0 +1,54 @@
+@use 'common.variables' as df;
+
+.mandatory-indicator {
+  // add
+  color: var(--df-color-danger-alt-default-foreground);
+  font-weight: var(--df-typo-weight-regular);
+  margin-inline: var(--df-spacing-1);
+}
+
+.df-subtitle {
+  // add
+  color: var(--df-color-subtext-foreground);
+}
+
+@each $extension, $ratio in ('sm': 0.875, 'md': 1, 'lg': 1.125, 'xl': 1.25) {
+  .df-font-#{$extension} {
+    font-size: #{get-font-sizing($extension, $ratio)};
+  }
+}
+
+// To be used to remove text-decoration on icon of DF
+.df-icon-wtd {
+  &::before {
+    display: inline-block;
+    text-decoration: none;
+  }
+}
+
+.df-focused {
+  border-radius: var(--df-borderRadius-main-medium);
+  box-shadow: df.$df-focus-box-shadow;
+  border: 1px solid var(--df-color-primary-main-default-border);
+  outline: none; //disable default
+}
+
+@each $degree,
+  $value
+    in (0: 0deg, 45: 45deg, 90: 90deg, 135: 135deg, 180: 180deg, 225: 225deg, 270: 270deg, 315: 315deg, 360: 360deg)
+{
+  .df-transform-r-#{$degree} {
+    transform: rotate($value);
+  }
+}
+
+.df-w-0 {
+  width: 0;
+}
+
+// CSS class for common app container
+.df-app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

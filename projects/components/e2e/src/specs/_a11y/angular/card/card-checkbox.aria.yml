@@ -1,0 +1,9 @@
+- group "Choose features":
+    - text: ''
+    - group "Features":
+        - checkbox "Analytics" [checked]
+        - text: Analytics Usage reports.
+        - checkbox "Backups"
+        - text: Backups Keep a copy of your data.
+        - checkbox "Exports" [disabled]
+        - text: Exports Currently unavailable.

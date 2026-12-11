@@ -1,0 +1,82 @@
+[
+  {
+    "tag": "df-demo-design-tokens-tier-0",
+    "importFile": "./handmade/tokens/organization/tier-0/tier-0",
+    "importName": "DfdDesignTokensTier0"
+  },
+  {
+    "tag": "df-demo-design-tokens-tier-1",
+    "importFile": "./handmade/tokens/organization/tier-1/tier-1",
+    "importName": "DfdDesignTokensTier1"
+  },
+  {
+    "tag": "df-demo-design-tokens-tier-2",
+    "importFile": "./handmade/tokens/organization/tier-2/tier-2",
+    "importName": "DfdDesignTokensTier2"
+  },
+  {
+    "tag": "df-demo-design-tokens-tier-3",
+    "importFile": "./handmade/tokens/organization/tier-3/tier-3",
+    "importName": "DfdDesignTokensTier3"
+  },
+  {
+    "tag": "df-demo-design-tokens-design-faq",
+    "importFile": "./handmade/tokens/faq/design",
+    "importName": "DfdDesignFAQ"
+  },
+  {
+    "tag": "df-demo-design-tokens-dev-faq",
+    "importFile": "./handmade/tokens/faq/dev",
+    "importName": "DfdDevFAQ"
+  },
+  {
+    "tag": "df-demo-design-tokens-taxonomy",
+    "importName": "DfdDesignTokensTaxonomy",
+    "importFile": "./handmade/tokens/taxonomy/taxonomy/taxonomy"
+  },
+  {
+    "tag": "df-demo-design-tokens-tier-2-taxonomy",
+    "importName": "DfdDesignTokensTier2Taxonomy",
+    "importFile": "./handmade/tokens/taxonomy/tier-2-taxonomy/tier-2-taxonomy"
+  },
+  {
+    "tag": "df-demo-design-tokens-tier-3-taxonomy",
+    "importName": "DfdDesignTokensTier3Taxonomy",
+    "importFile": "./handmade/tokens/taxonomy/tier-3-taxonomy/tier-3-taxonomy"
+  },
+  {
+    "tag": "df-demo-design-tokens-examples",
+    "importName": "DfdDesignTokensExamples",
+    "importFile": "./handmade/tokens/taxonomy/examples/examples"
+  },
+  {
+    "tag": "df-demo-design-tokens-all-tokens-intro",
+    "importName": "DfdDesignTokensAllTokensIntro",
+    "importFile": "./handmade/tokens/all-tokens/intro/allTokens"
+  },
+  {
+    "tag": "df-demo-design-tokens-all-tokens-tier-1",
+    "importName": "DfdDesignTokensAllTokensTier1",
+    "importFile": "./handmade/tokens/all-tokens/t1/tier1"
+  },
+  {
+    "tag": "df-demo-design-tokens-all-tokens-tier-2",
+    "importName": "DfdDesignTokensAllTokensTier2",
+    "importFile": "./handmade/tokens/all-tokens/t2/tier2"
+  },
+  {
+    "tag": "df-demo-design-tokens-all-tokens-tier-2-colors",
+    "importName": "DfdDesignTokensAllTokensTier2Colors",
+    "importFile": "./handmade/tokens/all-tokens/t2-colors/tier2colors"
+  },
+  {
+    "tag": "df-demo-design-tokens-all-tokens-tier-3",
+    "importName": "DfdDesignTokensAllTokensTier3",
+    "importFile": "./handmade/tokens/all-tokens/t3/tier3"
+  },
+  {
+    "tag": "df-demo-fonts-langwrapper",
+    "importFile": "./bootstrap/fonts/langwrapper/langwrapper.component",
+    "importName": "LangwrapperComponent"
+  }
+]

@@ -1,0 +1,99 @@
+@use 'speechbubble.mixin' as speechbubble-mixin;
+
+.df-speech {
+  $df-speech-size: 2.25em;
+  $df-speech-gap: 0.25em;
+  $df-speech-tail-factor: 1.11;
+
+  ul {
+    display: inline-block;
+    //Deactivate default ul styling
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      margin-bottom: #{$df-speech-gap};
+      width: #{$df-speech-size};
+      height: #{$df-speech-size};
+      border-radius: 100%;
+      display: none; //Avatar is by default disabled
+    }
+  }
+
+  li {
+    padding: 0.375em var(--df-spacing-5);
+    border-radius: var(--df-borderRadius-main-medium);
+    margin: #{$df-speech-gap} #{2 * $df-speech-gap};
+    line-height: 1.25;
+
+    &:last-child {
+      position: relative;
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        width: 0;
+        height: 0;
+        border-bottom: #{2 * $df-speech-tail-factor * $df-speech-gap} solid;
+      }
+    }
+  }
+
+  &.df-speech-left {
+    @include ltr {
+      @include speechbubble-mixin.speech-orientation('left', $df-speech-tail-factor, $df-speech-gap, $df-speech-size);
+    }
+    @include rtl {
+      @include speechbubble-mixin.speech-orientation('right', $df-speech-tail-factor, $df-speech-gap, $df-speech-size);
+    }
+  }
+
+  &.df-speech-right {
+    @include ltr {
+      @include speechbubble-mixin.speech-orientation('right', $df-speech-tail-factor, $df-speech-gap, $df-speech-size);
+    }
+    @include rtl {
+      @include speechbubble-mixin.speech-orientation('left', $df-speech-tail-factor, $df-speech-gap, $df-speech-size);
+    }
+  }
+
+  &.df-speech-interlocutor {
+    @include speechbubble-mixin.speech-color(
+      var(--df-color-inert-neutral-main-foreground),
+      var(--df-color-primary-subtle-background)
+    );
+    @extend .df-speech-left;
+
+    //Enable avatar
+    ul {
+      @include ltr {
+        left: #{$df-speech-size};
+      }
+      @include rtl {
+        right: #{$df-speech-size};
+      }
+      position: relative;
+      &::after {
+        display: inherit;
+      }
+    }
+  }
+
+  &.df-speech-user {
+    @include speechbubble-mixin.speech-color(
+      var(--df-color-primary-main-default-foreground),
+      var(--df-color-primary-main-default-background)
+    );
+    @extend .df-speech-right;
+  }
+}
+
+.df-font-sm .df-speech li {
+  border-radius: var(--df-borderRadius-main-small);
+}
+.df-font-lg .df-speech li {
+  border-radius: var(--df-borderRadius-main-large);
+}

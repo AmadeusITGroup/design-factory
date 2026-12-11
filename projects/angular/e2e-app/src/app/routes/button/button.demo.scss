@@ -1,0 +1,50 @@
+.demo-grid {
+  --button-demo-visual-background: chartreuse;
+  --button-demo-visual-inverse-background: #3f5f00;
+  --button-demo-grid-background: var(--button-demo-visual-background);
+  --button-demo-inverse-background: var(--button-demo-visual-inverse-background);
+
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+  background-color: var(--button-demo-grid-background);
+}
+
+:host-context([data-df-theme='dark']) .demo-grid {
+  --button-demo-visual-background: #3f5f00;
+  --button-demo-visual-inverse-background: chartreuse;
+}
+
+.demo-grid[data-surface='default'] {
+  --button-demo-grid-background: var(--df-color-inert-neutral-main-background);
+  --button-demo-inverse-background: var(--df-color-inert-neutral-alt-background);
+}
+
+.demo-grid-alt-body {
+  background-color: var(--button-demo-inverse-background);
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.demo-cell {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px;
+}
+
+.transparent-surface {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: fit-content;
+  padding: 0.75rem;
+  background-color: var(--button-demo-grid-background);
+}
+
+.transparent-surface-inverse {
+  background-color: var(--button-demo-inverse-background);
+}

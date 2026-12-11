@@ -1,0 +1,46 @@
+@mixin navlink($prefix-vars) {
+  --df-box-shadow-color: var(#{$prefix-vars}-default-border);
+
+  color: var(#{$prefix-vars}-default-foreground);
+
+  &:hover {
+    --df-box-shadow-color: var(#{$prefix-vars}-hovered-border);
+    --df-inner-box-shadow-color: var(#{$prefix-vars}-hovered-background);
+
+    color: var(#{$prefix-vars}-hovered-foreground);
+    background-color: var(#{$prefix-vars}-hovered-background);
+  }
+
+  &:active {
+    --df-box-shadow-color: var(#{$prefix-vars}-pressed-border);
+
+    color: var(#{$prefix-vars}-pressed-foreground);
+    background-color: var(#{$prefix-vars}-pressed-background);
+  }
+}
+
+@mixin navlink-active($prefix-vars) {
+  --df-box-shadow-color: var(#{$prefix-vars}-active-border);
+
+  color: var(#{$prefix-vars}-active-foreground);
+  border-color: var(#{$prefix-vars}-active-border);
+
+  &:hover {
+    --df-box-shadow-color: var(#{$prefix-vars}-activeHovered-border);
+    --df-inner-box-shadow-color: var(#{$prefix-vars}-activeHovered-background);
+
+    color: var(#{$prefix-vars}-activeHovered-foreground);
+    border-color: var(#{$prefix-vars}-activeHovered-border);
+    // the :active state should still use the background color from the mixin above
+    &:not(:active) {
+      background-color: var(#{$prefix-vars}-activeHovered-background);
+    }
+  }
+
+  &:active {
+    --df-box-shadow-color: var(#{$prefix-vars}-activePressed-border);
+
+    color: var(#{$prefix-vars}-activePressed-foreground);
+    border-color: var(#{$prefix-vars}-activePressed-border);
+  }
+}

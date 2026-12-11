@@ -1,0 +1,68 @@
+@use 'radio.mixins' as radio-mixins;
+
+.df-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-spacing-3);
+}
+
+.df-radio {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  font-family: inherit;
+  font-size: var(--df-typo-sizing-default);
+  font-weight: var(--df-typo-weight-regular);
+  line-height: 1.25;
+
+  .df-radio-content {
+    padding-inline-start: var(--df-spacing-3);
+    cursor: pointer;
+  }
+
+  &:has(.df-radio-input:disabled) .df-radio-content {
+    cursor: not-allowed;
+    color: var(--df-color-disabled-main-foreground);
+  }
+}
+
+.df-radio-input {
+  @include radio-mixins.input-base;
+
+  .df-radio-group-invalid & {
+    border-color: var(--df-color-danger-alt-default-border);
+
+    &:focus-visible {
+      outline-color: var(--df-color-danger-alt-default-border);
+    }
+  }
+
+  @include radio-mixins.input-disabled;
+}
+
+.df-radio-group-sm .df-radio {
+  font-size: var(--df-typo-sizing-small);
+
+  .df-radio-input {
+    width: 0.875rem; // 14px
+    height: 0.875rem; // 14px
+
+    &:checked {
+      border-width: 3.5px;
+    }
+  }
+}
+
+.df-radio-group-lg .df-radio {
+  font-size: var(--df-typo-sizing-large);
+  line-height: 1.5;
+
+  .df-radio-input {
+    width: 1.125rem; // 18px
+    height: 1.125rem; // 18px
+
+    &:checked {
+      border-width: 4.5px;
+    }
+  }
+}

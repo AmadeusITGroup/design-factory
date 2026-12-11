@@ -1,0 +1,11 @@
+@use '@design-factory/styles/scss/utilities' as df-utils;
+
+@include df-utils.df-fonts-multi-lang-arabic(':lang(ar)');
+@include df-utils.df-fonts-multi-lang-chinese(':lang(zh), :lang(zh-Hans)');
+@include df-utils.df-fonts-multi-lang-chinese(':lang(zh), :lang(zh-Hans)');
+@include df-utils.df-fonts-multi-lang-cyrillic-extended(':lang(kk), :lang(tg), :lang(ky), :lang(mn)');
+@include df-utils.df-fonts-multi-lang-cyrillic(':lang(ua), :lang(ru), :lang(be), :lang(bg), :lang(mk)');
+@include df-utils.df-fonts-multi-lang-georgian(':lang(ka)');
+@include df-utils.df-fonts-multi-lang-hebrew(':lang(he)');
+@include df-utils.df-fonts-multi-lang-japanese(':lang(ja)');
+@include df-utils.df-fonts-multi-lang-korean(':lang(ko)');

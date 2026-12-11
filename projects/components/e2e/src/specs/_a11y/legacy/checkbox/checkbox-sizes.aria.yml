@@ -1,0 +1,18 @@
+- heading "Small" [level=3]
+- group "Legend":
+    - text: ''
+    - checkbox "Default checkbox" [checked]
+    - text: Default checkbox
+    - checkbox "Default checkbox"
+    - text: Default checkbox
+    - checkbox "Default partial checkbox" [checked=mixed]
+    - text: Default partial checkbox
+- heading "Large" [level=3]
+- group "Legend":
+    - text: ''
+    - checkbox "Default checkbox" [checked]
+    - text: Default checkbox
+    - checkbox "Default checkbox"
+    - text: Default checkbox
+    - checkbox "Default partial checkbox" [checked=mixed]
+    - text: Default partial checkbox

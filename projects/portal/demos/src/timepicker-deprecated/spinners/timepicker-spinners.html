@@ -1,0 +1,14 @@
+<ngb-timepicker [(ngModel)]="time" [spinners]="spinners" />
+
+<df-separator class="my-6" />
+
+<button
+  dfButton
+  appearance="outline"
+  size="sm"
+  [variant]="spinners ? 'primary' : 'danger'"
+  class="m-t-1"
+  (click)="toggleSpinners()"
+>
+  Spinners - {{ spinners ? 'ON' : 'OFF' }}
+</button>

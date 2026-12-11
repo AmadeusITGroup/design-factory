@@ -1,0 +1,62 @@
+@use '../../common.variables.scss' as df;
+
+fieldset[role='radiogroup'] > legend {
+  display: block;
+}
+
+.form-check-input[type='radio'] {
+  &:not(.is-invalid):not(.ng-invalid.ng-touched) {
+    --df-box-shadow-color: var(--df-color-primary-main-default-border);
+  }
+
+  &:checked {
+    background-image: none;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      background-image: none;
+      inset: 0;
+      background-color: var(--df-color-neutral-alt-default-background);
+      mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='2.5' fill='black'/></svg>");
+      mask-repeat: no-repeat;
+      mask-size: contain;
+    }
+  }
+
+  cursor: pointer;
+
+  &:disabled {
+    pointer-events: auto;
+    cursor: not-allowed;
+    border-color: var(--df-color-disabled-main-border);
+    background-color: var(--df-color-disabled-main-background);
+
+    &:checked {
+      background-color: var(--df-color-disabled-alt-background);
+      &::after {
+        background-color: var(--df-color-neutral-alt-default-background);
+      }
+    }
+
+    & ~ .form-check-label {
+      color: var(--df-color-disabled-main-foreground);
+      cursor: not-allowed;
+    }
+  }
+}
+
+:is(.form-check-input[type='radio']:focus, .form-check .form-check-input[type='radio']:focus) {
+  box-shadow: none;
+  outline: none;
+}
+
+:is(.form-check-input[type='radio']:focus-visible, .form-check .form-check-input[type='radio']:focus-visible) {
+  &:not(:checked):not(.is-invalid):not(.ng-invalid.ng-touched) {
+    --df-box-shadow-color: var(--df-color-input-border);
+  }
+
+  box-shadow: #{df.$df-focus-box-shadow};
+  outline: none;
+}

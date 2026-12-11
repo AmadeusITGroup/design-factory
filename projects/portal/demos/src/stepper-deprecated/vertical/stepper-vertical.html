@@ -1,0 +1,44 @@
+<h3>Check in</h3>
+
+<div dfStepper>
+  <ng-template dfStepperStepContent="0" let-index="index" let-service="service">
+    Your pre-authorized payment is ready.
+    <div class="d-flex justify-content-end">
+      <button dfButton (click)="service.completeStepAndGoNext(index)">Next step</button>
+    </div>
+  </ng-template>
+  <ng-template dfStepperStepContent="1" let-state="state" let-index="index" let-service="service">
+    <form novalidate autocomplete="off">
+      <df-form-field class="mb-5">
+        <df-label>Payment Amount (USD)</df-label>
+        <input dfInput value="965.00" />
+      </df-form-field>
+      <div class="mb-5">
+        <df-label for="stepper-payment-method" class="mb-3">Last name</df-label>
+        <select id="stepper-payment-method" class="form-control form-select mb-2">
+          <option selected value="1">Debit Card</option>
+          <option value="2">Credit Card</option>
+        </select>
+      </div>
+    </form>
+    <div class="d-flex justify-content-end">
+      @if (!state.isLinear) {
+        <button dfButton appearance="outline" class="ms-auto" (click)="service.selectStep(index - 1)">
+          Previous step
+        </button>
+      }
+      <button dfButton class="ms-5" (click)="service.completeStepAndGoNext(index)">Next step</button>
+    </div>
+  </ng-template>
+</div>
+
+<div class="mt-3">
+  <button dfButton appearance="outline" (click)="stepperService.setLinear(!currentStepperState().isLinear)">
+    @if (currentStepperState().isLinear) {
+      <span>Make it non linear</span>
+    }
+    @if (!currentStepperState().isLinear) {
+      <span>Make it linear</span>
+    }
+  </button>
+</div>

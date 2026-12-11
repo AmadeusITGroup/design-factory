@@ -1,0 +1,19 @@
+$nav-link-hover-color: var(--df-color-neutral-alt-hovered-foreground) !default;
+$nav-link-disabled-color: var(--df-color-disabled-main-foreground) !default;
+$nav-link-padding-y: var(--df-spacing-3) !default;
+$nav-link-padding-x: var(--df-spacing-5) !default;
+$nav-link-color: var(--df-color-neutral-alt-default-foreground) !default;
+
+$nav-tabs-border-radius: 0 !default;
+$nav-tabs-border-color: var(--df-color-inert-neutral-main-border) !default;
+$nav-tabs-link-active-bg: var(--df-color-neutral-alt-default-background) !default;
+$nav-tabs-link-active-color: var(--df-color-neutral-alt-active-foreground) !default;
+$nav-tabs-link-hover-border-color: transparent !default;
+
+$nav-pills-link-active-color: var(--df-color-neutral-alt-active-foreground) !default;
+$nav-pills-link-active-bg: var(--df-color-primary-alt-active-background) !default;
+$nav-pills-border-radius: var(--df-borderRadius-main-medium) !default;
+
+// TODO put those two lines back in navbar.variables when cleaning up navbar styles
+$nav-link-height: calc($font-size-base * $line-height-base + $nav-link-padding-y * 2) !default;
+$navbar-brand-padding-y: calc(($nav-link-height - $navbar-brand-height) * 0.5) !default;

@@ -1,0 +1,39 @@
+// Overriding bootstrap is done in this way:
+// We declare sass vars BEFORE bootstrap sass vars.
+// We redefine mixins and functions AFTER bootstrap mixins and functions.
+// We declare component css override AFTER bootstrap component css.
+
+@import 'sass-variables';
+@import 'bootstrap/maps';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/mixins-override';
+
+// Root
+@import 'bootstrap/scss/root';
+@import 'common.root';
+
+/** BOOTSTRAP IMPORTS **/
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/images';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/utilities';
+
+// Helpers
+@import 'bootstrap/helpers';
+
+// Utilities
+@import 'bootstrap/utilities-override';
+@import 'bootstrap/scss/utilities/api';
+
+// need to set link again for dark-mode... as bootstrap reboot overrides the link styles from core
+@import '@design-factory/styles/scss/link';
+
+@import 'components/fonts/typography';
+@import 'components/list/list';
+
+/* stylelint-disable-next-line scss/dollar-variable-default */
+$df-rtl-legacy-components: false;
+@import 'bootstrap/rtl-styles-override';

@@ -1,0 +1,51 @@
+<form novalidate>
+  <fieldset
+    role="radiogroup"
+    aria-required="true"
+    aria-labelledby="radio-mandatory-1"
+    [class.is-invalid]="form().invalid() && form().touched()"
+    [attr.aria-describedby]="form().invalid() && form().touched() ? 'radio-mandatory-errormessage' : undefined"
+  >
+    <legend id="radio-mandatory-1">
+      Select your preference:<span class="mandatory-indicator" aria-hidden="true">*</span>
+    </legend>
+    <div class="form-check">
+      <input
+        class="form-check-input"
+        type="radio"
+        id="exampleRadiosMandatory1"
+        value="preference1"
+        [formField]="form"
+      />
+      <label class="form-check-label" for="exampleRadiosMandatory1"> Preference 1 </label>
+    </div>
+
+    <div class="form-check">
+      <input
+        class="form-check-input"
+        type="radio"
+        id="exampleRadiosMandatory2"
+        value="preference2"
+        [formField]="form"
+      />
+      <label class="form-check-label" for="exampleRadiosMandatory2"> Preference 2 </label>
+    </div>
+
+    <div class="form-check">
+      <input
+        class="form-check-input"
+        type="radio"
+        id="exampleRadiosMandatory3"
+        value="preference3"
+        [formField]="form"
+      />
+      <label class="form-check-label" for="exampleRadiosMandatory3"> Preference 3 </label>
+    </div>
+  </fieldset>
+  <div class="invalid-feedback small" id="radio-mandatory-errormessage">Error message goes here</div>
+  <div class="form-text text-muted">
+    <span class="mandatory-indicator" aria-hidden="true">*</span>Select 1 preference.<br />
+    This is a help message.
+  </div>
+  <button dfButton class="mt-5 mb-2 mb-md-0 me-2" (click)="reset()">Reset</button>
+</form>

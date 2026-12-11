@@ -1,0 +1,58 @@
+<df-accordion itemHeadingLevel="3" arrowPosition="start">
+  <df-accordion-item-interactive expanded>
+    <ng-template dfAccordionItemTitle>First item</ng-template>
+    <ng-template dfAccordionItemInteractiveSection>
+      @if (interactiveType() === 'button') {
+        <button dfButton appearance="outline">Button label</button>
+      } @else {
+        <df-toggle [(checked)]="toggle1" aria-label="First item">
+          {{ toggle1() ? 'On' : 'Off' }}
+        </df-toggle>
+      }
+    </ng-template>
+    <ng-template dfAccordionItemBody>Content of the first accordion item.</ng-template>
+  </df-accordion-item-interactive>
+
+  <df-accordion-item-interactive>
+    <ng-template dfAccordionItemTitle>Second item</ng-template>
+    <ng-template dfAccordionItemInteractiveSection>
+      @if (interactiveType() === 'button') {
+        <button dfButton appearance="outline">Button label</button>
+      } @else {
+        <df-toggle [(checked)]="toggle2" aria-label="Second item">
+          {{ toggle2() ? 'On' : 'Off' }}
+        </df-toggle>
+      }
+    </ng-template>
+    <ng-template dfAccordionItemBody>Content of the second accordion item.</ng-template>
+  </df-accordion-item-interactive>
+
+  <df-accordion-item-interactive disabled>
+    <ng-template dfAccordionItemTitle>Disabled item</ng-template>
+    <ng-template dfAccordionItemInteractiveSection>
+      @if (interactiveType() === 'button') {
+        <button dfButton appearance="outline" disabled>Button label</button>
+      } @else {
+        <df-toggle [(checked)]="toggle3" aria-label="Third item" disabled>
+          {{ toggle3() ? 'On' : 'Off' }}
+        </df-toggle>
+      }
+    </ng-template>
+    <ng-template dfAccordionItemBody>Content of the third accordion item.</ng-template>
+  </df-accordion-item-interactive>
+</df-accordion>
+
+<df-separator class="my-6" />
+
+<div class="d-inline-grid gap-4 align-items-center demo-grid-columns">
+  <df-label id="interactive-options">Interactive element</df-label>
+  <df-radio-button-group
+    appearance="outline"
+    size="sm"
+    [(value)]="interactiveType"
+    aria-labelledby="interactive-options"
+  >
+    <df-radio-button value="button">Button</df-radio-button>
+    <df-radio-button value="toggle">Toggle</df-radio-button>
+  </df-radio-button-group>
+</div>

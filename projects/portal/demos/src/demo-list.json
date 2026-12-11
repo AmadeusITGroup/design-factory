@@ -1,0 +1,3298 @@
+[
+  {
+    "tag": "df-demo-alert-deprecated-basic",
+    "importName": "NgbdAlertBasic",
+    "importFile": "./alert-deprecated/basic/alert-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-alert-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Alert"
+  },
+  {
+    "tag": "df-demo-alert-deprecated-closeable",
+    "importName": "NgbdAlertCloseable",
+    "importFile": "./alert-deprecated/closeable/alert-closeable",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-alert-deprecated-closeable",
+    "title": "Closable",
+    "componentName": "Alert"
+  },
+  {
+    "tag": "df-demo-alert-deprecated-collapsible",
+    "importName": "NgbdAlertCollapsible",
+    "importFile": "./alert-deprecated/collapsible/alert-collapsible",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-alert-deprecated-collapsible",
+    "title": "Collapsible",
+    "componentName": "Alert"
+  },
+  {
+    "tag": "df-demo-alert-deprecated-config",
+    "importName": "NgbdAlertConfig",
+    "importFile": "./alert-deprecated/config/alert-config",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-alert-deprecated-config",
+    "title": "Global configuration",
+    "componentName": "Alert"
+  },
+  {
+    "tag": "df-demo-alert-deprecated-card",
+    "importName": "NgbdCardAlert",
+    "importFile": "./alert-deprecated/card/card-alert",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-alert-deprecated-card",
+    "title": "Card Alerts",
+    "componentName": "Alert"
+  },
+  {
+    "tag": "df-demo-alert-deprecated-sizing",
+    "importName": "NgbdAlertSizes",
+    "importFile": "./alert-deprecated/sizing/alert-sizing",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-alert-deprecated-sizing",
+    "title": "Sizes",
+    "componentName": "Alert"
+  },
+  {
+    "tag": "df-demo-alert-basic",
+    "importName": "DfDemoAlertBasic",
+    "importFile": "./alert/basic/alert-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-alert-basic",
+    "componentName": "Alert",
+    "title": "Basic Usage"
+  },
+  {
+    "tag": "df-demo-alert-dismissal",
+    "importName": "DfDemoAlertDismissal",
+    "importFile": "./alert/dismissal/alert-dismissal",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-alert-dismissal",
+    "componentName": "Alert",
+    "title": "Dismissal"
+  },
+  {
+    "tag": "df-demo-alert-card",
+    "importName": "DfDemoAlertCard",
+    "importFile": "./alert/card/alert-card",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-alert-card",
+    "componentName": "Alert",
+    "title": "Banner Version"
+  },
+  {
+    "tag": "df-demo-alert-expandable",
+    "importName": "DfDemoAlertExpandable",
+    "importFile": "./alert/expandable/alert-expandable",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-alert-expandable",
+    "componentName": "Alert",
+    "title": "Expandable Version"
+  },
+  {
+    "tag": "df-demo-badge-basic",
+    "importName": "DfDemoBadgeBasic",
+    "importFile": "./badge/basic/badge-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-badge-basic",
+    "componentName": "Badge",
+    "title": "Basic Usage"
+  },
+  {
+    "tag": "df-demo-badge-appearances",
+    "importName": "DfDemoBadgeAppearances",
+    "importFile": "./badge/appearances/badge-appearances",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-badge-appearances",
+    "componentName": "Badge",
+    "title": "Appearances"
+  },
+  {
+    "tag": "df-demo-badge-sizes",
+    "importName": "DfDemoBadgeSizes",
+    "importFile": "./badge/sizes/badge-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-badge-sizes",
+    "componentName": "Badge",
+    "title": "Sizes"
+  },
+  {
+    "tag": "df-demo-badge-icons",
+    "importName": "DfDemoBadgeIcons",
+    "importFile": "./badge/icons/badge-icons",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-badge-icons",
+    "componentName": "Badge",
+    "title": "With an Icon"
+  },
+  {
+    "tag": "df-demo-tag-basic",
+    "importName": "DfDemoTagBasic",
+    "importFile": "./tag/basic/tag-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tag-basic",
+    "componentName": "Tag",
+    "title": "Basic Usage"
+  },
+  {
+    "tag": "df-demo-tag-removable",
+    "importName": "DfDemoTagRemovable",
+    "importFile": "./tag/removable/tag-removable",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tag-removable",
+    "componentName": "Tag",
+    "title": "Removable Tags"
+  },
+  {
+    "tag": "df-demo-tag-interactive",
+    "importName": "DfDemoTagInteractive",
+    "importFile": "./tag/interactive/tag-interactive",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tag-interactive",
+    "componentName": "Tag",
+    "title": "Interactive Tags"
+  },
+  {
+    "tag": "df-demo-tag-variants",
+    "importName": "DfDemoTagVariants",
+    "importFile": "./tag/variants/tag-variants",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tag-variants",
+    "componentName": "Tag",
+    "title": "Types, Appearances and Sizes"
+  },
+  {
+    "tag": "df-demo-tag-disabled",
+    "importName": "DfDemoTagDisabled",
+    "importFile": "./tag/disabled/tag-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tag-disabled",
+    "componentName": "Tag",
+    "title": "Disabled State"
+  },
+  {
+    "tag": "df-demo-button-basic",
+    "importName": "DfDemoButtonBasic",
+    "importFile": "./button/basic/button-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-button-basic",
+    "componentName": "Button",
+    "title": "Basic Usage"
+  },
+  {
+    "tag": "df-demo-button-variants",
+    "importName": "DfDemoButtonVariants",
+    "importFile": "./button/variants/button-variants",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-button-variants",
+    "componentName": "Button",
+    "title": "Variants, Appearances and Sizes"
+  },
+  {
+    "tag": "df-demo-button-disabled",
+    "importName": "DfDemoButtonDisabled",
+    "importFile": "./button/disabled/button-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-button-disabled",
+    "componentName": "Button",
+    "title": "Disabled State"
+  },
+  {
+    "tag": "df-demo-button-icons",
+    "importName": "DfDemoButtonIcons",
+    "importFile": "./button/icons/button-icons",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-button-icons",
+    "componentName": "Button",
+    "title": "Icons"
+  },
+  {
+    "tag": "df-demo-button-surfaces",
+    "importName": "DfDemoButtonSurfaces",
+    "importFile": "./button/surfaces/button-surfaces",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-button-surfaces",
+    "componentName": "Button",
+    "title": "Transparent and Mirror"
+  },
+  {
+    "tag": "df-demo-buttongroup-basic",
+    "importName": "DfDemoButtonGroupBasic",
+    "importFile": "./buttongroup/basic/buttongroup-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-buttongroup-basic",
+    "title": "Basic Usage",
+    "componentName": "Button group"
+  },
+  {
+    "tag": "df-demo-buttongroup-radio",
+    "importName": "DfDemoButtonGroupRadio",
+    "importFile": "./buttongroup/radio/buttongroup-radio",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-buttongroup-radio",
+    "title": "Radio",
+    "componentName": "Button group"
+  },
+  {
+    "tag": "df-demo-buttongroup-orientation",
+    "importName": "DfDemoButtonGroupOrientation",
+    "importFile": "./buttongroup/orientation/buttongroup-orientation",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-buttongroup-orientation",
+    "title": "Orientation",
+    "componentName": "Button group"
+  },
+  {
+    "tag": "df-demo-buttongroup-sizing",
+    "importName": "DfDemoButtonGroupSizing",
+    "importFile": "./buttongroup/sizing/buttongroup-sizing",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-buttongroup-sizing",
+    "title": "Sizing",
+    "componentName": "Button group"
+  },
+  {
+    "tag": "df-demo-buttongroup-disabled",
+    "importName": "DfDemoButtonGroupDisabled",
+    "importFile": "./buttongroup/disabled/buttongroup-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-buttongroup-disabled",
+    "title": "Disabled State",
+    "componentName": "Button group"
+  },
+  {
+    "tag": "df-demo-buttongroup-mirror",
+    "importName": "DfDemoButtonGroupMirror",
+    "importFile": "./buttongroup/mirror/buttongroup-mirror",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-buttongroup-mirror",
+    "title": "Mirror",
+    "componentName": "Button group"
+  },
+  {
+    "tag": "df-demo-buttongroup-dropdown",
+    "importName": "DfDemoButtonGroupDropdown",
+    "importFile": "./buttongroup/dropdown/buttongroup-dropdown",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-buttongroup-dropdown",
+    "title": "With Dropdown",
+    "componentName": "Button group"
+  },
+  {
+    "tag": "df-demo-dropdown-basic",
+    "importName": "DfDemoDropdownBasic",
+    "importFile": "./dropdown/basic/dropdown-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-dropdown-basic",
+    "title": "Basic Usage",
+    "componentName": "Dropdown"
+  },
+  {
+    "tag": "df-demo-dropdown-toggle",
+    "importName": "DfDemoDropdownToggle",
+    "importFile": "./dropdown/toggle/dropdown-toggle",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-dropdown-toggle",
+    "title": "Toggle Appearance",
+    "componentName": "Dropdown"
+  },
+  {
+    "tag": "df-demo-dropdown-sizes",
+    "importName": "DfDemoDropdownSizes",
+    "importFile": "./dropdown/sizes/dropdown-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-dropdown-sizes",
+    "title": "Sizes",
+    "componentName": "Dropdown"
+  },
+  {
+    "tag": "df-demo-dropdown-split",
+    "importName": "DfDemoDropdownSplit",
+    "importFile": "./dropdown/split/dropdown-split",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-dropdown-split",
+    "title": "Split Button",
+    "componentName": "Dropdown"
+  },
+  {
+    "tag": "df-demo-popover-basic",
+    "importName": "DfDemoPopoverBasic",
+    "importFile": "./popover/basic/popover-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-popover-basic",
+    "componentName": "Popover",
+    "title": "Basic usage"
+  },
+  {
+    "tag": "df-demo-popover-sizes",
+    "importName": "DfDemoPopoverSizes",
+    "importFile": "./popover/sizes/popover-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-popover-sizes",
+    "componentName": "Popover",
+    "title": "Sizes"
+  },
+  {
+    "tag": "df-demo-popover-placements",
+    "importName": "DfDemoPopoverPlacements",
+    "importFile": "./popover/placements/popover-placements",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-popover-placements",
+    "componentName": "Popover",
+    "title": "Placements"
+  },
+  {
+    "tag": "df-demo-popover-programmatic",
+    "importName": "DfDemoPopoverProgrammatic",
+    "importFile": "./popover/programmatic/popover-programmatic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-popover-programmatic",
+    "componentName": "Popover",
+    "title": "Programmatic control"
+  },
+  {
+    "tag": "df-demo-popover-container",
+    "importName": "DfDemoPopoverContainer",
+    "importFile": "./popover/container/popover-container",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-popover-container",
+    "componentName": "Popover",
+    "title": "Container"
+  },
+  {
+    "tag": "df-demo-progressindicator-progress-bar",
+    "importName": "DfDemoProgressindicatorProgressBar",
+    "importFile": "./progressindicator/progress-bar/progressindicator-progress-bar",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-progressindicator-progress-bar",
+    "componentName": "Progress indicator",
+    "title": "Progress bar"
+  },
+  {
+    "tag": "df-demo-progressindicator-progress-bar-indeterminate",
+    "importName": "DfDemoProgressindicatorProgressBarIndeterminate",
+    "importFile": "./progressindicator/progress-bar-indeterminate/progressindicator-progress-bar-indeterminate",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-progressindicator-progress-bar-indeterminate",
+    "componentName": "Progress indicator",
+    "title": "Progress bar indeterminate"
+  },
+  {
+    "tag": "df-demo-tooltip-basic",
+    "importName": "DfDemoTooltipBasic",
+    "importFile": "./tooltip/basic/tooltip-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tooltip-basic",
+    "componentName": "Tooltip",
+    "title": "Basic usage"
+  },
+  {
+    "tag": "df-demo-tooltip-sizes",
+    "importName": "DfDemoTooltipSizes",
+    "importFile": "./tooltip/sizes/tooltip-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tooltip-sizes",
+    "componentName": "Tooltip",
+    "title": "Sizes"
+  },
+  {
+    "tag": "df-demo-tooltip-placements",
+    "importName": "DfDemoTooltipPlacements",
+    "importFile": "./tooltip/placements/tooltip-placements",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tooltip-placements",
+    "componentName": "Tooltip",
+    "title": "Placements"
+  },
+  {
+    "tag": "df-demo-tooltip-overflow",
+    "importName": "DfDemoTooltipOverflow",
+    "importFile": "./tooltip/overflow/tooltip-overflow",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tooltip-overflow",
+    "componentName": "Tooltip",
+    "title": "Overflow"
+  },
+  {
+    "tag": "df-demo-slider-deprecated-simple",
+    "importName": "AuSliderDeprecatedSimple",
+    "importFile": "./slider-deprecated/agnosui/simple/slider-simple",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-slider-deprecated-simple",
+    "title": "Basic",
+    "componentName": "Slider"
+  },
+  {
+    "tag": "df-demo-slider-deprecated-double",
+    "importName": "AuSliderDeprecatedDouble",
+    "importFile": "./slider-deprecated/agnosui/double/slider-double",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-slider-deprecated-double",
+    "title": "Range",
+    "componentName": "Slider"
+  },
+  {
+    "tag": "df-demo-slider-deprecated-layout",
+    "importName": "AuSliderDeprecatedLayout",
+    "importFile": "./slider-deprecated/agnosui/layout/slider-layout",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-slider-deprecated-layout",
+    "title": "Layout",
+    "componentName": "Slider"
+  },
+  {
+    "tag": "df-demo-slider-deprecated-inputs",
+    "importName": "AuSliderDeprecatedInputs",
+    "importFile": "./slider-deprecated/agnosui/inputs/slider-inputs",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-slider-deprecated-inputs",
+    "title": "With inputs",
+    "componentName": "Slider"
+  },
+  {
+    "tag": "df-demo-slider-deprecated-icons",
+    "importName": "AuSliderDeprecatedIcons",
+    "importFile": "./slider-deprecated/agnosui/icons/slider-icons",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-slider-deprecated-icons",
+    "title": "With icons",
+    "componentName": "Slider"
+  },
+  {
+    "tag": "df-demo-slider-deprecated-ticks",
+    "importName": "AuSliderDeprecatedTicks",
+    "importFile": "./slider-deprecated/agnosui/ticks/slider-ticks",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-slider-deprecated-ticks",
+    "title": "With ticks",
+    "componentName": "Slider"
+  },
+  {
+    "tag": "df-demo-slider-deprecated-disabled",
+    "importName": "AuSliderDeprecatedDisabled",
+    "importFile": "./slider-deprecated/agnosui/disabled/slider-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-slider-deprecated-disabled",
+    "title": "Disabled",
+    "componentName": "Slider"
+  },
+  {
+    "tag": "df-demo-slider-deprecated-sizing",
+    "importName": "AuSliderDeprecatedSizes",
+    "importFile": "./slider-deprecated/agnosui/sizing/slider-sizing",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-slider-deprecated-sizing",
+    "title": "Sizes",
+    "componentName": "Slider"
+  },
+  {
+    "tag": "df-demo-slider-basic",
+    "importName": "DfDemoSliderBasic",
+    "importFile": "./slider/basic/slider-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-slider-basic",
+    "componentName": "Slider",
+    "title": "Basic Usage"
+  },
+  {
+    "tag": "df-demo-slider-custom-features",
+    "importName": "DfDemoSliderCustomFeatures",
+    "importFile": "./slider/custom-features/slider-custom-features",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-slider-custom-features",
+    "componentName": "Slider",
+    "title": "Custom Features"
+  },
+  {
+    "tag": "df-demo-slider-vertical",
+    "importName": "DfDemoSliderVertical",
+    "importFile": "./slider/vertical/slider-vertical",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-slider-vertical",
+    "componentName": "Slider",
+    "title": "Vertical"
+  },
+  {
+    "tag": "df-demo-slider-direction",
+    "importName": "DfDemoSliderDirection",
+    "importFile": "./slider/direction/slider-direction",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-slider-direction",
+    "componentName": "Slider",
+    "title": "Direction"
+  },
+  {
+    "tag": "df-demo-slider-accessibility",
+    "importName": "DfDemoSliderAccessibility",
+    "importFile": "./slider/accessibility/slider-accessibility",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-slider-accessibility",
+    "componentName": "Slider",
+    "title": "Accessibility"
+  },
+  {
+    "tag": "df-demo-slider-programmatic",
+    "importName": "DfDemoSliderProgrammatic",
+    "importFile": "./slider/programmatic/slider-programmatic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-slider-programmatic",
+    "componentName": "Slider",
+    "title": "Programmatic Control"
+  },
+  {
+    "tag": "df-demo-slider-form-integration",
+    "importName": "DfDemoSliderFormIntegration",
+    "importFile": "./slider/form-integration/slider-form-integration",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-slider-form-integration",
+    "componentName": "Slider",
+    "title": "Form Integration"
+  },
+  {
+    "tag": "df-demo-old-slider-simple",
+    "importName": "NgbdSliderSimple",
+    "importFile": "./slider-deprecated/ngx-slider/simple/slider-simple",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-old-slider-simple",
+    "title": "Basic",
+    "componentName": "Deprecated Slider"
+  },
+  {
+    "tag": "df-demo-old-slider-double",
+    "importName": "NgbdSliderDouble",
+    "importFile": "./slider-deprecated/ngx-slider/double/slider-double",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-old-slider-double",
+    "title": "Range",
+    "componentName": "Deprecated Slider"
+  },
+  {
+    "tag": "df-demo-old-slider-layout",
+    "importName": "NgbdSliderLayout",
+    "importFile": "./slider-deprecated/ngx-slider/layout/slider-layout",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-old-slider-layout",
+    "title": "Layout",
+    "componentName": "Deprecated Slider"
+  },
+  {
+    "tag": "df-demo-old-slider-inputs",
+    "importName": "NgbdSliderInputs",
+    "importFile": "./slider-deprecated/ngx-slider/inputs/slider-inputs",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-old-slider-inputs",
+    "title": "With inputs",
+    "componentName": "Deprecated Slider"
+  },
+  {
+    "tag": "df-demo-old-slider-icons",
+    "importName": "NgbdSliderIcons",
+    "importFile": "./slider-deprecated/ngx-slider/icons/slider-icons",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-old-slider-icons",
+    "title": "With icons",
+    "componentName": "Deprecated Slider"
+  },
+  {
+    "tag": "df-demo-old-slider-disabled",
+    "importName": "NgbdSliderDisabled",
+    "importFile": "./slider-deprecated/ngx-slider/disabled/slider-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-old-slider-disabled",
+    "title": "Disabled",
+    "componentName": "Deprecated Slider"
+  },
+  {
+    "tag": "df-demo-old-slider-sizing",
+    "importName": "NgbdSliderSizes",
+    "importFile": "./slider-deprecated/ngx-slider/sizing/slider-sizing",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-old-slider-sizing",
+    "title": "Sizes",
+    "componentName": "Deprecated Slider"
+  },
+  {
+    "tag": "df-demo-modal-basic",
+    "importName": "DfDemoModalBasic",
+    "importFile": "./modal/basic/modal-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-modal-basic",
+    "title": "Basic usage",
+    "componentName": "Modal"
+  },
+  {
+    "tag": "df-demo-modal-declarative",
+    "importName": "DfDemoModalDeclarative",
+    "importFile": "./modal/declarative/modal-declarative",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-modal-declarative",
+    "title": "Declarative modal",
+    "componentName": "Modal"
+  },
+  {
+    "tag": "df-demo-modal-template",
+    "importName": "DfDemoModalTemplate",
+    "importFile": "./modal/template/modal-template",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-modal-template",
+    "title": "Template content",
+    "componentName": "Modal"
+  },
+  {
+    "tag": "df-demo-modal-component",
+    "importName": "DfDemoModalComponent",
+    "importFile": "./modal/component/modal-component",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-modal-component",
+    "title": "Component content",
+    "componentName": "Modal"
+  },
+  {
+    "tag": "df-demo-modal-outcome",
+    "importName": "DfDemoModalOutcome",
+    "importFile": "./modal/outcome/modal-outcome",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-modal-outcome",
+    "title": "Closing, dismissing, and outcomes",
+    "componentName": "Modal"
+  },
+  {
+    "tag": "df-demo-modal-dismissal",
+    "importName": "DfDemoModalDismissal",
+    "importFile": "./modal/dismissal/modal-dismissal",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-modal-dismissal",
+    "title": "Controlling dismissal",
+    "componentName": "Modal"
+  },
+  {
+    "tag": "df-demo-modal-presentation",
+    "importName": "DfDemoModalPresentation",
+    "importFile": "./modal/presentation/modal-presentation",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-modal-presentation",
+    "title": "Type, width, and position",
+    "componentName": "Modal"
+  },
+  {
+    "tag": "df-demo-modal-deprecated-basic",
+    "importName": "NgbdModalBasic",
+    "importFile": "./modal-deprecated/basic/modal-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-modal-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Modal"
+  },
+  {
+    "tag": "df-demo-modal-deprecated-centered",
+    "importName": "NgbdModalCentered",
+    "importFile": "./modal-deprecated/centered/modal-centered",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-modal-deprecated-centered",
+    "title": "Centered",
+    "componentName": "Modal"
+  },
+  {
+    "tag": "df-demo-modal-deprecated-information",
+    "importName": "NgbdModalInformation",
+    "importFile": "./modal-deprecated/information/modal-information",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-modal-deprecated-information",
+    "title": "Informative",
+    "componentName": "Modal"
+  },
+  {
+    "tag": "df-demo-modal-deprecated-alert",
+    "importName": "NgbdModalAlert",
+    "importFile": "./modal-deprecated/alert/modal-alert",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-modal-deprecated-alert",
+    "title": "As an alert",
+    "componentName": "Modal"
+  },
+  {
+    "tag": "df-demo-modal-deprecated-long",
+    "importName": "NgbdModalLong",
+    "importFile": "./modal-deprecated/long/modal-long",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-modal-deprecated-long",
+    "title": "Long content scrolling",
+    "componentName": "Modal"
+  },
+  {
+    "tag": "df-demo-modal-deprecated-component",
+    "importName": "NgbdModalComponent",
+    "importFile": "./modal-deprecated/component/modal-component",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-modal-deprecated-component",
+    "title": "With component as content",
+    "componentName": "Modal"
+  },
+  {
+    "tag": "df-demo-modal-deprecated-withoutheader",
+    "importName": "NgbdModalWithoutheader",
+    "importFile": "./modal-deprecated/withoutheader/modal-withoutheader",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-modal-deprecated-withoutheader",
+    "title": "Without header",
+    "componentName": "Modal"
+  },
+  {
+    "tag": "df-demo-card-basic",
+    "importName": "DfDemoCardBasic",
+    "importFile": "./card/basic/card-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-basic",
+    "title": "Basic Usage",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-actions",
+    "importName": "DfDemoCardActions",
+    "importFile": "./card/actions/card-actions",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-actions",
+    "title": "Call to action",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-button",
+    "importName": "DfDemoCardButton",
+    "importFile": "./card/button/card-button",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-button",
+    "title": "Card Button",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-checkbox",
+    "importName": "DfDemoCardCheckbox",
+    "importFile": "./card/checkbox/card-checkbox",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-checkbox",
+    "title": "Checkbox Cards",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-radio",
+    "importName": "DfDemoCardRadio",
+    "importFile": "./card/radio/card-radio",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-radio",
+    "title": "Radio Cards",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-group",
+    "importName": "DfDemoCardGroup",
+    "importFile": "./card/group/card-group",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-group",
+    "title": "Card Group",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-group-checkbox",
+    "importName": "DfDemoCardGroupCheckbox",
+    "importFile": "./card/group-checkbox/card-group-checkbox",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-group-checkbox",
+    "title": "Card Group Checkbox",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-group-radio",
+    "importName": "DfDemoCardGroupRadio",
+    "importFile": "./card/group-radio/card-group-radio",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-group-radio",
+    "title": "Card Group Radio",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-deprecated-basic",
+    "importName": "NgbdCardsBasic",
+    "importFile": "./card-deprecated/basic/cards-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-deprecated-content",
+    "importName": "NgbdCardsContent",
+    "importFile": "./card-deprecated/content/cards-content",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-deprecated-content",
+    "title": "Content",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-deprecated-expandable",
+    "importName": "NgbdCardsExpandable",
+    "importFile": "./card-deprecated/expandable/cards-expandable",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-deprecated-expandable",
+    "title": "Expandable",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-deprecated-layout",
+    "importName": "NgbdCardsLayout",
+    "importFile": "./card-deprecated/layout/cards-layout",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-deprecated-layout",
+    "title": "Layout",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-deprecated-group",
+    "importName": "NgbdCardsGroup",
+    "importFile": "./card-deprecated/group/cards-group",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-deprecated-group",
+    "title": "Group",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-deprecated-deck",
+    "importName": "NgbdCardsDeck",
+    "importFile": "./card-deprecated/deck/cards-deck",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-deprecated-deck",
+    "title": "Grid",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-deprecated-focusable",
+    "importName": "NgbdCardsFocusable",
+    "importFile": "./card-deprecated/focusable/cards-focusable",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-deprecated-focusable",
+    "title": "Focusable",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-deprecated-selectable",
+    "importName": "NgbdCardsSelectable",
+    "importFile": "./card-deprecated/selectable/cards-selectable",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-deprecated-selectable",
+    "title": "Selectable",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-deprecated-no-border",
+    "importName": "NgbdCardsNoBorder",
+    "importFile": "./card-deprecated/no-border/cards-no-border",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-deprecated-no-border",
+    "title": "No Border",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-card-deprecated-background",
+    "importName": "NgbdCardsBackground",
+    "importFile": "./card-deprecated/background-colors/cards-background-colors",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-card-deprecated-background",
+    "title": "Blue Version",
+    "componentName": "Card"
+  },
+  {
+    "tag": "df-demo-rating-deprecated-basic",
+    "importName": "NgbdRatingBasic",
+    "importFile": "./rating-deprecated/basic/rating-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-rating-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Rating"
+  },
+  {
+    "tag": "df-demo-rating-deprecated-tiny",
+    "importName": "NgbdRatingTiny",
+    "importFile": "./rating-deprecated/tiny/rating-tiny",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-rating-deprecated-tiny",
+    "title": "Tiny Display (Readonly)",
+    "componentName": "Rating"
+  },
+  {
+    "tag": "df-demo-rating-deprecated-events",
+    "importName": "NgbdRatingEvents",
+    "importFile": "./rating-deprecated/events/rating-events",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-rating-deprecated-events",
+    "title": "States",
+    "componentName": "Rating"
+  },
+  {
+    "tag": "df-demo-rating-deprecated-template",
+    "importName": "DfRatingTemplate",
+    "importFile": "./rating-deprecated/template/rating-template",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-rating-deprecated-template",
+    "title": "Custom style",
+    "componentName": "Rating"
+  },
+  {
+    "tag": "df-demo-rating-deprecated-decimal",
+    "importName": "NgbdRatingDecimal",
+    "importFile": "./rating-deprecated/decimal/rating-decimal",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-rating-deprecated-decimal",
+    "title": "Decimal value",
+    "componentName": "Rating"
+  },
+  {
+    "tag": "df-demo-rating-deprecated-sizes",
+    "importName": "NgbdRatingSizes",
+    "importFile": "./rating-deprecated/sizes/rating-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-rating-deprecated-sizes",
+    "title": "Sizes",
+    "componentName": "Rating"
+  },
+  {
+    "tag": "df-demo-rating-deprecated-form",
+    "importName": "NgbdRatingForm",
+    "importFile": "./rating-deprecated/form/rating-form",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-rating-deprecated-form",
+    "title": "Validation",
+    "componentName": "Rating"
+  },
+  {
+    "tag": "df-demo-rating-deprecated-review",
+    "importName": "NgbdRatingReview",
+    "importFile": "./rating-deprecated/reviews/rating-reviews",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-rating-deprecated-review",
+    "title": "With review",
+    "componentName": "Rating"
+  },
+  {
+    "tag": "df-demo-rating-basic",
+    "importName": "DfDemoRatingBasic",
+    "importFile": "./rating/basic/rating-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-rating-basic",
+    "title": "Basic Usage",
+    "componentName": "Rating"
+  },
+  {
+    "tag": "df-demo-rating-displayed-value",
+    "importName": "DfDemoRatingDisplayedValue",
+    "importFile": "./rating/displayed-value/rating-displayed-value",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-rating-displayed-value",
+    "title": "Displayed Value",
+    "componentName": "Rating"
+  },
+  {
+    "tag": "df-demo-rating-compact",
+    "importName": "DfDemoRatingCompact",
+    "importFile": "./rating/compact/rating-compact",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-rating-compact",
+    "title": "Compact View",
+    "componentName": "Rating"
+  },
+  {
+    "tag": "df-demo-rating-sizes",
+    "importName": "DfDemoRatingSizes",
+    "importFile": "./rating/sizes/rating-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-rating-sizes",
+    "title": "Sizes",
+    "componentName": "Rating"
+  },
+  {
+    "tag": "df-demo-rating-signal-forms",
+    "importName": "DfDemoRatingSignalForms",
+    "importFile": "./rating/signal-forms/rating-signal-forms",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-rating-signal-forms",
+    "title": "Forms Integration",
+    "componentName": "Rating"
+  },
+  {
+    "tag": "df-demo-tree-deprecated-basic",
+    "importName": "DfdTreeDeprecatedBasic",
+    "importFile": "./tree-deprecated/basic/basic-tree",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tree-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Tree"
+  },
+  {
+    "tag": "df-demo-accordion-deprecated-basic",
+    "importName": "NgbdAccordionBasic",
+    "importFile": "./accordion-deprecated/basic/accordion-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Accordion"
+  },
+  {
+    "tag": "df-demo-accordion-deprecated-reverse",
+    "importName": "NgbdAccordionReverse",
+    "importFile": "./accordion-deprecated/reverse/accordion-reverse",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-deprecated-reverse",
+    "title": "Left Arrow",
+    "componentName": "Accordion"
+  },
+  {
+    "tag": "df-demo-accordion-deprecated-with-separator",
+    "importName": "NgbdAccordionWithsep",
+    "importFile": "./accordion-deprecated/withsep/accordion-withsep",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-deprecated-with-separator",
+    "title": "With Separator",
+    "componentName": "Accordion"
+  },
+  {
+    "tag": "df-demo-accordion-deprecated-sizes",
+    "importName": "NgbdAccordionSizes",
+    "importFile": "./accordion-deprecated/sizes/accordion-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-deprecated-sizes",
+    "title": "Sizes",
+    "componentName": "Accordion"
+  },
+  {
+    "tag": "df-demo-accordion-deprecated-subtitles",
+    "importName": "NgbdAccordionSubtitles",
+    "importFile": "./accordion-deprecated/subtitles/accordion-subtitles",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-deprecated-subtitles",
+    "title": "With subtitles",
+    "componentName": "Accordion"
+  },
+  {
+    "tag": "df-demo-accordion-deprecated-icons",
+    "importName": "NgbdAccordionIcons",
+    "importFile": "./accordion-deprecated/icons/accordion-icons",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-deprecated-icons",
+    "title": "With icons",
+    "componentName": "Accordion"
+  },
+  {
+    "tag": "df-demo-accordion-deprecated-radio",
+    "importName": "DfdAccordionRadio",
+    "importFile": "./accordion-deprecated/radio/accordion-radio",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-deprecated-radio",
+    "title": "Basic selectable",
+    "componentName": "Accordion"
+  },
+  {
+    "tag": "df-demo-accordion-deprecated-radio-custom",
+    "importName": "DfdAccordionRadioCustom",
+    "importFile": "./accordion-deprecated/radiocustom/accordion-radio-custom",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-deprecated-radio-custom",
+    "title": "Custom selectable",
+    "componentName": "Accordion"
+  },
+  {
+    "tag": "df-demo-accordion-deprecated-static",
+    "importName": "NgbdAccordionStatic",
+    "importFile": "./accordion-deprecated/static/accordion-static",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-deprecated-static",
+    "title": "One open panel at a time",
+    "componentName": "Accordion"
+  },
+  {
+    "tag": "df-demo-accordion-deprecated-toggle",
+    "importName": "NgbdAccordionToggle",
+    "importFile": "./accordion-deprecated/toggle/accordion-toggle",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-deprecated-toggle",
+    "title": "Custom triggers",
+    "componentName": "Accordion"
+  },
+  {
+    "tag": "df-demo-accordion-deprecated-with-numbers",
+    "importName": "NgbdAccordionWithnumbers",
+    "importFile": "./accordion-deprecated/withnumbers/accordion-withnumbers",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-deprecated-with-numbers",
+    "title": "With numbers",
+    "componentName": "Accordion"
+  },
+  {
+    "tag": "df-demo-accordion-basic",
+    "importName": "DfDemoAccordionBasic",
+    "importFile": "./accordion/basic/accordion-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-basic",
+    "componentName": "Accordion",
+    "title": "Basic Usage"
+  },
+  {
+    "tag": "df-demo-accordion-close-others",
+    "importName": "DfDemoAccordionCloseOthers",
+    "importFile": "./accordion/close-others/accordion-close-others",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-close-others",
+    "componentName": "Accordion",
+    "title": "Single Panel Open"
+  },
+  {
+    "tag": "df-demo-accordion-separator",
+    "importName": "DfDemoAccordionSeparator",
+    "importFile": "./accordion/separator/accordion-separator",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-separator",
+    "componentName": "Accordion",
+    "title": "Separator"
+  },
+  {
+    "tag": "df-demo-accordion-selectable",
+    "importName": "DfDemoAccordionSelectable",
+    "importFile": "./accordion/selectable/accordion-selectable",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-selectable",
+    "componentName": "Accordion",
+    "title": "Selectable"
+  },
+  {
+    "tag": "df-demo-accordion-selectable-extended",
+    "importName": "DfDemoAccordionSelectableExtended",
+    "importFile": "./accordion/selectable-extended/accordion-selectable-extended",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-selectable-extended",
+    "componentName": "Accordion",
+    "title": "Selectable Extended"
+  },
+  {
+    "tag": "df-demo-accordion-interactive",
+    "importName": "DfDemoAccordionInteractive",
+    "importFile": "./accordion/interactive/accordion-interactive",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-interactive",
+    "componentName": "Accordion",
+    "title": "Interactive"
+  },
+  {
+    "tag": "df-demo-accordion-interactive-addons-subtitle",
+    "importName": "DfDemoAccordionInteractiveAddonsSubtitle",
+    "importFile": "./accordion/interactive-addons-subtitle/accordion-interactive-addons-subtitle",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-interactive-addons-subtitle",
+    "componentName": "Accordion",
+    "title": "Interactive with Addons & Subtitle"
+  },
+  {
+    "tag": "df-demo-accordion-addons-subtitle",
+    "importName": "DfDemoAccordionAddonsSubtitle",
+    "importFile": "./accordion/addons-subtitle/accordion-addons-subtitle",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-addons-subtitle",
+    "componentName": "Accordion",
+    "title": "Addons & Subtitle"
+  },
+  {
+    "tag": "df-demo-accordion-programmatic-control",
+    "importName": "DfDemoAccordionProgrammaticControl",
+    "importFile": "./accordion/programmatic-control/accordion-programmatic-control",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-accordion-programmatic-control",
+    "componentName": "Accordion",
+    "title": "Programmatic Control"
+  },
+  {
+    "tag": "df-demo-typeahead-deprecated-basic",
+    "importName": "DfdTypeaheadDeprecatedBasic",
+    "importFile": "./typeahead-deprecated/basic/typeahead-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-typeahead-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Typeahead"
+  },
+  {
+    "tag": "df-demo-typeahead-deprecated-focus",
+    "importName": "DfdTypeaheadDeprecatedFocus",
+    "importFile": "./typeahead-deprecated/focus/typeahead-focus",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-typeahead-deprecated-focus",
+    "title": "Suggestions on focus",
+    "componentName": "Typeahead"
+  },
+  {
+    "tag": "df-demo-typeahead-deprecated-http",
+    "importName": "DfdTypeaheadDeprecatedHttp",
+    "importFile": "./typeahead-deprecated/http/typeahead-http",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-typeahead-deprecated-http",
+    "title": "Wikipedia suggestions",
+    "componentName": "Typeahead"
+  },
+  {
+    "tag": "df-demo-typeahead-deprecated-format",
+    "importName": "DfdTypeaheadDeprecatedFormat",
+    "importFile": "./typeahead-deprecated/format/typeahead-format",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-typeahead-deprecated-format",
+    "title": "Formatted suggestions",
+    "componentName": "Typeahead"
+  },
+  {
+    "tag": "df-demo-typeahead-deprecated-template",
+    "importName": "DfdTypeaheadDeprecatedTemplate",
+    "importFile": "./typeahead-deprecated/template/typeahead-template",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-typeahead-deprecated-template",
+    "title": "Custom style",
+    "componentName": "Typeahead"
+  },
+  {
+    "tag": "df-demo-typeahead-deprecated-config",
+    "importName": "DfdTypeaheadDeprecatedConfig",
+    "importFile": "./typeahead-deprecated/config/typeahead-config",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-typeahead-deprecated-config",
+    "title": "Global configuration",
+    "componentName": "Typeahead"
+  },
+  {
+    "tag": "df-demo-typeahead-deprecated-sizes",
+    "importName": "DfdTypeaheadDeprecatedSizes",
+    "importFile": "./typeahead-deprecated/sizes/typeahead-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-typeahead-deprecated-sizes",
+    "title": "Sizes",
+    "componentName": "Typeahead"
+  },
+  {
+    "tag": "df-demo-badge-deprecated-basic",
+    "importName": "DfdBadgesBasic",
+    "importFile": "./badge-deprecated/basic/basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-badge-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Badge"
+  },
+  {
+    "tag": "df-demo-badge-deprecated-interactive",
+    "importName": "DfdBadgesInteractive",
+    "importFile": "./badge-deprecated/interactive/badges-interactive",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-badge-deprecated-interactive",
+    "title": "Interactive",
+    "componentName": "Badge"
+  },
+  {
+    "tag": "df-demo-badge-deprecated-closable",
+    "importName": "DfdBadgesClosable",
+    "importFile": "./badge-deprecated/closable/badges-closable",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-badge-deprecated-closable",
+    "title": "Closable",
+    "componentName": "Badge"
+  },
+  {
+    "tag": "df-demo-badge-deprecated-withicon",
+    "importName": "DfdBadgesWithIcon",
+    "importFile": "./badge-deprecated/withicon/badges-withicon",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-badge-deprecated-withicon",
+    "title": "With icon",
+    "componentName": "Badge"
+  },
+  {
+    "tag": "df-demo-badge-deprecated-sizing",
+    "importName": "DfdBadgesSizes",
+    "importFile": "./badge-deprecated/sizing/badges-sizing",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-badge-deprecated-sizing",
+    "title": "Sizes",
+    "componentName": "Badge"
+  },
+  {
+    "tag": "df-demo-badge-deprecated-dot",
+    "importName": "DfdBadgesDot",
+    "importFile": "./badge-deprecated/dot/badges-dot",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-badge-deprecated-dot",
+    "title": "Dot",
+    "componentName": "Badge"
+  },
+  {
+    "tag": "df-demo-badge-deprecated-outline",
+    "importName": "DfdBadgesOutline",
+    "importFile": "./badge-deprecated/outline/badges-outline",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-badge-deprecated-outline",
+    "title": "Outline",
+    "componentName": "Badge"
+  },
+  {
+    "tag": "df-demo-badge-deprecated-disabled",
+    "importName": "DfdBadgesDisabled",
+    "importFile": "./badge-deprecated/disabled/badges-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-badge-deprecated-disabled",
+    "title": "Disabled",
+    "componentName": "Badge"
+  },
+  {
+    "tag": "df-demo-breadcrumbs-deprecated-basic",
+    "importName": "NgbdBreadcrumbsBasic",
+    "importFile": "./breadcrumbs-deprecated/basic/breadcrumbs-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-breadcrumbs-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Breadcrumb"
+  },
+  {
+    "tag": "df-demo-breadcrumbs-deprecated-basic-in-out",
+    "importName": "NgbdBreadcrumbsBasicInOut",
+    "importFile": "./breadcrumbs-deprecated/basic-in-out/breadcrumbs-basic-in-out",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-breadcrumbs-deprecated-basic-in-out",
+    "title": "Using input/output",
+    "componentName": "Breadcrumb"
+  },
+  {
+    "tag": "df-demo-breadcrumbs-deprecated-sizes",
+    "importName": "NgbdBreadcrumbsSizes",
+    "importFile": "./breadcrumbs-deprecated/sizes/breadcrumbs-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-breadcrumbs-deprecated-sizes",
+    "title": "Sizes",
+    "componentName": "Breadcrumb"
+  },
+  {
+    "tag": "df-demo-breadcrumb-basic",
+    "importName": "DfDemoBreadcrumbBasic",
+    "importFile": "./breadcrumb/basic/breadcrumb-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-breadcrumb-basic",
+    "title": "Basic",
+    "componentName": "Breadcrumb"
+  },
+  {
+    "tag": "df-demo-breadcrumb-icons",
+    "importName": "DfDemoBreadcrumbIcons",
+    "importFile": "./breadcrumb/icons/breadcrumb-icons",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-breadcrumb-icons",
+    "title": "Icons",
+    "componentName": "Breadcrumb"
+  },
+  {
+    "tag": "df-demo-breadcrumb-two-items",
+    "importName": "DfDemoBreadcrumbTwoItems",
+    "importFile": "./breadcrumb/two-items/breadcrumb-two-items",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-breadcrumb-two-items",
+    "title": "Two items",
+    "componentName": "Breadcrumb"
+  },
+  {
+    "tag": "df-demo-buttongroup-deprecated-basic",
+    "importName": "NgbdButtongroupsBasic",
+    "importFile": "./buttongroup-deprecated/basic/buttongroup-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-buttongroup-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Button group"
+  },
+  {
+    "tag": "df-demo-buttongroup-deprecated-disabled",
+    "importName": "NgbdButtongroupsDisabled",
+    "importFile": "./buttongroup-deprecated/disabled/buttongroup-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-buttongroup-deprecated-disabled",
+    "title": "Disabled",
+    "componentName": "Button group"
+  },
+  {
+    "tag": "df-demo-buttongroup-deprecated-dropdown",
+    "importName": "NgbdButtongroupsDropdown",
+    "importFile": "./buttongroup-deprecated/dropdown/buttongroup-dropdown",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-buttongroup-deprecated-dropdown",
+    "title": "With dropdown",
+    "componentName": "Button group"
+  },
+  {
+    "tag": "df-demo-buttongroup-deprecated-toolbar",
+    "importName": "NgbdButtongroupsToolbar",
+    "importFile": "./buttongroup-deprecated/toolbar/buttongroup-toolbar",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-buttongroup-deprecated-toolbar",
+    "title": "Toolbar",
+    "componentName": "Button group"
+  },
+  {
+    "tag": "df-demo-buttongroup-deprecated-sizing",
+    "importName": "NgbdButtongroupsSizes",
+    "importFile": "./buttongroup-deprecated/sizing/buttongroup-sizing",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-buttongroup-deprecated-sizing",
+    "title": "Sizes",
+    "componentName": "Button group"
+  },
+  {
+    "tag": "df-demo-buttongroup-deprecated-checkbox",
+    "importName": "NgbdCheckboxButtons",
+    "importFile": "./buttongroup-deprecated/checkbox/checkbox-buttons",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-buttongroup-deprecated-checkbox",
+    "title": "Checkbox example",
+    "componentName": "Button group"
+  },
+  {
+    "tag": "df-demo-buttongroup-deprecated-radio",
+    "importName": "NgbdsRadioButton",
+    "importFile": "./buttongroup-deprecated/radio/radio-buttons",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-buttongroup-deprecated-radio",
+    "title": "Radio button example",
+    "componentName": "Button group"
+  },
+  {
+    "tag": "df-demo-button-deprecated-basic",
+    "importName": "DfdButtonsBasic",
+    "importFile": "./button-deprecated/basic/buttons-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-button-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Button"
+  },
+  {
+    "tag": "df-demo-button-deprecated-icon",
+    "importName": "DfdButtonsIcon",
+    "importFile": "./button-deprecated/icon/buttons-icon",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-button-deprecated-icon",
+    "title": "With icon",
+    "componentName": "Button"
+  },
+  {
+    "tag": "df-demo-button-deprecated-disabled",
+    "importName": "DfdButtonsDisabled",
+    "importFile": "./button-deprecated/disabled/buttons-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-button-deprecated-disabled",
+    "title": "Disabled",
+    "componentName": "Button"
+  },
+  {
+    "tag": "df-demo-button-deprecated-sizing",
+    "importName": "DfdButtonsSizes",
+    "importFile": "./button-deprecated/sizing/buttons-sizing",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-button-deprecated-sizing",
+    "title": "Sizes",
+    "componentName": "Button"
+  },
+  {
+    "tag": "df-demo-button-deprecated-block",
+    "importName": "DfdButtonsBlock",
+    "importFile": "./button-deprecated/block/buttons-block",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-button-deprecated-block",
+    "title": "Block",
+    "componentName": "Button"
+  },
+  {
+    "tag": "df-demo-button-deprecated-icononly",
+    "importName": "DfdButtonsIconOnly",
+    "importFile": "./button-deprecated/icononly/buttons-icononly",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-button-deprecated-icononly",
+    "title": "With icon only",
+    "componentName": "Button"
+  },
+  {
+    "tag": "df-demo-button-deprecated-mirror",
+    "importName": "DfdButtonsMirror",
+    "importFile": "./button-deprecated/mirror/buttons-mirror",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-button-deprecated-mirror",
+    "title": "Color Mirror",
+    "componentName": "Button"
+  },
+  {
+    "tag": "df-demo-carousel-deprecated-basic",
+    "importName": "DfdCarouselDeprecatedBasic",
+    "importFile": "./carousel-deprecated/basic/carousel-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-carousel-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Carousel"
+  },
+  {
+    "tag": "df-demo-carousel-deprecated-navigation",
+    "importName": "DfdCarouselDeprecatedNavigation",
+    "importFile": "./carousel-deprecated/navigation/carousel-navigation",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-carousel-deprecated-navigation",
+    "title": "Toggle navigation arrows and indicators",
+    "componentName": "Carousel"
+  },
+  {
+    "tag": "df-demo-carousel-deprecated-config",
+    "importName": "DfdCarouselDeprecatedConfig",
+    "importFile": "./carousel-deprecated/config/carousel-config",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-carousel-deprecated-config",
+    "title": "Global configuration",
+    "componentName": "Carousel"
+  },
+  {
+    "tag": "df-demo-checkbox-deprecated-basic",
+    "importName": "NgbdCheckboxBasic",
+    "importFile": "./checkbox-deprecated/basic/checkbox-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-checkbox-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Checkbox"
+  },
+  {
+    "tag": "df-demo-checkbox-deprecated-disabled",
+    "importName": "NgbdCheckboxDisabled",
+    "importFile": "./checkbox-deprecated/disabled/checkbox-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-checkbox-deprecated-disabled",
+    "title": "Disabled",
+    "componentName": "Checkbox"
+  },
+  {
+    "tag": "df-demo-checkbox-deprecated-mandatory",
+    "importName": "NgbdCheckboxMandatory",
+    "importFile": "./checkbox-deprecated/mandatory/checkbox-mandatory",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-checkbox-deprecated-mandatory",
+    "title": "Mandatory",
+    "componentName": "Checkbox"
+  },
+  {
+    "tag": "df-demo-checkbox-deprecated-validation",
+    "importName": "NgbdCheckboxValidation",
+    "importFile": "./checkbox-deprecated/validation/checkbox-validation",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-checkbox-deprecated-validation",
+    "title": "Validation",
+    "componentName": "Checkbox"
+  },
+  {
+    "tag": "df-demo-checkbox-deprecated-group",
+    "importName": "NgbdCheckboxGroup",
+    "importFile": "./checkbox-deprecated/group/checkbox-group",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-checkbox-deprecated-group",
+    "title": "Group",
+    "componentName": "Checkbox"
+  },
+  {
+    "tag": "df-demo-checkbox-deprecated-sizes",
+    "importName": "NgbdCheckboxSizes",
+    "importFile": "./checkbox-deprecated/sizes/checkbox-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-checkbox-deprecated-sizes",
+    "title": "Sizes",
+    "componentName": "Checkbox"
+  },
+  {
+    "tag": "df-demo-checkbox-basic",
+    "importName": "DfDemoCheckboxBasic",
+    "importFile": "./checkbox/basic/checkbox-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-checkbox-basic",
+    "componentName": "Checkbox",
+    "title": "Basic Usage"
+  },
+  {
+    "tag": "df-demo-checkbox-mandatory",
+    "importName": "DfDemoCheckboxMandatory",
+    "importFile": "./checkbox/mandatory/checkbox-mandatory",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-checkbox-mandatory",
+    "componentName": "Checkbox",
+    "title": "Mandatory"
+  },
+  {
+    "tag": "df-demo-checkbox-group-simple",
+    "importName": "DfDemoCheckboxGroupSimple",
+    "importFile": "./checkbox/group/simple/checkbox-group-simple",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-checkbox-group-simple",
+    "componentName": "Checkbox",
+    "title": "Simple group"
+  },
+  {
+    "tag": "df-demo-checkbox-group-select-all",
+    "importName": "DfDemoCheckboxGroupSelectAll",
+    "importFile": "./checkbox/group/select-all/checkbox-group-select-all",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-checkbox-group-select-all",
+    "componentName": "Checkbox",
+    "title": "Select-all checkbox"
+  },
+  {
+    "tag": "df-demo-checkbox-button-group",
+    "importName": "DfDemoCheckboxButtonGroup",
+    "importFile": "./buttongroup/checkbox/checkbox-button-group",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-checkbox-button-group",
+    "componentName": "Checkbox",
+    "title": "Button groups"
+  },
+  {
+    "tag": "df-demo-checkbox-disabled",
+    "importName": "DfDemoCheckboxDisabled",
+    "importFile": "./checkbox/disabled/checkbox-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-checkbox-disabled",
+    "componentName": "Checkbox",
+    "title": "Disabled"
+  },
+  {
+    "tag": "df-demo-collapse-deprecated-basic",
+    "importName": "DfdCollapseDeprecatedBasic",
+    "importFile": "./collapse-deprecated/basic/collapse-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-collapse-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Collapse"
+  },
+  {
+    "tag": "df-demo-collapse-deprecated-fixed",
+    "importName": "DfdCollapseDeprecatedFixed",
+    "importFile": "./collapse-deprecated/fixed/collapse-fixed",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-collapse-deprecated-fixed",
+    "title": "See more",
+    "componentName": "Collapse"
+  },
+  {
+    "tag": "df-demo-collapse-deprecated-disabled",
+    "importName": "DfdCollapseDeprecatedDisabled",
+    "importFile": "./collapse-deprecated/disabled/collapse-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-collapse-deprecated-disabled",
+    "title": "Disabled",
+    "componentName": "Collapse"
+  },
+  {
+    "tag": "df-demo-datepicker-deprecated-basic",
+    "importName": "NgbdDatepickerBasic",
+    "importFile": "./datepicker-deprecated/basic/datepicker-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-datepicker-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Datepicker"
+  },
+  {
+    "tag": "df-demo-datepicker-deprecated-popup",
+    "importName": "NgbdDatepickerPopup",
+    "importFile": "./datepicker-deprecated/popup/datepicker-popup",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-datepicker-deprecated-popup",
+    "title": "In a menu",
+    "componentName": "Datepicker"
+  },
+  {
+    "tag": "df-demo-datepicker-deprecated-multiple",
+    "importName": "NgbdDatepickerMultiple",
+    "importFile": "./datepicker-deprecated/multiple/datepicker-multiple",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-datepicker-deprecated-multiple",
+    "title": "Multiple months",
+    "componentName": "Datepicker"
+  },
+  {
+    "tag": "df-demo-datepicker-deprecated-range",
+    "importName": "NgbdDatepickerRange",
+    "importFile": "./datepicker-deprecated/range/datepicker-range",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-datepicker-deprecated-range",
+    "title": "Range",
+    "componentName": "Datepicker"
+  },
+  {
+    "tag": "df-demo-datepicker-deprecated-range-single",
+    "importName": "NgbdDatepickerRangeSingle",
+    "importFile": "./datepicker-deprecated/range-single/datepicker-range-single",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-datepicker-deprecated-range-single",
+    "title": "Range Single",
+    "componentName": "Datepicker"
+  },
+  {
+    "tag": "df-demo-datepicker-deprecated-disabled",
+    "importName": "NgbdDatepickerDisabled",
+    "importFile": "./datepicker-deprecated/disabled/datepicker-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-datepicker-deprecated-disabled",
+    "title": "Disabled",
+    "componentName": "Datepicker"
+  },
+  {
+    "tag": "df-demo-datepicker-deprecated-adapter",
+    "importName": "NgbdDatepickerAdapter",
+    "importFile": "./datepicker-deprecated/adapter/datepicker-adapter",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-datepicker-deprecated-adapter",
+    "title": "Custom date model",
+    "componentName": "Datepicker"
+  },
+  {
+    "tag": "df-demo-datepicker-deprecated-i18n",
+    "importName": "NgbdDatepickerI18n",
+    "importFile": "./datepicker-deprecated/i18n/datepicker-i18n",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-datepicker-deprecated-i18n",
+    "title": "Internationalization",
+    "componentName": "Datepicker"
+  },
+  {
+    "tag": "df-demo-datepicker-deprecated-config",
+    "importName": "NgbdDatepickerConfig",
+    "importFile": "./datepicker-deprecated/config/datepicker-config",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-datepicker-deprecated-config",
+    "title": "Global configuration",
+    "componentName": "Datepicker"
+  },
+  {
+    "tag": "df-demo-datepicker-deprecated-hebrew",
+    "importName": "NgbdDatepickerHebrew",
+    "importFile": "./datepicker-deprecated/hebrew/datepicker-hebrew",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-datepicker-deprecated-hebrew",
+    "title": "Hebrew",
+    "componentName": "Datepicker"
+  },
+  {
+    "tag": "df-demo-datepicker-deprecated-islamiccivil",
+    "importName": "NgbdDatepickerIslamiccivil",
+    "importFile": "./datepicker-deprecated/islamiccivil/datepicker-islamiccivil",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-datepicker-deprecated-islamiccivil",
+    "title": "Islamic Civil",
+    "componentName": "Datepicker"
+  },
+  {
+    "tag": "df-demo-datepicker-deprecated-islamicumalqura",
+    "importName": "NgbdDatepickerIslamicumalqura",
+    "importFile": "./datepicker-deprecated/islamicumalqura/datepicker-islamicumalqura",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-datepicker-deprecated-islamicumalqura",
+    "title": "Islamic Umalqura",
+    "componentName": "Datepicker"
+  },
+  {
+    "tag": "df-demo-datepicker-deprecated-jalali",
+    "importName": "NgbdDatepickerJalali",
+    "importFile": "./datepicker-deprecated/jalali/datepicker-jalali",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-datepicker-deprecated-jalali",
+    "title": "Jalali",
+    "componentName": "Datepicker"
+  },
+  {
+    "tag": "df-demo-datepicker-deprecated-demo-overview",
+    "importName": "NgbdDatepickerDemoOverview",
+    "importFile": "./datepicker-deprecated/demo-overview/datepicker-demo-overview",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-datepicker-deprecated-demo-overview",
+    "title": "Vacations",
+    "componentName": "Datepicker"
+  },
+  {
+    "tag": "df-demo-dropdown-deprecated-basic",
+    "importName": "NgbdDropdownBasic",
+    "importFile": "./dropdown-deprecated/basic/dropdown-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-dropdown-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Dropdown"
+  },
+  {
+    "tag": "df-demo-dropdown-deprecated-config",
+    "importName": "NgbdDropdownConfig",
+    "importFile": "./dropdown-deprecated/config/dropdown-config",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-dropdown-deprecated-config",
+    "title": "Global configuration",
+    "componentName": "Dropdown"
+  },
+  {
+    "tag": "df-demo-dropdown-deprecated-disabled",
+    "importName": "NgbdDropdownDisabled",
+    "importFile": "./dropdown-deprecated/disabled/dropdown-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-dropdown-deprecated-disabled",
+    "title": "Disabled",
+    "componentName": "Dropdown"
+  },
+  {
+    "tag": "df-demo-dropdown-deprecated-divider",
+    "importName": "NgbdDropdownDivider",
+    "importFile": "./dropdown-deprecated/divider/dropdown-divider",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-dropdown-deprecated-divider",
+    "title": "With a divider",
+    "componentName": "Dropdown"
+  },
+  {
+    "tag": "df-demo-dropdown-deprecated-icon",
+    "importName": "NgbdDropdownIcon",
+    "importFile": "./dropdown-deprecated/icon/dropdown-icon",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-dropdown-deprecated-icon",
+    "title": "With icon",
+    "componentName": "Dropdown"
+  },
+  {
+    "tag": "df-demo-dropdown-deprecated-manual",
+    "importName": "NgbdDropdownManual",
+    "importFile": "./dropdown-deprecated/manual/dropdown-manual",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-dropdown-deprecated-manual",
+    "title": "Custom triggers",
+    "componentName": "Dropdown"
+  },
+  {
+    "tag": "df-demo-dropdown-deprecated-sizes",
+    "importName": "NgbdDropdownSizes",
+    "importFile": "./dropdown-deprecated/sizes/dropdown-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-dropdown-deprecated-sizes",
+    "title": "Sizes",
+    "componentName": "Dropdown"
+  },
+  {
+    "tag": "df-demo-dropdown-deprecated-split",
+    "importName": "NgbdDropdownSplit",
+    "importFile": "./dropdown-deprecated/split/dropdown-split",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-dropdown-deprecated-split",
+    "title": "Split",
+    "componentName": "Dropdown"
+  },
+  {
+    "tag": "df-demo-dropdown-deprecated-standalone",
+    "importName": "NgbdDropdownStandalone",
+    "importFile": "./dropdown-deprecated/standalone/dropdown-standalone",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-dropdown-deprecated-standalone",
+    "title": "Standalone",
+    "componentName": "Dropdown"
+  },
+  {
+    "tag": "df-demo-fonts-styles",
+    "importName": "NgbdFontsStyles",
+    "importFile": "./fonts/styles/fonts-styles",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-fonts-styles",
+    "title": "Styles",
+    "componentName": "Typography"
+  },
+  {
+    "tag": "df-demo-fonts-inline",
+    "importName": "NgbdFontsInline",
+    "importFile": "./fonts/inline/fonts-inline",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-fonts-inline",
+    "title": "Inline text elements",
+    "componentName": "Typography"
+  },
+  {
+    "tag": "df-demo-fonts-blockquote",
+    "importName": "NgbdFontsBlockquote",
+    "importFile": "./fonts/blockquote/fonts-blockquote",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-fonts-blockquote",
+    "title": "Blockquotes",
+    "componentName": "Typography"
+  },
+  {
+    "tag": "df-demo-fonts-list",
+    "importName": "NgbdFontsList",
+    "importFile": "./fonts/list/fonts-list",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-fonts-list",
+    "title": "Lists",
+    "componentName": "Typography"
+  },
+  {
+    "tag": "df-demo-fonts-wrap",
+    "importName": "NgbdFontsWrap",
+    "importFile": "./fonts/wrap/fonts-wrap",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-fonts-wrap",
+    "title": "Text wrapping and overflow",
+    "componentName": "Typography"
+  },
+  {
+    "tag": "df-demo-fonts-transform",
+    "importName": "NgbdFontsTransform",
+    "importFile": "./fonts/transform/fonts-transform",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-fonts-transform",
+    "title": "Text transform",
+    "componentName": "Typography"
+  },
+  {
+    "tag": "df-demo-fonts-weight",
+    "importName": "NgbdFontsWeight",
+    "importFile": "./fonts/weight/fonts-weight",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-fonts-weight",
+    "title": "Font weight and italics",
+    "componentName": "Typography"
+  },
+  {
+    "tag": "df-demo-fonts-languages",
+    "importName": "NgbdFontsLanguages",
+    "importFile": "./fonts/languages/fonts-languages",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-fonts-languages",
+    "title": "Languages",
+    "componentName": "Typography"
+  },
+  {
+    "tag": "df-demo-footer-deprecated-basic",
+    "importName": "DfdFooterDeprecatedBasic",
+    "importFile": "./footer-deprecated/basic/footer-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-footer-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Footer"
+  },
+  {
+    "tag": "df-demo-footer-deprecated-complex",
+    "importName": "DfdFooterDeprecatedComplex",
+    "importFile": "./footer-deprecated/complex/footer-complex",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-footer-deprecated-complex",
+    "title": "Complex",
+    "componentName": "Footer"
+  },
+  {
+    "tag": "df-demo-form-deprecated-layout",
+    "importName": "NgbdFormLayout",
+    "importFile": "./form-deprecated/layout/form-layout",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-form-deprecated-layout",
+    "title": "Layout",
+    "componentName": "Form"
+  },
+  {
+    "tag": "df-demo-form-deprecated-sizing",
+    "importName": "NgbdFormSizes",
+    "importFile": "./form-deprecated/sizing/form-sizing",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-form-deprecated-sizing",
+    "title": "Sizes",
+    "componentName": "Form"
+  },
+  {
+    "tag": "df-demo-form-field-basic",
+    "importName": "DfDemoFormFieldBasic",
+    "importFile": "./form-field/basic/form-field-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-form-field-basic",
+    "title": "Basic",
+    "componentName": "Form field"
+  },
+  {
+    "tag": "df-demo-form-field-label-recommended",
+    "importName": "DfDemoFormFieldLabelRecommended",
+    "importFile": "./form-field/label/recommended/form-field-label-recommended",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-form-field-label-recommended",
+    "title": "Label Recommended",
+    "componentName": "Form field"
+  },
+  {
+    "tag": "df-demo-form-field-label-required",
+    "importName": "DfDemoFormFieldLabelRequired",
+    "importFile": "./form-field/label/required/form-field-label-required",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-form-field-label-required",
+    "title": "Label Required",
+    "componentName": "Form field"
+  },
+  {
+    "tag": "df-demo-form-field-label-inference",
+    "importName": "DfDemoFormFieldLabelInference",
+    "importFile": "./form-field/label/inference/form-field-label-inference",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-form-field-label-inference",
+    "title": "Label Inference",
+    "componentName": "Form field"
+  },
+  {
+    "tag": "df-demo-form-field-label-tooltip",
+    "importName": "DfDemoFormFieldLabelTooltip",
+    "importFile": "./form-field/label/tooltip/form-field-label-tooltip",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-form-field-label-tooltip",
+    "title": "Label Tooltip",
+    "componentName": "Form field"
+  },
+  {
+    "tag": "df-demo-form-field-errors-recommended",
+    "importName": "DfDemoFormFieldErrorsRecommended",
+    "importFile": "./form-field/errors/recommended/form-field-errors-recommended",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-form-field-errors-recommended",
+    "title": "Errors Recommended",
+    "componentName": "Form field"
+  },
+  {
+    "tag": "df-demo-form-field-errors-full-control",
+    "importName": "DfDemoFormFieldErrorsFullControl",
+    "importFile": "./form-field/errors/full-control/form-field-errors-full-control",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-form-field-errors-full-control",
+    "title": "Errors Full Control",
+    "componentName": "Form field"
+  },
+  {
+    "tag": "df-demo-form-field-hints",
+    "importName": "DfDemoFormFieldHints",
+    "importFile": "./form-field/hints/form-field-hints",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-form-field-hints",
+    "title": "Hints",
+    "componentName": "Form field"
+  },
+  {
+    "tag": "df-demo-grids-equalcolumn",
+    "importName": "NgbdGridsEqualcolumn",
+    "importFile": "./grids/equalcolumn/grids-equalcolumn",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-grids-equalcolumn",
+    "title": "Columns of equal width",
+    "componentName": "Grids"
+  },
+  {
+    "tag": "df-demo-grids-column",
+    "importName": "NgbdGridsColumn",
+    "importFile": "./grids/column/grids-column",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-grids-column",
+    "title": "Columns of different widths",
+    "componentName": "Grids"
+  },
+  {
+    "tag": "df-demo-grids-sizes",
+    "importName": "NgbdGridsSizes",
+    "importFile": "./grids/sizes/grids-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-grids-sizes",
+    "title": "Layout depending on screen width",
+    "componentName": "Grids"
+  },
+  {
+    "tag": "df-demo-icon-custom-svg",
+    "importName": "DfDemoIconCustomSvg",
+    "importFile": "./icon/custom-svg/icon-custom-svg",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-icon-custom-svg",
+    "title": "Custom SVG",
+    "componentName": "Icon"
+  },
+  {
+    "tag": "df-demo-icon-deprecated-font",
+    "importName": "DfdIconDeprecatedFont",
+    "importFile": "./icon-deprecated/font/icon-font",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-icon-deprecated-font",
+    "title": "Icon font",
+    "componentName": "Icon"
+  },
+  {
+    "tag": "df-demo-icon-deprecated-svg",
+    "importName": "DfdIconDeprecatedSvg",
+    "importFile": "./icon-deprecated/svg/icon-svg",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-icon-deprecated-svg",
+    "title": "Amadeus logo",
+    "componentName": "Icon"
+  },
+  {
+    "tag": "df-demo-images-deprecated-basic",
+    "importName": "DfdImagesDeprecatedBasic",
+    "importFile": "./images-deprecated/basic/images-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-images-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Image"
+  },
+  {
+    "tag": "df-demo-images-deprecated-caption",
+    "importName": "DfdImagesDeprecatedCaption",
+    "importFile": "./images-deprecated/caption/images-caption",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-images-deprecated-caption",
+    "title": "With caption",
+    "componentName": "Image"
+  },
+  {
+    "tag": "df-demo-images-deprecated-thumbnails",
+    "importName": "DfdImagesDeprecatedThumbnails",
+    "importFile": "./images-deprecated/thumbnails/images-thumbnails",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-images-deprecated-thumbnails",
+    "title": "Thumbnails",
+    "componentName": "Image"
+  },
+  {
+    "tag": "df-demo-input-basic",
+    "importName": "DfDemoInputBasic",
+    "importFile": "./input/basic/input-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-input-basic",
+    "title": "Basic Usage",
+    "componentName": "Input"
+  },
+  {
+    "tag": "df-demo-input-states",
+    "importName": "DfDemoInputStates",
+    "importFile": "./input/states/input-states",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-input-states",
+    "title": "States and Sizes",
+    "componentName": "Input"
+  },
+  {
+    "tag": "df-demo-input-group",
+    "importName": "DfDemoInputGroup",
+    "importFile": "./input/group/input-group",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-input-group",
+    "title": "Input Group",
+    "componentName": "Input"
+  },
+  {
+    "tag": "df-demo-input-multiline",
+    "importName": "DfDemoInputMultiline",
+    "importFile": "./input/multiline/input-multiline",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-input-multiline",
+    "title": "Multiline",
+    "componentName": "Input"
+  },
+  {
+    "tag": "df-demo-inputs-deprecated-basic",
+    "importName": "NgbdInputsBasic",
+    "importFile": "./inputs-deprecated/basic/inputs-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-inputs-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Input"
+  },
+  {
+    "tag": "df-demo-inputs-deprecated-badges",
+    "importName": "NgbdInputsBadges",
+    "importFile": "./inputs-deprecated/badges/inputs-badges",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-inputs-deprecated-badges",
+    "title": "With badges",
+    "componentName": "Input"
+  },
+  {
+    "tag": "df-demo-inputs-deprecated-disabled",
+    "importName": "NgbdInputsDisabled",
+    "importFile": "./inputs-deprecated/disabled/inputs-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-inputs-deprecated-disabled",
+    "title": "Disabled",
+    "componentName": "Input"
+  },
+  {
+    "tag": "df-demo-inputs-deprecated-input-group",
+    "importName": "NgbdInputsInputGroup",
+    "importFile": "./inputs-deprecated/input-group/inputs-input-group",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-inputs-deprecated-input-group",
+    "title": "Input group",
+    "componentName": "Input"
+  },
+  {
+    "tag": "df-demo-inputs-deprecated-help",
+    "importName": "NgbdInputsHelp",
+    "importFile": "./inputs-deprecated/help/inputs-help",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-inputs-deprecated-help",
+    "title": "With help text",
+    "componentName": "Input"
+  },
+  {
+    "tag": "df-demo-inputs-deprecated-mandatory",
+    "importName": "NgbdInputsMandatory",
+    "importFile": "./inputs-deprecated/mandatory/inputs-mandatory",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-inputs-deprecated-mandatory",
+    "title": "Mandatory",
+    "componentName": "Input"
+  },
+  {
+    "tag": "df-demo-inputs-deprecated-readonly",
+    "importName": "NgbdInputsReadonly",
+    "importFile": "./inputs-deprecated/readonly/inputs-readonly",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-inputs-deprecated-readonly",
+    "title": "Readonly",
+    "componentName": "Input"
+  },
+  {
+    "tag": "df-demo-inputs-deprecated-size",
+    "importName": "NgbdInputsSize",
+    "importFile": "./inputs-deprecated/size/inputs-size",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-inputs-deprecated-size",
+    "title": "Sizes",
+    "componentName": "Input"
+  },
+  {
+    "tag": "df-demo-inputs-deprecated-validation",
+    "importName": "NgbdInputsValidation",
+    "importFile": "./inputs-deprecated/validation/inputs-validation",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-inputs-deprecated-validation",
+    "title": "Validation",
+    "componentName": "Input"
+  },
+  {
+    "tag": "df-demo-inputs-deprecated-withicon",
+    "importName": "DfdInputsWithIconComponent",
+    "importFile": "./inputs-deprecated/withicon/inputs-withicon",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-inputs-deprecated-withicon",
+    "title": "With clickable icon",
+    "componentName": "Input"
+  },
+  {
+    "tag": "df-demo-links-basic",
+    "importName": "DfDemoLinksBasic",
+    "importFile": "./links/basic/links-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-links-basic",
+    "title": "Basic Usage",
+    "componentName": "Link"
+  },
+  {
+    "tag": "df-demo-links-external",
+    "importName": "DfDemoLinksExternal",
+    "importFile": "./links/external/links-external",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-links-external",
+    "title": "External link",
+    "componentName": "Link"
+  },
+  {
+    "tag": "df-demo-links-disabled",
+    "importName": "DfDemoLinksDisabled",
+    "importFile": "./links/disabled/links-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-links-disabled",
+    "title": "Disabled link",
+    "componentName": "Link"
+  },
+  {
+    "tag": "df-demo-links-icon-only",
+    "importName": "DfDemoLinksIconOnly",
+    "importFile": "./links/icon-only/links-icon-only",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-links-icon-only",
+    "title": "Icon-only link",
+    "componentName": "Link"
+  },
+  {
+    "tag": "df-demo-list-deprecated-basic",
+    "importName": "DfdListDeprecatedBasic",
+    "importFile": "./list-deprecated/basic/list-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-list-deprecated-basic",
+    "title": "Basic",
+    "componentName": "List"
+  },
+  {
+    "tag": "df-demo-list-deprecated-badge",
+    "importName": "DfdListDeprecatedBadge",
+    "importFile": "./list-deprecated/badge/list-badge",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-list-deprecated-badge",
+    "title": "With badges",
+    "componentName": "List"
+  },
+  {
+    "tag": "df-demo-list-deprecated-button",
+    "importName": "DfdListDeprecatedButton",
+    "importFile": "./list-deprecated/button/list-button",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-list-deprecated-button",
+    "title": "As links and buttons",
+    "componentName": "List"
+  },
+  {
+    "tag": "df-demo-list-deprecated-custom",
+    "importName": "DfdListDeprecatedCustom",
+    "importFile": "./list-deprecated/custom/list-custom",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-list-deprecated-custom",
+    "title": "Custom content",
+    "componentName": "List"
+  },
+  {
+    "tag": "df-demo-list-deprecated-flush",
+    "importName": "DfdListDeprecatedFlush",
+    "importFile": "./list-deprecated/flush/list-flush",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-list-deprecated-flush",
+    "title": "Flush",
+    "componentName": "List"
+  },
+  {
+    "tag": "df-demo-list-deprecated-sizes",
+    "importName": "DfdListDeprecatedSizes",
+    "importFile": "./list-deprecated/sizes/list-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-list-deprecated-sizes",
+    "title": "Sizes",
+    "componentName": "List"
+  },
+  {
+    "tag": "df-demo-media-deprecated-basic",
+    "importName": "DfdMediaDeprecatedBasic",
+    "importFile": "./media-deprecated/basic/media-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-media-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Media"
+  },
+  {
+    "tag": "df-demo-media-deprecated-interactive",
+    "importName": "DfdMediaDeprecatedInteractive",
+    "importFile": "./media-deprecated/interactive/media-interactive",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-media-deprecated-interactive",
+    "title": "Interactive",
+    "componentName": "Media"
+  },
+  {
+    "tag": "df-demo-media-deprecated-list",
+    "importName": "DfdMediaDeprecatedList",
+    "importFile": "./media-deprecated/list/media-list",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-media-deprecated-list",
+    "title": "In a list",
+    "componentName": "Media"
+  },
+  {
+    "tag": "df-demo-media-deprecated-order",
+    "importName": "DfdMediaDeprecatedOrder",
+    "importFile": "./media-deprecated/order/media-order",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-media-deprecated-order",
+    "title": "Alignment",
+    "componentName": "Media"
+  },
+  {
+    "tag": "df-demo-media-deprecated-sizes",
+    "importName": "DfdMediaDeprecatedSizes",
+    "importFile": "./media-deprecated/sizes/media-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-media-deprecated-sizes",
+    "title": "Sizes",
+    "componentName": "Media"
+  },
+  {
+    "tag": "df-demo-media-deprecated-vertical",
+    "importName": "DfdMediaDeprecatedVertical",
+    "importFile": "./media-deprecated/vertical/media-vertical",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-media-deprecated-vertical",
+    "title": "Vertical",
+    "componentName": "Media"
+  },
+  {
+    "tag": "df-demo-multiline-deprecated-basic",
+    "importName": "NgbdMultilineDeprecatedBasic",
+    "importFile": "./multiline-deprecated/basic/multiline-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-multiline-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Multiline"
+  },
+  {
+    "tag": "df-demo-multiline-deprecated-disabled",
+    "importName": "NgbdMultilineDeprecatedDisabled",
+    "importFile": "./multiline-deprecated/disabled/multiline-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-multiline-deprecated-disabled",
+    "title": "Disabled",
+    "componentName": "Multiline"
+  },
+  {
+    "tag": "df-demo-multiline-deprecated-readonly",
+    "importName": "NgbdMultilineDeprecatedReadonly",
+    "importFile": "./multiline-deprecated/readonly/multiline-readonly",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-multiline-deprecated-readonly",
+    "title": "Readonly",
+    "componentName": "Multiline"
+  },
+  {
+    "tag": "df-demo-multiline-deprecated-sizes",
+    "importName": "NgbdMultilineDeprecatedSizes",
+    "importFile": "./multiline-deprecated/sizes/multiline-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-multiline-deprecated-sizes",
+    "title": "Sizes",
+    "componentName": "Multiline"
+  },
+  {
+    "tag": "df-demo-multiline-deprecated-validation",
+    "importName": "NgbdMultilineDeprecatedValidation",
+    "importFile": "./multiline-deprecated/validation/multiline-validation",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-multiline-deprecated-validation",
+    "title": "Validation",
+    "componentName": "Multiline"
+  },
+  {
+    "tag": "df-demo-navbar-basic",
+    "importName": "NgbdNavbarBasic",
+    "importFile": "./navbar/basic/navbar-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-navbar-basic",
+    "title": "Basic",
+    "componentName": "Navbar"
+  },
+  {
+    "tag": "df-demo-navbar-brand",
+    "importName": "DfdNavbarBrand",
+    "importFile": "./navbar/brand/navbar-brand",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-navbar-brand",
+    "title": "With Amadeus Logo",
+    "componentName": "Navbar"
+  },
+  {
+    "tag": "df-demo-navbar-form",
+    "importName": "DfdNavbarForm",
+    "importFile": "./navbar/form/navbar-form",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-navbar-form",
+    "title": "With form",
+    "componentName": "Navbar"
+  },
+  {
+    "tag": "df-demo-navbar-nav",
+    "importName": "DfdNavbarNav",
+    "importFile": "./navbar/nav/navbar-nav",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-navbar-nav",
+    "title": "With links",
+    "componentName": "Navbar"
+  },
+  {
+    "tag": "df-demo-navbar-placement",
+    "importName": "NgbdNavbarPlacement",
+    "importFile": "./navbar/placement/navbar-placement",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-navbar-placement",
+    "title": "Layout",
+    "componentName": "Navbar"
+  },
+  {
+    "tag": "df-demo-navbar-superheader",
+    "importName": "DfdNavbarSuperheader",
+    "importFile": "./navbar/superheader/navbar-superheader",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-navbar-superheader",
+    "title": "With Superheader",
+    "componentName": "Navbar"
+  },
+  {
+    "tag": "df-demo-navbar-text",
+    "importName": "DfdNavbarText",
+    "importFile": "./navbar/text/navbar-text",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-navbar-text",
+    "title": "With text",
+    "componentName": "Navbar"
+  },
+  {
+    "tag": "df-demo-navbar-withdropdown",
+    "importName": "DfDemoDropdownInNavbar",
+    "importFile": "./navbar/withdropdown/navbar-withdropdown",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-navbar-withdropdown",
+    "title": "With dropdown",
+    "componentName": "Navbar"
+  },
+  {
+    "tag": "df-demo-skeleton-basic",
+    "importName": "DfDemoSkeletonBasic",
+    "importFile": "./skeleton/basic/skeleton-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-skeleton-basic",
+    "title": "Basic usage",
+    "componentName": "Skeleton"
+  },
+  {
+    "tag": "df-demo-skeleton-shapes",
+    "importName": "DfDemoSkeletonShapes",
+    "importFile": "./skeleton/shapes/skeleton-shapes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-skeleton-shapes",
+    "title": "Shapes and sizes",
+    "componentName": "Skeleton"
+  },
+  {
+    "tag": "df-demo-skeleton-loading",
+    "importName": "DfDemoSkeletonLoading",
+    "importFile": "./skeleton/loading/skeleton-loading",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-skeleton-loading",
+    "title": "Loading content",
+    "componentName": "Skeleton"
+  },
+  {
+    "tag": "df-demo-skeleton-sizes",
+    "importName": "DfDemoSkeletonSizes",
+    "importFile": "./skeleton/sizes/skeleton-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-skeleton-sizes",
+    "title": "Sizes",
+    "componentName": "Skeleton"
+  },
+  {
+    "tag": "df-demo-placeholder-deprecated-animation",
+    "importName": "DfdPlaceholderDeprecatedAnimation",
+    "importFile": "./placeholder-deprecated/animation/placeholder-animation",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-placeholder-deprecated-animation",
+    "title": "Animation",
+    "componentName": "Placeholder"
+  },
+  {
+    "tag": "df-demo-placeholder-deprecated-card",
+    "importName": "DfdPlaceholderDeprecatedCard",
+    "importFile": "./placeholder-deprecated/card/placeholder-card",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-placeholder-deprecated-card",
+    "title": "Card example",
+    "componentName": "Placeholder"
+  },
+  {
+    "tag": "df-demo-placeholder-deprecated-color",
+    "importName": "DfdPlaceholderDeprecatedColor",
+    "importFile": "./placeholder-deprecated/color/placeholder-color",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-placeholder-deprecated-color",
+    "title": "Color",
+    "componentName": "Placeholder"
+  },
+  {
+    "tag": "df-demo-placeholder-deprecated-sizing",
+    "importName": "DfdPlaceholderDeprecatedSizes",
+    "importFile": "./placeholder-deprecated/sizing/placeholder-sizing",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-placeholder-deprecated-sizing",
+    "title": "Sizes",
+    "componentName": "Placeholder"
+  },
+  {
+    "tag": "df-demo-placeholder-deprecated-width",
+    "importName": "DfdPlaceholderDeprecatedWidth",
+    "importFile": "./placeholder-deprecated/width/placeholder-width",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-placeholder-deprecated-width",
+    "title": "Width",
+    "componentName": "Placeholder"
+  },
+  {
+    "tag": "df-demo-radio-deprecated-basic",
+    "importName": "NgbdRadioBasic",
+    "importFile": "./radio-deprecated/basic/radio-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-radio-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Radio"
+  },
+  {
+    "tag": "df-demo-radio-deprecated-disabled",
+    "importName": "NgbdRadioDisabled",
+    "importFile": "./radio-deprecated/disabled/radio-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-radio-deprecated-disabled",
+    "title": "Disabled",
+    "componentName": "Radio"
+  },
+  {
+    "tag": "df-demo-radio-deprecated-mandatory",
+    "importName": "NgbdRadioMandatory",
+    "importFile": "./radio-deprecated/mandatory/radio-mandatory",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-radio-deprecated-mandatory",
+    "title": "Mandatory",
+    "componentName": "Radio"
+  },
+  {
+    "tag": "df-demo-radio-deprecated-sizes",
+    "importName": "NgbdsRadioSizes",
+    "importFile": "./radio-deprecated/sizes/radio-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-radio-deprecated-sizes",
+    "title": "Sizes",
+    "componentName": "Radio"
+  },
+  {
+    "tag": "df-demo-radio-basic",
+    "importName": "DfDemoRadioBasic",
+    "importFile": "./radio/basic/radio-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-radio-basic",
+    "componentName": "Radio",
+    "title": "Basic Usage"
+  },
+  {
+    "tag": "df-demo-radio-disabled",
+    "importName": "DfDemoRadioDisabled",
+    "importFile": "./radio/disabled/radio-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-radio-disabled",
+    "componentName": "Radio",
+    "title": "Disabled State"
+  },
+  {
+    "tag": "df-demo-radio-mandatory",
+    "importName": "DfDemoRadioMandatory",
+    "importFile": "./radio/mandatory/radio-mandatory",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-radio-mandatory",
+    "componentName": "Radio",
+    "title": "Mandatory Field"
+  },
+  {
+    "tag": "df-demo-radio-sizes",
+    "importName": "DfDemoRadioSizes",
+    "importFile": "./radio/sizes/radio-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-radio-sizes",
+    "componentName": "Radio",
+    "title": "Sizes"
+  },
+  {
+    "tag": "df-demo-toggle-deprecated-basic",
+    "importName": "NgbdToggleBasic",
+    "importFile": "./toggle-deprecated/basic/toggle-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toggle-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Toggle"
+  },
+  {
+    "tag": "df-demo-toggle-deprecated-disabled",
+    "importName": "NgbdToggleDisabled",
+    "importFile": "./toggle-deprecated/disabled/toggle-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toggle-deprecated-disabled",
+    "title": "Disabled",
+    "componentName": "Toggle"
+  },
+  {
+    "tag": "df-demo-toggle-deprecated-sizing",
+    "importName": "NgbdToggleSizes",
+    "importFile": "./toggle-deprecated/sizing/toggle-sizing",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toggle-deprecated-sizing",
+    "title": "Sizes",
+    "componentName": "Toggle"
+  },
+  {
+    "tag": "df-demo-toggle-basic",
+    "importName": "DfDemoToggleBasic",
+    "importFile": "./toggle/basic/toggle-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toggle-basic",
+    "componentName": "Toggle",
+    "title": "Basic Usage"
+  },
+  {
+    "tag": "df-demo-toggle-signal-forms",
+    "importName": "DfDemoToggleSignalForms",
+    "importFile": "./toggle/signal-forms/toggle-signal-forms",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toggle-signal-forms",
+    "componentName": "Toggle",
+    "title": "Form Integration"
+  },
+  {
+    "tag": "df-demo-toggle-form-control",
+    "importName": "DfDemoToggleFormControl",
+    "importFile": "./toggle/form-control/toggle-form-control",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toggle-form-control",
+    "componentName": "Toggle",
+    "title": "Form Integration (@angular/forms)"
+  },
+  {
+    "tag": "df-demo-toggle-labeling",
+    "importName": "DfDemoToggleLabeling",
+    "importFile": "./toggle/labeling/toggle-labeling",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toggle-labeling",
+    "componentName": "Toggle",
+    "title": "Labeling"
+  },
+  {
+    "tag": "df-demo-toggle-labeling-size",
+    "importName": "DfDemoToggleLabelingSize",
+    "importFile": "./toggle/labeling-size/toggle-labeling-size",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toggle-labeling-size",
+    "componentName": "Toggle",
+    "title": "Labeling size inheritance"
+  },
+  {
+    "tag": "df-demo-mediaqueries-deprecated-dfifmedia",
+    "importName": "NgbdIfMedia",
+    "importFile": "./mediaqueries-deprecated/dfifmedia/mediaqueries-dfifmedia",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-mediaqueries-deprecated-dfifmedia",
+    "title": "dfIfmedia",
+    "componentName": "Media queries"
+  },
+  {
+    "tag": "df-demo-mediaqueries-deprecated-dfmedia",
+    "importName": "NgbdMedia",
+    "importFile": "./mediaqueries-deprecated/dfmedia/mediaqueries-dfmedia",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-mediaqueries-deprecated-dfmedia",
+    "title": "dfMedia",
+    "componentName": "Media queries"
+  },
+  {
+    "tag": "df-demo-mediaqueries-basic",
+    "importName": "DfDemoMediaqueriesBasic",
+    "importFile": "./mediaqueries/basic/mediaqueries-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-mediaqueries-basic",
+    "title": "Basic",
+    "componentName": "Media queries"
+  },
+  {
+    "tag": "df-demo-mediaqueries-breakpoints",
+    "importName": "DfDemoMediaqueriesBreakpoints",
+    "importFile": "./mediaqueries/breakpoints/mediaqueries-breakpoints",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-mediaqueries-breakpoints",
+    "title": "Breakpoints",
+    "componentName": "MediaQueries"
+  },
+  {
+    "tag": "df-demo-separator-deprecated-horizontal",
+    "importName": "NgbdSeparatorHorizontal",
+    "importFile": "./separator-deprecated/horizontal/separator-horizontal",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-separator-deprecated-horizontal",
+    "title": "Horizontal",
+    "componentName": "Separator"
+  },
+  {
+    "tag": "df-demo-separator-deprecated-vertical",
+    "importName": "NgbdSeparatorVertical",
+    "importFile": "./separator-deprecated/vertical/separator-vertical",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-separator-deprecated-vertical",
+    "title": "Vertical",
+    "componentName": "Separator"
+  },
+  {
+    "tag": "df-demo-separator-horizontal",
+    "importName": "DfDemoSeparatorHorizontal",
+    "importFile": "./separator/horizontal/separator-horizontal",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-separator-horizontal",
+    "componentName": "Separator",
+    "title": "Horizontal"
+  },
+  {
+    "tag": "df-demo-separator-vertical",
+    "importName": "DfDemoSeparatorVertical",
+    "importFile": "./separator/vertical/separator-vertical",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-separator-vertical",
+    "componentName": "Separator",
+    "title": "Vertical"
+  },
+  {
+    "tag": "df-demo-speechbubble-deprecated-basic",
+    "importName": "DfdSpeechBubbleDeprecatedBasic",
+    "importFile": "./speechbubble-deprecated/basic/speechbubble-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-speechbubble-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Speechbubble"
+  },
+  {
+    "tag": "df-demo-speechbubble-deprecated-actions",
+    "importName": "DfdSpeechBubbleDeprecatedActions",
+    "importFile": "./speechbubble-deprecated/actions/speechbubble-actions",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-speechbubble-deprecated-actions",
+    "title": "With actions (only available for interlocutor)",
+    "componentName": "Speechbubble"
+  },
+  {
+    "tag": "df-demo-speechbubble-deprecated-size",
+    "importName": "DfdSpeechBubbleDeprecatedSize",
+    "importFile": "./speechbubble-deprecated/size/speechbubble-size",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-speechbubble-deprecated-size",
+    "title": "Sizes",
+    "componentName": "Speechbubble"
+  },
+  {
+    "tag": "df-demo-stepper-deprecated-basic",
+    "importName": "DfdStepperDeprecatedBasic",
+    "importFile": "./stepper-deprecated/basic/stepper-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-stepper-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Stepper"
+  },
+  {
+    "tag": "df-demo-stepper-deprecated-sizing",
+    "importName": "DfdStepperDeprecatedSizes",
+    "importFile": "./stepper-deprecated/sizing/stepper-sizing",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-stepper-deprecated-sizing",
+    "title": "Sizes",
+    "componentName": "Stepper"
+  },
+  {
+    "tag": "df-demo-stepper-deprecated-vertical",
+    "importName": "DfdStepperDeprecatedVertical",
+    "importFile": "./stepper-deprecated/vertical/stepper-vertical",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-stepper-deprecated-vertical",
+    "title": "Vertical",
+    "componentName": "Stepper"
+  },
+  {
+    "tag": "df-demo-pagination-basic",
+    "importName": "DfDemoPaginationBasic",
+    "importFile": "./pagination/basic/pagination-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-pagination-basic",
+    "title": "Basic Usage",
+    "componentName": "Pagination"
+  },
+  {
+    "tag": "df-demo-pagination-input",
+    "importName": "DfDemoPaginationInput",
+    "importFile": "./pagination/input/pagination-input",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-pagination-input",
+    "title": "Input Variant",
+    "componentName": "Pagination"
+  },
+  {
+    "tag": "df-demo-pagination-ellipses",
+    "importName": "DfDemoPaginationEllipses",
+    "importFile": "./pagination/ellipses/pagination-ellipses",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-pagination-ellipses",
+    "title": "Ellipses and Boundary Links",
+    "componentName": "Pagination"
+  },
+  {
+    "tag": "df-demo-pagination-deprecated-basic",
+    "importName": "NgbdPaginationDeprecatedBasic",
+    "importFile": "./pagination-deprecated/basic/pagination-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-pagination-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Pagination"
+  },
+  {
+    "tag": "df-demo-pagination-deprecated-advanced",
+    "importName": "NgbdPaginationDeprecatedAdvanced",
+    "importFile": "./pagination-deprecated/advanced/pagination-advanced",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-pagination-deprecated-advanced",
+    "title": "Restricted size",
+    "componentName": "Pagination"
+  },
+  {
+    "tag": "df-demo-pagination-deprecated-disabled",
+    "importName": "NgbdPaginationDeprecatedDisabled",
+    "importFile": "./pagination-deprecated/disabled/pagination-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-pagination-deprecated-disabled",
+    "title": "Disabled",
+    "componentName": "Pagination"
+  },
+  {
+    "tag": "df-demo-pagination-deprecated-sizes",
+    "importName": "NgbdPaginationDeprecatedSizes",
+    "importFile": "./pagination-deprecated/sizes/pagination-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-pagination-deprecated-sizes",
+    "title": "Sizes",
+    "componentName": "Pagination"
+  },
+  {
+    "tag": "df-demo-popover-deprecated-basic",
+    "importName": "DfdPopoverBasic",
+    "importFile": "./popover-deprecated/basic/popover-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-popover-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Popover"
+  },
+  {
+    "tag": "df-demo-popover-deprecated-aligned",
+    "importName": "DfdPopoverAligned",
+    "importFile": "./popover-deprecated/aligned/popover-aligned",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-popover-deprecated-aligned",
+    "title": "Alignement",
+    "componentName": "Popover"
+  },
+  {
+    "tag": "df-demo-popover-deprecated-container",
+    "importName": "DfdPopoverContainer",
+    "importFile": "./popover-deprecated/container/popover-container",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-popover-deprecated-container",
+    "title": "Popover not limited by container",
+    "componentName": "Popover"
+  },
+  {
+    "tag": "df-demo-popover-deprecated-modal",
+    "importName": "DfdPopoverModal",
+    "importFile": "./popover-deprecated/modal/popover-modal",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-popover-deprecated-modal",
+    "title": "Using modal from a specific breakpoint",
+    "componentName": "Popover"
+  },
+  {
+    "tag": "df-demo-popover-deprecated-placement",
+    "importName": "DfdPopoverPlacement",
+    "importFile": "./popover-deprecated/placement/popover-placement",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-popover-deprecated-placement",
+    "title": "Multiple placements",
+    "componentName": "Popover"
+  },
+  {
+    "tag": "df-demo-popover-deprecated-sizes",
+    "importName": "DfdPopoverSizes",
+    "importFile": "./popover-deprecated/sizes/popover-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-popover-deprecated-sizes",
+    "title": "Sizes",
+    "componentName": "Popover"
+  },
+  {
+    "tag": "df-demo-popover-deprecated-triggers",
+    "importName": "DfdPopoverTriggers",
+    "importFile": "./popover-deprecated/triggers/popover-triggers",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-popover-deprecated-triggers",
+    "title": "Custom triggers",
+    "componentName": "Popover"
+  },
+  {
+    "tag": "df-demo-progressindicator-deprecated-advanced",
+    "importName": "NgbdProgressIndicatorsAdvanced",
+    "importFile": "./progressindicator-deprecated/advanced/progress-indicators-advanced",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-progressindicator-deprecated-advanced",
+    "title": "Advanced Progress indicators usage",
+    "componentName": "Progress indicator"
+  },
+  {
+    "tag": "df-demo-progressindicator-deprecated-spinner-basic",
+    "importName": "DfdProgressIndicatorsSpinnerBasic",
+    "importFile": "./progressindicator-deprecated/spinner-basic/progress-indicators-spinner-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-progressindicator-deprecated-spinner-basic",
+    "title": "Basic Spinner",
+    "componentName": "Progress indicator"
+  },
+  {
+    "tag": "df-demo-progressindicator-deprecated-spinner-in-button",
+    "importName": "DfdProgressIndicatorsSpinnerInButton",
+    "importFile": "./progressindicator-deprecated/spinner-in-button/progress-indicators-spinner-in-button",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-progressindicator-deprecated-spinner-in-button",
+    "title": "Spinner in button",
+    "componentName": "Progress indicator"
+  },
+  {
+    "tag": "df-demo-progressindicator-deprecated-determinate",
+    "importName": "NgbdProgressbarDeterminate",
+    "importFile": "./progressindicator-deprecated/determinate/progressbar-determinate",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-progressindicator-deprecated-determinate",
+    "title": "Determinate Progress Bars",
+    "componentName": "Progressbar"
+  },
+  {
+    "tag": "df-demo-progressindicator-deprecated-indeterminate",
+    "importName": "NgbdProgressbarIndeterminate",
+    "importFile": "./progressindicator-deprecated/indeterminate/progressbar-indeterminate",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-progressindicator-deprecated-indeterminate",
+    "title": "Indeterminate Progress Bars",
+    "componentName": "Progressbar"
+  },
+  {
+    "tag": "df-demo-tabset-deprecated-basic",
+    "importName": "NgbdTabsetBasic",
+    "importFile": "./tabset-deprecated/basic/tabset-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-deprecated-alternative",
+    "importName": "NgbdTabsetAlternative",
+    "importFile": "./tabset-deprecated/alternative/tabset-alternative",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-deprecated-alternative",
+    "title": "Alternative",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-deprecated-config",
+    "importName": "NgbdTabsetConfig",
+    "importFile": "./tabset-deprecated/config/tabset-config",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-deprecated-config",
+    "title": "Global configuration",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-deprecated-justify",
+    "importName": "NgbdTabsetJustify",
+    "importFile": "./tabset-deprecated/justify/tabset-justify",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-deprecated-justify",
+    "title": "Alignement",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-deprecated-keep-content",
+    "importName": "NgbdTabsetKeepContent",
+    "importFile": "./tabset-deprecated/keep-content/tabset-keep-content",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-deprecated-keep-content",
+    "title": "Keep Content",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-deprecated-orientation",
+    "importName": "NgbdTabsetOrientation",
+    "importFile": "./tabset-deprecated/orientation/tabset-orientation",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-deprecated-orientation",
+    "title": "Layout",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-deprecated-pills",
+    "importName": "NgbdTabsetPills",
+    "importFile": "./tabset-deprecated/pills/tabset-pills",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-deprecated-pills",
+    "title": "As pills",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-deprecated-selectbyid",
+    "importName": "NgbdTabsetSelectbyid",
+    "importFile": "./tabset-deprecated/selectbyid/tabset-selectbyid",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-deprecated-selectbyid",
+    "title": "Custom triggers",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-deprecated-within-card",
+    "importName": "NgbdTabsetWithinCard",
+    "importFile": "./tabset-deprecated/within-card/tabset-within-card",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-deprecated-within-card",
+    "title": "Within a card",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-timepicker-deprecated-basic",
+    "importName": "DfdTimepickerDeprecatedBasic",
+    "importFile": "./timepicker-deprecated/basic/timepicker-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-timepicker-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Timepicker"
+  },
+  {
+    "tag": "df-demo-timepicker-deprecated-adapter",
+    "importName": "DfdTimepickerDeprecatedAdapter",
+    "importFile": "./timepicker-deprecated/adapter/timepicker-adapter",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-timepicker-deprecated-adapter",
+    "title": "Custom time model",
+    "componentName": "Timepicker"
+  },
+  {
+    "tag": "df-demo-timepicker-deprecated-config",
+    "importName": "DfdTimepickerDeprecatedConfig",
+    "importFile": "./timepicker-deprecated/config/timepicker-config",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-timepicker-deprecated-config",
+    "title": "Global configuration",
+    "componentName": "Timepicker"
+  },
+  {
+    "tag": "df-demo-timepicker-deprecated-meridian",
+    "importName": "DfdTimepickerDeprecatedMeridian",
+    "importFile": "./timepicker-deprecated/meridian/timepicker-meridian",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-timepicker-deprecated-meridian",
+    "title": "12-hour clock",
+    "componentName": "Timepicker"
+  },
+  {
+    "tag": "df-demo-timepicker-deprecated-seconds",
+    "importName": "DfdTimepickerDeprecatedSeconds",
+    "importFile": "./timepicker-deprecated/seconds/timepicker-seconds",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-timepicker-deprecated-seconds",
+    "title": "With seconds",
+    "componentName": "Timepicker"
+  },
+  {
+    "tag": "df-demo-timepicker-deprecated-spinners",
+    "importName": "DfdTimepickerDeprecatedSpinners",
+    "importFile": "./timepicker-deprecated/spinners/timepicker-spinners",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-timepicker-deprecated-spinners",
+    "title": "Toggle spinners",
+    "componentName": "Timepicker"
+  },
+  {
+    "tag": "df-demo-timepicker-deprecated-steps",
+    "importName": "DfdTimepickerDeprecatedSteps",
+    "importFile": "./timepicker-deprecated/steps/timepicker-steps",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-timepicker-deprecated-steps",
+    "title": "Custom steps",
+    "componentName": "Timepicker"
+  },
+  {
+    "tag": "df-demo-timepicker-deprecated-validation",
+    "importName": "DfdTimepickerDeprecatedValidation",
+    "importFile": "./timepicker-deprecated/validation/timepicker-validation",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-timepicker-deprecated-validation",
+    "title": "Validation",
+    "componentName": "Timepicker"
+  },
+  {
+    "tag": "df-demo-toast-deprecated-basic",
+    "importName": "NgbdToastDeprecatedBasic",
+    "importFile": "./toast-deprecated/basic/toast-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toast-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Toast"
+  },
+  {
+    "tag": "df-demo-toast-deprecated-action",
+    "importName": "NgbdToastDeprecatedAction",
+    "importFile": "./toast-deprecated/action/toast-action",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toast-deprecated-action",
+    "title": "With an action button",
+    "componentName": "Toast"
+  },
+  {
+    "tag": "df-demo-toast-deprecated-closable",
+    "importName": "NgbdToastDeprecatedClosable",
+    "importFile": "./toast-deprecated/closable/toast-closable",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toast-deprecated-closable",
+    "title": "Closable",
+    "componentName": "Toast"
+  },
+  {
+    "tag": "df-demo-toast-deprecated-selfclosing",
+    "importName": "DfDemoToastDeprecatedSelfClosing",
+    "importFile": "./toast-deprecated/selfclosing/toast-selfclosing",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toast-deprecated-selfclosing",
+    "title": "Self Closing",
+    "componentName": "Toast"
+  },
+  {
+    "tag": "df-demo-toast-basic",
+    "importName": "DfDemoToastBasic",
+    "importFile": "./toast/basic/toast-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toast-basic",
+    "componentName": "Toast",
+    "title": "Basic Usage"
+  },
+  {
+    "tag": "df-demo-toast-closable",
+    "importName": "DfDemoToastClosable",
+    "importFile": "./toast/closable/toast-closable",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toast-closable",
+    "componentName": "Toast",
+    "title": "Closable"
+  },
+  {
+    "tag": "df-demo-toast-action",
+    "importName": "DfDemoToastAction",
+    "importFile": "./toast/action/toast-action",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toast-action",
+    "componentName": "Toast",
+    "title": "With an action button"
+  },
+  {
+    "tag": "df-demo-toast-selfclosing",
+    "importName": "DfDemoToastSelfClosing",
+    "importFile": "./toast/selfclosing/toast-selfclosing",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-toast-selfclosing",
+    "componentName": "Toast",
+    "title": "Self Closing"
+  },
+  {
+    "tag": "df-demo-scrollspy-deprecated-basic",
+    "importName": "DfdScrollSpyDeprecatedBasic",
+    "importFile": "./scrollspy-deprecated/basic/scrollspy-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-scrollspy-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Scrollspy"
+  },
+  {
+    "tag": "df-demo-scrollspy-deprecated-validation",
+    "importName": "DfdScrollSpyDeprecatedValidation",
+    "importFile": "./scrollspy-deprecated/validation/scrollspy-validation",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-scrollspy-deprecated-validation",
+    "title": "Validation",
+    "componentName": "Scrollspy"
+  },
+  {
+    "tag": "df-demo-select-basic",
+    "importName": "DfDemoSelectBasic",
+    "importFile": "./select/basic/select-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-basic",
+    "title": "Basic usage",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-select-selection",
+    "importName": "DfDemoSelectSelection",
+    "importFile": "./select/selection/select-selection",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-selection",
+    "title": "Selection and clearing",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-select-declarations",
+    "importName": "DfDemoSelectDeclarations",
+    "importFile": "./select/declarations/select-declarations",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-declarations",
+    "title": "Declared options",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-select-templates",
+    "importName": "DfDemoSelectTemplates",
+    "importFile": "./select/templates/select-templates",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-templates",
+    "title": "Display templates",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-select-validation",
+    "importName": "DfDemoSelectValidation",
+    "importFile": "./select/validation/select-validation",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-validation",
+    "title": "Forms and validation",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-select-states",
+    "importName": "DfDemoSelectStates",
+    "importFile": "./select/states/select-states",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-states",
+    "title": "States and sizes",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-select-multiple",
+    "importName": "DfDemoSelectMultiple",
+    "importFile": "./select/multiple/select-multiple",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-multiple",
+    "title": "Tags and overflow",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-select-groups",
+    "importName": "DfDemoSelectGroups",
+    "importFile": "./select/groups/select-groups",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-groups",
+    "title": "Selectable groups",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-select-deprecated-basic",
+    "importName": "DfdSelectDeprecatedBasic",
+    "importFile": "./select-deprecated/basic/select-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-select-deprecated-badges",
+    "importName": "DfdSelectDeprecatedBadges",
+    "importFile": "./select-deprecated/badges/select-badges",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-deprecated-badges",
+    "title": "Multiple selection with badges",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-select-deprecated-disabled",
+    "importName": "DfdSelectDeprecatedDisabled",
+    "importFile": "./select-deprecated/disabled/select-disabled",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-deprecated-disabled",
+    "title": "Disabled",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-select-deprecated-features",
+    "importName": "DfdSelectDeprecatedFeatures",
+    "importFile": "./select-deprecated/features/select-features",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-deprecated-features",
+    "title": "Other features",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-select-deprecated-multiple",
+    "importName": "DfdSelectDeprecatedMultiple",
+    "importFile": "./select-deprecated/multiple/select-multiple",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-deprecated-multiple",
+    "title": "Regular multiple selection",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-select-deprecated-readonly",
+    "importName": "DfdSelectDeprecatedReadonly",
+    "importFile": "./select-deprecated/readonly/select-readonly",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-deprecated-readonly",
+    "title": "Readonly",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-select-deprecated-sizing",
+    "importName": "DfdSelectDeprecatedSizing",
+    "importFile": "./select-deprecated/sizing/select-sizing",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-deprecated-sizing",
+    "title": "Sizes",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-select-deprecated-validation",
+    "importName": "DfdSelectDeprecatedValidation",
+    "importFile": "./select-deprecated/validation/select-validation",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-select-deprecated-validation",
+    "title": "Validation",
+    "componentName": "Select"
+  },
+  {
+    "tag": "df-demo-spacer-scale",
+    "importName": "NgbdSpacerScale",
+    "importFile": "./spacer/scale/spacer-scale",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-spacer-scale",
+    "title": "Scale",
+    "componentName": "Spacer"
+  },
+  {
+    "tag": "df-demo-tables-deprecated-borderless",
+    "importName": "DfdTablesDeprecatedBorderless",
+    "importFile": "./tables-deprecated/borderless/tables-borderless",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tables-deprecated-borderless",
+    "title": "Without borders",
+    "componentName": "Table"
+  },
+  {
+    "tag": "df-demo-tables-deprecated-captions",
+    "importName": "DfdTablesDeprecatedCaptions",
+    "importFile": "./tables-deprecated/captions/tables-captions",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tables-deprecated-captions",
+    "title": "With caption",
+    "componentName": "Table"
+  },
+  {
+    "tag": "df-demo-tables-deprecated-expandable",
+    "importName": "DfdTablesDeprecatedExpandable",
+    "importFile": "./tables-deprecated/expandable/tables-expandable",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tables-deprecated-expandable",
+    "title": "Expandable",
+    "componentName": "Table"
+  },
+  {
+    "tag": "df-demo-tables-deprecated-head",
+    "importName": "DfdTablesDeprecatedHead",
+    "importFile": "./tables-deprecated/head/tables-head",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tables-deprecated-head",
+    "title": "Custom table head",
+    "componentName": "Table"
+  },
+  {
+    "tag": "df-demo-tables-deprecated-responsive",
+    "importName": "DfdTablesDeprecatedResponsive",
+    "importFile": "./tables-deprecated/responsive/tables-responsive",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tables-deprecated-responsive",
+    "title": "Horizontal scrolling",
+    "componentName": "Table"
+  },
+  {
+    "tag": "df-demo-tables-deprecated-small",
+    "importName": "DfdTablesDeprecatedSmall",
+    "importFile": "./tables-deprecated/small/tables-small",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tables-deprecated-small",
+    "title": "Sizes",
+    "componentName": "Table"
+  },
+  {
+    "tag": "df-demo-tables-deprecated-basic",
+    "importName": "DfdTablesDeprecatedBasic",
+    "importFile": "./tables-deprecated/basic/tables-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tables-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Table"
+  },
+  {
+    "tag": "df-demo-tables-deprecated-hoverable",
+    "importName": "DfdTablesDeprecatedHoverable",
+    "importFile": "./tables-deprecated/hoverable/tables-hoverable",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tables-deprecated-hoverable",
+    "title": "Hoverable rows",
+    "componentName": "Table"
+  },
+  {
+    "tag": "df-demo-tables-deprecated-striped",
+    "importName": "DfdTablesDeprecatedStriped",
+    "importFile": "./tables-deprecated/striped/tables-striped",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tables-deprecated-striped",
+    "title": "Striped rows",
+    "componentName": "Table"
+  },
+  {
+    "tag": "df-demo-tooltip-deprecated-autoclose",
+    "importName": "DfdTooltipAutoclose",
+    "importFile": "./tooltip-deprecated/autoclose/tooltip-autoclose",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tooltip-deprecated-autoclose",
+    "title": "Automatic closing",
+    "componentName": "Tooltip"
+  },
+  {
+    "tag": "df-demo-tooltip-deprecated-basic",
+    "importName": "DfdTooltipBasic",
+    "importFile": "./tooltip-deprecated/basic/tooltip-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tooltip-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Tooltip"
+  },
+  {
+    "tag": "df-demo-tooltip-deprecated-triggers",
+    "importName": "DfdTooltipTriggers",
+    "importFile": "./tooltip-deprecated/triggers/tooltip-triggers",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tooltip-deprecated-triggers",
+    "title": "Custom triggers",
+    "componentName": "Tooltip"
+  },
+  {
+    "tag": "df-demo-tooltip-deprecated-config",
+    "importName": "DfdTooltipConfig",
+    "importFile": "./tooltip-deprecated/config/tooltip-config",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tooltip-deprecated-config",
+    "title": "Global configuration",
+    "componentName": "Tooltip"
+  },
+  {
+    "tag": "df-demo-tooltip-deprecated-container",
+    "importName": "DfdTooltipContainer",
+    "importFile": "./tooltip-deprecated/container/tooltip-container",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tooltip-deprecated-container",
+    "title": "Not limited by container",
+    "componentName": "Tooltip"
+  },
+  {
+    "tag": "df-demo-tooltip-deprecated-customclass",
+    "importName": "DfdTooltipCustomclass",
+    "importFile": "./tooltip-deprecated/customclass/tooltip-customclass",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tooltip-deprecated-customclass",
+    "title": "Custom style",
+    "componentName": "Tooltip"
+  },
+  {
+    "tag": "df-demo-tooltip-deprecated-icononly",
+    "importName": "DfdTooltipIcononly",
+    "importFile": "./tooltip-deprecated/icononly/tooltip-icononly",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tooltip-deprecated-icononly",
+    "title": "Icon only",
+    "componentName": "Tooltip"
+  },
+  {
+    "tag": "df-demo-tooltip-deprecated-sizes",
+    "importName": "DfdTooltipSizes",
+    "importFile": "./tooltip-deprecated/sizes/tooltip-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tooltip-deprecated-sizes",
+    "title": "Sizes",
+    "componentName": "Tooltip"
+  },
+  {
+    "tag": "df-demo-tooltip-deprecated-texttruncate",
+    "importName": "DfdTooltipTextTruncate",
+    "importFile": "./tooltip-deprecated/texttruncate/tooltip-texttruncate",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tooltip-deprecated-texttruncate",
+    "title": "When text is truncated",
+    "componentName": "Tooltip"
+  },
+  {
+    "tag": "df-demo-tooltip-deprecated-tplcontent",
+    "importName": "DfdTooltipTplcontent",
+    "importFile": "./tooltip-deprecated/tplcontent/tooltip-tplcontent",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tooltip-deprecated-tplcontent",
+    "title": "HTML and bindings",
+    "componentName": "Tooltip"
+  },
+  {
+    "tag": "df-demo-tooltip-deprecated-tplwithcontext",
+    "importName": "DfdTooltipTplwithcontext",
+    "importFile": "./tooltip-deprecated/tplwithcontext/tooltip-tplwithcontext",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tooltip-deprecated-tplwithcontext",
+    "title": "Depending on contect",
+    "componentName": "Tooltip"
+  },
+  {
+    "tag": "df-demo-waves-of-progress-deprecated-list",
+    "importName": "DfdWavesOfProgressDeprecatedList",
+    "importFile": "./waves-of-progress-deprecated/basic/list",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-waves-of-progress-deprecated-list",
+    "title": "List of waves of progress",
+    "componentName": "Waves of progress [Deprecated]"
+  },
+  {
+    "tag": "df-demo-tabset-basic",
+    "importName": "DfDemoTabsetBasic",
+    "importFile": "./tabset/basic/tabset-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-basic",
+    "title": "Basic usage",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-selection",
+    "importName": "DfDemoTabsetSelection",
+    "importFile": "./tabset/selection/tabset-selection",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-selection",
+    "title": "Selection and disabled tabs",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-labels",
+    "importName": "DfDemoTabsetLabels",
+    "importFile": "./tabset/labels/tabset-labels",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-labels",
+    "title": "Labels",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-keep-content",
+    "importName": "DfDemoTabsetKeepContent",
+    "importFile": "./tabset/keep-content/tabset-keep-content",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-keep-content",
+    "title": "Content lifetime",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-alignment",
+    "importName": "DfDemoTabsetAlignment",
+    "importFile": "./tabset/alignment/tabset-alignment",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-alignment",
+    "title": "Alignment",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-within-card",
+    "importName": "DfDemoTabsetWithinCard",
+    "importFile": "./tabset/within-card/tabset-within-card",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-within-card",
+    "title": "Within a card",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-outlet",
+    "importName": "DfDemoTabsetOutlet",
+    "importFile": "./tabset/outlet/tabset-outlet",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-outlet",
+    "title": "Panel placement",
+    "componentName": "Tabset"
+  }
+]

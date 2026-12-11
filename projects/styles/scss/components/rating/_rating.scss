@@ -1,0 +1,51 @@
+@use '../../common.variables.scss' as df;
+@use 'rating.mixins' as rating-mixins;
+
+// flag angular
+// stylelint-disable-next-line selector-type-no-unknown
+ngb-rating {
+  // the spacing-3 is not in Figma but just looks better
+  margin: var(--df-spacing-2) var(--df-spacing-3);
+  // fixed value in Figma, not in design tokens
+  border-radius: 2px;
+  gap: var(--df-spacing-2);
+  line-height: 1.25;
+
+  @include transition(box-shadow 0.15s ease-in-out);
+
+  &:not([aria-disabled='true']):focus-visible {
+    outline: none;
+    box-shadow: #{df.$df-focus-box-shadow};
+  }
+
+  @include rating-mixins.rating-color('primary');
+
+  &[aria-disabled='true'] {
+    color: var(--df-color-disabled-main-foreground);
+    cursor: not-allowed;
+
+    span {
+      cursor: not-allowed !important;
+    }
+  }
+
+  &.ng-invalid {
+    @include rating-mixins.rating-color('danger');
+  }
+
+  .df-rating-decimal {
+    position: relative;
+    display: inline-block;
+
+    .df-rating-decimal-half {
+      inset-inline-start: 0;
+      position: absolute;
+      display: inline-block;
+      overflow: hidden;
+    }
+  }
+
+  .df-rating-tiny {
+    color: var(--df-color-neutral-alt-default-foreground);
+  }
+}

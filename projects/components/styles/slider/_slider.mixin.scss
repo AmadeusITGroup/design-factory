@@ -1,0 +1,116 @@
+@use 'sass:map';
+
+@mixin df-sizes($size) {
+  // Applies all size-dependent properties for a slider size variant.
+  $sizing: (
+    'sm': (
+      'bar': 0.2rem,
+      'handle': 1rem,
+      'font-size': var(--df-typo-sizing-small),
+      'tick': 0.75rem
+    ),
+    'md': (
+      'bar': 0.25rem,
+      'handle': 1.25rem,
+      'font-size': var(--df-typo-sizing-default),
+      'tick': 1rem
+    ),
+    'lg': (
+      'bar': 0.3125rem,
+      'handle': 1.5rem,
+      'font-size': var(--df-typo-sizing-large),
+      'tick': 1.25rem
+    )
+  );
+  $line-height: 1.5;
+  $bar: map.get($sizing, $size, 'bar');
+  $handle: map.get($sizing, $size, 'handle');
+  $font-size: map.get($sizing, $size, 'font-size');
+  $tick: map.get($sizing, $size, 'tick');
+  $border-radius: calc($bar / 2);
+  $padding: calc($handle / 2);
+  $handle-offset: calc(50% - $handle / 2);
+  $tick-offset: calc(50% - $tick / 2);
+  $margin-inline-with-labels: calc(($handle - $bar) / 2 + 4ch);
+  $label-margin-block-start: calc(-1 * ($font-size * $line-height + ($handle - $bar) / 2));
+  $label-vertical-margin-inline-start: calc(($handle - $bar) / 2 + $bar + 0.25rem);
+
+  &.df-slider-horizontal {
+    padding-inline: $padding;
+    padding-block: calc(($handle - $bar) * 0.75);
+
+    &:has(.df-slider-with-labels) {
+      padding-block-start: calc(($handle - $bar) / 2 + $font-size * $line-height + 0.1875rem);
+    }
+  }
+
+  &.df-slider-vertical {
+    padding-block: $padding;
+    padding-inline: calc(($handle - $bar) * 0.75) $margin-inline-with-labels;
+  }
+
+  .df-slider-content {
+    border-radius: $border-radius;
+    font-size: $font-size;
+    line-height: $line-height;
+
+    &.df-slider-horizontal {
+      height: $bar;
+
+      .df-slider-handle-horizontal {
+        top: $handle-offset;
+      }
+
+      .df-slider-tick-horizontal {
+        top: $tick-offset;
+      }
+    }
+
+    &.df-slider-vertical {
+      width: $bar;
+
+      .df-slider-handle-vertical {
+        left: $handle-offset;
+      }
+
+      .df-slider-tick-vertical {
+        left: $tick-offset;
+      }
+    }
+
+    .df-slider-handle {
+      width: $handle;
+      height: $handle;
+    }
+
+    .df-slider-progress {
+      border-radius: $border-radius;
+    }
+
+    .df-slider-label {
+      margin-block-start: $label-margin-block-start;
+    }
+
+    .df-slider-label-vertical {
+      margin-inline-start: $label-vertical-margin-inline-start;
+    }
+
+    .df-slider-tick {
+      height: $tick;
+      width: $tick;
+
+      svg {
+        width: $tick;
+        height: $tick;
+      }
+    }
+
+    .df-slider-tick-label {
+      margin-block-start: $label-margin-block-start;
+    }
+
+    .df-slider-tick-label-vertical {
+      margin-inline-start: $label-vertical-margin-inline-start;
+    }
+  }
+}

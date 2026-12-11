@@ -1,0 +1,19 @@
+- text: 'Select your option:'
+- radiogroup "Select your option:" [invalid]:
+    - radio "Option 1"
+    - text: Option 1
+    - radio "Option 2"
+    - text: Option 2
+- text: 'Please select an option. Select your option:'
+- radiogroup "Select your option:" [invalid]:
+    - radio "Option 1"
+    - text: Option 1
+    - radio "Option 2"
+    - text: Option 2
+- text: 'Please select an option. Select your option:'
+- radiogroup "Select your option:" [invalid]:
+    - radio "Option 1"
+    - text: Option 1
+    - radio "Option 2"
+    - text: Option 2
+- text: Please select an option.

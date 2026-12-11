@@ -1,0 +1,10 @@
+$form-switch-width: 3em !default;
+$form-switch-padding-start: 0 !default;
+$form-switch-border-radius: 0.75em !default;
+
+// TODO this should be mapped to the css var token df-color-toggle-background, but impossible until we implement wrapper
+$form-switch-color: $df-theme-neutral-100 !default; // can not be CSS var because use for bg-image
+// TODO this should be mapped to the css var token df-color-neutral-alt-default-background, but impossible until we implement wrapper
+$form-switch-checked-color: $df-theme-neutral-0 !default; // can not be CSS var because use for bg-image
+
+$form-switch-focus-bg-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='3' fill='#{$form-switch-color}'/></svg>") !default;

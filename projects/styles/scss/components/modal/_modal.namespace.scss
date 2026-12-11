@@ -1,0 +1,13 @@
+#{$df-css-namespace-selector} {
+  // Re-write of the modal transitions, from bootstrap _modal.scss
+  .modal.fade .modal-dialog {
+    transform: $modal-fade-transform;
+    @include transition($modal-transition);
+  }
+  .modal.show .modal-dialog {
+    transform: $modal-show-transform;
+  }
+  .modal.modal-static .modal-dialog {
+    transform: $modal-scale-transform;
+  }
+}

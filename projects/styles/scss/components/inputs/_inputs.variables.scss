@@ -1,0 +1,27 @@
+@use '../../common.variables' as df;
+
+$input-padding-x: var(--df-spacing-3) !default;
+$input-padding-x-sm: var(--df-spacing-3) !default;
+$input-padding-x-lg: var(--df-spacing-3) !default;
+$input-padding-y: 0.3125rem !default;
+$input-padding-y-sm: 0.21875rem !default;
+$input-padding-y-lg: 0.59375rem !default;
+
+$input-bg: var(--df-color-neutral-alt-default-background) !default;
+$input-disabled-color: var(--df-color-disabled-main-foreground) !default;
+$input-disabled-bg: var(--df-color-disabled-main-background) !default;
+$input-disabled-border-color: var(--df-color-disabled-main-border) !default;
+
+$input-color: var(--df-color-neutral-alt-default-foreground) !default;
+$input-border-color: var(--df-color-input-border) !default;
+
+$input-border-radius: var(--df-borderRadius-main-medium) !default;
+$input-focus-border-color: var(--df-color-input-border) !default;
+
+$input-placeholder-color: var(--df-color-subtext-foreground) !default;
+$input-plaintext-color: var(--df-color-neutral-alt-default-foreground) !default;
+
+$input-group-addon-bg: var(--df-color-addon-background) !default;
+$input-group-addon-padding-x: var(--df-spacing-3) !default;
+
+$input-focus-box-shadow: df.$df-focus-box-shadow !default;

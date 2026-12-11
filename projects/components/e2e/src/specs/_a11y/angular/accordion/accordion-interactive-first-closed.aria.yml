@@ -1,0 +1,9 @@
+- heading "Simple" [level=3]
+- button "Button label"
+- button "Toggle item"
+- heading "Second" [level=3]
+- button "Button label"
+- button "Toggle item"
+- heading "Disabled" [level=3]
+- button "Button label" [disabled]
+- button "Toggle item" [disabled]

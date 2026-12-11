@@ -1,0 +1,13 @@
+<div class="d-flex flex-wrap gap-5">
+  <df-toast #toast type="info">
+    This is a toast with an action
+    <button dfToastAction (click)="toast.close()"><df-icon class="fa-light fa-undo" />Undo</button>
+  </df-toast>
+
+  <df-toast #closableToast type="info" closable>
+    This is a closable toast with an action
+    <button dfToastAction (click)="closableToast.close()"><df-icon class="fa-light fa-undo" />Undo</button>
+  </df-toast>
+</div>
+
+<button dfButton appearance="outline" class="mt-5" (click)="toast.open(); closableToast.open()">Reset</button>

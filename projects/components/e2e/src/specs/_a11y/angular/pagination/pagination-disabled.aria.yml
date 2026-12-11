@@ -1,0 +1,21 @@
+- navigation "Disabled pagination":
+    - list:
+        - listitem:
+            - button "Go to previous page" [disabled]
+        - listitem:
+            - button "Go to page 1 of 7" [disabled]
+        - listitem:
+            - button "Go to page 2 of 7" [disabled]
+        - listitem:
+            - button "Go to page 3 of 7" [disabled]
+        - listitem:
+            - button "Go to page 4 of 7" [disabled]
+        - listitem:
+            - button "Go to page 5 of 7" [disabled]
+        - listitem:
+            - button "Go to page 6 of 7" [disabled]
+        - listitem:
+            - button "Go to page 7 of 7" [disabled]
+        - listitem:
+            - button "Go to next page" [disabled]
+    - text: Current page is 3 of 7

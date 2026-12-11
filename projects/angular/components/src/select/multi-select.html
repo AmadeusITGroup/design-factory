@@ -1,0 +1,197 @@
+<button
+  #trigger
+  type="button"
+  role="combobox"
+  class="df-select-trigger"
+  [id]="id()"
+  [disabled]="disabled()"
+  [attr.aria-expanded]="state.opened()"
+  [attr.aria-controls]="state.opened() ? id() + '-listbox' : null"
+  [attr.aria-activedescendant]="active() ? optionId(active()!) : null"
+  [attr.aria-label]="labelledByApplied() ? null : ariaLabel()"
+  [attr.aria-labelledby]="labelledByApplied()"
+  [attr.aria-describedby]="(ariaDescribedByApplied() || '') + ' ' + id() + '-selection'"
+  [attr.aria-required]="requiredApplied() || null"
+  [attr.aria-invalid]="touchedInvalid() || null"
+  [attr.aria-readonly]="readonly() || null"
+  (click)="toggle()"
+  (keydown)="onKeydown($event)"
+>
+  <span class="df-select-value df-select-placeholder">
+    @if (!selectedOptions().length) {
+      {{ placeholder() }}
+    }
+  </span>
+  <span class="df-select-chevron" aria-hidden="true">
+    <df-icon [icon]="state.opened() ? chevronUpIcon : chevronDownIcon" />
+  </span>
+</button>
+<span class="df-multi-select-summary" [id]="id() + '-selection'">{{ selectionDescription() }}</span>
+<div #values class="df-select-value df-multi-select-values" [id]="id() + '-values'">
+  @for (option of selectedOptions(); track tagKeys()[$index]; let index = $index) {
+    <df-tag
+      class="df-multi-select-tag"
+      [class.df-multi-select-tag-hidden]="!expandedApplied() && index >= visibleCount()"
+      [attr.inert]="!expandedApplied() && index >= visibleCount() ? '' : null"
+      [attr.aria-hidden]="!expandedApplied() && index >= visibleCount() ? 'true' : null"
+      [disabled]="!readonly() && (disabled() || !!option.disabled)"
+      [type]="readonly() ? 'neutral' : 'info'"
+      [tabindex]="-1"
+      [size]="sizeApplied() === 'lg' ? 'lg' : 'md'"
+      [aria-label]="tagLabelApplied(option)"
+      [dfOverflowTooltipTrigger]="tagLabelElement"
+      [dfTooltipDisabled]="state.opened() || disabled() || (!readonly() && !!option.disabled)"
+      (click)="openFromTag(option)"
+      (keydown)="onTagKeydown($event)"
+      (closeRequested)="remove(option)"
+    >
+      <span #tagLabelElement class="df-multi-select-tag-label">
+        @if (valueTemplate(); as template) {
+          <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="context(option, true)" />
+        } @else {
+          {{ option.label }}
+        }
+      </span>
+    </df-tag>
+  }
+  @if (!readonly() && (expanded() || hiddenCount())) {
+    <df-tag-button
+      class="df-multi-select-overflow"
+      appearance="outline"
+      [size]="sizeApplied() === 'lg' ? 'lg' : 'md'"
+      [aria-label]="disclosureLabel()"
+      [disabled]="disabled()"
+      [attr.aria-expanded]="expanded()"
+      [attr.aria-controls]="id() + '-values'"
+      (click)="toggleExpanded()"
+      >{{ expanded() ? state.seeLessLabel() : '+' + hiddenCount() }}</df-tag-button
+    >
+  }
+  <df-tag-button
+    #overflowMeasure
+    class="df-multi-select-overflow df-multi-select-measure"
+    appearance="outline"
+    [size]="sizeApplied() === 'lg' ? 'lg' : 'md'"
+    [aria-label]="selectionDescription()"
+    inert
+    aria-hidden="true"
+    ><span #overflowText></span
+  ></df-tag-button>
+</div>
+@if (clearable() && value().length && !disabled() && !readonly()) {
+  <button
+    dfIconButton
+    type="button"
+    class="df-select-clear"
+    variant="neutral"
+    appearance="text"
+    transparent
+    [size]="sizeApplied()"
+    [icon]="xmarkIcon"
+    [attr.aria-label]="state.ariaClearButtonLabel()"
+    (click)="clear()"
+  ></button>
+}
+
+<ng-template #popup>
+  <div
+    class="df-select-popup df-multi-select-popup"
+    [class.df-select-sm]="sizeApplied() === 'sm'"
+    [class.df-select-lg]="sizeApplied() === 'lg'"
+    (mousedown)="$event.preventDefault()"
+    (focusout)="onFocusOut()"
+  >
+    @if (headerTemplate(); as template) {
+      <div class="df-select-header"><ng-container [ngTemplateOutlet]="template" /></div>
+    }
+    <div
+      role="listbox"
+      aria-multiselectable="true"
+      tabindex="-1"
+      class="df-select-options"
+      [id]="id() + '-listbox'"
+      [attr.aria-label]="labelledByApplied() ? null : ariaLabel()"
+      [attr.aria-labelledby]="labelledByApplied()"
+    >
+      @for (entry of entries().entries; track $index) {
+        @if ('options' in entry) {
+          <div role="group" [attr.aria-label]="entry.label" class="df-select-group">
+            @if (selectableGroups()) {
+              <!-- The group row participates in the same active-descendant navigation as its choices. -->
+              <!-- eslint-disable @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+              <div
+                role="option"
+                class="df-select-option df-multi-select-group-label"
+                [id]="optionId(entry)"
+                [attr.aria-label]="entry.label"
+                [attr.aria-selected]="groupSelection(entry).checked"
+                [attr.aria-checked]="groupSelection(entry).indeterminate ? 'mixed' : groupSelection(entry).checked"
+                [attr.aria-disabled]="targetDisabled(entry) || null"
+                [class.df-select-option-active]="keyboardNavigation() && active() === entry"
+                (pointermove)="keyboardNavigation.set(false); !targetDisabled(entry) && activeTarget.set(entry)"
+                (click)="commit(entry)"
+              >
+                <df-checkbox
+                  class="df-multi-select-checkbox"
+                  inert
+                  aria-hidden="true"
+                  [size]="sizeApplied()"
+                  [checked]="groupSelection(entry).checked"
+                  [indeterminate]="groupSelection(entry).indeterminate"
+                  [disabled]="targetDisabled(entry)"
+                />
+                <span class="df-select-option-content">{{ entry.label }}</span>
+              </div>
+              <!-- eslint-enable @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+            } @else {
+              <div class="df-select-group-label" aria-hidden="true">{{ entry.label }}</div>
+            }
+            @for (option of entry.options; track option.index) {
+              <ng-container [ngTemplateOutlet]="optionRow" [ngTemplateOutletContext]="{ $implicit: option }" />
+            }
+          </div>
+        } @else {
+          <ng-container [ngTemplateOutlet]="optionRow" [ngTemplateOutletContext]="{ $implicit: entry }" />
+        }
+      }
+    </div>
+    @if (footerTemplate(); as template) {
+      <div class="df-select-footer"><ng-container [ngTemplateOutlet]="template" /></div>
+    }
+  </div>
+</ng-template>
+
+<ng-template #optionRow let-option>
+  <!-- Checkbox visuals are inert: listbox selection and keyboard focus belong to the option and trigger. -->
+  <!-- eslint-disable @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+  <div
+    role="option"
+    class="df-select-option"
+    [class.df-select-option-active]="keyboardNavigation() && active() === option"
+    [id]="optionId(option)"
+    [attr.aria-label]="option.label"
+    [attr.aria-selected]="isSelected(option)"
+    [attr.aria-disabled]="option.disabled || null"
+    (pointermove)="keyboardNavigation.set(false); !option.disabled && activeTarget.set(option)"
+    (click)="commit(option)"
+  >
+    <df-checkbox
+      class="df-multi-select-checkbox"
+      inert
+      aria-hidden="true"
+      [size]="sizeApplied()"
+      [checked]="isSelected(option)"
+      [disabled]="!!option.disabled"
+    />
+    <span class="df-select-option-content">
+      @if (option.declaration?.hasContent()) {
+        <span [dfOptionContent]="option.declaration"></span>
+      } @else if (optionTemplate(); as template) {
+        <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="context(option)" />
+      } @else {
+        {{ option.label }}
+      }
+    </span>
+  </div>
+  <!-- eslint-enable @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+</ng-template>

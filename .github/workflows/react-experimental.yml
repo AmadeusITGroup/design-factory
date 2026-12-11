@@ -1,0 +1,51 @@
+# Runs on pushes to main and on the react playground branch.
+# The Devin automation "Design Factory: fix React failures on main" listens to its check runs on main.
+# Pull requests into main run react-experimental through pr.yml.
+name: React experimental
+
+on:
+  push:
+    branches: [main, react]
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [react]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: react-experimental-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  react-experimental:
+    name: react-experimental
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Install dependencies
+        run: npm ci --no-audit --prefer-offline
+      - name: Setup Playwright
+        run: npx playwright install chromium-headless-shell --with-deps
+      - name: Build tokens
+        run: npm run build -w projects/tokens
+      - name: Typecheck React
+        run: npm run typecheck:react
+      - name: Run React unit tests
+        run: npm run test:react
+      - name: Run React E2E tests
+        run: npm run e2e:components:react
+      - name: Upload experimental React results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: experimental-react-e2e-results
+          path: projects/components/e2e/test-results
+          retention-days: 7

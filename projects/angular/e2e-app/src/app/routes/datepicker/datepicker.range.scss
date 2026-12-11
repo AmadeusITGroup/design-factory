@@ -1,0 +1,18 @@
+.datepicker-range-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--df-spacing-7);
+}
+
+.datepicker-range-example {
+  flex: 0 1 38rem;
+  min-width: 0;
+  min-height: 24rem;
+  padding: var(--df-spacing-3);
+}
+
+.range-demo-controls {
+  flex: 0 1 16rem;
+  min-width: 0;
+}

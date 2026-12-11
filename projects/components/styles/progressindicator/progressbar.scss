@@ -1,0 +1,79 @@
+.df-progress-bar {
+  color: var(--df-color-inert-neutral-main-foreground);
+  font-family: var(--df-typo-font-primaryFamily), var(--df-typo-font-secondaryFamily);
+  font-size: var(--df-typo-sizing-default);
+  font-weight: var(--df-typo-weight-regular);
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-spacing-3);
+
+  .df-progress-bar-label:empty {
+    display: none;
+  }
+
+  .df-progress-bar-track {
+    position: relative;
+    container-type: inline-size;
+    overflow: hidden;
+    block-size: 5px;
+    background: var(--df-color-primary-soft-default-background);
+    border-radius: var(--df-borderRadius-main-rounded);
+  }
+
+  .df-progress-bar-fill {
+    block-size: 100%;
+    background: var(--df-color-primary-main-default-background);
+    border-radius: var(--df-borderRadius-main-rounded);
+  }
+
+  .df-progress-bar-track::after,
+  .df-progress-bar-indeterminate::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inline-size: 8px;
+    border-radius: var(--df-borderRadius-main-rounded);
+    background: var(--df-color-primary-main-default-background);
+  }
+
+  .df-progress-bar-track::after {
+    inset-inline-end: 0;
+  }
+
+  .df-progress-bar-indeterminate::before {
+    inset-inline-start: 0;
+  }
+
+  .df-progress-bar-indeterminate .df-progress-bar-fill {
+    --df-internal-progress-direction: 1;
+
+    inline-size: 50%;
+    animation: df-progress-bar-slide 1.5s linear infinite;
+
+    &:dir(rtl) {
+      --df-internal-progress-direction: -1;
+    }
+  }
+
+  .df-progress-bar-description {
+    display: block;
+    color: var(--df-color-subtext-foreground);
+  }
+}
+
+@keyframes df-progress-bar-slide {
+  from {
+    transform: translateX(calc(-50cqi * var(--df-internal-progress-direction)));
+  }
+
+  to {
+    transform: translateX(calc(100cqi * var(--df-internal-progress-direction)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .df-progress-bar .df-progress-bar-indeterminate .df-progress-bar-fill {
+    animation-duration: 4s;
+  }
+}

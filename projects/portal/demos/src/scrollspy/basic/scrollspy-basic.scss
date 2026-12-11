@@ -1,0 +1,11 @@
+.scrollspy-menu {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.scrollspy-content {
+  flex: 2 1 0;
+  min-width: 0;
+  max-height: min(400px, calc(100vh - 2 * var(--df-spacing-5)));
+  scrollbar-color: var(--df-color-primary-soft-default-foreground) var(--df-color-inert-neutral-main-background);
+}

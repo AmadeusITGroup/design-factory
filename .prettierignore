@@ -1,0 +1,12 @@
+**/*.gen.*
+**/*.generated.*
+projects/tokens/scss/**
+.wireit
+.react-router
+
+# Schematic migration fixtures intentionally preserve generated formatting.
+projects/angular/components/schematics/component-migration/**/test-cases/**
+
+# Generated A2UI catalog assets — must match the generator output byte-for-byte so the
+# release build's git diff --exit-code guard holds. Do not reformat.
+projects/portal/portal-app/assets/a2ui/1.0/

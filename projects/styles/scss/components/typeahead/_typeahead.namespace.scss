@@ -1,0 +1,48 @@
+// Required to allow container="body" on a typeahead input
+// Users would use this like this: <input type="text" class="form-control" [ngbTypeahead]="search" container="body" popupClass="THE_NAMESPACE_CLASS" />
+
+@use '../../common.variables' as df;
+
+ngb-typeahead-window#{$df-css-namespace-selector} {
+  // From DF typeahead.scss
+  max-width: 40rem;
+  width: max-content;
+  max-height: 240px;
+  overflow: auto;
+
+  .dropdown-item {
+    white-space: normal;
+    cursor: pointer;
+    // Hover of a typeahead item uses active state of the dropdown item
+    &:not(:disabled):not(.disabled).active {
+      color: var(--df-color-neutral-alt-hovered-foreground);
+      background-color: var(--df-color-primary-alt-hovered-background);
+      font-weight: var(--df-typo-weight-regular);
+
+      &:active {
+        color: var(--df-color-neutral-alt-pressed-foreground);
+        background-color: var(--df-color-primary-alt-pressed-background);
+      }
+
+      .ngb-highlight {
+        color: var(--df-color-primary-alt-hovered-foreground);
+      }
+    }
+    .ngb-highlight {
+      color: var(--df-color-primary-alt-default-foreground);
+      font-weight: var(--df-typo-weight-bold);
+    }
+    :is(span[class^='icon-'], span[class^='fa-']) {
+      position: relative;
+      top: 0.1rem;
+    }
+  }
+}
+
+// for small and extra small device only
+@include media-breakpoint-down(sm) {
+  // stylelint-disable-next-line selector-type-no-unknown
+  ngb-typeahead-window.dropdown-menu#{$df-css-namespace-selector} {
+    max-width: 90vw;
+  }
+}

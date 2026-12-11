@@ -1,0 +1,33 @@
+<form class="form-sm mb-5">
+  <div class="form-check form-switch">
+    <label class="form-check-label df-form-switch-name"
+      >Small
+      <div class="df-form-switch-container">
+        <input class="form-check-input df-toggle-primary" [formField]="sizingToggle1Form" type="checkbox" />
+        <span class="form-check-label">{{ sizingToggle1() ? 'On' : 'Off' }}</span>
+      </div>
+    </label>
+  </div>
+</form>
+<form class="mb-5">
+  <div class="form-check form-switch">
+    <label class="form-check-label df-form-switch-name"
+      >Default
+      <div class="df-form-switch-container">
+        <input class="form-check-input df-toggle-primary" [formField]="sizingToggle2Form" type="checkbox" />
+        <span class="form-check-label">{{ sizingToggle2() ? 'On' : 'Off' }}</span>
+      </div>
+    </label>
+  </div>
+</form>
+<form class="form-lg">
+  <div class="form-check form-switch">
+    <label class="form-check-label df-form-switch-name"
+      >Large
+      <div class="df-form-switch-container">
+        <input class="form-check-input df-toggle-primary" [formField]="sizingToggle3Form" type="checkbox" />
+        <span class="form-check-label">{{ sizingToggle3() ? 'On' : 'Off' }}</span>
+      </div>
+    </label>
+  </div>
+</form>

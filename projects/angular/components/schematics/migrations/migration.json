@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../../../node_modules/@angular-devkit/schematics/collection-schema.json",
+  "schematics": {
+    "migrate-topnav-quick-action-search": {
+      "description": "Replace the removed TopNav quick-action search input with the Design Factory input group.",
+      "version": "23.0.0",
+      "factory": "./23_0_0/topnav-quick-action-search"
+    }
+  }
+}

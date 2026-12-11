@@ -1,0 +1,30 @@
+- link "Primary solid":
+    - /url: '#'
+- link "Primary outline":
+    - /url: '#'
+- link "Primary text":
+    - /url: '#'
+- link "Primary solid icon":
+    - /url: '#'
+    - text: ''
+- link "Primary outline icon":
+    - /url: '#'
+    - text: ''
+- link "Primary text icon":
+    - /url: '#'
+    - text: ''
+- link "Primary solid":
+    - /url: '#'
+- link "Primary outline":
+    - /url: '#'
+- link "Primary text":
+    - /url: '#'
+- link "Mirror primary solid icon":
+    - /url: '#'
+    - text: ''
+- link "Mirror primary outline icon":
+    - /url: '#'
+    - text: ''
+- link "Mirror primary text icon":
+    - /url: '#'
+    - text: ''

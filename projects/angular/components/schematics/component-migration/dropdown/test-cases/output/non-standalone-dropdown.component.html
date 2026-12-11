@@ -1,0 +1,23 @@
+<!-- TODO(df-migration dropdown.review): This dropdown was migrated automatically. Verify behavior and visual appearance. -->
+    <div class="d-inline-block">
+  <button [dfDropdownToggle]="dropdownMenu" appearance="outline">External</button>
+  <df-dropdown #dropdownMenu>
+    <button dfDropdownItem>External action</button>
+  </df-dropdown>
+</div>
+
+<!-- TODO(df-migration dropdown.review): This dropdown was migrated automatically. Verify behavior and visual appearance. -->
+<!-- TODO(df-migration dropdown.rich-menu): [human] Dropdown menu contains non-item content. This is not supported by the new dropdown API and will not be supported in future versions. Rebuild it with supported dropdown items or another overlay component. -->
+<!-- TODO(df-migration dropdown.custom-menu-classes): [human] Dropdown menu has custom classes. Verify whether the styling still applies to the new overlay. -->
+<div class="d-inline-block">
+  <button [dfDropdownToggle]="dropdownMenu1" appearance="outline">External filters</button>
+  <df-dropdown class="filter-menu" #dropdownMenu1>
+    <form>
+      <label>
+        <input type="checkbox" />
+        Only selected
+      </label>
+    </form>
+    <button dfDropdownItem>Apply</button>
+  </df-dropdown>
+</div>

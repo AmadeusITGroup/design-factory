@@ -1,0 +1,6 @@
+- text: Your vanity URL https://example.com/users/
+- textbox "Your vanity URL":
+    - /placeholder: Type an input
+- text: Your vanity URL
+- textbox "Your vanity URL":
+    - /placeholder: Type an input

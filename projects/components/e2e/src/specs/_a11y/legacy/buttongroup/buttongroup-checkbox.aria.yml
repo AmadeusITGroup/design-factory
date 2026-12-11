@@ -1,0 +1,28 @@
+- group "Basic checkbox button group example":
+    - checkbox "one" [checked]
+    - text: one
+    - checkbox "two"
+    - text: two
+    - checkbox "three"
+    - text: three
+    - checkbox "four"
+    - text: four
+- group "Basic checkbox button group example":
+    - checkbox "one" [checked]
+    - text: one
+    - checkbox "two"
+    - text: two
+    - checkbox "three"
+    - text: three
+    - checkbox "four"
+    - text: four
+- group "Basic checkbox button group example":
+    - checkbox "one" [checked]
+    - text: one
+    - checkbox "two"
+    - text: two
+    - checkbox "three"
+    - text: three
+    - checkbox "four"
+    - text: four
+- button "Reset"

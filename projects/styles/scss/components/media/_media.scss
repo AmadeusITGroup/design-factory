@@ -1,0 +1,27 @@
+@use '../../common.variables' as df;
+
+.df-media-button-interactive {
+  box-shadow: none;
+  background-color: var(--df-color-neutral-alt-default-background);
+  color: var(--df-color-neutral-alt-default-foreground);
+
+  &:not(:hover):not(:active) time {
+    color: var(--df-color-subtext-foreground);
+  }
+
+  &:focus-visible {
+    --df-box-shadow-color: #{var(--df-color-focus-main-border)};
+    box-shadow: df.$df-focus-box-shadow;
+    outline: 0;
+  }
+
+  &:hover {
+    background-color: var(--df-color-primary-alt-hovered-background);
+    color: var(--df-color-neutral-alt-hovered-foreground);
+  }
+
+  &:active {
+    background-color: var(--df-color-primary-alt-active-background);
+    color: var(--df-color-neutral-alt-active-foreground);
+  }
+}

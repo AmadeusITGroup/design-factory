@@ -1,0 +1,113 @@
+@use 'alert.mixin' as alert-mixin;
+@use '@design-factory/styles/scss/mixins/transitions' as transitions;
+@include transitions.df-fade;
+@include transitions.df-hidden;
+
+.df-alert {
+  @include transitions.df-collapse;
+
+  position: relative;
+  display: grid;
+  line-height: 1.5;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: var(--df-spacing-3);
+  color: var(--df-color-inert-neutral-main-foreground);
+  border-style: solid;
+  border-width: 0;
+  border-inline-start-width: var(--df-spacing-2);
+  border-color: transparent;
+  border-radius: var(--df-borderRadius-main-small);
+  font-size: var(--df-typo-sizing-default);
+  padding-inline: calc(var(--df-spacing-5) - 2px) var(--df-spacing-2);
+
+  // Alert icon
+  .df-alert-icon {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+
+    // override df-icon line-height to match alert line-height
+    &.df-icon {
+      line-height: 1.5;
+    }
+  }
+
+  // Variants
+  @each $state in ('success', 'danger', 'info', 'warning', 'tip') {
+    &.df-alert-#{$state} {
+      background-color: var(--df-color-#{$state}-subtle-background);
+      border-color: var(--df-color-#{$state}-alt-default-border);
+
+      @if $state != 'warning' {
+        .df-alert-icon {
+          color: var(--df-color-#{$state}-alt-default-foreground);
+        }
+      }
+
+      .df-separator {
+        background-color: var(--df-color-separator-#{$state}-border);
+        margin-block: var(--df-spacing-5);
+      }
+    }
+  }
+
+  // we use a different token for warning alert
+  &.df-alert-warning {
+    .df-alert-icon {
+      color: var(--df-color-icon-warning-foreground);
+    }
+  }
+
+  .df-alert-title {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    font-weight: var(--df-typo-weight-medium);
+  }
+
+  .df-alert-actions {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    display: flex;
+    align-items: center;
+    gap: var(--df-spacing-3);
+    block-size: 0;
+    min-block-size: 0;
+    margin-block-start: 0.75em;
+    overflow: visible;
+  }
+
+  .df-alert-details:not(.df-collapse-hide) {
+    display: block;
+  }
+
+  .df-alert-details {
+    grid-column: 2 / -1;
+
+    &::before {
+      content: '';
+      display: block;
+      block-size: var(--df-spacing-1);
+    }
+  }
+
+  // For banner alerts
+  &.df-alert-banner {
+    width: 100%;
+    border-width: 0 0 var(--df-spacing-2) 0;
+    border-radius: 0;
+  }
+
+  // sizing
+  @include alert-mixin.df-sizes('md');
+
+  &.df-alert-sm {
+    @include alert-mixin.df-sizes('sm');
+  }
+
+  &.df-alert-lg {
+    @include alert-mixin.df-sizes('lg');
+  }
+}

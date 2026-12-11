@@ -1,0 +1,37 @@
+<div class="card-demo-grid">
+  <div>
+    <h3 class="h6">Button card</h3>
+    <button dfCardButton aria-label="View the Santorini trip" (click)="clicks.update((count) => count + 1)">
+      <df-card-header>
+        <h3>Santorini</h3>
+        <df-card-subtitle>Cyclades, Greece</df-card-subtitle>
+      </df-card-header>
+      <df-card-body>
+        <p>
+          Whitewashed villages spill down the cliffs above a flooded volcanic caldera, with black-sand beaches below and
+          some of the best sunsets in the Aegean.
+        </p>
+        <df-card-caption>Best visited from April to October.</df-card-caption>
+      </df-card-body>
+    </button>
+  </div>
+
+  <div>
+    <h3 class="h6">Link card</h3>
+    <a dfCardLink href="https://en.wikipedia.org/wiki/Santorini" aria-label="Read about Santorini">
+      <df-card-header>
+        <h3>Santorini</h3>
+        <df-card-subtitle>Cyclades, Greece</df-card-subtitle>
+      </df-card-header>
+      <df-card-body>
+        <p>
+          Whitewashed villages spill down the cliffs above a flooded volcanic caldera, with black-sand beaches below and
+          some of the best sunsets in the Aegean.
+        </p>
+        <df-card-caption>Opens the Santorini travel guide.</df-card-caption>
+      </df-card-body>
+    </a>
+  </div>
+</div>
+
+<p class="mt-5 mb-0" aria-live="polite">Card clicks: {{ clicks() }}</p>

@@ -1,0 +1,30 @@
+@mixin replace-span-innertext-with-icon($iconContent) {
+  .page-link[aria-label] {
+    span:after {
+      content: $iconContent;
+    }
+  }
+}
+
+@mixin pagination-sizing($size, $borderRadius, $fontSize, $minInputWidth) {
+  .page-item {
+    .page-link {
+      height: $size;
+      min-width: $size;
+      line-height: $size;
+      border-radius: $borderRadius;
+      font-size: $fontSize;
+
+      &[aria-label] {
+        span:after {
+          font-size: $fontSize;
+        }
+      }
+    }
+  }
+  li {
+    input {
+      min-width: $minInputWidth;
+    }
+  }
+}

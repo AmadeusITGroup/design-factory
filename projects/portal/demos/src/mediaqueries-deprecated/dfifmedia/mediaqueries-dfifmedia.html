@@ -1,0 +1,9 @@
+<h3>Basic usage with Bootstrap breakpoints</h3>
+
+<p *dfIfMedia="['xs', 'sm']">Only appears on xs and sm device.</p>
+<p *dfIfMedia="['lg']">Only appears on lg devices.</p>
+<p *dfIfMedia="['xl', 'xxl', 'md']">Only appears on xl, xxl and md devices.</p>
+
+<h3>Advance usage with query as string</h3>
+
+<p *dfIfMedia="['(min-width: 400px)']">Only appears if min width is 400px.</p>

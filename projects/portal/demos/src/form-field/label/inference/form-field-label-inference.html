@@ -1,0 +1,8 @@
+<df-form-field size="sm">
+  <df-label>Small form field with required form control</df-label>
+  <input dfInput [formControl]="requiredFormControl" />
+</df-form-field>
+<div class="mt-5">
+  <df-label class="mb-3" [for]="secondInput">Large label and input linked through <code>for</code> input</df-label>
+  <input dfInput #secondInput dfSize="lg" required />
+</div>

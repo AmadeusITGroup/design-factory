@@ -1,0 +1,67 @@
+.formLayout,
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  padding: var(--df-spacing-3);
+  gap: var(--df-spacing-5);
+}
+
+.gridLayout {
+  display: flex;
+  width: 500px;
+  flex-direction: column;
+  padding: var(--df-spacing-3);
+  gap: var(--df-spacing-5);
+}
+
+.gridLayout h3 {
+  margin: 0;
+}
+
+.layout,
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.layout {
+  width: 30rem;
+  padding: var(--df-spacing-4);
+  gap: var(--df-spacing-4);
+}
+
+.field {
+  gap: var(--df-spacing-2);
+}
+
+.tooltipLayout {
+  display: flex;
+  width: 30rem;
+  flex-direction: column;
+  padding: var(--df-spacing-4);
+  gap: var(--df-spacing-2);
+}
+
+.sizesLayout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--df-spacing-4);
+  gap: var(--df-spacing-3);
+  width: max-content;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--df-spacing-2);
+  cursor: pointer;
+}
+
+.checkboxInput {
+  cursor: pointer;
+}
+
+.checkboxLg {
+  font-size: var(--df-typo-sizing-large);
+}

@@ -1,0 +1,19 @@
+<div class="w-50 border">
+  <p
+    ngbTooltip="Very very long text that would need a tooltip for displaying the full text when the text container is too small"
+    dfTooltipTruncate
+  >
+    Very very long text that would need a tooltip for displaying the full text when the text container is too small
+  </p>
+
+  <p ngbTooltip="Short text that doesn't need a tooltip" dfTooltipTruncate>Short text that doesn't need a tooltip</p>
+
+  <p ngbTooltip="Medium text that truncates on smaller screens and displays tooltip" dfTooltipTruncate>
+    Medium text that truncates on smaller screens and displays tooltip
+  </p>
+</div>
+<br />
+<p>
+  Note: The class <code>"text-truncate"</code> is automatically added to the element containing the ngbTooltip when
+  using <code>dfTooltipTruncate</code>.
+</p>

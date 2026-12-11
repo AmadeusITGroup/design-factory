@@ -1,0 +1,35 @@
+<df-form-field>
+  <df-label>Choose your travel extras</df-label>
+  <df-card-checkbox-group [hideCheckboxButton]="!showIndicators()">
+    <div class="card-demo-grid">
+      <df-card-checkbox [(checked)]="insurance">
+        <df-card-header>
+          <h3>Travel insurance</h3>
+          <df-card-subtitle>Cover for the unexpected</df-card-subtitle>
+        </df-card-header>
+        <df-card-body>
+          <p>Protection for cancellations, delays and medical costs throughout your trip.</p>
+          <df-card-caption>Covers the whole journey.</df-card-caption>
+        </df-card-body>
+      </df-card-checkbox>
+
+      <df-card-checkbox [(checked)]="lounge">
+        <df-card-header>
+          <h3>Airport lounge</h3>
+          <df-card-subtitle>Relax before you fly</df-card-subtitle>
+        </df-card-header>
+        <df-card-body>
+          <p>Quiet seating, snacks and fast wifi while you wait for your departure.</p>
+          <df-card-caption>Access on the outbound flight.</df-card-caption>
+        </df-card-body>
+      </df-card-checkbox>
+    </div>
+  </df-card-checkbox-group>
+</df-form-field>
+
+<div class="mt-5 d-flex align-items-center gap-3">
+  <df-label [for]="indicatorToggle">Show checkbox indicators</df-label>
+  <df-toggle #indicatorToggle [(checked)]="showIndicators" />
+</div>
+
+<p class="mt-5 mb-0" aria-live="polite">Insurance: {{ insurance() }}; Lounge: {{ lounge() }}</p>

@@ -1,0 +1,16 @@
+<form novalidate>
+  <div class="form-check">
+    <input
+      class="form-check-input"
+      type="checkbox"
+      id="defaultStateCheck4"
+      [formField]="form"
+      [attr.aria-describedby]="form().invalid() ? 'error-defaultStateCheck4' : undefined"
+    />
+    <label class="form-check-label" for="defaultStateCheck4"
+      >Checkbox with error helptext
+      <span class="mandatory-indicator" aria-hidden="true">*</span>
+    </label>
+    <div class="invalid-feedback small" id="error-defaultStateCheck4">Error message goes here</div>
+  </div>
+</form>

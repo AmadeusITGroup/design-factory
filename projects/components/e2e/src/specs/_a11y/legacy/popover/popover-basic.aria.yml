@@ -1,0 +1,10 @@
+- button "Top"
+- tooltip "Popover top Popover content with several words. Additional content.":
+    - heading "Popover top" [level=3]
+    - paragraph: Popover content with several words.
+    - paragraph: Additional content.
+- button "Bottom"
+- button "Left"
+- button "Right"
+- button "Small"
+- button "Large"

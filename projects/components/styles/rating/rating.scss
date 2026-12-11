@@ -1,0 +1,110 @@
+.df-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--df-spacing-2);
+  color: var(--df-color-neutral-alt-default-foreground);
+  background-color: transparent;
+  border-radius: 2px;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  font-size: var(--df-icons-sizing-default);
+  line-height: 1.5;
+  vertical-align: middle;
+  cursor: pointer;
+
+  // Elements
+  .df-rating-value {
+    min-inline-size: 1em;
+    color: var(--df-color-neutral-alt-default-foreground);
+    font-size: inherit;
+    font-weight: var(--df-typo-weight-medium);
+    text-align: center;
+  }
+
+  .df-rating-star {
+    position: relative;
+    display: inline-block;
+    inline-size: 1em;
+    color: var(--df-color-primary-alt-default-foreground);
+    font-size: inherit;
+    line-height: 1;
+    text-align: center;
+    cursor: inherit;
+
+    > .df-icon {
+      display: block;
+    }
+
+    .df-rating-star-icon-filled {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+  }
+
+  // Interactive states
+  &:not([aria-disabled='true'], [aria-readonly='true'], .df-rating-invalid) {
+    &:hover {
+      .df-rating-star-icon-filled {
+        color: var(--df-color-primary-alt-hovered-foreground);
+      }
+    }
+
+    &:active {
+      .df-rating-star-icon-filled {
+        color: var(--df-color-primary-alt-pressed-foreground);
+      }
+    }
+  }
+
+  &:not([aria-disabled='true'], .df-rating-invalid):focus-visible {
+    outline-color: var(--df-color-primary-alt-default-border);
+  }
+
+  &:not([aria-disabled='true'], [aria-readonly='true'], .df-rating-invalid):hover:focus-visible {
+    outline-color: var(--df-color-primary-alt-hovered-border);
+  }
+
+  &:not([aria-disabled='true'], [aria-readonly='true'], .df-rating-invalid):active:focus-visible {
+    outline-color: var(--df-color-primary-alt-pressed-border);
+  }
+
+  &[aria-readonly='true'] {
+    cursor: default;
+
+    .df-rating-star {
+      color: var(--df-color-neutral-alt-default-foreground);
+    }
+  }
+
+  // Sizes
+  &.df-rating-sm {
+    font-size: var(--df-icons-sizing-small);
+  }
+
+  &.df-rating-lg {
+    font-size: var(--df-icons-sizing-large);
+  }
+
+  // Validation and disabled states
+  &.df-rating-invalid {
+    .df-rating-star {
+      color: var(--df-color-danger-alt-default-foreground);
+    }
+
+    &:not([aria-disabled='true']):focus-visible {
+      outline-color: var(--df-color-danger-alt-default-border);
+    }
+  }
+
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+
+    .df-rating-star,
+    .df-rating-value {
+      color: var(--df-color-disabled-main-foreground);
+    }
+  }
+}

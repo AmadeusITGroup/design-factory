@@ -1,0 +1,20 @@
+- banner:
+    - navigation "Main":
+        - button "Toggle navigation menu"
+        - link "Amadeus Design Factory":
+            - /url: /
+- dialog:
+    - navigation:
+        - list:
+            - listitem:
+                - link "Home":
+                    - /url: /home
+            - listitem:
+                - link "Features":
+                    - /url: /topnav/navigation-flat
+            - listitem:
+                - link "Amadeus.com":
+                    - /url: https://amadeus.com/en
+                    - text: ''
+        - button "Toggle minimized sidenav"
+- main: Content

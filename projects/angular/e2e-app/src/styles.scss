@@ -1,0 +1,29 @@
+@use '@design-factory/styles/scss/namespace' with (
+  $df-enable-rtl: true
+);
+
+// Minimal global styles for next-generation components
+@use '@design-factory/styles/scss/core';
+@use '@design-factory/styles/scss/icons';
+@use '@design-factory/styles/scss/amadeus-font';
+
+// e2e override: ensure the Google brand icon renders when namespace scoping is not present.
+.fa-brands.fa-google::before,
+.fab.fa-google::before {
+  content: '\f1a0';
+}
+
+.design-factory-v2 {
+  // e2e override: icon-only links should not render the external-link pseudo icon.
+  a.df-link-icononly:is([href*='//'], [href*='mailto'], .df-link-external):not(.df-btn-icononly)::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  // Workaround as bootstrap reboot sets button styles, and the specificity of the .df-btn class is not enough to override it
+  // the override can be removed after the sidenav doesn't need to use `design-factory-v2` for input styling
+  .df-btn {
+    border-radius: var(--df-button-borderRadius-main-medium);
+    line-height: 1.5;
+  }
+}

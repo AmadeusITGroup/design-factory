@@ -1,0 +1,113 @@
+<ng-template #myStepperLine let-inline>
+  <div class="df-stepper-line-wrapper d-flex flex-column flex-grow-1">
+    <div class="df-stepper-line d-flex flex-grow-1 align-items-center">
+      <div class="df-stepper-horizontal-line flex-grow-1 border-top mt-1"></div>
+    </div>
+    @if (!inline) {
+      <div class="df-stepper-line d-none d-sm-flex flex-grow-1">
+        <div class="flex-grow-1"></div>
+      </div>
+    }
+  </div>
+</ng-template>
+@if (state(); as state) {
+  @for (step of state.steps; track step.id; let i = $index) {
+    <button
+      #stepbasic
+      class="btn df-stepper-step d-flex align-items-center h-auto"
+      dfStepperStep
+      [class]="{
+        active: i === state.active,
+        'flex-column': !state.isInline && !state.isVertical,
+        'df-stepper-step-warning': step.type === 'warning',
+        'df-stepper-step-completed': step.type === 'completed',
+        'df-stepper-step-visited': step.type === 'visited',
+        'df-stepper-step-future': step.type === 'future'
+      }"
+      [attr.tabIndex]="i === state.active ? 0 : -1"
+      [disabled]="state.isLinear && step.type === 'future'"
+      role="tab"
+      [attr.aria-selected]="i === state.active ? 'true' : 'false'"
+      [attr.aria-posinset]="i + 1"
+      [attr.aria-setsize]="state.steps.length"
+      [attr.aria-controls]="step.ariaControl"
+      (click)="stepperService.selectWithFocus(i)"
+    >
+      <div
+        [class]="{
+          'df-stepper-step-circle': true,
+          'df-stepper-icon': step.type === 'completed',
+          'fa-check': step.type === 'completed',
+          'df-stepper-outline-number-future': step.type === 'future',
+          'df-stepper-outline-number-visited': step.type === 'visited',
+          'df-stepper-outline-number': step.type === 'future' || step.type === 'visited',
+          'fw-medium': step.type === 'visited',
+          'df-stepper-outline-icon': step.type === 'warning',
+          'fa-exclamation-triangle': step.type === 'warning',
+          'd-flex': step.type !== 'warning' && step.type !== 'completed',
+          'justify-content-center': step.type !== 'warning' && step.type !== 'completed',
+          'align-items-center': step.type !== 'warning' && step.type !== 'completed'
+        }"
+      >
+        @if (step.type !== 'warning' && step.type !== 'completed') {
+          <span aria-hidden="true">{{ stepperService.getStepNumberLabel(i) }}</span>
+        }
+      </div>
+      <div
+        class="flex-column"
+        [class.mt-1]="!state.isInline"
+        [class.d-none]="!state.isVertical"
+        [class.d-sm-flex]="!state.isVertical"
+        [class.d-flex]="state.isVertical"
+      >
+        @if (step.type === 'warning') {
+          <span class="visually-hidden">{{ stepperService.warningLabel }}</span>
+        }
+        <span
+          class="df-stepper-label"
+          [class]="stepperLabelClasses"
+          [class.ms-4]="state.isInline || state.isVertical"
+          >{{ step.label }}</span
+        >
+        @if (step.optionalLabel) {
+          <span
+            class="df-stepper-optional-label text-body fw-normal text-start fs-xs"
+            [class.ms-4]="state.isInline || state.isVertical"
+            >{{ step.optionalLabel }}</span
+          >
+        }
+        @if (step.completed) {
+          <span class="visually-hidden">{{ stepperService.completedLabel }}</span>
+        }
+      </div>
+    </button>
+    @if (!state.isVertical && i < state.steps.length - 1) {
+      <ng-container [ngTemplateOutlet]="myStepperLine" [ngTemplateOutletContext]="{ $implicit: state.isInline }" />
+    }
+    @if (state.isVertical && i < state.steps.length) {
+      <div
+        [class.d-none]="state.steps.length - 1 === i"
+        role="tabpanel"
+        [id]="step.ariaControl"
+        class="df-vertical-stepper-panel df-vertical-stepper-line my-5 ps-5 position-relative"
+      >
+        @if (mapStepToContent.has(i) && state.active === i) {
+          <ng-template
+            [ngTemplateOutlet]="mapStepToContent.get(i) || null"
+            [ngTemplateOutletContext]="{ state, index: i, service: stepperService }"
+          />
+        }
+      </div>
+    }
+  }
+}
+@if (stepperService.stepperState$ | async; as state) {
+  <div
+    class="text-primary mb-2"
+    [class.d-block]="!state.isVertical"
+    [class.d-sm-none]="!state.isVertical"
+    [class.d-none]="state.isVertical"
+  >
+    <span class="df-stepper-label" [class]="stepperLabelClasses">{{ state.steps[state.active].label }}</span>
+  </div>
+}

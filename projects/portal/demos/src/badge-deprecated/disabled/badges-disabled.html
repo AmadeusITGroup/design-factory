@@ -1,0 +1,78 @@
+<section>
+  <h3 class="my-5">Interactive</h3>
+  <span
+    (click)="!isDisabled() && onClickClosableBadge('Success Basic', false)"
+    (keyup)="!isDisabled() && onKey('Success Basic', $event)"
+    [attr.aria-disabled]="isDisabled()"
+    [class.disabled]="isDisabled()"
+    [tabindex]="isDisabled() ? -1 : 0"
+    class="badge bg-success me-2"
+    role="button"
+    >Success</span
+  >
+  <span
+    (click)="!isDisabled() && onClickClosableBadge('Success Outline', false)"
+    (keyup)="!isDisabled() && onKey('Success Outline', $event)"
+    [attr.aria-disabled]="isDisabled()"
+    [class.disabled]="isDisabled()"
+    [tabindex]="isDisabled() ? -1 : 0"
+    class="badge df-badge-outline-success me-2 mt-2"
+    role="button"
+    >Badge Label</span
+  >
+
+  <h3 class="my-5">Closable and Interactive</h3>
+  <div
+    (keyup)="!isDisabled() && onKey('Interactive Closable Success Basic', $event)"
+    [attr.aria-disabled]="isDisabled()"
+    [class.disabled]="isDisabled()"
+    [tabindex]="isDisabled() ? -1 : 0"
+    aria-label="Interactive badge success. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+    class="badge df-closable bg-success me-2"
+    role="group"
+  >
+    <span
+      (click)="!isDisabled() && onClickClosableBadge('Interactive Closable Success Basic', false)"
+      aria-hidden="true"
+      role="button"
+      >Success</span
+    >
+    <button
+      (click)="!isDisabled() && onClickClosableBadge('Interactive Closable Success Basic', true)"
+      aria-hidden="true"
+      tabindex="-1"
+      type="button"
+    >
+      <span class="fa-light fa-times"></span>
+    </button>
+  </div>
+  <div
+    (keyup)="!isDisabled() && onKey('Interactive Closable Success Outline', $event)"
+    [attr.aria-disabled]="isDisabled()"
+    [class.disabled]="isDisabled()"
+    [tabindex]="isDisabled() ? -1 : 0"
+    aria-label="Interactive badge success. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+    class="badge df-closable df-badge-outline-success me-2 mt-2"
+    role="group"
+  >
+    <span
+      (click)="!isDisabled() && onClickClosableBadge('Interactive Closable Success Outline', false)"
+      aria-hidden="true"
+      role="button"
+      >Badge Label</span
+    >
+    <button
+      (click)="!isDisabled() && onClickClosableBadge('Interactive Closable Success Outline', true)"
+      aria-hidden="true"
+      tabindex="-1"
+      type="button"
+    >
+      <span class="fa-light fa-times"></span>
+    </button>
+  </div>
+</section>
+
+<df-separator class="my-6" />
+<p>{{ badgeActionText() }}</p>
+
+<button dfButton (click)="toggleDisabled()">Toggle Disable</button>

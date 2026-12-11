@@ -1,0 +1,8 @@
+- button "Basic dropdown " [expanded]
+- link "Link active":
+    - /url: '#'
+- button "Button not active with a long text"
+- separator
+- link "Disabled link" [disabled]:
+    - /url: javascript:void(0);
+- button "Disabled button" [disabled]

@@ -1,0 +1,124 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "./dist/out-tsc",
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noFallthroughCasesInSwitch": true,
+    "resolveJsonModule": true,
+    "sourceMap": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "importHelpers": true,
+    "target": "ES2022",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "paths": {
+      "design-factory": ["./dist/design-factory"],
+      "design-factory/*": ["./dist/design-factory/*"],
+      "@design-factory/design-factory": ["./projects/design-factory"],
+      "@design-factory/design-factory/*": ["./projects/design-factory/*"],
+      "@design-factory/tokens/*": ["./projects/tokens/*"],
+      "@design-factory/df-portal-common": ["./projects/portal/common/src"],
+      "@design-factory/df-portal-common/*": ["./projects/portal/common/*"],
+      "@design-factory/df-portal-demo/*": ["./projects/portal/demos/*"],
+      "@design-factory/angular/*": ["./projects/angular/components/src/*"],
+      "@design-factory/a2ui": ["./projects/angular/a2ui"],
+      "@design-factory/page-objects": ["./projects/components/page-objects/src"],
+      "@design-factory/core": ["./projects/components/core/src"],
+      "@design-factory/core/*": ["./projects/components/core/src/*"]
+    },
+    "skipLibCheck": true,
+    "useDefineForClassFields": false
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictStandalone": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/angular/components/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/angular/components/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/angular/components/tsconfig.schematics.json"
+    },
+    {
+      "path": "./projects/angular/components/tsconfig.schematics.spec.json"
+    },
+    {
+      "path": "./projects/angular/a2ui/tsconfig.json"
+    },
+    {
+      "path": "./projects/angular/a2ui/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/angular/e2e-app"
+    },
+    {
+      "path": "./projects/components/core"
+    },
+    {
+      "path": "./projects/components/e2e"
+    },
+    {
+      "path": "./projects/components/page-objects"
+    },
+    {
+      "path": "./projects/design-factory/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/design-factory/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/design-factory/tsconfig.schematics.json"
+    },
+    {
+      "path": "./projects/design-factory/tsconfig.schematics.spec.json"
+    },
+    {
+      "path": "./projects/portal/common/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/portal/common/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/portal/demos/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/portal/demos/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/portal/e2e"
+    },
+    {
+      "path": "./projects/portal/portal-app/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/portal/portal-app/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/portal/portal-app/scripts"
+    },
+    {
+      "path": "./projects/stylelint"
+    },
+    {
+      "path": "./projects/testing/playwright"
+    },
+    {
+      "path": "./projects/tokens"
+    },
+    {
+      "path": "./scripts"
+    }
+  ]
+}

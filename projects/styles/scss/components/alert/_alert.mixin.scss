@@ -1,0 +1,64 @@
+@use 'sass:map';
+
+@mixin df-sizes($size) {
+  $alert-sizing: (
+    'sm': (
+      'icon-width': var(--df-icons-sizing-small),
+      'font-size': var(--df-typo-sizing-small),
+      'collapse-button-margin-start': var(--df-spacing-3),
+      'collapse-button-gap': var(--df-spacing-2),
+      'height': 2.5rem,
+      //Size from figma
+      'btn-close-padding-block': 18px // needed to center close icon todo: change with wrappers
+    ),
+    'default': (
+      'icon-width': var(--df-icons-sizing-default),
+      'font-size': var(--df-typo-sizing-default),
+      'collapse-button-margin-start': var(--df-spacing-4),
+      'collapse-button-gap': var(--df-spacing-3),
+      'height': 3rem,
+      //Size from figma
+      'btn-close-padding-block': 21.5px // needed to center close icon todo: change with wrappers
+    ),
+    'lg': (
+      'icon-width': var(--df-icons-sizing-large),
+      'font-size': var(--df-typo-sizing-large),
+      'collapse-button-margin-start': var(--df-spacing-5),
+      'collapse-button-gap': var(--df-spacing-4),
+      'height': 3.5rem,
+      //Size from figma
+      'btn-close-padding-block': 25.5px // needed to center close icon todo: change with wrappers
+    )
+  ) !default;
+
+  $font-size: map.get($alert-sizing, $size, 'font-size');
+  $icon-width: map.get($alert-sizing, $size, 'icon-width');
+  $height: map.get($alert-sizing, $size, 'height');
+  $padding-y: calc(($height - $font-size) / 2);
+  font-size: $font-size;
+  padding-block: $padding-y;
+
+  .btn-close {
+    padding-block: map.get($alert-sizing, $size, 'btn-close-padding-block');
+  }
+
+  //TODO: edit with wrappers
+  //var(--df-spacing-3): spacing token between icon and text
+  &[dfInsertAlertIcon]:not(.df-page-alert) {
+    //1.25rem: is the padding on the left of the icon up to the alert border TODO add token
+    padding-inline-start: calc($icon-width + var(--df-spacing-3) + 1.25rem);
+  }
+
+  span.df-insert-icon {
+    margin-inline-start: calc(($icon-width + var(--df-spacing-3)) * -1);
+  }
+
+  .df-alert-collapse-main-text button.df-collapse {
+    gap: map.get($alert-sizing, $size, 'collapse-button-gap');
+    margin-inline-start: map.get($alert-sizing, $size, 'collapse-button-margin-start');
+  }
+  //TODO: change with wrappers
+  .df-alert-collapsed-text {
+    margin-inline-start: calc(($icon-width + var(--df-spacing-3)) * -1);
+  }
+}

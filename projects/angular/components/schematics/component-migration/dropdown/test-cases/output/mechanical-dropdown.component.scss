@@ -1,0 +1,42 @@
+/* TODO(df-migration dropdown.style): [human] Legacy dropdown selector uses .dropdown-menu. Review the style mapping in .df-migration/dropdown/guide.md. */
+.dropdown-menu {
+  min-width: 12rem;
+}
+
+/* TODO(df-migration dropdown.style): [human] Legacy dropdown selector uses [ngbDropdownMenu]. Review the style mapping in .df-migration/dropdown/guide.md. */
+[ngbDropdownMenu] {
+  max-height: 20rem;
+}
+
+.dropdown-menu-custom {
+  overflow: auto;
+}
+
+/* TODO(df-migration dropdown.style): [human] Legacy dropdown selector uses [ngbDropdownToggle]. Review the style mapping in .df-migration/dropdown/guide.md. */
+[ngbDropdownToggle] {
+  min-width: 8rem;
+}
+
+/* TODO(df-migration dropdown.style): [human] Legacy dropdown selector uses .dropdown-item. Review the style mapping in .df-migration/dropdown/guide.md. */
+.dropdown-item {
+  min-width: 10rem;
+}
+
+/* TODO(df-migration dropdown.style): [human] Legacy dropdown selector uses .dropdown-item. Review the style mapping in .df-migration/dropdown/guide.md. */
+.dropdown-item:active {
+  background: transparent;
+}
+
+.dropdown-item-custom {
+  background: white;
+}
+
+/* TODO(df-migration dropdown.style): [human] Legacy dropdown selector uses .dropdown-toggle. Review the style mapping in .df-migration/dropdown/guide.md. */
+.dropdown-toggle {
+  min-width: 8rem;
+}
+
+/* TODO(df-migration dropdown.style): [human] Legacy dropdown selector uses .dropdown-menu. Review the style mapping in .df-migration/dropdown/guide.md. */
+ngb-typeahead-window.dropdown-menu {
+  max-height: 20rem;
+}

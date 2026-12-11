@@ -1,0 +1,225 @@
+@use 'accordion.mixin' as accordion-mixin;
+
+.accordion {
+  --df-box-shadow-color: var(--df-accordion-active-color);
+
+  .accordion-button {
+    font-weight: var(--df-typo-weight-bold);
+
+    .df-subtitle {
+      font-weight: var(--df-typo-weight-regular);
+    }
+
+    &:not(.collapsed):not(:focus) {
+      box-shadow: none;
+    }
+
+    &::after {
+      background-image: none;
+      background-color: var(--df-color-primary-alt-default-foreground);
+      mask-image: $accordion-button-icon;
+      mask-repeat: no-repeat;
+      mask-size: contain;
+    }
+
+    &:not([aria-disabled='true']):not(.disabled):not([disabled]) {
+      &:hover {
+        --df-inner-box-shadow-color: var(--df-color-primary-alt-hovered-background);
+        --df-accordion-btn-focus-box-shadow: #{$accordion-button-focus-box-shadow};
+
+        .df-subtitle {
+          color: var(--df-color-neutral-alt-hovered-foreground);
+        }
+
+        background-color: var(--df-color-primary-alt-hovered-background);
+        color: var(--df-color-neutral-alt-default-foreground);
+
+        .df-subtitle {
+          color: var(--df-color-neutral-alt-hovered-foreground);
+        }
+
+        &::after {
+          background-color: var(--df-color-primary-alt-hovered-foreground);
+        }
+      }
+
+      &:active {
+        &::after {
+          background-color: var(--df-color-primary-alt-pressed-foreground);
+        }
+
+        .df-subtitle {
+          color: var(--df-color-neutral-alt-pressed-foreground);
+        }
+      }
+    }
+
+    &[aria-disabled='true'],
+    &.disabled,
+    &[disabled] {
+      color: var(--df-color-disabled-main-foreground);
+      background-color: var(--df-color-disabled-main-background);
+      opacity: 1;
+      cursor: not-allowed;
+
+      .df-subtitle {
+        color: var(--df-color-disabled-main-foreground);
+      }
+
+      &::after {
+        background-color: var(--df-color-disabled-main-foreground);
+      }
+    }
+
+    .df-accordion-number {
+      color: var(--df-color-inert-neutral-main-foreground);
+      font-weight: var(--df-typo-weight-regular);
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--df-accordion-btn-focus-box-shadow);
+    }
+  }
+
+  // Reverse accordion
+  &.df-accordion-reverse {
+    .accordion-button {
+      &::after {
+        content: none;
+      }
+
+      &::before {
+        flex-shrink: 0;
+        width: $accordion-icon-width;
+        height: $accordion-icon-width;
+        margin-inline-end: 0.5rem;
+        content: '';
+        background-repeat: no-repeat;
+        background-size: $accordion-icon-width;
+        background-color: var(--df-color-primary-alt-default-foreground);
+        mask-image: $accordion-button-icon;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+        @include transition($accordion-icon-transition);
+      }
+
+      &:not(.collapsed) {
+        &::before {
+          transform: $accordion-icon-transform;
+        }
+      }
+
+      &:not([aria-disabled='true']):not(.disabled):not([disabled]) {
+        &:hover {
+          &::before {
+            background-color: var(--df-color-primary-alt-hovered-foreground);
+          }
+        }
+
+        &:active {
+          &::before {
+            background-color: var(--df-color-primary-alt-pressed-foreground);
+          }
+        }
+      }
+
+      &[aria-disabled='true'],
+      &.disabled,
+      &[disabled] {
+        &::before {
+          background-color: var(--df-color-disabled-main-foreground);
+        }
+      }
+    }
+  }
+
+  // Accordion with a separator
+  &.df-accordion-withsep {
+    .accordion-button {
+      &:not(.collapsed) {
+        box-shadow: inset 0 calc(-1 * var(--df-accordion-border-width)) 0 var(--df-accordion-border-color);
+
+        &:focus-visible {
+          box-shadow:
+            var(--df-accordion-btn-focus-box-shadow),
+            inset 0 calc(-1 * var(--df-accordion-border-width)) 0 var(--df-accordion-border-color);
+        }
+      }
+    }
+  }
+
+  // Accordion with radio buttons
+  &.df-accordion-radio {
+    .accordion-item:last-of-type {
+      > .accordion-header.collapsed > .accordion-button {
+        border-bottom-left-radius: $accordion-border-radius;
+        border-bottom-right-radius: $accordion-border-radius;
+      }
+    }
+
+    // setting the cursor to pointer only if clickable
+    .accordion-header.collapsed {
+      .accordion-button:not(.disabled):not([disabled]) {
+        &:hover,
+        & *:hover {
+          cursor: pointer;
+        }
+      }
+
+      .accordion-button.disabled,
+      .accordion-button.disabled[disabled] {
+        &:hover,
+        & *:hover {
+          cursor: not-allowed;
+        }
+      }
+    }
+
+    .accordion-button {
+      padding-inline: var(--df-spacing-5);
+
+      &:has(input[type='radio']:checked) {
+        background-color: var(--df-color-primary-alt-active-background);
+        --df-inner-box-shadow-color: var(--df-color-primary-alt-active-background);
+        --df-accordion-btn-focus-box-shadow: #{$accordion-button-focus-box-shadow};
+
+        .df-subtitle {
+          color: var(--df-color-neutral-alt-hovered-foreground);
+        }
+      }
+
+      &:focus-within {
+        box-shadow: var(--df-accordion-btn-focus-box-shadow);
+
+        .form-check-input[type='radio']:focus-visible {
+          box-shadow: none;
+        }
+      }
+
+      &:after {
+        content: none;
+      }
+    }
+
+    input:focus {
+      box-shadow: none;
+    }
+  }
+
+  //sizing
+  @include accordion-mixin.df-sizes('md');
+
+  &.df-accordion-sm {
+    @include accordion-mixin.df-sizes('sm');
+  }
+
+  &.df-accordion-lg {
+    @include accordion-mixin.df-sizes('lg');
+  }
+}

@@ -1,0 +1,312 @@
+<h3>Clearable</h3>
+<form>
+  <div class="mb-5">
+    <df-label for="exampleSelectNgSelectFeatures1" class="mb-3">Multi-select clearable</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectFeatures1"
+      dfManageNavSelect
+      [items]="people()"
+      [multiple]="true"
+      placeholder="Select people"
+      bindLabel="name"
+      bindValue="id"
+      [(ngModel)]="selectedPersonId"
+      name="exampleSelectNgSelectFeatures1"
+      [closeOnSelect]="false"
+      [clearSearchOnAdd]="true"
+    >
+      <ng-template ng-label-tmp let-item="item" let-clear="clear">
+        <div class="badge rounded-pill df-closable bg-neutral-soft mw-100">
+          <span [ngbTooltip]="item.name" dfTooltipTruncate="x" container="body">{{ item.name }}</span>
+          <button type="button" attr.aria-label="Remove {{ item.name }}" [dfManageBadgeEventsSelect]="[clear, item]">
+            <span aria-hidden="true" class="fa-light fa-times"></span>
+          </button>
+        </div>
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <div class="form-check">
+          <input
+            name="exampleSelectNgSelectFeatures1-item-{{ index }}"
+            type="checkbox"
+            [ngModel]="item$.selected"
+            class="form-check-input"
+            aria-hidden="true"
+          />
+          <span class="form-check-label" [dfOptionHighlight]="search">{{ item.name }}</span>
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+</form>
+
+<h3>With title</h3>
+<form>
+  <div class="mb-5">
+    <df-label for="exampleSelectNgSelectFeatures2" class="mb-3">Single-select with title</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectFeatures2"
+      [items]="people()"
+      placeholder="Select airports"
+      bindLabel="name"
+      groupBy="gender"
+      [selectableGroup]="false"
+      [closeOnSelect]="true"
+      bindValue="id"
+      [searchable]="true"
+      [clearSearchOnAdd]="true"
+      [(ngModel)]="selectedPersonIdTitle"
+      name="exampleSelectNgSelectFeatures2"
+      [clearable]="false"
+    >
+      <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index"> {{ item.gender }}</ng-template>
+      <ng-template ng-option-tmp let-item="item">
+        <div class="form-check">{{ item.name }}</div>
+      </ng-template>
+    </ng-select>
+  </div>
+</form>
+
+<h3>With title and badges</h3>
+<form>
+  <div class="mb-5">
+    <df-label for="exampleSelectNgSelectFeatures3" class="mb-3">Multi-select with badges and title</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectFeatures3"
+      dfManageNavSelect
+      [items]="people()"
+      [multiple]="true"
+      placeholder="Select airports"
+      bindLabel="name"
+      groupBy="gender"
+      [selectableGroup]="false"
+      [closeOnSelect]="false"
+      bindValue="id"
+      [searchable]="true"
+      [clearSearchOnAdd]="true"
+      [(ngModel)]="selectedPersonId2"
+      name="exampleSelectNgSelectFeatures3"
+    >
+      <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+        @for (item of items || []; track item) {
+          <div class="ng-value">
+            <div class="badge rounded-pill df-closable bg-neutral-soft mw-100">
+              <span [ngbTooltip]="item.name" dfTooltipTruncate="x" container="body">{{ item.name }}</span>
+              <button
+                type="button"
+                attr.aria-label="Remove {{ item.name }}"
+                [dfManageBadgeEventsSelect]="[clear, item]"
+              >
+                <span aria-hidden="true" class="fa-light fa-times"></span>
+              </button>
+            </div>
+          </div>
+        }
+      </ng-template>
+      <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index"> {{ item.gender }}</ng-template>
+      <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <div class="form-check ms-3">
+          <input
+            name="exampleSelectNgSelectFeatures3-{{ index }}"
+            type="checkbox"
+            [ngModel]="item$.selected"
+            class="form-check-input"
+            aria-hidden="true"
+          />
+          <span class="form-check-label" [dfOptionHighlight]="search">{{ item.name }}</span>
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+</form>
+
+<h3>With grouping</h3>
+<form>
+  <div class="mb-5">
+    <df-label for="exampleSelectNgSelectFeatures4" class="mb-3">Multi-select with badges and grouping</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectFeatures4"
+      dfManageNavSelect
+      [items]="airportsData()"
+      [multiple]="true"
+      placeholder="Select airports"
+      bindLabel="airportName"
+      groupBy="cityName"
+      [groupValue]="groupValueFn"
+      [selectableGroupAsModel]="false"
+      [selectableGroup]="true"
+      [closeOnSelect]="false"
+      bindValue="iataCode"
+      [searchable]="true"
+      [clearSearchOnAdd]="true"
+      [(ngModel)]="selectedAirport"
+      name="exampleSelectNgSelectFeatures4"
+    >
+      <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+        @for (item of items || []; track item) {
+          <div class="ng-value">
+            <div class="badge rounded-pill df-closable bg-neutral-soft">
+              {{ item.airportName || item.cityName }}
+              <button
+                type="button"
+                attr.aria-label="Remove {{ item.airportName || item.cityName }}"
+                [dfManageBadgeEventsSelect]="[clear, item]"
+              >
+                <span aria-hidden="true" class="fa-light fa-times"></span>
+              </button>
+            </div>
+          </div>
+        }
+      </ng-template>
+      <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <div class="form-check">
+          <input
+            id="exampleSelectNgSelectFeatures4-group-{{ index }}"
+            class="form-check-input"
+            name="exampleSelectNgSelectFeatures4-group-{{ index }}"
+            type="checkbox"
+            [(ngModel)]="item$.selected"
+            [indeterminate]="isIndeterminate(item$)"
+            aria-hidden="true"
+          />
+          <span class="form-check-label" [dfOptionHighlight]="search">{{ item.airportName }}</span>
+        </div>
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <div class="form-check ms-3">
+          <input
+            name="exampleSelectNgSelectFeatures4-{{ index }}"
+            type="checkbox"
+            [ngModel]="item$.selected"
+            class="form-check-input"
+            aria-hidden="true"
+          />
+          <span class="form-check-label" [dfOptionHighlight]="search">{{ item.airportName }}</span>
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+</form>
+
+<h3>With template</h3>
+<form>
+  <div class="mb-5">
+    <df-label for="exampleSelectNgSelectFeatures5" class="mb-3">Multi-select with badges and template</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectFeatures5"
+      dfManageNavSelect
+      [items]="airportsData()"
+      [multiple]="true"
+      placeholder="Select airports"
+      bindLabel="airportName"
+      groupBy="cityName"
+      [groupValue]="groupValueFn"
+      [selectableGroupAsModel]="false"
+      [selectableGroup]="true"
+      [closeOnSelect]="false"
+      bindValue="iataCode"
+      [searchable]="true"
+      [clearSearchOnAdd]="true"
+      [(ngModel)]="selectedAirportTemplate"
+      name="exampleSelectNgSelectFeatures5"
+    >
+      <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+        @for (item of items || []; track item) {
+          <div class="ng-value">
+            <div class="badge rounded-pill df-closable bg-neutral-soft">
+              {{ item.airportName || item.cityName }}
+              <button
+                type="button"
+                attr.aria-label="Remove {{ item.airportName || item.cityName }}"
+                [dfManageBadgeEventsSelect]="[clear, item]"
+              >
+                <span aria-hidden="true" class="fa-light fa-times"></span>
+              </button>
+            </div>
+          </div>
+        }
+      </ng-template>
+      <ng-template ng-optgroup-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <div class="form-check">
+          <input
+            id="exampleSelectNgSelectFeatures5-group-{{ index }}"
+            class="form-check-input"
+            name="exampleSelectNgSelectFeatures5-group-{{ index }}"
+            type="checkbox"
+            [(ngModel)]="item$.selected"
+            [indeterminate]="isIndeterminate(item$)"
+            aria-hidden="true"
+          />
+          <span class="form-check-label" [dfOptionHighlight]="search">
+            <!-- You need to manually remove the text-decoration and add the color and margin you want -->
+            <span class="fa-plane df-icon-template-plane mt-1 me-2"></span>{{ item.airportName }}</span
+          >
+        </div>
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <div class="d-flex align-items-center">
+          <span class="fa-level-up df-icon-template-arrow fa-solid me-3 ms-1 df-transform-r-90"></span>
+          <div class="form-check">
+            <input
+              name="6-{{ index }}"
+              type="checkbox"
+              [ngModel]="item$.selected"
+              class="form-check-input"
+              aria-hidden="true"
+            />
+            <span class="form-check-label" [dfOptionHighlight]="search">{{ item.airportName }}</span>
+          </div>
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+</form>
+
+<h3>With the ability to add new options</h3>
+<form>
+  <div>
+    <df-label for="exampleSelectNgSelectFeatures6" class="mb-3"
+      >Multi-select with badges and the ability to create new options by typing in the search field</df-label
+    >
+    <ng-select
+      labelForId="exampleSelectNgSelectFeatures6"
+      dfManageNavSelect
+      [items]="people3()"
+      bindLabel="name"
+      [addTag]="addTagPromise"
+      [multiple]="true"
+      placeholder="Select PTC"
+      [loading]="people3Loading()"
+      (search)="onSearch($event.term)"
+      [(ngModel)]="selectedPeople"
+      [clearSearchOnAdd]="true"
+      [closeOnSelect]="false"
+      name="exampleSelectNgSelectFeatures6"
+      (close)="refreshList()"
+    >
+      <ng-template ng-label-tmp let-item="item" let-clear="clear">
+        <div class="badge rounded-pill df-closable bg-neutral-soft">
+          {{ item.name }}
+          <button type="button" attr.aria-label="Remove {{ item.name }}" [dfManageBadgeEventsSelect]="[clear, item]">
+            <span aria-hidden="true" class="fa-light fa-times"></span>
+          </button>
+        </div>
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <div class="form-check">
+          <input
+            name="exampleSelectNgSelectFeatures6-{{ index }}"
+            type="checkbox"
+            [ngModel]="item$.selected"
+            class="form-check-input"
+            aria-hidden="true"
+          />
+          <span class="form-check-label" [dfOptionHighlight]="search">{{ item.name }}</span>
+        </div>
+      </ng-template>
+      <ng-template ng-tag-tmp let-search="searchTerm">
+        Create new: "<strong>{{ search }}</strong
+        >"
+      </ng-template>
+    </ng-select>
+  </div>
+</form>

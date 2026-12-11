@@ -1,0 +1,162 @@
+<div [class.deprecated]="apiDocs().deprecated" class="api-doc-component">
+  <h2 [dfScrollSpyFragment]="apiDocs().className" class="title position-relative">
+    <a aria-hidden="true" class="anchor-link" id="anchor-{{ apiDocs().className }}"></a>
+    <a
+      [fragment]="apiDocs().className"
+      [routerLink]="[]"
+      class="title-fragment"
+      title="Anchor link to: {{ apiDocs().className }}"
+    >
+      <span aria-hidden="true" class="fa fa-link"></span>
+    </a>
+    <span
+      >{{ apiDocs().className }}
+      @if (apiDocs().typeParameter) {
+        <span class="text-muted fw-light">&lt;{{ apiDocs().typeParameter }}&gt;</span>
+      }
+    </span>
+    <a
+      dfIconButton
+      class="fa-brands fa-github"
+      size="lg"
+      variant="neutral"
+      appearance="text"
+      href="https://github.com/AmadeusITGroup/design-factory/tree/main/{{ apiDocs().fileName }}"
+      rel="noopener noreferrer"
+      target="_blank"
+      aria-label="View source for {{ apiDocs().className }}"
+    ></a>
+  </h2>
+  <df-demo-api-docs-badge [deprecated]="apiDocs().deprecated" [since]="apiDocs().since" [type]="apiDocs().type" />
+  @if (apiDocs().deprecated; as deprecated) {
+    <p>{{ deprecated.description }}</p>
+  }
+  <div class="lead" [innerHTML]="apiDocs().description"></div>
+
+  <section>
+    <h4>
+      Selector
+      <small
+        ><code class="selector">{{ apiDocs().selector }}</code></small
+      >
+    </h4>
+    @if (apiDocs().exportAs; as exportAs) {
+      <h6>
+        Exported as
+        <small
+          ><code class="export-as">{{ exportAs }}</code></small
+        >
+      </h6>
+    }
+  </section>
+
+  @if (apiDocs().inputs.length) {
+    <section>
+      <h4>Inputs</h4>
+      <table class="table table-sm table-api">
+        <tbody>
+          @for (input of apiDocs().inputs; track input) {
+            <tr [class.deprecated]="input.deprecated">
+              <td class="label-cell">
+                <code id="{{ input.name }}">{{ input.name }}</code><br />
+                <df-demo-api-member-badges [member]="input" />
+              </td>
+              <td class="content-cell">
+                @if (input.deprecated) {
+                  <p>{{ input.deprecated.description }}</p>
+                }
+                <div class="description" [innerHTML]="input.description"></div>
+                <div class="meta">
+                  <div>
+                    <i>Type: </i><code>{{ input.type }}</code>
+                  </div>
+                  @if (defaultInputValue(input) || hasConfigProperty(input)) {
+                    <div>
+                      <span
+                        ><i>Default value: </i><code>{{ defaultInputValue(input) || '-' }}</code></span
+                      >&ngsp;
+                      @if (hasConfigProperty(input)) {
+                        <span>
+                          <i>- can be initialized from {{ configServiceName() }} service</i></span
+                        >
+                      }
+                    </div>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  }
+
+  @if (apiDocs().outputs.length) {
+    <section>
+      <h4>Outputs</h4>
+      <table class="table table-sm table-api">
+        <tbody>
+          @for (output of apiDocs().outputs; track output) {
+            <tr [class.deprecated]="output.deprecated">
+              <td class="label-cell">
+                <code id="{{ output.name }}">{{ output.name }}</code><br />
+                <df-demo-api-member-badges [member]="output" />
+              </td>
+              <td class="content-cell">
+                @if (output.deprecated) {
+                  <p>{{ output.deprecated.description }}</p>
+                }
+                <div class="description" [innerHTML]="output.description"></div>
+                <div>
+                  <i>Type: </i><code>{{ output.type }}</code>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  }
+
+  @if (apiDocs().models?.length) {
+    <section>
+      <h4>Models</h4>
+      <table class="table table-sm table-api">
+        <tbody>
+          @for (model of apiDocs().models; track model) {
+            <tr [class.deprecated]="model.deprecated">
+              <td class="label-cell">
+                <code id="{{ model.name }}">{{ model.name }}</code><br />
+                <df-demo-api-member-badges [member]="model" [twoWay]="true" />
+              </td>
+              <td class="content-cell">
+                @if (model.deprecated) {
+                  <p>{{ model.deprecated.description }}</p>
+                }
+                <div class="description" [innerHTML]="model.description"></div>
+                <div class="meta">
+                  <div>
+                    <i>Type: </i><code>{{ model.type }}</code>
+                  </div>
+                  @if (model.defaultValue) {
+                    <div>
+                      <i>Default value: </i><code>{{ model.defaultValue || '-' }}</code>
+                    </div>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  }
+
+  @if (apiDocs().properties && apiDocs().properties.length) {
+    <df-demo-api-properties [properties]="apiDocs().properties!" [showDefaultValue]="false" />
+  }
+
+  @if (apiDocs().methods && apiDocs().methods.length) {
+    <df-demo-api-methods [methods]="apiDocs().methods!" />
+  }
+</div>

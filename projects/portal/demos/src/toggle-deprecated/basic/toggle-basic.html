@@ -1,0 +1,39 @@
+<form class="row">
+  <div class="col-6">
+    <div class="form-check form-switch">
+      <label class="form-check-label df-form-switch-name"
+        >Connection
+        <div class="df-form-switch-container">
+          <input class="form-check-input" [formField]="basicToggle1Form" type="checkbox" />
+          <span class="form-check-label">{{ basicToggle1() ? 'On' : 'Off' }}</span>
+        </div>
+      </label>
+    </div>
+  </div>
+  <div class="col-6">
+    <div class="form-check form-switch">
+      <label class="form-check-label df-form-switch-name"
+        >Connection
+        <div class="df-form-switch-container">
+          <input class="form-check-input df-switch-success" [formField]="basicToggle4Form" type="checkbox" />
+          <span class="form-check-label">{{ basicToggle4() ? 'On' : 'Off' }}</span>
+        </div>
+      </label>
+    </div>
+  </div>
+  <p class="fst-italic w-100 mt-5 mx-3">
+    If the value descriptions are sufficiently explicit, the label may be hidden.
+  </p>
+  <div class="col-6">
+    <div class="form-check form-switch">
+      <input class="form-check-input" [formField]="basicToggle2Form" type="checkbox" id="basic2" />
+      <label for="basic2" class="form-check-label">{{ basicToggle2() ? 'Connected' : 'Disconnected' }}</label>
+    </div>
+  </div>
+  <div class="col-6">
+    <div class="form-check form-switch">
+      <input class="form-check-input df-switch-success" [formField]="basicToggle3Form" type="checkbox" id="basic3" />
+      <label for="basic3" class="form-check-label">{{ basicToggle3() ? 'Connected' : 'Disconnected' }}</label>
+    </div>
+  </div>
+</form>

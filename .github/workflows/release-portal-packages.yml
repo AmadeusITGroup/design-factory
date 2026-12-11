@@ -1,0 +1,75 @@
+name: Release portal packages
+on:
+  workflow_dispatch:
+    inputs:
+      dfPortalCommonVersion:
+        type: string
+        description: '@design-factory/df-portal-common version number (x.y.z)'
+      dfPortalDemoVersion:
+        type: string
+        description: '@design-factory/df-portal-demo version number (x.y.z)'
+
+jobs:
+  build_df_portal_common_publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    if: ${{ inputs.dfPortalCommonVersion != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Set version
+        run: node ./scripts/set-version.js "${{ inputs.dfPortalCommonVersion }}" --caret-dependencies
+      - name: Install dependencies
+        run: npm ci --no-audit --prefer-offline
+      - name: Build df-portal-common library
+        run: npm run build:df-portal-common
+      - name: Publish library
+        run: |
+          if [[ "${{ inputs.dfPortalCommonVersion }}" == *"next"* ]]; then
+            publishTag="--tag next"
+          else
+            publishTag=""
+          fi
+          npm whoami
+          npm publish ./projects/portal/common/dist $publishTag --access public
+          git config --global user.name github-actions
+          git config --global user.email github-actions@github.com
+          git commit -a -m "df-portal-common version ${{ inputs.dfPortalCommonVersion }}"
+          git tag "df-portal-common-${{ inputs.dfPortalCommonVersion }}"
+          git push origin "df-portal-common-${{ inputs.dfPortalCommonVersion }}"
+
+  build_df_portal_demo_publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    if: ${{ inputs.dfPortalDemoVersion != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Set version
+        run: node ./scripts/set-version.js "${{ inputs.dfPortalDemoVersion }}" --caret-dependencies
+      - name: Install dependencies
+        run: npm ci --no-audit --prefer-offline
+      - name: Build df-portal-demo library
+        run: npm run build:df-portal-demo
+      - name: Publish library
+        run: |
+          if [[ "${{ inputs.dfPortalDemoVersion }}" == *"next"* ]]; then
+            publishTag="--tag next"
+          else
+            publishTag=""
+          fi
+          npm whoami
+          npm publish ./projects/portal/demos/dist $publishTag --access public
+          git config --global user.name github-actions
+          git config --global user.email github-actions@github.com
+          git commit -a -m "df-portal-demo version ${{ inputs.dfPortalDemoVersion }}"
+          git tag "df-portal-demo-${{ inputs.dfPortalDemoVersion }}"
+          git push origin "df-portal-demo-${{ inputs.dfPortalDemoVersion }}"

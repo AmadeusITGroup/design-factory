@@ -1,0 +1,8 @@
+- button "Card title This card has supporting text below as a natural lead-in to additional content. Last updated 3 mins ago":
+    - heading "Card title" [level=3]
+    - paragraph: This card has supporting text below as a natural lead-in to additional content.
+    - paragraph: Last updated 3 mins ago
+- button "Disabled card This card has supporting text below as a natural lead-in to additional content. Last updated 3 mins ago" [disabled]:
+    - heading "Disabled card" [level=3]
+    - paragraph: This card has supporting text below as a natural lead-in to additional content.
+    - paragraph: Last updated 3 mins ago

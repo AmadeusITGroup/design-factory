@@ -1,0 +1,81 @@
+@use 'sass:map';
+@use '../../common.variables' as df;
+
+.list-group-item {
+  &.disabled,
+  &[disabled] {
+    color: var(--df-list-group-disabled-color) !important;
+    background-color: var(--df-list-group-disabled-bg) !important;
+    cursor: not-allowed;
+    pointer-events: auto;
+  }
+
+  &.list-group-item-action {
+    &:not(.disabled):not([disabled]) {
+      // Override the default link behavior
+      border-color: var(--df-list-group-border-color);
+
+      &:focus-visible {
+        --df-box-shadow-color: var(--df-list-group-active-color);
+        box-shadow: df.$df-focus-inset-box-shadow;
+        outline: none; //disable default
+        &:not(:active):not(.active):not(:hover) {
+          background-color: var(--df-list-group-bg);
+        }
+
+        &:active,
+        &.active {
+          --df-inner-box-shadow-color: var(--df-list-group-action-active-bg);
+          color: var(--df-list-group-active-color);
+        }
+
+        &:hover {
+          --df-inner-box-shadow-color: var(--df-list-group-action-hover-bg);
+          background-color: var(--df-list-group-action-hover-bg);
+        }
+      }
+
+      //we use the .active class for the active item and the :active pseudo-class to style when it is pressed
+      &.active {
+        background-color: var(--df-list-group-action-active-bg);
+        padding-inline-start: calc(#{$list-group-item-padding-x} - 0.1875rem + #{$list-group-border-width});
+        font-weight: var(--df-typo-weight-bold);
+
+        &:hover {
+          background-color: var(--df-list-group-action-hover-bg);
+        }
+
+        &:active {
+          background-color: var(--df-list-group-action-active-bg);
+        }
+      }
+    }
+  }
+}
+
+.df-skip-links .list-group-item.list-group-item-action:not(.disabled):not([disabled]):not(:hover):not(.active) {
+  background-color: var(--df-color-inert-neutral-main-background);
+}
+
+.list-group {
+  $sizes: (
+    'sm': (
+      'name': 'small',
+      'paddingY': '0.5938rem' // 9.5px
+    ),
+    'lg': (
+      'name': 'large',
+      'paddingY': '0.7813rem' // 12.5px
+    )
+  );
+
+  @each $alias, $value in $sizes {
+    $paddingY: map.get($value, 'paddingY');
+    $name: map.get($value, 'name');
+    &.df-list-group-#{$alias} {
+      --df-list-group-item-padding-y: #{$paddingY};
+      border-radius: var(--df-borderRadius-main-#{$name});
+      font-size: var(--df-typo-sizing-#{$name});
+    }
+  }
+}

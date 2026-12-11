@@ -1,0 +1,238 @@
+<form>
+  <h3>Basic</h3>
+  <h4>Default</h4>
+
+  <div class="mb-5">
+    <label for="exampleInputBadges1" class="form-label">Label</label>
+    <ng-select
+      dfManageNavSelect
+      class="df-selectno-arrow form-control"
+      labelForId="exampleInputBadges1"
+      name="exampleInputBadges1"
+      [items]="[]"
+      [addTag]="true"
+      [multiple]="true"
+      [isOpen]="false"
+      [clearable]="false"
+    >
+      <ng-template ng-label-tmp let-item="item" let-clear="clear">
+        <div class="badge rounded-pill df-closable me-2 bg-neutral-soft">
+          {{ item }}
+          <button type="button" [dfManageBadgeEventsSelect]="[clear, item]" (keydown.enter)="$event.preventDefault()">
+            <span class="visually-hidden">Remove {{ item }}</span>
+            <span aria-hidden="true" class="fa-light fa-times"></span>
+          </button>
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+  <df-separator class="my-6" />
+
+  <h3>States</h3>
+  <h4>Readonly</h4>
+  <div class="mb-5">
+    <label for="exampleInputBadges2" class="form-label">Label</label>
+    <ng-select
+      [readonly]="true"
+      class="df-selectno-arrow df-ng-select-readonly form-control"
+      labelForId="exampleInputBadges2"
+      name="exampleInputBadges2"
+      [(ngModel)]="selectedItems1"
+      [items]="itemsMock"
+      [searchable]="false"
+      [multiple]="true"
+      [isOpen]="false"
+      [clearable]="false"
+    >
+      <ng-template ng-label-tmp let-item="item" let-clear="clear">
+        <div class="badge rounded-pill me-2 bg-neutral-soft">
+          {{ item.label }}
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+
+  <h4>Disabled</h4>
+  <div class="mb-5">
+    <label for="exampleInputBadges3" class="form-label">Label</label>
+    <ng-select
+      disabled
+      class="df-selectno-arrow form-control"
+      [(ngModel)]="selectedItems2"
+      labelForId="exampleInputBadges3"
+      name="exampleInputBadges3"
+      [items]="[]"
+      [multiple]="true"
+      [isOpen]="false"
+      [clearable]="false"
+    >
+      <ng-template ng-label-tmp let-item="item" let-clear="clear">
+        <div class="badge rounded-pill me-2 bg-neutral-soft">
+          {{ item.label }}
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+  <df-separator class="my-6" />
+
+  <h3>Inline validation</h3>
+  <h4>Success</h4>
+  <div class="mb-5">
+    <label for="exampleInputBadges4" class="form-label">Label</label>
+    <ng-select
+      dfManageNavSelect
+      class="df-selectno-arrow form-control"
+      labelForId="exampleInputBadges4"
+      name="exampleInputBadges4"
+      [(ngModel)]="selectedItems3"
+      [items]="itemsMock"
+      [addTag]="true"
+      [multiple]="true"
+      [isOpen]="false"
+      [clearable]="false"
+    >
+      <ng-template ng-label-tmp let-item="item" let-clear="clear">
+        <div class="badge rounded-pill df-closable me-2 bg-neutral-soft">
+          {{ item.label }}
+          <button type="button" [dfManageBadgeEventsSelect]="[clear, item]" (keydown.enter)="$event.preventDefault()">
+            <span class="visually-hidden">Remove {{ item.label }}</span>
+            <span aria-hidden="true" class="fa-light fa-times"></span>
+          </button>
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+  <h4>Error</h4>
+  <div class="mb-5">
+    <label for="exampleInputBadges5" class="form-label">Label</label>
+    <ng-select
+      dfManageNavSelect
+      class="df-selectno-arrow is-invalid form-control"
+      labelForId="exampleInputBadges5"
+      name="exampleInputBadges5"
+      [(ngModel)]="selectedItems4"
+      [items]="itemsMock"
+      [addTag]="true"
+      [multiple]="true"
+      [isOpen]="false"
+      [clearable]="false"
+      [inputAttrs]="{ 'aria-describedby': 'error-exampleInputBadges5', 'aria-invalid': 'true' }"
+    >
+      <ng-template ng-label-tmp let-item="item" let-clear="clear">
+        <div class="badge rounded-pill bg-danger df-closable me-2">
+          {{ item.label }}
+          <button type="button" [dfManageBadgeEventsSelect]="[clear, item]" (keydown.enter)="$event.preventDefault()">
+            <span class="visually-hidden">Remove {{ item.label }}</span>
+            <span aria-hidden="true" class="fa-light fa-times"></span>
+          </button>
+        </div>
+      </ng-template>
+    </ng-select>
+    <div id="error-exampleInputBadges5" class="invalid-feedback">Please provide a valid state</div>
+  </div>
+  <df-separator class="my-6" />
+
+  <h3>With clearance</h3>
+  <div class="mb-5">
+    <label for="exampleInputBadges8" class="form-label">Label</label>
+    <ng-select
+      dfManageNavSelect
+      class="df-selectno-arrow form-control"
+      labelForId="exampleInputBadges8"
+      [items]="[]"
+      [addTag]="true"
+      [multiple]="true"
+      [isOpen]="false"
+    >
+      <ng-template class="form-control-lg" ng-label-tmp let-item="item" let-clear="clear">
+        <div class="badge rounded-pill df-closable me-2 bg-neutral-soft">
+          {{ item }}
+          <button type="button" [dfManageBadgeEventsSelect]="[clear, item]" (keydown.enter)="$event.preventDefault()">
+            <span class="visually-hidden">Remove {{ item }}</span>
+            <span aria-hidden="true" class="fa-light fa-times"></span>
+          </button>
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+  <df-separator class="my-6" />
+
+  <h3>Sizes</h3>
+  <h4>Default</h4>
+  <div class="mb-5">
+    <label for="exampleInputBadges9" class="form-label">Label</label>
+    <ng-select
+      dfManageNavSelect
+      class="df-selectno-arrow form-control"
+      labelForId="exampleInputBadges9"
+      name="exampleInputBadges9"
+      [items]="[]"
+      [addTag]="true"
+      [multiple]="true"
+      [isOpen]="false"
+      [clearable]="false"
+    >
+      <ng-template ng-label-tmp let-item="item" let-clear="clear">
+        <div class="badge rounded-pill df-closable me-2 bg-neutral-soft">
+          {{ item }}
+          <button type="button" [dfManageBadgeEventsSelect]="[clear, item]" (keydown.enter)="$event.preventDefault()">
+            <span class="visually-hidden">Remove {{ item }}</span>
+            <span aria-hidden="true" class="fa-light fa-times"></span>
+          </button>
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+
+  <h4>Small</h4>
+  <div class="mb-5 form-sm">
+    <label for="exampleInputBadges10" class="form-label">Label</label>
+    <ng-select
+      dfManageNavSelect
+      class="df-selectno-arrow form-control-sm p-0"
+      labelForId="exampleInputBadges10"
+      name="exampleInputBadges10"
+      [items]="[]"
+      [addTag]="true"
+      [multiple]="true"
+      [isOpen]="false"
+      [clearable]="false"
+    >
+      <ng-template ng-label-tmp let-item="item" let-clear="clear">
+        <div class="badge rounded-pill df-closable me-2 bg-neutral-soft">
+          {{ item }}
+          <button type="button" [dfManageBadgeEventsSelect]="[clear, item]" (keydown.enter)="$event.preventDefault()">
+            <span class="visually-hidden">Remove {{ item }}</span>
+            <span aria-hidden="true" class="fa-light fa-times"></span>
+          </button>
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+
+  <h4>Large</h4>
+  <div class="mb-5">
+    <label for="exampleInputBadges11" class="form-label">Label</label>
+    <ng-select
+      dfManageNavSelect
+      class="df-selectno-arrow form-control-lg p-0"
+      labelForId="exampleInputBadges11"
+      name="exampleInputBadges11"
+      [items]="[]"
+      [addTag]="true"
+      [multiple]="true"
+      [isOpen]="false"
+      [clearable]="false"
+    >
+      <ng-template ng-label-tmp let-item="item" let-clear="clear">
+        <div class="badge rounded-pill df-closable me-2 bg-neutral-soft">
+          {{ item }}
+          <button type="button" [dfManageBadgeEventsSelect]="[clear, item]" (keydown.enter)="$event.preventDefault()">
+            <span class="visually-hidden">Remove {{ item }}</span>
+            <span aria-hidden="true" class="fa-light fa-times"></span>
+          </button>
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+</form>

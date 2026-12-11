@@ -1,0 +1,55 @@
+<div class="d-flex flex-column gap-5">
+  <div>
+    <h3>Small</h3>
+    <div class="list-group df-list-group-sm">
+      @for (item of items; track item; let index = $index) {
+        <button
+          type="button"
+          class="list-group-item list-group-item-action"
+          [class.active]="selected() === index"
+          [attr.disabled]="disabled === index ? true : null"
+          [attr.aria-current]="selected() === index ? true : null"
+          (click)="onClick(index)"
+        >
+          {{ item.airportName }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div>
+    <h3>Default</h3>
+    <div class="list-group">
+      @for (item of items; track item; let index = $index) {
+        <button
+          type="button"
+          class="list-group-item list-group-item-action"
+          [class.active]="selected() === index"
+          [attr.disabled]="disabled === index ? true : null"
+          [attr.aria-current]="selected() === index ? true : null"
+          (click)="onClick(index)"
+        >
+          {{ item.airportName }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div>
+    <h3>Large</h3>
+    <div class="list-group df-list-group-lg">
+      @for (item of items; track item; let index = $index) {
+        <button
+          type="button"
+          class="list-group-item list-group-item-action"
+          [class.active]="selected() === index"
+          [attr.disabled]="disabled === index ? true : null"
+          [attr.aria-current]="selected() === index ? true : null"
+          (click)="onClick(index)"
+        >
+          {{ item.airportName }}
+        </button>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+<div dfStepper></div>
+
+<div class="mt-2 mb-2">
+  @for (step of currentStepperState.steps; track step.id; let ii = $index) {
+    <div role="tabpanel" [class.d-none]="currentStepperState.active !== ii" [id]="step.ariaControl">
+      This is step {{ ii + 1 }}
+    </div>
+  }
+</div>
+
+<div class="mb-2 d-flex flex-column flex-sm-row justify-content-start gap-5">
+  @if (!currentStepperState.isLinear && !isCurrentCompleted()) {
+    <button dfButton appearance="outline" class="me-auto" (click)="completeStep()">Validate step</button>
+  }
+  @if (!currentStepperState.isLinear) {
+    <button dfButton appearance="outline" class="m-sm-auto me-auto" (click)="goPrevious()" [disabled]="isFirstStep()">
+      Previous step
+    </button>
+  }
+  @if (!currentStepperState.isLinear) {
+    <button dfButton class="ms-sm-auto me-sm-0 me-auto" (click)="goNext()" [disabled]="isLastStep()">Next step</button>
+  }
+  @if (currentStepperState.isLinear) {
+    <button dfButton class="me-auto" (click)="completeStepAndGoNext()" [disabled]="isLastStep()">Next step</button>
+  }
+</div>
+
+<df-separator class="mt-6 mb-5" />
+<form novalidate class="form-sm">
+  <div class="d-flex flex-wrap gap-7">
+    <div>
+      <h3 class="text-uppercase text-muted fs-6">Options</h3>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="defaultControlCheck0" [formField]="form.linear" />
+        <label class="form-check-label" for="defaultControlCheck0">Make the stepper Linear</label>
+      </div>
+      @if (!currentStepperState.isLinear) {
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="defaultControlCheck1" [formField]="form.warningstep" />
+          <label class="form-check-label" for="defaultControlCheck1">Make the step 2 warning</label>
+        </div>
+      }
+      <div class="d-flex align-items-center mt-3">
+        <df-label [for]="stepInput" class="text-nowrap">Number of steps</df-label>
+        <button
+          dfIconButton
+          appearance="outline"
+          size="sm"
+          class="mb-2 mb-md-0 me-2 ms-2 flex-shrink-0 fal fa-minus"
+          aria-label="Remove step"
+          [disabled]="currentStepperState.steps.length <= 3"
+          (click)="removeLastStep()"
+        ></button>
+        <input
+          dfInput
+          #stepInput
+          class="w-auto text-center px-2"
+          id="readOnlyNumberOfsteps"
+          type="text"
+          [formField]="form.numberofsteps"
+          size="1"
+          dfSize="sm"
+        />
+        <button
+          dfIconButton
+          appearance="outline"
+          size="sm"
+          class="mb-2 mb-md-0 me-2 ms-2 flex-shrink-0 fal fa-plus"
+          aria-label="Connect to bluethooth"
+          (click)="addStep()"
+          [disabled]="currentStepperState.steps.length >= 9"
+        ></button>
+      </div>
+    </div>
+    <div>
+      <h3 class="text-uppercase text-muted fs-6">Layout</h3>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="defaultControlCheck3" [formField]="form.inline" />
+        <label class="form-check-label" for="defaultControlCheck3">Inline</label>
+      </div>
+    </div>
+  </div>
+</form>

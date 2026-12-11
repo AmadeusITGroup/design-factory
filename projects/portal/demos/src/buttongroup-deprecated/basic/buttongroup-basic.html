@@ -1,0 +1,19 @@
+Use the cursor to view the different states.
+<hr />
+
+<h3>Horizontal</h3>
+<div class="btn-group" role="group" aria-label="Basic example">
+  <button type="button" class="btn btn-primary">Main Action</button>
+  @for (b of horizontal; track b) {
+    <button type="button" class="btn btn-outline-primary">{{ b }}</button>
+  }
+</div>
+<hr />
+
+<h3>Vertical</h3>
+<div class="btn-group-vertical" role="group" aria-label="Basic example">
+  <button type="button" class="btn btn-primary">Main Action</button>
+  @for (b of vertical; track b) {
+    <button type="button" class="btn btn-outline-primary">{{ b }}</button>
+  }
+</div>

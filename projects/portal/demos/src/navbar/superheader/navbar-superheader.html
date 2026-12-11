@@ -1,0 +1,76 @@
+<div class="d-flex flex-column w-100 df-superheader">
+  <header class="navbar navbar-expand-lg flex-shrink-0">
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-toggle="collapse"
+      data-target="#nav-superheader"
+      aria-controls="nav-superheader"
+      [attr.aria-expanded]="!navbarCollapsed()"
+      aria-label="Toggle navigation"
+      (click)="toggleCollapse()"
+    >
+      <svg class="navbar-toggler-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
+        <path
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-miterlimit="10"
+          stroke-width="2"
+          d="M4 7h22M4 15h22M4 23h22"
+        />
+      </svg>
+    </button>
+    <a class="navbar-brand" href="javascript:void(0);">Design Factory</a>
+    <div class="flex-grow-1"></div>
+    <form class="form-inline mx-3 my-1">
+      <div class="input-group flex-nowrap">
+        <div class="input-group-prepend">
+          <span class="input-group-text fa-light fa-search"></span>
+        </div>
+        <input
+          type="text"
+          id="exampleFormControlSuper1"
+          class="form-control df-input-withicon"
+          placeholder="Search"
+          aria-label="Search"
+        />
+      </div>
+    </form>
+    <nav [ngbCollapse]="navbarCollapsed()" class="collapse navbar-collapse d-lg-none" id="nav-superheader">
+      <div class="pr-2 pl-2"></div>
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item active">
+          <a class="nav-link" href="javascript:void(0);" (click)="navbarCollapsed.set(true)"> Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="javascript:void(0);" (click)="navbarCollapsed.set(true)">Features</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="javascript:void(0);" (click)="navbarCollapsed.set(true)">Pricing</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="javascript:void(0);" (click)="navbarCollapsed.set(true)">About</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <nav class="navbar navbar-expand-lg flex-shrink-0 d-none d-lg-block">
+    <div class="collapse navbar-collapse">
+      <div class="pr-2 pl-2"></div>
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item active">
+          <a class="nav-link" href="javascript:void(0);"> Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="javascript:void(0);">Features</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="javascript:void(0);">Pricing</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="javascript:void(0);">About</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</div>

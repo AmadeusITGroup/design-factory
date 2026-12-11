@@ -1,0 +1,14 @@
+<form class="d-flex flex-column gap-5">
+  <df-form-field size="sm">
+    <df-label>Small: Search for an airport ('Atlanta' for example):</df-label>
+    <input dfInput name="typeahead-small" [(ngModel)]="modelsmall" [ngbTypeahead]="search" />
+  </df-form-field>
+  <df-form-field>
+    <df-label>Normal: Search for an airport ('Atlanta' for example):</df-label>
+    <input dfInput name="typeahead-normal" [(ngModel)]="model" [ngbTypeahead]="search" />
+  </df-form-field>
+  <df-form-field size="lg">
+    <df-label>Large: Search for an airport ('Atlanta' for example):</df-label>
+    <input dfInput name="typeahead-large" [(ngModel)]="modellarge" [ngbTypeahead]="search" />
+  </df-form-field>
+</form>

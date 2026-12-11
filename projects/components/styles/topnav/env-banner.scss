@@ -1,0 +1,19 @@
+@use '@design-factory/styles/scss/mixins/shadows' as shadows;
+
+.df-env-banner {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  background-color: var(--df-color-warning-soft-default-background);
+  color: var(--df-color-warning-soft-default-foreground);
+  font-size: var(--df-typo-sizing-xsmall);
+  z-index: 10;
+
+  @include shadows.box-shadow;
+}
+
+.df-app-container:has(.df-drawer.df-collapse-show, .df-drawer.df-collapse-collapsing) .df-env-banner {
+  @media (width >= 576px) and (width <= 992px) {
+    z-index: 2010;
+  }
+}

@@ -1,0 +1,212 @@
+@use '@design-factory/styles/scss/mixins/shadows' as shadows;
+@use '@design-factory/styles/scss/mixins/transitions' as transitions;
+
+.df-modal {
+  box-sizing: border-box;
+  inset: 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  color: var(--df-color-inert-neutral-main-foreground);
+  background: transparent;
+  border: 0;
+  overflow: visible;
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &::backdrop {
+    background-color: var(--df-color-backdrop-background);
+  }
+
+  &.df-modal-animated {
+    opacity: 0;
+    transform: translate(0, -3.125rem);
+
+    @include transitions.df-transition(transform 0.3s ease-out, opacity 0.15s linear);
+
+    &::backdrop {
+      opacity: 0;
+
+      @include transitions.df-transition(opacity 0.15s linear);
+    }
+  }
+
+  &.df-modal-show {
+    opacity: 1;
+    transform: none;
+
+    &::backdrop {
+      opacity: 1;
+    }
+  }
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.df-modal-surface {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-block-size: 0;
+  inline-size: calc(100% - (2 * var(--df-spacing-3)));
+  max-block-size: calc(100dvb - (2 * var(--df-spacing-3)));
+  margin-block: auto var(--df-spacing-3);
+  margin-inline: auto;
+  background-color: var(--df-color-inert-neutral-main-background);
+  border: 1px solid var(--df-color-inert-neutral-main-border);
+  border-radius: var(--df-borderRadius-main-large);
+  overflow: hidden;
+
+  @include shadows.box-shadow;
+}
+
+.df-modal:focus-visible > .df-modal-surface {
+  outline: auto;
+}
+
+.df-modal-centered > .df-modal-surface {
+  margin-block: auto;
+}
+
+@media (width >= 576px) {
+  .df-modal-surface {
+    // Figma specifies 500px; the other tokenless presets preserve Bootstrap compatibility.
+    max-inline-size: 31.25rem;
+
+    // Bootstrap's desktop modal margin is 28px; there is no matching spacing token.
+    max-block-size: calc(100dvb - 3.5rem);
+    margin-block: 1.75rem auto;
+  }
+
+  .df-modal-width-sm > .df-modal-surface {
+    max-inline-size: 18.75rem;
+  }
+}
+
+@media (width >= 992px) {
+  .df-modal-width-lg > .df-modal-surface,
+  .df-modal-width-xl > .df-modal-surface {
+    max-inline-size: 50rem;
+  }
+}
+
+@media (width >= 1200px) {
+  .df-modal-width-xl > .df-modal-surface {
+    max-inline-size: 71.25rem;
+  }
+}
+
+.df-modal-component-content {
+  display: contents;
+}
+
+.df-modal-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--df-spacing-3);
+  padding: var(--df-spacing-6) var(--df-spacing-4) var(--df-spacing-5) var(--df-spacing-6);
+}
+
+.df-modal-icon,
+.df-modal-title > .df-icon {
+  flex: 0 0 auto;
+  font-size: var(--df-icons-sizing-3xlarge);
+  line-height: 1.75rem;
+}
+
+.df-modal-info .df-modal-icon {
+  color: var(--df-color-info-alt-default-foreground);
+}
+
+.df-modal-warning .df-modal-icon {
+  color: var(--df-color-icon-warning-foreground);
+}
+
+.df-modal-error .df-modal-icon {
+  color: var(--df-color-danger-alt-default-foreground);
+}
+
+.df-modal-title {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  margin: 0;
+  gap: var(--df-spacing-3);
+  font-family: var(--df-typo-font-primaryFamily), var(--df-typo-font-secondaryFamily);
+  font-size: var(--df-typo-sizing-3xlarge);
+  font-weight: var(--df-typo-weight-medium);
+
+  // Figma specifies 28px; there is no matching line-height token yet.
+  line-height: 1.75rem;
+  overflow-wrap: anywhere;
+}
+
+.df-modal-close {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+
+.df-modal-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--df-spacing-5);
+  margin-inline: var(--df-spacing-6);
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-block: var(--df-spacing-5) var(--df-spacing-6);
+  scrollbar-color: var(--df-color-primary-soft-default-foreground) var(--df-color-inert-neutral-main-background);
+  scrollbar-width: thin;
+  text-align: start;
+
+  > :last-child {
+    margin-block: 0;
+  }
+}
+
+.df-modal-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-flow: column wrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--df-spacing-5);
+  padding: var(--df-spacing-3) var(--df-spacing-6) var(--df-spacing-6);
+
+  @media (width >= 576px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
+
+.df-modal-secondary-actions,
+.df-modal-primary-actions {
+  display: flex;
+  flex-flow: column wrap;
+  align-items: stretch;
+  gap: var(--df-spacing-5);
+
+  @media (width >= 576px) {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.df-modal-secondary-actions {
+  @media (width >= 576px) {
+    margin-inline-end: auto;
+  }
+}

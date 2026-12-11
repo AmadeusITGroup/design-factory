@@ -1,0 +1,10 @@
+<div class="toast-anchor">
+  @if (warningMessage) {
+    <df-toast
+      (closed)="warningMessage = ''" type="warning" closable
+    >
+      {{ warningMessage }}
+      <button type="button" dfToastAction (click)="warningMessage = ''">Dismiss</button>
+    </df-toast>
+  }
+</div>

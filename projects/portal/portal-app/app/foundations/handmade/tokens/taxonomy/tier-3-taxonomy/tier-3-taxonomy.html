@@ -1,0 +1,46 @@
+<figure>
+  <div class="bg-secondary-subtle rounded-3 p-6" #toFullScreen>
+    <div
+      class="position-relative"
+      [class]="isImageFullScreen() ? 'mx-auto mw-100 mh-100' : 'col-xxxl-10 offset-xxxl-1'"
+      style="aspect-ratio: 1024/720"
+    >
+      <img
+        ngSrc="assets/img/foundation/design-tokens/architecture_tier_3_classes.webp"
+        alt="List of class tokens tier 3"
+        fill
+        ngSrcset="1024w, 1365w, 2048w, 2703w"
+        size="60vw"
+        [loaderParams]="{ hasMultipleAssets: true }"
+      />
+      <df-demo-design-tokens-full-screen-component
+        [elementToFullScreen]="toFullScreen"
+        (isFullScreen)="isImageFullScreen.set($event)"
+      />
+    </div>
+  </div>
+  <figcaption class="figure-caption">
+    When having a “/” you can skip this class to find or name your token. For ex:
+    df/light/color/[skip]/primary/[skip]/main/default/background would be df/light/color/primary/main/default/background
+  </figcaption>
+</figure>
+<div class="d-flex flex-column gap-3">
+  @for (klass of klasses; track klass) {
+    <df-accordion addon="icon" itemHeadingLevel="3">
+      <df-accordion-item iconClass="fa-light fa-folder">
+        <ng-template dfAccordionItemTitle>
+          {{ klass }}
+        </ng-template>
+        <ng-template dfAccordionItemBody>
+          {{ TAXONOMY_MAP[klass].description }}
+          <br />
+          <div class="d-flex flex-wrap gap-4 my-4">
+            @for (value of TAXONOMY_MAP[klass].tokensValue; track value) {
+              <df-badge type="info">{{ value }}</df-badge>
+            }
+          </div>
+        </ng-template>
+      </df-accordion-item>
+    </df-accordion>
+  }
+</div>

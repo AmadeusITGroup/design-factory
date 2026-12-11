@@ -1,0 +1,18 @@
+- group "Basic links example":
+    - link "Main Action" [disabled]:
+        - /url: /buttongroup/links
+    - link "Left" [disabled]:
+        - /url: /buttongroup/links
+    - link "Middle" [disabled]:
+        - /url: /buttongroup/links
+    - link "Right" [disabled]:
+        - /url: /buttongroup/links
+- group "Basic vertical links example":
+    - link "Main Action" [disabled]:
+        - /url: /buttongroup/links
+    - link "Top" [disabled]:
+        - /url: /buttongroup/links
+    - link "Middle" [disabled]:
+        - /url: /buttongroup/links
+    - link "Bottom" [disabled]:
+        - /url: /buttongroup/links

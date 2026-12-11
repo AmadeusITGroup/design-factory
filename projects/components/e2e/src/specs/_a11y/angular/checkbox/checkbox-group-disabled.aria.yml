@@ -1,0 +1,19 @@
+- text: Select your option(s)
+- group "Select your option(s)":
+    - checkbox "Option 1" [checked] [disabled]
+    - text: Option 1
+    - checkbox "Option 2" [checked] [disabled]
+    - text: Option 2
+    - checkbox "Option 3" [checked] [disabled]
+    - text: Option 3
+- text: Select your option(s)
+- group "Select your option(s)":
+    - checkbox "Options summary" [checked=mixed] [disabled]
+    - text: Options summary
+    - checkbox "Option 1" [checked] [disabled]
+    - text: Option 1
+    - checkbox "Option 2" [disabled]
+    - text: Option 2
+    - checkbox "Option 3" [checked] [disabled]
+    - text: Option 3
+- text: Select at least 1 option. This is a help message.

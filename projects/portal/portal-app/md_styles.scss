@@ -1,0 +1,65 @@
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.df-md-img.release-banner img {
+  background-color: transparent;
+}
+
+.md-icon-label {
+  display: inline-flex;
+  align-items: center;
+}
+
+html:root[data-df-theme='dark'] {
+  .shiki,
+  .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}
+
+.df-demo-section {
+  margin-bottom: var(--df-spacing-6);
+}
+
+.df-demo-section:has(+ df-md-caption) {
+  margin-bottom: var(--df-spacing-2);
+}
+
+df-md-caption {
+  margin-bottom: var(--df-spacing-5);
+}
+
+.df-demo-section ~ df-md-caption {
+  margin-bottom: var(--df-spacing-6);
+}
+
+@media (width >= 992px) {
+  .component-overview-introduction {
+    flex: 1 1 50%;
+  }
+
+  .component-overview-header-container {
+    width: min(480px, 100%);
+    min-width: 0;
+  }
+}
+
+.component-overview-header-container {
+  display: flex;
+  justify-content: center;
+
+  picture {
+    min-width: 0;
+    max-width: min(480px, 100%);
+  }
+
+  .overview-header {
+    display: block;
+  }
+}

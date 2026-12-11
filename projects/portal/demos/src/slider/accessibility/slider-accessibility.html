@@ -1,0 +1,18 @@
+<p class="mb-2">A <code>DfLabel</code> associated through <code>[for]</code> names the slider's handle.</p>
+<df-label [for]="volumeSlider">Volume</df-label>
+<df-slider #volumeSlider min="0" max="100" [(value)]="labelledByValue" />
+
+<p class="mt-6 mb-2"><code>ariaLabel</code> provides a label per handle when no visible label exists.</p>
+<df-range-slider min="-20" max="40" [(value)]="labelValue" [ariaLabel]="rangeAriaLabel" />
+
+<p class="mt-6 mb-2">
+  <code>ariaValueText</code> exposes a human-readable value when the raw number isn't enough (e.g. currency, units).
+</p>
+<df-range-slider
+  min="0"
+  max="1000"
+  stepSize="10"
+  [(value)]="valueTextValue"
+  [ariaLabel]="priceAriaLabel"
+  [ariaValueText]="priceAriaValueText"
+/>

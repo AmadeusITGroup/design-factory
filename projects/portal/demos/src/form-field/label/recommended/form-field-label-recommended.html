@@ -1,0 +1,14 @@
+<div class="row row-cols-1 row-cols-xl-2 g-5">
+  <df-form-field class="col">
+    <df-label>Recommended layout using <code>df-form-field</code></df-label>
+    <input dfInput />
+  </df-form-field>
+  <div class="col">
+    <df-label class="mb-3" [for]="secondInput">Recommended mapping without <code>df-form-field</code></df-label>
+    <input class="w-100" dfInput #secondInput />
+  </div>
+  <div class="col">
+    <df-label for="third-input-id" class="mb-3">Mapping to a custom input</df-label>
+    <input type="text" class="form-control" id="third-input-id" />
+  </div>
+</div>

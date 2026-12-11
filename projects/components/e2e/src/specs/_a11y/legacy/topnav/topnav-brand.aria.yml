@@ -1,0 +1,5 @@
+- banner:
+    - navigation "Main":
+        - link "Amadeus Product name":
+            - /url: /
+- main: Content

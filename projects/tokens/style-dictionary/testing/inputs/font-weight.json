@@ -1,0 +1,42 @@
+{
+  "df": {
+    "typo": {
+      "font": {
+        "weight": {
+          "light": {
+            "$type": "string",
+            "$value": "Light"
+          },
+          "lightItalic": {
+            "$type": "string",
+            "$value": "Light Italic"
+          },
+          "regular": {
+            "$type": "string",
+            "$value": "Regular"
+          },
+          "regularItalic": {
+            "$type": "string",
+            "$value": "Regular Italic"
+          },
+          "medium": {
+            "$type": "string",
+            "$value": "Medium"
+          },
+          "mediumItalic": {
+            "$type": "string",
+            "$value": "Medium Italic"
+          },
+          "bold": {
+            "$type": "string",
+            "$value": "Bold"
+          },
+          "boldItalic": {
+            "$type": "string",
+            "$value": "Bold Italic"
+          }
+        }
+      }
+    }
+  }
+}

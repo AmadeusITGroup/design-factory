@@ -1,0 +1,15 @@
+- paragraph:
+    - text: Visit
+    - link "amadeus.com ":
+        - /url: https://amadeus.com
+    - text: for more details.
+- paragraph:
+    - text: Email
+    - link "contact@amadeus.com ":
+        - /url: mailto:contact@amadeus.com
+    - text: .
+- paragraph:
+    - text: Visit
+    - link "our partner site ":
+        - /url: /redirect
+    - text: for more details.

@@ -1,0 +1,4 @@
+- text: Mandatory field
+- textbox "Mandatory field"
+- text: /Please fill out, must be a valid number between 0 and \d+\. This is required to process your request\./
+- button "Submit"

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":separateMajorReleases", "group:allNonMajor"],
+  "ignorePaths": ["**/node_modules/**", "**/stackblitz/**"],
+  "schedule": ["* 12-23 1 * *"],
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "matchManagers": ["npm"],
+      "labels": ["renovate"]
+    }
+  ]
+}

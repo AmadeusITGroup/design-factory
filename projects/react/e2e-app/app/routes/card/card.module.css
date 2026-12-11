@@ -1,0 +1,54 @@
+.stage {
+  box-sizing: border-box;
+  max-width: 760px;
+  padding: 24px;
+
+  > fieldset {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    > legend {
+      margin-block-end: var(--df-spacing-3);
+      padding: 0;
+    }
+  }
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 24px;
+
+  :global(.df-card) {
+    width: 320px;
+  }
+}
+
+:where(.gallery) :global(.card-description) {
+  display: block;
+  margin-block: 0 var(--df-spacing-5);
+}
+
+.choices:global(.df-card-checkbox-group),
+.choices:global(.df-card-radio-group) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-spacing-3);
+
+  :is(:global(.df-card-radio), :global(.df-card-checkbox)) {
+    width: 210px;
+  }
+
+  @media (width >= 576px) {
+    flex-flow: row wrap;
+  }
+}

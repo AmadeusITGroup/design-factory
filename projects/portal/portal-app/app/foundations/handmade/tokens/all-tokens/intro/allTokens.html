@@ -1,0 +1,17 @@
+<form class="row">
+  <df-form-field class="col-12 col-sm-7 col-xxxl-5 mb-5">
+    <df-label>Find any token:</df-label>
+    <df-input-group>
+      <span class="fal fa-search"></span>
+      <input
+        type="search"
+        [formField]="filterForm"
+        dfInput
+        placeholder="Search any token"
+        aria-label="Search any token"
+        autocomplete="off"
+      />
+      <df-input-clear />
+    </df-input-group>
+  </df-form-field>
+</form>

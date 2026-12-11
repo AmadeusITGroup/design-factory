@@ -1,0 +1,52 @@
+<div [dfUse]="directives.sliderDirective">
+  @for (option of state.progressDisplayOptions(); track option.id) {
+    <div [dfUse]="[directives.progressDisplayDirective, { option }]"></div>
+  }
+  <div [dfUse]="directives.clickableAreaDirective"></div>
+  @if (state.showMinMaxLabels()) {
+    <div [dfUse]="directives.minLabelDirective">{{ state.min() }}</div>
+    <div [dfUse]="directives.maxLabelDirective">{{ state.max() }}</div>
+  }
+  @if (state.showValueLabels() && state.combinedLabelDisplay()) {
+    <div [dfUse]="directives.combinedHandleLabelDisplayDirective">
+      @if (state.rtl()) {
+        {{ state.sortedValues()[1] }} - {{ state.sortedValues()[0] }}
+      } @else {
+        {{ state.sortedValues()[0] }} - {{ state.sortedValues()[1] }}
+      }
+    </div>
+  }
+  @for (tick of state.ticks(); track tick.position) {
+    @if (tick.displayLabel) {
+      <span [dfUse]="[directives.tickLabelDirective, { tick }]">
+        {{ tick.value }}
+      </span>
+    }
+    <span [dfUse]="[directives.tickDirective, { tick }]">
+      <svg xmlns="http://www.w3.org/2000/svg">
+        <circle
+          class="df-slider-tick-outer"
+          [class.df-slider-tick-disabled]="state.disabled()"
+          [class.df-slider-tick-selected]="tick.selected"
+        />
+        @if (tick.selected) {
+          <circle class="df-slider-tick-inner df-slider-tick-selected" />
+        }
+      </svg>
+    </span>
+  }
+  @for (item of state.sortedHandles(); track item.id; let i = $index) {
+    <span
+      #handle
+      [dfUse]="[directives.handleDirective, { item }]"
+      (keydown)="onKeyDown($event)"
+      (blur)="touch.emit()"
+      [attr.aria-describedby]="ariaDescribedByApplied()"
+      [attr.aria-invalid]="touchedInvalid() ? 'true' : null"
+      [attr.tabindex]="state.disabled() ? '-1' : '0'"
+    ></span>
+    @if (state.showValueLabels()) {
+      <div [dfUse]="[directives.handleLabelDisplayDirective, { index: i }]">{{ state.values()[i] }}</div>
+    }
+  }
+</div>

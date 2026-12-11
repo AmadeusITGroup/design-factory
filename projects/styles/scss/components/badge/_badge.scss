@@ -1,0 +1,245 @@
+@use 'badge.mixins' as badge-mixin;
+@use '../../common.variables' as df;
+
+.badge {
+  --df-box-shadow-color: var(--df-badge-solid-color-focus-main-border);
+
+  display: inline-flex;
+  align-items: center;
+
+  color: var(--df-badge-color) !important;
+  background-color: var(--df-badge-background-color) !important;
+  border: var(--df-border-width) solid;
+  border-color: var(--df-badge-border-color) !important;
+  outline: none;
+
+  &[role='button'],
+  :is([role='button'], button) {
+    cursor: pointer;
+    color: var(--df-badge-color) !important;
+    background-color: var(--df-badge-background-color) !important;
+
+    &[disabled],
+    &.disabled,
+    &:has([disabled]),
+    &:has(.disabled) {
+      cursor: not-allowed;
+    }
+  }
+
+  &:focus-visible,
+  &:has(:is([role='button'], button):focus-visible) {
+    box-shadow: df.$df-focus-box-shadow;
+  }
+
+  :is([role='button'], button):focus-visible {
+    outline: none;
+  }
+
+  .df-badge-icon {
+    margin-inline-start: -0.17em;
+    margin-inline-end: var(--df-spacing-2);
+  }
+
+  &:not(.df-badge-dot) {
+    --df-badge-border-color: none;
+  }
+
+  &.df-badge-dot {
+    --df-badge-color: inherit !important;
+    --df-badge-background-color: transparent !important;
+    --df-badge-border-color: transparent !important;
+
+    &::before {
+      content: '';
+      height: 0.8em;
+      width: 0.8em;
+      border-radius: 50%;
+      display: inline-block;
+      margin-inline-end: 0.38em;
+    }
+  }
+
+  $colors: (
+    'success': 'success',
+    'info': 'info',
+    'warning': 'warning',
+    'danger': 'danger',
+    'light': 'neutral',
+    'neutral': 'neutral',
+    'tip': 'tip',
+    'chromatic1': 'chromatic1',
+    'chromatic2': 'chromatic2',
+    'white': 'neutral-alt'
+  );
+
+  @each $color, $mappedColor in $colors {
+    &.bg-#{$color} {
+      --df-badge-color: var(--df-badge-solid-color-#{$mappedColor}-default-foreground);
+      --df-badge-background-color: var(--df-badge-solid-color-#{$mappedColor}-default-background);
+      // This is required for each solid variation since there is no selector for all solid styles.
+      --df-border-width: 0;
+      @if $color == 'white' {
+        --df-box-shadow-color: var(--df-badge-solid-color-focus-alt-border);
+      }
+
+      // Interactive
+      &:not([disabled]):not(.disabled) {
+        &[role='button'],
+        :is([role='button'], button) {
+          &:hover {
+            --df-badge-color: var(--df-badge-solid-color-#{$mappedColor}-hovered-foreground);
+            --df-badge-background-color: var(--df-badge-solid-color-#{$mappedColor}-hovered-background);
+          }
+
+          &:active {
+            --df-badge-color: var(--df-badge-solid-color-#{$mappedColor}-pressed-foreground);
+            --df-badge-background-color: var(--df-badge-solid-color-#{$mappedColor}-pressed-background);
+          }
+        }
+      }
+    }
+
+    &.df-badge-outline-#{$color} {
+      --df-badge-color: var(--df-badge-outline-color-#{$mappedColor}-default-foreground);
+      --df-badge-background-color: var(--df-badge-outline-color-#{$mappedColor}-default-background);
+      --df-badge-border-color: var(--df-badge-outline-color-#{$mappedColor}-default-border);
+
+      &:is([disabled], .disabled) {
+        --df-badge-color: var(--df-badge-outline-color-disabled-default-foreground) !important;
+        --df-badge-background-color: var(--df-badge-outline-color-disabled-default-background) !important;
+        --df-badge-border-color: var(--df-badge-outline-color-disabled-default-background) !important;
+      }
+
+      &:not([disabled]):not(.disabled) {
+        &:has(:is([role='button'], button)) {
+          &:hover {
+            --df-badge-border-color: var(--df-badge-outline-color-#{$mappedColor}-hovered-border);
+          }
+        }
+
+        &[role='button'],
+        :is([role='button'], button) {
+          &:hover {
+            --df-badge-color: var(--df-badge-outline-color-#{$mappedColor}-hovered-foreground);
+            --df-badge-background-color: var(--df-badge-outline-color-#{$mappedColor}-hovered-background);
+            --df-badge-border-color: var(--df-badge-outline-color-#{$mappedColor}-hovered-border);
+          }
+
+          &:active {
+            --df-badge-color: var(--df-badge-outline-color-#{$mappedColor}-pressed-foreground);
+            --df-badge-background-color: var(--df-badge-outline-color-#{$mappedColor}-pressed-background);
+            --df-badge-border-color: var(--df-badge-outline-color-#{$mappedColor}-pressed-border);
+          }
+        }
+      }
+    }
+
+    @if ($color != 'white') {
+      &.bg-#{$color}-soft {
+        --df-badge-color: var(--df-badge-soft-color-#{$mappedColor}-default-foreground);
+        --df-badge-background-color: var(--df-badge-soft-color-#{$mappedColor}-default-background);
+        --df-badge-border-color: var(--df-badge-soft-color-#{$mappedColor}-default-border);
+
+        &[role='button'],
+        :is([role='button'], button) {
+          &:hover {
+            --df-badge-color: var(--df-badge-soft-color-#{$mappedColor}-hovered-foreground);
+            --df-badge-background-color: var(--df-badge-soft-color-#{$mappedColor}-hovered-background);
+            --df-badge-border-color: var(--df-badge-soft-color-#{$mappedColor}-hovered-border);
+          }
+
+          &:active {
+            --df-badge-color: var(--df-badge-soft-color-#{$mappedColor}-pressed-foreground);
+            --df-badge-background-color: var(--df-badge-soft-color-#{$mappedColor}-pressed-background);
+            --df-badge-border-color: var(--df-badge-soft-color-#{$mappedColor}-pressed-border);
+          }
+        }
+      }
+    }
+
+    &.df-badge-dot.bg-#{$color} {
+      &::before {
+        background-color: var(--df-badge-solid-color-#{$mappedColor}-default-background);
+      }
+    }
+
+    // Additional color mix
+    &.bg-neutral-soft .df-badge-icon.text-#{$color} {
+      color: var(--df-badge-solid-color-#{$mappedColor}-default-background) !important;
+    }
+  }
+
+  &:is([disabled], .disabled) {
+    --df-badge-color: var(--df-badge-solid-color-disabled-default-foreground);
+    --df-badge-background-color: var(--df-badge-solid-color-disabled-default-background);
+    --df-badge-border-color: var(--df-badge-solid-color-disabled-default-background);
+
+    &,
+    :is([role='button'], button) {
+      cursor: not-allowed;
+    }
+  }
+
+  &:has(button) {
+    // badge interactive closable
+    padding-block: 0;
+    padding-inline: 0;
+
+    button {
+      background-color: inherit;
+      color: inherit;
+
+      &:hover {
+        cursor: pointer;
+      }
+
+      border: none;
+      padding: var(--df-badge-padding-y);
+      border-start-end-radius: #{$badge-border-radius};
+      border-end-end-radius: #{$badge-border-radius};
+    }
+
+    :is([role='button'], button) {
+      height: 100%;
+      padding: unset;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    &.rounded-pill {
+      padding-inline: var(--df-badge-padding-x) 0;
+
+      > button {
+        border-start-end-radius: var(--df-borderRadius-main-rounded);
+        border-end-end-radius: var(--df-borderRadius-main-rounded);
+        margin-inline-start: var(--df-spacing-1);
+      }
+    }
+
+    span[role='button'] {
+      // We put the badge padding on the button except for the side that touches the close button
+      padding-block: var(--df-badge-padding-y);
+      padding-inline: var(--df-badge-padding-x) var(--df-spacing-1);
+      border-start-start-radius: #{$badge-border-radius};
+      border-end-start-radius: #{$badge-border-radius};
+    }
+  }
+
+  font-weight: var(--df-typo-weight-medium);
+
+  @include badge-mixin.df-badge-sizing(1.5rem, var(--df-typo-sizing-xsmall), var(--df-spacing-3), 1.5rem);
+
+  &.df-badge-sm {
+    @include badge-mixin.df-badge-sizing(1.25rem, var(--df-typo-sizing-xsmall), var(--df-spacing-3), 1.5rem);
+  }
+
+  &.df-badge-lg {
+    @include badge-mixin.df-badge-sizing(1.875rem, var(--df-typo-sizing-small), var(--df-spacing-4), 1.75rem);
+  }
+
+  &.df-badge-xl {
+    @include badge-mixin.df-badge-sizing(2.5rem, var(--df-typo-sizing-default), var(--df-spacing-5), 2rem);
+  }
+}

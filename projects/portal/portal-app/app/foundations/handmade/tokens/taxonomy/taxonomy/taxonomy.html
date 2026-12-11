@@ -1,0 +1,60 @@
+<p class="mb-6">We created a taxonomy to reflect our needs in term of meanings.</p>
+<h3>General</h3>
+<div class="bg-secondary-subtle rounded-3 p-6 mt-6 d-flex justify-content-center">
+  <div class="gap-4 d-flex flex-wrap">
+    @for (badgeContent of tier2Classes; track badgeContent) {
+      <df-badge type="info">{{ badgeContent }}</df-badge>
+    }
+  </div>
+</div>
+<span class="figure-caption"> Tier 2 comport a total of 10 different classes </span>
+
+<div class="bg-secondary-subtle rounded-3 p-6 mt-6 d-flex justify-content-center">
+  <div class="gap-4 d-flex flex-wrap">
+    @for (badgeContent of tier3Classes; track badgeContent) {
+      <df-badge type="info">{{ badgeContent }}</df-badge>
+    }
+  </div>
+</div>
+<span class="figure-caption"> Tier 3 comport a total of 12 different classes </span>
+
+<p class="my-6">
+  Each class can include a variety of token names, allowing for a detailed and comprehensive categorisation. This
+  diversity ensures that all relevant aspects are covered, making the classification system more effective and
+  efficient.
+</p>
+
+<div class="bg-secondary-subtle rounded-3 px-6 pt-6 mt-6 d-flex justify-content-center">
+  <div class="gap-4 d-flex flex-wrap">
+    <df-badge type="tip">Status</df-badge>
+    @for (badgeContent of tier2ClassesV2; track badgeContent) {
+      <df-badge type="info">{{ badgeContent }}</df-badge>
+    }
+  </div>
+</div>
+<div class="bg-secondary-subtle rounded-3 px-6 pb-6 d-flex justify-content-center">
+  <div class="gap-4 d-flex flex-wrap mt-4">
+    @for (badgeContent of tier2Variants; track badgeContent) {
+      <df-badge type="tip">{{ badgeContent }}</df-badge>
+    }
+  </div>
+</div>
+<p class="mt-6 mb-5">
+  When applying tokens to your components, it's important to consider their purpose. For instance, if the component
+  you're creating behaves similarly to a button, you should use the T3 Button tokens. However, for a more general
+  component, you should use the T2 tokens.
+</p>
+
+<div class="bg-secondary-subtle rounded-3 p-6 my-6">
+  <figure class="position-relative mb-0 col-md-8 offset-md-2">
+    <picture>
+      <source srcset="assets/img/foundation/design-tokens/architecture_mobile.webp" media="(max-width: 767px)" />
+      <source srcset="assets/img/foundation/design-tokens/architecture_wide.webp" media="(min-width: 768px)" />
+      <img
+        src="assets/img/foundation/design-tokens/architecture_wide.webp"
+        style="width: 100%"
+        alt="Example tokens button states"
+      />
+    </picture>
+  </figure>
+</div>

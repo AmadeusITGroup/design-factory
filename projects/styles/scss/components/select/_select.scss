@@ -1,0 +1,543 @@
+@use '../../common.variables.scss' as df;
+@use 'select.mixin' as select-mixins;
+
+//TODO: we are forced to use the color instead of the token
+html:root[data-df-theme='dark'] {
+  .form-select {
+    --df-form-select-bg-img: url('data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3C!--!Font%20Awesome%20Pro%20v6.7.2%20by%20%40fontawesome%20-%20https%3A%2F%2Ffontawesome.com%20License%20-%20https%3A%2F%2Ffontawesome.com%2Flicense%20(Commercial%20License)%20Copyright%202026%20Fonticons%2C%20Inc.--%3E%3Cpath%20fill%3D%22%233a8bff%22%20d%3D%22M267.3%20395.3c-6.2%206.2-16.4%206.2-22.6%200l-192-192c-6.2-6.2-6.2-16.4%200-22.6s16.4-6.2%2022.6%200L256%20361.4%20436.7%20180.7c6.2-6.2%2016.4-6.2%2022.6%200s6.2%2016.4%200%2022.6l-192%20192z%22%2F%3E%3C%2Fsvg%3E');
+    &:open {
+      --df-form-select-bg-img: url('data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3C!--!Font%20Awesome%20Pro%20v6.7.2%20by%20%40fontawesome%20-%20https%3A%2F%2Ffontawesome.com%20License%20-%20https%3A%2F%2Ffontawesome.com%2Flicense%20(Commercial%20License)%20Copyright%202026%20Fonticons%2C%20Inc.--%3E%3Cpath%20fill%3D%22%233a8bff%22%20d%3D%22M244.7%20116.7c6.2-6.2%2016.4-6.2%2022.6%200l192%20192c6.2%206.2%206.2%2016.4%200%2022.6s-16.4%206.2-22.6%200L256%20150.6%2075.3%20331.3c-6.2%206.2-16.4%206.2-22.6%200s-6.2-16.4%200-22.6l192-192z%22%2F%3E%3C%2Fsvg%3E');
+    }
+    &:not([multiple]):disabled {
+      --df-form-select-bg-img: url('data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3C!--!Font%20Awesome%20Pro%20v6.7.2%20by%20%40fontawesome%20-%20https%3A%2F%2Ffontawesome.com%20License%20-%20https%3A%2F%2Ffontawesome.com%2Flicense%20(Commercial%20License)%20Copyright%202026%20Fonticons%2C%20Inc.--%3E%3Cpath%20fill%3D%22%23999999%22%20d%3D%22M267.3%20395.3c-6.2%206.2-16.4%206.2-22.6%200l-192-192c-6.2-6.2-6.2-16.4%200-22.6s16.4-6.2%2022.6%200L256%20361.4%20436.7%20180.7c6.2-6.2%2016.4-6.2%2022.6%200s6.2%2016.4%200%2022.6l-192%20192z%22%2F%3E%3C%2Fsvg%3E');
+    }
+  }
+}
+
+/* Native select */
+.form-select {
+  --df-box-shadow-color: var(--df-color-input-border);
+
+  @each $state, $name in ('invalid': 'danger', 'warning': 'warning') {
+    &.is-#{$state} {
+      --df-box-shadow-color: var(--df-color-#{$name}-alt-default-border);
+    }
+  }
+  &:not([multiple]) {
+    //we don't have multiple basic select in df, but I prefer to limit it to avoid unexpected behaviours
+    @include rtl {
+      padding: $form-select-padding-y $form-select-padding-x $form-select-padding-y $form-select-indicator-padding;
+      background-position: left 0.5rem center;
+    }
+  }
+  &:open {
+    // chevron-up with button-text-basic-color-primary-default-foreground color (#0c66e1)
+    --df-form-select-bg-img: url('data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3C!--!Font%20Awesome%20Pro%20v6.7.2%20by%20%40fontawesome%20-%20https%3A%2F%2Ffontawesome.com%20License%20-%20https%3A%2F%2Ffontawesome.com%2Flicense%20(Commercial%20License)%20Copyright%202026%20Fonticons%2C%20Inc.--%3E%3Cpath%20fill%3D%22%230c66e1%22%20d%3D%22M244.7%20116.7c6.2-6.2%2016.4-6.2%2022.6%200l192%20192c6.2%206.2%206.2%2016.4%200%2022.6s-16.4%206.2-22.6%200L256%20150.6%2075.3%20331.3c-6.2%206.2-16.4%206.2-22.6%200s-6.2-16.4%200-22.6l192-192z%22%2F%3E%3C%2Fsvg%3E');
+  }
+
+  &:focus-visible {
+    box-shadow: df.$df-focus-box-shadow;
+  }
+
+  &:not([disabled]) {
+    cursor: pointer;
+
+    > option {
+      cursor: pointer;
+
+      &:checked {
+        background-color: var(--df-color-primary-alt-active-background);
+        color: var(--df-color-primary-alt-active-foreground);
+      }
+
+      &:not(:disabled):hover {
+        background-color: var(--df-color-primary-alt-hovered-background);
+        color: var(--df-color-primary-alt-hovered-foreground);
+      }
+    }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &:not([multiple]):disabled {
+    // chevron-down with color-disabled-main-foreground color (#b3b3b3)
+    --df-form-select-bg-img: url('data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3C!--!Font%20Awesome%20Pro%20v6.7.2%20by%20%40fontawesome%20-%20https%3A%2F%2Ffontawesome.com%20License%20-%20https%3A%2F%2Ffontawesome.com%2Flicense%20(Commercial%20License)%20Copyright%202026%20Fonticons%2C%20Inc.--%3E%3Cpath%20fill%3D%22%23b3b3b3%22%20d%3D%22M267.3%20395.3c-6.2%206.2-16.4%206.2-22.6%200l-192-192c-6.2-6.2-6.2-16.4%200-22.6s16.4-6.2%2022.6%200L256%20361.4%20436.7%20180.7c6.2-6.2%2016.4-6.2%2022.6%200s6.2%2016.4%200%2022.6l-192%20192z%22%2F%3E%3C%2Fsvg%3E');
+  }
+}
+
+/* Ng-select select */
+// Use this to remove the arrow from the ng-select widget.
+.df-selectno-arrow > .ng-select-container > .ng-arrow-wrapper {
+  display: none;
+}
+
+.highlighted {
+  color: var(--df-color-primary-alt-default-foreground);
+  text-decoration: inherit !important;
+}
+.ng-option-marked .highlighted {
+  color: var(--df-color-primary-alt-hovered-foreground);
+}
+
+// ng-select
+// style taken directly from the scss file of the library
+// Override is elements that was changed from the default look
+.ng-select {
+  $df-select-value-margin-sm: 0.125rem;
+  $df-select-value-margin-lg: 0.5rem;
+
+  --df-box-shadow-color: #{$input-focus-border-color};
+
+  &.form-control {
+    padding: 0;
+    border: none;
+    height: initial;
+  }
+
+  &.form-control-lg {
+    padding: 0;
+
+    :is(.ng-select-container, .ng-dropdown-panel) {
+      border-radius: var(--df-borderRadius-main-large);
+    }
+  }
+
+  &.form-control-sm {
+    padding: 0;
+
+    :is(.ng-select-container, .ng-dropdown-panel) {
+      border-radius: var(--df-borderRadius-main-small);
+    }
+  }
+
+  .ng-option-selected {
+    background-color: var(--df-color-primary-alt-active-background);
+    color: var(--df-color-primary-alt-active-foreground);
+  }
+
+  .ng-option-marked {
+    // ng-option-marked is equivalent to hover
+    background-color: var(--df-color-primary-alt-hovered-background);
+    color: var(--df-color-primary-alt-hovered-foreground);
+  }
+
+  &:not(.ng-select-disabled) {
+    .ng-input {
+      cursor: pointer;
+
+      & > input:not(:disabled) {
+        cursor: pointer;
+      }
+    }
+  }
+
+  .ng-value .badge:not(.disabled) {
+    cursor: inherit;
+  }
+
+  .ng-arrow:before {
+    font-family: 'Font Awesome 6 Pro', sans-serif;
+    content: '\f078';
+    font-weight: 300;
+    font-size: 1rem;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  &.ng-select-opened .ng-arrow:before {
+    content: '\f077';
+  }
+
+  &.ng-select-focused > .ng-select-container {
+    outline: 0;
+    box-shadow: df.$df-focus-box-shadow;
+  }
+
+  &.ng-select-disabled > .ng-select-container {
+    background-color: var(--df-color-disabled-main-background);
+    color: var(--df-color-disabled-main-foreground);
+    border-color: var(--df-color-disabled-main-border);
+    cursor: not-allowed;
+
+    .ng-arrow-wrapper {
+      cursor: not-allowed;
+      color: var(--df-color-disabled-main-foreground);
+    }
+
+    .ng-value {
+      background-color: var(--df-color-disabled-main-background) !important;
+    }
+  }
+
+  &.df-ng-select-readonly {
+    > .ng-select-container {
+      background-color: var(--df-color-disabled-main-background);
+      color: var(--df-color-inert-neutral-readonly-foreground);
+      border-color: var(--df-color-disabled-main-border);
+    }
+  }
+
+  @each $state, $name in ('invalid': 'danger', 'warning': 'warning') {
+    &.is-#{$state} {
+      --df-box-shadow-color: var(--df-color-#{$name}-alt-default-border);
+
+      .ng-select-container {
+        border-color: var(--df-color-#{$name}-alt-default-border);
+      }
+    }
+  }
+
+  .ng-has-value .ng-placeholder {
+    display: none;
+  }
+
+  .ng-select-container {
+    background-color: var(--df-color-inert-neutral-main-pageBackground);
+    border-radius: var(--df-borderRadius-main-medium);
+    border: 1px solid var(--df-color-input-border);
+
+    .ng-value-container {
+      max-width: 100%;
+      overflow: hidden;
+      align-items: center;
+
+      .ng-placeholder {
+        font-style: italic;
+        color: var(--df-color-subtext-foreground);
+        // Override Firefox's unusual default opacity; see https://github.com/twbs/bootstrap/pull/11526.
+        opacity: 1;
+      }
+    }
+  }
+
+  &.ng-select-single {
+    &.form-control-lg .ng-select-container {
+      height: $input-height-lg; // in single case we will only have one line
+    }
+
+    &.form-control-sm .ng-select-container {
+      height: $input-height-sm; // in single case we will only have one line
+    }
+
+    .ng-select-container {
+      height: $input-height;
+
+      .ng-value-container {
+        padding-inline-start: var(--df-spacing-3);
+
+        .ng-input {
+          inset-inline-start: 0;
+          padding-inline-start: var(--df-spacing-3);
+          padding-inline-end: calc(var(--df-spacing-3) + 1.5rem);
+
+          @include select-mixins.ngs-root('.ng-select-clearable') {
+            padding-inline-end: calc(var(--df-spacing-3) + 3rem);
+          }
+        }
+      }
+    }
+  }
+
+  &.ng-select-multiple {
+    &.form-control-lg {
+      height: initial; // in single case we will only have one line
+
+      > .ng-select-container .ng-value-container {
+        min-height: calc($input-height-lg - 2px);
+
+        .ng-value {
+          font-size: inherit;
+        }
+      }
+    }
+
+    &.form-control-sm {
+      height: initial; // in single case we will only have one line
+
+      > .ng-select-container {
+        height: inherit;
+
+        .ng-value-container {
+          min-height: calc($input-height-sm - 2px);
+        }
+      }
+    }
+
+    &:not([disabled]):not(.df-ng-select-readonly) .ng-select-container {
+      cursor: pointer;
+    }
+
+    .ng-select-container {
+      .ng-value-container {
+        padding-inline-start: var(--df-spacing-3);
+        height: fit-content;
+
+        .ng-value {
+          display: flex;
+          align-items: center;
+          margin-top: $input-padding-y;
+          margin-bottom: $input-padding-y;
+          max-width: 100%;
+          padding-inline-end: var(--df-spacing-3);
+          color: var(--df-color-inert-neutral-main-foreground);
+
+          @include select-mixins.ngs-root('.form-control-lg') {
+            margin-top: $df-select-value-margin-lg;
+            margin-bottom: $df-select-value-margin-lg;
+          }
+          @include select-mixins.ngs-root('.form-control-sm') {
+            margin-top: $df-select-value-margin-sm;
+            margin-bottom: $df-select-value-margin-sm;
+          }
+
+          &.ng-value-disabled {
+            cursor: not-allowed;
+          }
+
+          .ng-value-label {
+            display: inline-block;
+          }
+        }
+
+        .ng-input {
+          > input {
+            padding: 0;
+          }
+
+          margin-top: $input-padding-y;
+          margin-bottom: $input-padding-y;
+          @include select-mixins.ngs-root('.form-control-lg') {
+            margin-top: $df-select-value-margin-lg;
+            margin-bottom: $df-select-value-margin-lg;
+          }
+          @include select-mixins.ngs-root('.form-control-sm') {
+            margin-top: $df-select-value-margin-sm;
+            margin-bottom: $df-select-value-margin-sm;
+          }
+        }
+      }
+    }
+
+    .ng-dropdown-panel .ng-dropdown-panel-items {
+      .ng-optgroup,
+      .ng-option {
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+
+  .ng-clear-wrapper {
+    width: 1.5rem !important;
+    height: 1.5rem;
+    display: flex;
+    margin-top: $input-padding-y;
+    margin-bottom: $input-padding-y;
+
+    @include select-mixins.ngs-root('.form-control-lg') {
+      margin-top: calc(($input-height-lg - 2px - 1.5rem) / 2);
+    }
+    @include select-mixins.ngs-root('.form-control-sm') {
+      margin-top: $df-select-value-margin-sm;
+      margin-bottom: $df-select-value-margin-sm;
+    }
+    margin-inline-start: 0.4rem;
+    @include select-mixins.ngs-root('.df-selectno-arrow') {
+      margin-inline-end: var(--df-spacing-3);
+    }
+
+    &:after {
+      content: '\f00d';
+      font-family: 'Font Awesome 6 Pro', sans-serif;
+      font-size: 1rem;
+      border-radius: 50%;
+      display: flex;
+      width: 1.5rem;
+      height: 1.5rem;
+      line-height: 1.5rem;
+      justify-content: center;
+    }
+
+    &:focus {
+      outline: none;
+
+      &:after {
+        background-color: var(--df-color-inert-neutral-main-pageBackground);
+        box-shadow: df.$df-focus-box-shadow;
+      }
+    }
+
+    &:hover {
+      &:after {
+        background-color: var(--df-color-primary-alt-hovered-background);
+        cursor: pointer;
+      }
+    }
+
+    > .ng-clear {
+      display: none !important;
+    }
+  }
+
+  .ng-arrow-wrapper {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    margin-top: $input-padding-y;
+    margin-inline-start: 0.3rem;
+    margin-inline-end: 0.375rem;
+    display: flex;
+    color: var(--df-button-text-basic-color-primary-default-foreground);
+
+    @include select-mixins.ngs-root('.form-control-lg') {
+      margin-top: $df-select-value-margin-lg;
+      font-size: var(--df-typo-sizing-default); // in order to have the arrow verticaly aligned in large
+    }
+    @include select-mixins.ngs-root('.form-control-sm') {
+      margin-top: $df-select-value-margin-sm;
+    }
+
+    .ng-arrow {
+      width: 1.5rem !important;
+      height: 1.5rem !important;
+    }
+  }
+
+  &:not(.ng-select-disabled):not(.df-ng-select-readonly) {
+    .ng-arrow-wrapper:hover {
+      background-color: var(--df-button-text-basic-color-primary-hovered-background);
+      color: var(--df-button-text-basic-color-primary-hovered-foreground);
+    }
+    .ng-arrow-wrapper:active {
+      background-color: var(--df-button-text-basic-color-primary-pressed-background);
+      color: var(--df-button-text-basic-color-primary-pressed-foreground);
+    }
+  }
+
+  .ng-dropdown-panel {
+    background-color: var(--df-color-inert-neutral-main-background);
+    border-radius: var(--df-borderRadius-main-medium);
+    border: 1px solid var(--df-color-inert-neutral-main-border);
+    box-shadow: df.$df-box-shadow;
+    overflow: auto;
+    width: initial;
+    min-width: 100%;
+
+    .ng-option + .ng-optgroup {
+      border-top: 1px solid var(--df-color-input-border);
+    }
+
+    &.ng-select-bottom {
+      top: calc(100% + #{$input-btn-focus-width} + 1px);
+
+      .ng-dropdown-panel-items {
+        .ng-option {
+          white-space: initial;
+        }
+      }
+    }
+
+    &.ng-select-top {
+      bottom: calc(100% + #{$input-btn-focus-width} + 1px);
+      margin-bottom: -1px;
+    }
+
+    .ng-dropdown-panel-items {
+      margin-bottom: 0px;
+
+      :is(.ng-optgroup, .ng-option) {
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        .form-check {
+          margin-bottom: 0;
+          padding-bottom: 0.125rem;
+          padding-inline-start: $form-check-padding-start + 0.5rem;
+          margin-inline-start: -0.5em;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+
+      .ng-optgroup {
+        user-select: none;
+        padding: 0.325rem 1rem;
+        font-weight: 500;
+        cursor: pointer;
+
+        @include select-mixins.ngs-root('.form-control-lg') {
+          padding: 0.525rem 1rem;
+        }
+        @include select-mixins.ngs-root('.form-control-sm') {
+          padding: 0.138rem 1rem;
+        }
+
+        &.ng-option-disabled {
+          cursor: default;
+        }
+
+        &.ng-option-selected {
+          font-weight: 400;
+        }
+      }
+
+      .ng-option {
+        padding: 0.325rem 1rem;
+        @include select-mixins.ngs-root('.form-control-lg') {
+          padding: 0.525rem 1rem;
+        }
+        @include select-mixins.ngs-root('.form-control-sm') {
+          padding: 0.138rem 1rem;
+        }
+
+        .ng-option-label {
+          display: block;
+          @include select-mixins.ngs-root('.form-control-lg') {
+            height: 1.95rem;
+            line-height: 1.95rem;
+          }
+          @include select-mixins.ngs-root('.form-control-sm') {
+            height: 1.6rem;
+            line-height: 1.6rem;
+          }
+        }
+
+        &.ng-option-selected {
+          .ng-option-label {
+            font-weight: 400;
+          }
+        }
+
+        &.ng-option-disabled {
+          color: var(--df-color-disabled-main-foreground);
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+.input-group {
+  .ng-select {
+    &.ng-select-focused {
+      z-index: 1001; // this is the actual value of ng-select.component.scss
+    }
+
+    &:not(:first-child) {
+      .ng-select-container {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+      }
+    }
+
+    &:not(:last-child) {
+      .ng-select-container {
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+/**
+ * Mixin to be used in a ::after or ::before that should contain a font awesome icon
+ * Usage:
+ * @include font-awesome-pseudo-class-icon('\f08e');
+ */
+@mixin font-awesome-pseudo-class-icon($content) {
+  content: $content;
+  font-family: 'Font Awesome 6 Pro', sans-serif;
+  display: inline;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1;
+}

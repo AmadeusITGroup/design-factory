@@ -1,0 +1,12 @@
+- text: Single selection Paris
+- combobox "Single selection" [disabled]
+- text: 
+- status
+- text: Multiple selection Paris London
+- combobox "Multiple selection" [disabled]
+- text: 
+- status
+- text: Multiple selection with badges Paris London
+- combobox "Multiple selection with badges" [disabled]
+- text: 
+- status

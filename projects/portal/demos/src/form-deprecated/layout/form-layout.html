@@ -1,0 +1,88 @@
+<h3>Form group</h3>
+<form action="javascript:void(0);">
+  <div class="mb-5">
+    <label for="first-name-layout" class="form-label">First name</label>
+    <input type="text" class="form-control" id="first-name-layout" name="first-name-layout" value="First name" />
+  </div>
+  <div class="mb-5">
+    <label for="last-name-layout" class="form-label">Last name</label>
+    <input
+      type="text"
+      class="form-control"
+      id="last-name-layout"
+      placeholder="Last name"
+      name="last-name-layout"
+      aria-describedby="help-last-name"
+    />
+    <span id="help-last-name" class="form-text">Your last name must be 8-20 characters.</span>
+  </div>
+  <div class="mb-5">
+    <div class="form-check">
+      <label class="form-check-label" for="radio1-layout" class="form-check-label">Radio 1</label>
+      <input id="radio1-layout" type="radio" value="option1" class="form-check-input" name="radio" />
+    </div>
+    <div class="form-check">
+      <label class="form-check-label" for="radio2-layout">Radio 2</label>
+      <input id="radio2-layout" type="radio" value="option2" class="form-check-input" name="radio" checked />
+    </div>
+  </div>
+</form>
+<df-separator class="my-6" />
+<h3>Form grid</h3>
+<form class="row g-5">
+  <div class="col-lg-6">
+    <label for="first-name-grid-layout" class="form-label">First name</label>
+    <input type="text" class="form-control" id="first-name-grid-layout" placeholder="First name" />
+  </div>
+  <div class="col-lg-6">
+    <label for="last-name-grid-layout" class="form-label">Last name</label>
+    <input type="text" class="form-control" id="last-name-grid-layout" placeholder="Last name" />
+  </div>
+  <div class="col-lg-6">
+    <div class="form-check">
+      <label class="form-check-label" for="checkbox-grid-layout">Checkbox</label>
+      <input type="checkbox" class="form-check-input" id="checkbox-grid-layout" />
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="form-check">
+      <label class="form-check-label" for="radio1-grid-layout">Radio 1</label>
+      <input id="radio1-grid-layout" type="radio" value="option1" class="form-check-input" name="radioGridLayout" />
+    </div>
+    <div class="form-check">
+      <label class="form-check-label" for="radio2-grid-layout">Radio 2</label>
+      <input
+        id="radio2-grid-layout"
+        type="radio"
+        value="option2"
+        class="form-check-input"
+        name="radioGridLayout"
+        checked
+      />
+    </div>
+  </div>
+</form>
+<df-separator class="my-6" />
+<h3>Horizontal form</h3>
+<form>
+  <div class="row mb-5">
+    <label for="first-name-horizontal-layout" class="col-sm-2 col-form-label">First name</label>
+    <div class="col-sm-10">
+      <input type="text" class="form-control" id="first-name-horizontal-layout" />
+    </div>
+  </div>
+  <div class="row mb-5">
+    <label for="last-name-horizontal-layout" class="col-sm-2 col-form-label">Last name</label>
+    <div class="col-sm-10">
+      <input type="text" class="form-control" id="last-name-horizontal-layout" />
+    </div>
+  </div>
+  <div class="form-check form-check-inline">
+    <input type="checkbox" class="form-check-input" checked id="checkbox1-inline-layout" />
+    <label class="form-check-label" for="checkbox1-inline-layout">Checkbox 1</label>
+  </div>
+  <div class="form-check form-check-inline">
+    <input type="checkbox" class="form-check-input" id="checkbox2-inline-layout" />
+    <label class="form-check-label" for="checkbox2-inline-layout">Checkbox 2</label>
+  </div>
+</form>

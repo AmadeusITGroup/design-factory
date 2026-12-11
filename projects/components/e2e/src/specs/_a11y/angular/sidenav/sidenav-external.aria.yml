@@ -1,0 +1,15 @@
+- complementary:
+    - navigation:
+        - searchbox "Search"
+        - list:
+            - listitem:
+                - button "Active parent" [expanded]
+                - list:
+                    - listitem:
+                        - link "External Link":
+                            - /url: https://www.example.com
+                            - text: ''
+            - listitem:
+                - button "Inactive parent"
+        - button "Toggle minimized sidenav"
+    - button "Resize drawer"

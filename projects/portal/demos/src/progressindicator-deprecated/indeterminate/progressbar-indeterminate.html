@@ -1,0 +1,21 @@
+<p>Short Expected Time (< 5 seconds):</p>
+<p>
+  This progress bar should be started and stopped using observables. On "start" observable first emission, the progress
+  bar will be displayed and start increasing towards 100% but will never reach the end. The progress bar will reach 100%
+  only when "stop" observable emits a value and will hide automatically. Click on the "Start" and "Stop" button bellow
+  to trigger the progress bar.
+</p>
+<button (click)="triggerStart()" type="button" class="btn btn-primary me-2 mt-2">Start</button>
+<button (click)="triggerEnd()" type="button" class="btn btn-primary mt-2">Stop</button>
+<df-progressbar
+  class="mt-3"
+  [start$]="start$"
+  [end$]="end$"
+  text="Loading... (%PERCENTAGE%)"
+  (percentageValueChange)="onPercentageValueUpdate($event)"
+  ariaLabel="Example progress bar with custom progress text"
+/>
+<p class="mt-2">Custom dynamic text : {{ customProgressText() }}</p>
+<df-separator class="my-6" />
+<p>Long Expected Time (> 5 seconds):</p>
+<df-progressbar infiniteAnimation ariaLabel="Example infinite progress bar" />

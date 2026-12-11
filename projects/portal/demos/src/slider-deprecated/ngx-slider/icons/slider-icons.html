@@ -1,0 +1,58 @@
+<div class="container-fluid p-0">
+  <span id="labelInputZoomIcon">Label</span>
+  <div class="row form-row align-items-center">
+    <div class="col-auto">
+      <button
+        class="btn btn-outline-primary df-btn-icononly fa-light fa-search-minus df-btn-tertiary"
+        type="button"
+        aria-label="Zoom down"
+        (click)="change(zoomSlider.control, -5)"
+      ></button>
+    </div>
+    <div class="col">
+      <ngx-slider
+        class="df-slider-no-ticks"
+        #s1
+        [formControl]="zoomSlider.control"
+        [options]="zoomSlider.options"
+        [dfSliderDirection]="s1"
+      />
+    </div>
+    <div class="col-auto">
+      <button
+        class="btn btn-outline-primary df-btn-icononly fa-light fa-search-plus df-btn-tertiary"
+        type="button"
+        aria-label="Zoom up"
+        (click)="change(zoomSlider.control, 5)"
+      ></button>
+    </div>
+  </div>
+  <span id="labelInputSoundIcon">Label</span>
+  <div class="row form-row align-items-center">
+    <div class="col-auto">
+      <button
+        class="btn btn-outline-primary df-btn-icononly fa-light fa-volume-down df-btn-tertiary"
+        type="button"
+        aria-label="Volume down"
+        (click)="change(soundSlider.control, -5)"
+      ></button>
+    </div>
+    <div class="col">
+      <ngx-slider
+        class="df-slider-no-ticks"
+        #s2
+        [formControl]="soundSlider.control"
+        [options]="soundSlider.options"
+        [dfSliderDirection]="s2"
+      />
+    </div>
+    <div class="col-auto">
+      <button
+        class="btn btn-outline-primary df-btn-icononly fa-light fa-volume-up df-btn-tertiary"
+        type="button"
+        aria-label="Volume up"
+        (click)="change(soundSlider.control, 5)"
+      ></button>
+    </div>
+  </div>
+</div>

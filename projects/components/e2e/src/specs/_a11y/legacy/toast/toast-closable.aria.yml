@@ -1,0 +1,7 @@
+- alert:
+    - text: This is a solid closable toast
+    - button "Close this toast message": 
+- alert:
+    - text: This is a subtle closable toast
+    - button "Close this toast message": 
+- button "Reset"

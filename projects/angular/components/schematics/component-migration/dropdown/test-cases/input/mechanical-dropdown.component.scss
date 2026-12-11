@@ -1,0 +1,35 @@
+.dropdown-menu {
+  min-width: 12rem;
+}
+
+[ngbDropdownMenu] {
+  max-height: 20rem;
+}
+
+.dropdown-menu-custom {
+  overflow: auto;
+}
+
+[ngbDropdownToggle] {
+  min-width: 8rem;
+}
+
+.dropdown-item {
+  min-width: 10rem;
+}
+
+.dropdown-item:active {
+  background: transparent;
+}
+
+.dropdown-item-custom {
+  background: white;
+}
+
+.dropdown-toggle {
+  min-width: 8rem;
+}
+
+ngb-typeahead-window.dropdown-menu {
+  max-height: 20rem;
+}

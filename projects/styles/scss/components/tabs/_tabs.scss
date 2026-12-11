@@ -1,0 +1,181 @@
+@use '../../common.variables' as df;
+
+.nav-link {
+  &:visited {
+    color: var(--df-nav-link-color);
+  }
+
+  &:hover:not(.disabled):not(:disabled) {
+    // required to avoid :visited shenanigans
+    background-color: var(--df-color-primary-alt-hovered-background);
+    // required to avoid :visited shenanigans
+    color: var(--df-nav-link-hover-color);
+  }
+}
+
+.nav-tabs {
+  .nav-link {
+    border: unset;
+    border-bottom: 2px solid transparent;
+    padding-top: var(--df-spacing-3);
+    padding-bottom: var(--df-spacing-3);
+
+    &.active {
+      font-weight: var(--df-typo-weight-bold);
+      border-bottom: 3px solid var(--df-color-primary-alt-active-border);
+
+      &:hover {
+        border-bottom-color: var(--df-color-primary-alt-activeHovered-border);
+      }
+    }
+
+    &:hover:not(.disabled):not(:disabled) {
+      // required to avoid :visited shenanigans
+      background-color: var(--df-color-primary-alt-hovered-background);
+      // required to avoid :visited shenanigans
+      color: var(--df-nav-link-hover-color);
+    }
+
+    &:active:not(.disabled):not(:disabled) {
+      background-color: var(--df-color-primary-alt-pressed-background);
+      color: var(--df-color-primary-alt-pressed-foreground);
+    }
+
+    &:focus {
+      box-shadow: none;
+      outline: none;
+    }
+
+    &:focus-visible {
+      --df-box-shadow-color: #{$nav-link-color};
+      outline: none;
+      box-shadow: df.$df-focus-inset-box-shadow;
+      &:not(.active) {
+        color: var(--df-nav-link-color);
+      }
+
+      &:hover {
+        --df-inner-box-shadow-color: var(--df-color-primary-alt-hovered-background);
+      }
+    }
+
+    &[data-text] {
+      text-align: center;
+
+      &::before {
+        content: attr(data-text);
+        font-weight: var(--df-typo-weight-bold);
+        visibility: hidden;
+        height: 0;
+        overflow: hidden;
+        display: block;
+      }
+    }
+  }
+
+  // the :is selector is needed for specificity and supporting basic and alternative variants
+  :is(.nav-link, .nav-item .nav-link):is(.disabled, :disabled) {
+    pointer-events: auto;
+    cursor: not-allowed;
+    // override link hover styles
+    border-bottom-color: transparent;
+  }
+
+  .nav-item + .nav-item {
+    margin-left: 0px;
+  }
+}
+
+.tab-content > .tab-pane {
+  padding: var(--df-spacing-6) var(--df-spacing-5);
+}
+
+.secondary {
+  .nav-tabs {
+    .nav-link {
+      border-top: 2px solid transparent;
+    }
+
+    :is(.nav-link.active, .nav-item.show .nav-link) {
+      border-top: 3px solid var(--df-color-primary-alt-active-border);
+      border-left: 1px solid var(--df-color-inert-neutral-main-border);
+      border-right: 1px solid var(--df-color-inert-neutral-main-border);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+    }
+  }
+
+  .tab-content {
+    border-style: solid;
+    border-color: var(--df-color-inert-neutral-main-border);
+    border-width: 0px 1px 1px 1px;
+  }
+}
+
+.nav {
+  &.nav-pills[role='tablist'] {
+    // role=tablist is to target only tabset as pill and not scrollspy
+
+    a.nav-link {
+      border-bottom: 0;
+      padding-inline-start: var(--df-spacing-5);
+    }
+
+    .nav-link {
+      &:is(.disabled, [disabled]) {
+        pointer-events: auto; //needed to show the cursor
+        cursor: not-allowed;
+
+        &:focus {
+          outline: none;
+          box-shadow: none;
+        }
+      }
+
+      &:focus-visible {
+        outline: none;
+        box-shadow: df.$df-focus-inset-box-shadow;
+      }
+    }
+  }
+}
+
+// We need this selector in case the Tabset is used inside a card to round the corners depending on the alignment
+:is(.card, .card-body, .card-text) {
+  & > .nav.nav-tabs {
+    //not sure if we should deal with breakpoint cases here since we use nav fill and nav-justified for the others alignment
+    $justify-content-start-implicit-selector: ':not(.justify-content-center):not(.justify-content-end)';
+    @each $breakpoint, $value in $grid-breakpoints {
+      $justify-content-start-implicit-selector: '#{$justify-content-start-implicit-selector}:not(.justify-content-#{$breakpoint}-center)';
+      $justify-content-start-implicit-selector: '#{$justify-content-start-implicit-selector}:not(.justify-content-#{$breakpoint}-end)';
+    }
+
+    &#{$justify-content-start-implicit-selector},
+    &.justify-content-start {
+      .nav-item:first-of-type .nav-link {
+        //default case, no alignment class on triggering the border-start-start-radius
+        border-start-start-radius: var(--df-card-border-radius);
+      }
+    }
+
+    @each $breakpoint, $value in $grid-breakpoints {
+      &.justify-content-#{$breakpoint}-start {
+        .nav-item:first-of-type .nav-link {
+          //default case triggering the border-start-start-radius
+          border-start-start-radius: var(--df-card-border-radius);
+        }
+      }
+      &.justify-content-#{$breakpoint}-end {
+        .nav-item:last-of-type .nav-link {
+          border-start-end-radius: var(--df-card-border-radius);
+        }
+      }
+    }
+
+    &:is(.justify-content-end, .nav-fill, .nav-justified) {
+      .nav-item:last-of-type .nav-link {
+        border-start-end-radius: var(--df-card-border-radius);
+      }
+    }
+  }
+}

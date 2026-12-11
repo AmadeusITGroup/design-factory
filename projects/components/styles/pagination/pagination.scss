@@ -1,0 +1,171 @@
+@use '@design-factory/styles/scss/mixins/transitions' as transitions;
+@use '@design-factory/styles/scss/mixins/utility' as utility;
+
+.df-pagination-list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--df-spacing-2);
+
+  &.df-pagination-list-disabled {
+    pointer-events: auto;
+    cursor: not-allowed;
+    color: var(--df-color-disabled-main-foreground);
+  }
+
+  &.df-pagination-list-sm {
+    font-size: var(--df-icons-sizing-small);
+  }
+
+  &.df-pagination-list-lg {
+    font-size: var(--df-icons-sizing-large);
+  }
+
+  .df-pagination-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    user-select: none;
+    border: 0;
+    border-radius: var(--df-borderRadius-main-medium);
+    box-shadow: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    cursor: pointer;
+    min-width: 2.25rem;
+    height: 2.25rem;
+    margin: 0;
+    padding: 0 var(--df-spacing-1);
+    font-size: var(--df-icons-sizing-default);
+    background-color: var(--df-color-primary-alt-default-background);
+    color: var(--df-color-neutral-alt-default-foreground);
+    line-height: 1;
+
+    @include transitions.df-transition(
+      color 0.15s ease-in-out,
+      background-color 0.15s ease-in-out,
+      outline-color 0.15s ease-in-out
+    );
+
+    &:focus-visible {
+      outline-color: var(--df-color-focus-main-border);
+    }
+
+    // bootstrap reboot introduces a button:focus:not(:focus-visible) { outline: 0; } rule
+    // this results in a visual flicker of the outline when clicking on a button then clicking out
+    // the following rule overrides the bootstrap reboot rule to ensure the outline is transparent instead of removed
+    &:focus:not(:focus-visible) {
+      outline: 2px solid transparent;
+    }
+
+    &.df-pagination-ellipsis {
+      cursor: default;
+      color: var(--df-color-disabled-main-foreground);
+    }
+
+    &:is(:disabled, .df-disabled) {
+      pointer-events: auto;
+      opacity: 1;
+      cursor: not-allowed;
+      color: var(--df-color-disabled-main-foreground);
+    }
+
+    &:not(:disabled, .df-pagination-ellipsis) {
+      &.df-active {
+        background-color: var(--df-color-primary-alt-active-background);
+        color: var(--df-color-neutral-alt-active-foreground);
+        font-weight: var(--df-typo-weight-bold);
+      }
+
+      &:hover {
+        background-color: var(--df-color-primary-alt-hovered-background);
+        color: var(--df-color-neutral-alt-hovered-foreground);
+      }
+
+      &:active {
+        background-color: var(--df-color-primary-alt-active-background);
+        color: var(--df-color-neutral-alt-active-foreground);
+      }
+    }
+
+    &.df-pagination-link-sm {
+      min-width: 1.875rem;
+      height: 1.875rem;
+      font-size: var(--df-icons-sizing-small);
+      border-radius: var(--df-borderRadius-main-small);
+    }
+
+    &.df-pagination-link-lg {
+      min-width: 3rem;
+      height: 3rem;
+      font-size: var(--df-icons-sizing-large);
+      border-radius: var(--df-borderRadius-main-large);
+    }
+  }
+
+  .df-pagination-item .df-btn-icononly {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    font-size: var(--df-icons-sizing-default);
+
+    &.df-btn-sm {
+      width: 1.875rem;
+      height: 1.875rem;
+      padding: 0;
+      font-size: var(--df-icons-sizing-small);
+    }
+
+    &.df-btn-lg {
+      width: 3rem;
+      height: 3rem;
+      padding: 0;
+      font-size: var(--df-icons-sizing-large);
+    }
+  }
+}
+
+[dir='rtl'] :is(.df-pagination-first, .df-pagination-previous, .df-pagination-next, .df-pagination-last) {
+  transform: rotate(180deg);
+}
+
+.df-pagination-announcer {
+  @include utility.df-visually-hidden;
+}
+
+.df-pagination-input-container {
+  display: contents;
+  white-space: nowrap;
+}
+
+.df-pagination .df-pagination-item .df-pagination-input {
+  padding-inline: var(--df-spacing-2);
+  text-align: center;
+  min-width: 2.25rem;
+  width: auto;
+
+  &.df-input-sm {
+    padding-inline: var(--df-spacing-1);
+    min-width: 1.875rem;
+  }
+
+  &.df-input-lg {
+    padding-inline: var(--df-spacing-3);
+    min-width: 3rem;
+  }
+}
+
+.df-pagination-input-prefix,
+.df-pagination-input-suffix {
+  // 6px in rem
+  padding: var(--df-spacing-3);
+  line-height: 1;
+}
+
+.df-pagination-list-sm {
+  .df-pagination-input-prefix,
+  .df-pagination-input-suffix {
+    padding: var(--df-spacing-2);
+  }
+}

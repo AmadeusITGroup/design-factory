@@ -1,0 +1,50 @@
+name: New Feature Proposal
+description: Suggest a new feature for Design Factory.
+labels: ['pending review', 'enhancement']
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for proposing a new feature for Design Factory!  
+        Please fill out the following form to help us understand your proposal. The more details you provide, the better we can assess and prioritize your feature.
+  - type: input
+    id: applicationArea
+    attributes:
+      label: 'What application/solution do you work on?'
+    validations:
+      required: true
+  - type: textarea
+    id: featureProblem
+    attributes:
+      label: 'What problem does this feature solve?'
+      description: 'Describe the problem this feature aims to solve. Be sure to attach screenshots or videos to illustrate the problem.'
+    validations:
+      required: true
+  - type: textarea
+    id: featureSolution
+    attributes:
+      label: 'How do you propose to solve this problem?'
+      description: 'Describe the proposed solution or feature. Include any relevant details, mockups, or design references.'
+    validations:
+      required: true
+  - type: dropdown
+    id: businessPriority
+    attributes:
+      label: 'How critical is this feature for your project?'
+      options:
+        - COULD HAVE
+        - SHOULD HAVE
+        - MUST HAVE
+      default: 0
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: 'Do you want to contribute on this feature ? If so, on which part?'
+      description: 'Please make sure to read our [contribution model](https://design-factory.amadeus.net/get-started/contribute) before selecting an option.'
+      multiple: true
+      options:
+        - Specification
+        - Design
+        - Development
+        - Documentation

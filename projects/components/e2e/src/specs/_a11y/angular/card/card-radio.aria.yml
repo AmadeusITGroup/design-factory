@@ -1,0 +1,9 @@
+- group "Choose a plan":
+    - text: ''
+    - radiogroup "Plans":
+        - radio "Starter" [checked]
+        - text: Starter For small projects. Free
+        - radio "Team"
+        - text: Team For growing teams.
+        - radio "Enterprise" [disabled]
+        - text: Enterprise Currently unavailable.

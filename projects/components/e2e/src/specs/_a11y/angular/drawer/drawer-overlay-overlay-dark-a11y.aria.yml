@@ -1,0 +1,5 @@
+- dialog:
+    - heading "Title" [level=2]
+    - button "Close": 
+    - button "Secondary"
+    - button "Primary"

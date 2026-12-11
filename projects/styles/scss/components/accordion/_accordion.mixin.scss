@@ -1,0 +1,94 @@
+@use 'sass:map';
+
+@mixin df-sizes($size) {
+  $accordion-sizing: (
+    'sm': (
+      'icon-width': var(--df-icons-sizing-small),
+      'font-size': var(--df-typo-sizing-small),
+      'padding-y': 0.65625rem,
+      //10.5px
+      'border-radius': var(--df-borderRadius-main-small)
+    ),
+    'md': (
+      'icon-width': var(--df-icons-sizing-default),
+      'font-size': var(--df-typo-sizing-default),
+      'padding-y': 0.75rem,
+      //12px
+      'border-radius': var(--df-borderRadius-main-medium)
+    ),
+    'lg': (
+      'icon-width': var(--df-icons-sizing-large),
+      'font-size': var(--df-typo-sizing-large),
+      'padding-y': 0.84375rem,
+      //13.5px
+      'border-radius': var(--df-borderRadius-main-large)
+    )
+  ) !default;
+
+  $icon-with: map.get($accordion-sizing, $size, 'icon-width');
+  $border-radius: map.get($accordion-sizing, $size, 'border-radius');
+
+  .accordion-button {
+    padding-block: map.get($accordion-sizing, $size, 'padding-y');
+    font-size: map.get($accordion-sizing, $size, 'font-size');
+
+    &::after {
+      width: $icon-with;
+      height: $icon-with;
+      background-size: $icon-with;
+    }
+  }
+
+  .accordion-body {
+    font-size: map.get($accordion-sizing, $size, 'font-size');
+  }
+
+  &.df-accordion-reverse {
+    .accordion-button {
+      &::before {
+        width: $icon-with;
+        height: $icon-with;
+        background-size: $icon-with;
+      }
+    }
+  }
+
+  &.df-accordion-radio {
+    .accordion-item:last-of-type {
+      > .accordion-header.collapsed > .accordion-button {
+        border-bottom-left-radius: calc($border-radius - var(--df-accordion-border-width));
+        border-bottom-right-radius: calc($border-radius - var(--df-accordion-border-width));
+      }
+    }
+  }
+
+  .accordion-item {
+    &:first-of-type {
+      border-top-left-radius: $border-radius;
+      border-top-right-radius: $border-radius;
+
+      .accordion-button {
+        border-top-left-radius: calc($border-radius - var(--df-accordion-border-width));
+        border-top-right-radius: calc($border-radius - var(--df-accordion-border-width));
+      }
+    }
+
+    // Only set a border-radius on the last item if the accordion is collapsed
+    &:last-of-type {
+      border-bottom-left-radius: $border-radius;
+      border-bottom-right-radius: $border-radius;
+
+      > .accordion-header .accordion-button {
+        &.collapsed {
+          border-bottom-left-radius: calc($border-radius - var(--df-accordion-border-width));
+          border-bottom-right-radius: calc($border-radius - var(--df-accordion-border-width));
+        }
+      }
+
+      > .accordion-collapse {
+        border-bottom-left-radius: $border-radius;
+        border-bottom-right-radius: $border-radius;
+      }
+    }
+  }
+}

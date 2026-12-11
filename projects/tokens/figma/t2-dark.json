@@ -1,0 +1,5350 @@
+{
+  "df": {
+    "color": {
+      "neutral": {
+        "main": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.10}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.10}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.10}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.10}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.80}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.80}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.10}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.10}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.80}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            }
+          }
+        },
+        "alt": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.10}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.10}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.90}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.10}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.10}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.90}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.10}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.10}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            }
+          }
+        },
+        "soft": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            }
+          }
+        },
+        "intense": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.0}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.100}"
+          }
+        }
+      },
+      "primary": {
+        "main": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.50}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.primary.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.primary.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.primary.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            }
+          }
+        },
+        "alt": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.50}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.primary.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.primary.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.primary.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            }
+          }
+        },
+        "soft": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            }
+          }
+        },
+        "subtle": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.110}"
+          }
+        },
+        "intense": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.primary.10}"
+          }
+        }
+      },
+      "danger": {
+        "main": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.50}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.danger.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.danger.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.danger.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            }
+          }
+        },
+        "alt": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.50}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.danger.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.danger.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.danger.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            }
+          }
+        },
+        "soft": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            }
+          }
+        },
+        "subtle": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.danger.100}"
+          }
+        },
+        "intense": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.danger.10}"
+          }
+        }
+      },
+      "success": {
+        "main": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.50}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.success.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.success.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.success.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            }
+          }
+        },
+        "alt": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.50}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.success.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.success.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.success.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            }
+          }
+        },
+        "soft": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            }
+          }
+        },
+        "subtle": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.success.100}"
+          }
+        }
+      },
+      "warning": {
+        "main": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.50}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.warning.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.warning.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.warning.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            }
+          }
+        },
+        "alt": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.50}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.warning.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.warning.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.warning.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            }
+          }
+        },
+        "soft": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            }
+          }
+        },
+        "subtle": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.warning.100}"
+          }
+        }
+      },
+      "info": {
+        "main": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.50}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.info.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.info.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.info.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            }
+          }
+        },
+        "alt": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.50}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.info.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.info.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.info.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            }
+          }
+        },
+        "soft": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.info.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.info.20}"
+            }
+          }
+        },
+        "subtle": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.info.100}"
+          }
+        }
+      },
+      "tip": {
+        "main": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.50}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.tip.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.tip.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.tip.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            }
+          }
+        },
+        "alt": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.50}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.tip.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.tip.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.tip.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            }
+          }
+        },
+        "soft": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            }
+          }
+        },
+        "subtle": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.tip.90}"
+          }
+        }
+      },
+      "accent": {
+        "main": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.40}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.accent.40}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.accent.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.accent.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            }
+          }
+        },
+        "alt": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.40}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.accent.40}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.accent.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.accent.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            }
+          }
+        },
+        "soft": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.accent.60}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.accent.20}"
+            }
+          }
+        },
+        "subtle": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.accent.100}"
+          }
+        },
+        "intense": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.accent.10}"
+          }
+        }
+      },
+      "chromatic1": {
+        "main": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.50}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            }
+          }
+        },
+        "alt": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.50}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            }
+          }
+        },
+        "soft": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            }
+          }
+        },
+        "subtle": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.chromatic1.100}"
+          }
+        }
+      },
+      "chromatic2": {
+        "main": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.50}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.30}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.90}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            }
+          }
+        },
+        "alt": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.50}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.50}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.30}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.30}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.30}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            }
+          }
+        },
+        "soft": {
+          "default": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            }
+          },
+          "hovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            }
+          },
+          "activeHovered": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.80}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            }
+          },
+          "activePressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.70}"
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            }
+          }
+        },
+        "subtle": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.chromatic2.100}"
+          }
+        }
+      },
+      "inert": {
+        "neutral": {
+          "main": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.10}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.70}"
+            },
+            "pageBackground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            }
+          },
+          "alt": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            },
+            "pageBackground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            }
+          },
+          "subtle": {
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.80}"
+            },
+            "pageBackground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.110}"
+            }
+          },
+          "intense": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            }
+          },
+          "readonly": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.20}"
+            }
+          }
+        }
+      },
+      "disabled": {
+        "main": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.60}"
+          },
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.80}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.60}"
+          }
+        },
+        "alt": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.80}"
+          },
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.60}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.80}"
+          }
+        }
+      },
+      "focus": {
+        "main": {
+          "border": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.10}"
+          }
+        },
+        "alt": {
+          "border": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.100}"
+          }
+        }
+      },
+      "backdrop": {
+        "background": {
+          "$type": "color",
+          "$value": "#000000e5"
+        }
+      },
+      "icon": {
+        "warning": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{df.theme.warning.50}"
+          }
+        }
+      },
+      "separator": {
+        "primary": {
+          "border": {
+            "$type": "color",
+            "$value": "{df.theme.primary.80}"
+          }
+        },
+        "danger": {
+          "border": {
+            "$type": "color",
+            "$value": "{df.theme.danger.80}"
+          }
+        },
+        "success": {
+          "border": {
+            "$type": "color",
+            "$value": "{df.theme.success.80}"
+          }
+        },
+        "warning": {
+          "border": {
+            "$type": "color",
+            "$value": "{df.theme.warning.80}"
+          }
+        },
+        "info": {
+          "border": {
+            "$type": "color",
+            "$value": "{df.theme.info.80}"
+          }
+        },
+        "tip": {
+          "border": {
+            "$type": "color",
+            "$value": "{df.theme.tip.80}"
+          }
+        },
+        "chromatic1": {
+          "border": {
+            "$type": "color",
+            "$value": "{df.theme.chromatic1.80}"
+          }
+        },
+        "chromatic2": {
+          "border": {
+            "$type": "color",
+            "$value": "{df.theme.chromatic2.80}"
+          }
+        }
+      },
+      "wavesProgress": {
+        "sky": {
+          "dark": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.primary.90}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            }
+          },
+          "vivid": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.primary.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.90}"
+            }
+          },
+          "light": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.primary.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.primary.90}"
+            }
+          }
+        },
+        "crimson": {
+          "dark": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.danger.90}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            }
+          },
+          "vivid": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.danger.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.90}"
+            }
+          },
+          "light": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.danger.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.danger.90}"
+            }
+          }
+        },
+        "forest": {
+          "dark": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.success.90}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            }
+          },
+          "vivid": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.success.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.90}"
+            }
+          },
+          "light": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.success.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.success.90}"
+            }
+          }
+        },
+        "pumpkin": {
+          "dark": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.warning.90}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            }
+          },
+          "vivid": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.warning.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.90}"
+            }
+          },
+          "light": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.warning.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.warning.90}"
+            }
+          }
+        },
+        "violet": {
+          "dark": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.tip.90}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            }
+          },
+          "vivid": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.tip.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.90}"
+            }
+          },
+          "light": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.tip.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.tip.90}"
+            }
+          }
+        },
+        "canary": {
+          "dark": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.90}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.20}"
+            }
+          },
+          "vivid": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.90}"
+            }
+          },
+          "light": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.90}"
+            }
+          }
+        },
+        "fuchsia": {
+          "dark": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.90}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.20}"
+            }
+          },
+          "vivid": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.90}"
+            }
+          },
+          "light": {
+            "border": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.90}"
+            }
+          }
+        }
+      },
+      "logo": {
+        "main": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{df.theme.primary.20}"
+          },
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.primary.20}"
+          }
+        },
+        "alt": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.100}"
+          },
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.100}"
+          }
+        }
+      },
+      "input": {
+        "border": {
+          "$type": "color",
+          "$value": "{df.theme.neutral.40}"
+        }
+      },
+      "toggle": {
+        "background": {
+          "$type": "color",
+          "$value": "{df.theme.neutral.10}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{df.theme.neutral.10}"
+        }
+      },
+      "subtext": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{df.theme.neutral.50}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{df.theme.neutral.50}"
+        }
+      },
+      "progressIndicator": {
+        "main": {
+          "border": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.30}"
+          }
+        },
+        "alt": {
+          "border": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.100}"
+          }
+        }
+      },
+      "loader": {
+        "main": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{df.theme.primary.90}"
+          },
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.primary.20}"
+          }
+        },
+        "alt": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{df.theme.primary.90}"
+          },
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.primary.20}"
+          }
+        }
+      },
+      "addon": {
+        "background": {
+          "$type": "color",
+          "$value": "{df.theme.neutral.90}"
+        }
+      },
+      "dataVisualization": {
+        "semantic": {
+          "positive": {
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.success.80}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.success.50}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.success.30}"
+            }
+          },
+          "negative": {
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.danger.80}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.danger.50}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.danger.30}"
+            }
+          },
+          "warning": {
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.warning.80}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.warning.50}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.warning.30}"
+            }
+          },
+          "attention": {
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.80}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.50}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.30}"
+            }
+          }
+        },
+        "diverging": {
+          "sky": {
+            "10": {
+              "$type": "color",
+              "$value": "{df.theme.primary.100}"
+            },
+            "20": {
+              "$type": "color",
+              "$value": "{df.theme.primary.90}"
+            },
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.primary.80}"
+            },
+            "40": {
+              "$type": "color",
+              "$value": "{df.theme.primary.70}"
+            },
+            "50": {
+              "$type": "color",
+              "$value": "{df.theme.primary.60}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.primary.50}"
+            },
+            "70": {
+              "$type": "color",
+              "$value": "{df.theme.primary.40}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.primary.30}"
+            },
+            "90": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            },
+            "100": {
+              "$type": "color",
+              "$value": "{df.theme.primary.10}"
+            }
+          },
+          "violet": {
+            "10": {
+              "$type": "color",
+              "$value": "{df.theme.tip.100}"
+            },
+            "20": {
+              "$type": "color",
+              "$value": "{df.theme.tip.90}"
+            },
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.tip.80}"
+            },
+            "40": {
+              "$type": "color",
+              "$value": "{df.theme.tip.70}"
+            },
+            "50": {
+              "$type": "color",
+              "$value": "{df.theme.tip.60}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.tip.50}"
+            },
+            "70": {
+              "$type": "color",
+              "$value": "{df.theme.tip.40}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.tip.30}"
+            },
+            "90": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            },
+            "100": {
+              "$type": "color",
+              "$value": "{df.theme.tip.10}"
+            }
+          },
+          "negative": {
+            "10": {
+              "$type": "color",
+              "$value": "{df.theme.danger.100}"
+            },
+            "20": {
+              "$type": "color",
+              "$value": "{df.theme.danger.90}"
+            },
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.danger.80}"
+            },
+            "40": {
+              "$type": "color",
+              "$value": "{df.theme.danger.70}"
+            },
+            "50": {
+              "$type": "color",
+              "$value": "{df.theme.danger.60}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.danger.50}"
+            },
+            "70": {
+              "$type": "color",
+              "$value": "{df.theme.danger.40}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.danger.30}"
+            },
+            "90": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            },
+            "100": {
+              "$type": "color",
+              "$value": "{df.theme.danger.10}"
+            }
+          },
+          "disabled": {
+            "0": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.110}"
+            },
+            "10": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "20": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.90}"
+            },
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.80}"
+            },
+            "40": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.70}"
+            },
+            "50": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.60}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.50}"
+            },
+            "70": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.40}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.30}"
+            },
+            "90": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.20}"
+            },
+            "100": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.10}"
+            },
+            "110": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.0}"
+            }
+          },
+          "positive": {
+            "10": {
+              "$type": "color",
+              "$value": "{df.theme.success.100}"
+            },
+            "20": {
+              "$type": "color",
+              "$value": "{df.theme.success.90}"
+            },
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.success.80}"
+            },
+            "40": {
+              "$type": "color",
+              "$value": "{df.theme.success.70}"
+            },
+            "50": {
+              "$type": "color",
+              "$value": "{df.theme.success.60}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.success.50}"
+            },
+            "70": {
+              "$type": "color",
+              "$value": "{df.theme.success.40}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.success.30}"
+            },
+            "90": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            },
+            "100": {
+              "$type": "color",
+              "$value": "{df.theme.success.10}"
+            }
+          },
+          "neutral": {
+            "10": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.100}"
+            },
+            "20": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.90}"
+            },
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.80}"
+            },
+            "40": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.70}"
+            }
+          },
+          "warning": {
+            "10": {
+              "$type": "color",
+              "$value": "{df.theme.warning.100}"
+            },
+            "20": {
+              "$type": "color",
+              "$value": "{df.theme.warning.90}"
+            },
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.warning.80}"
+            },
+            "40": {
+              "$type": "color",
+              "$value": "{df.theme.warning.70}"
+            },
+            "50": {
+              "$type": "color",
+              "$value": "{df.theme.warning.60}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.warning.50}"
+            },
+            "70": {
+              "$type": "color",
+              "$value": "{df.theme.warning.40}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.warning.30}"
+            },
+            "90": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            },
+            "100": {
+              "$type": "color",
+              "$value": "{df.theme.warning.10}"
+            }
+          }
+        },
+        "categorical": {
+          "default": {
+            "primary": {
+              "$type": "color",
+              "$value": "{df.theme.primary.70}"
+            },
+            "secondary": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.40}"
+            },
+            "crimson": {
+              "$type": "color",
+              "$value": "{df.theme.danger.80}"
+            },
+            "sky": {
+              "$type": "color",
+              "$value": "{df.theme.primary.40}"
+            },
+            "fuchsia": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.80}"
+            },
+            "tip": {
+              "$type": "color",
+              "$value": "{df.theme.tip.50}"
+            }
+          },
+          "neutral": {
+            "10": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.80}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.40}"
+            }
+          },
+          "comparative": {
+            "sky": {
+              "main": {
+                "$type": "color",
+                "$value": "{df.theme.primary.40}"
+              },
+              "alt": {
+                "$type": "color",
+                "$value": "{df.theme.primary.80}"
+              }
+            },
+            "fuchsia": {
+              "main": {
+                "$type": "color",
+                "$value": "{df.theme.chromatic2.40}"
+              },
+              "alt": {
+                "$type": "color",
+                "$value": "{df.theme.chromatic2.70}"
+              }
+            },
+            "violet": {
+              "main": {
+                "$type": "color",
+                "$value": "{df.theme.accent.50}"
+              },
+              "alt": {
+                "$type": "color",
+                "$value": "{df.theme.tip.80}"
+              }
+            }
+          }
+        },
+        "sequential": {
+          "main": {
+            "10": {
+              "$type": "color",
+              "$value": "{df.theme.primary.90}"
+            },
+            "20": {
+              "$type": "color",
+              "$value": "{df.theme.primary.80}"
+            },
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.primary.70}"
+            },
+            "40": {
+              "$type": "color",
+              "$value": "{df.theme.primary.70}"
+            },
+            "50": {
+              "$type": "color",
+              "$value": "{df.theme.primary.60}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.primary.50}"
+            },
+            "70": {
+              "$type": "color",
+              "$value": "{df.theme.primary.40}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.primary.30}"
+            },
+            "90": {
+              "$type": "color",
+              "$value": "{df.theme.primary.20}"
+            }
+          },
+          "alt": {
+            "10": {
+              "$type": "color",
+              "$value": "{df.theme.tip.100}"
+            },
+            "20": {
+              "$type": "color",
+              "$value": "{df.theme.tip.90}"
+            },
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.tip.80}"
+            },
+            "40": {
+              "$type": "color",
+              "$value": "{df.theme.tip.70}"
+            },
+            "50": {
+              "$type": "color",
+              "$value": "{df.theme.tip.60}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.tip.50}"
+            },
+            "70": {
+              "$type": "color",
+              "$value": "{df.theme.tip.40}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.tip.30}"
+            },
+            "90": {
+              "$type": "color",
+              "$value": "{df.theme.tip.20}"
+            },
+            "100": {
+              "$type": "color",
+              "$value": "{df.theme.tip.10}"
+            }
+          },
+          "neutral": {
+            "10": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.100}"
+            },
+            "20": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.90}"
+            },
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.80}"
+            }
+          },
+          "positive": {
+            "10": {
+              "$type": "color",
+              "$value": "{df.theme.success.100}"
+            },
+            "20": {
+              "$type": "color",
+              "$value": "{df.theme.success.90}"
+            },
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.success.80}"
+            },
+            "40": {
+              "$type": "color",
+              "$value": "{df.theme.success.70}"
+            },
+            "50": {
+              "$type": "color",
+              "$value": "{df.theme.success.60}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.success.50}"
+            },
+            "70": {
+              "$type": "color",
+              "$value": "{df.theme.success.40}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.success.30}"
+            },
+            "90": {
+              "$type": "color",
+              "$value": "{df.theme.success.20}"
+            }
+          },
+          "negative": {
+            "50": {
+              "$type": "color",
+              "$value": "{df.theme.danger.60}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.danger.50}"
+            },
+            "70": {
+              "$type": "color",
+              "$value": "{df.theme.danger.40}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.danger.30}"
+            }
+          },
+          "muted": {
+            "0": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.110}"
+            },
+            "10": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
+            },
+            "20": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.90}"
+            },
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.80}"
+            },
+            "40": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.70}"
+            },
+            "50": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.60}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.40}"
+            },
+            "70": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.30}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.20}"
+            }
+          },
+          "warning": {
+            "10": {
+              "$type": "color",
+              "$value": "{df.theme.warning.100}"
+            },
+            "20": {
+              "$type": "color",
+              "$value": "{df.theme.warning.90}"
+            },
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.warning.80}"
+            },
+            "40": {
+              "$type": "color",
+              "$value": "{df.theme.warning.70}"
+            },
+            "50": {
+              "$type": "color",
+              "$value": "{df.theme.warning.60}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.warning.50}"
+            },
+            "70": {
+              "$type": "color",
+              "$value": "{df.theme.warning.40}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.warning.30}"
+            },
+            "90": {
+              "$type": "color",
+              "$value": "{df.theme.warning.20}"
+            },
+            "100": {
+              "$type": "color",
+              "$value": "{df.theme.warning.10}"
+            }
+          }
+        }
+      },
+      "tooltip": {
+        "background": {
+          "$type": "color",
+          "$value": "{df.theme.neutral.30}"
+        }
+      },
+      "shadow": {
+        "1": {
+          "$type": "color",
+          "$value": "#66666640"
+        }
+      }
+    },
+    "borderRadius": {
+      "main": {
+        "null": {
+          "$type": "dimension",
+          "$value": "0px"
+        },
+        "small": {
+          "$type": "dimension",
+          "$value": "4px"
+        },
+        "medium": {
+          "$type": "dimension",
+          "$value": "6px"
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "8px"
+        },
+        "rounded": {
+          "$type": "dimension",
+          "$value": "100px"
+        }
+      },
+      "focus": {
+        "external": {
+          "null": {
+            "$type": "dimension",
+            "$value": "0px"
+          },
+          "small": {
+            "$type": "dimension",
+            "$value": "6px"
+          },
+          "medium": {
+            "$type": "dimension",
+            "$value": "8px"
+          },
+          "large": {
+            "$type": "dimension",
+            "$value": "10px"
+          },
+          "rounded": {
+            "$type": "dimension",
+            "$value": "100px"
+          }
+        },
+        "internal": {
+          "null": {
+            "$type": "dimension",
+            "$value": "0px"
+          },
+          "small": {
+            "$type": "dimension",
+            "$value": "2px"
+          },
+          "medium": {
+            "$type": "dimension",
+            "$value": "4px"
+          },
+          "large": {
+            "$type": "dimension",
+            "$value": "6px"
+          },
+          "rounded": {
+            "$type": "dimension",
+            "$value": "100px"
+          }
+        }
+      }
+    },
+    "spacing": {
+      "0": {
+        "$type": "dimension",
+        "$value": "0px"
+      },
+      "1": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "5": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "6": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "7": {
+        "$type": "dimension",
+        "$value": "32px"
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": "40px"
+      },
+      "9": {
+        "$type": "dimension",
+        "$value": "48px"
+      },
+      "10": {
+        "$type": "dimension",
+        "$value": "56px"
+      },
+      "11": {
+        "$type": "dimension",
+        "$value": "64px"
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": "96px"
+      }
+    }
+  },
+  "internal": {
+    "scheme": {
+      "$type": "string",
+      "$value": "dark"
+    },
+    "fileFigma": {
+      "banner": {
+        "component": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.primary.20}"
+          },
+          "dfLogo": {
+            "$type": "color",
+            "$value": "{df.theme.primary.50}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.100}"
+          },
+          "subtext": {
+            "$type": "color",
+            "$value": "{df.theme.primary.90}"
+          }
+        },
+        "pattern": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.tip.20}"
+          },
+          "dfLogo": {
+            "$type": "color",
+            "$value": "{df.theme.tip.50}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.100}"
+          },
+          "subtext": {
+            "$type": "color",
+            "$value": "{df.theme.tip.90}"
+          }
+        },
+        "token": {
+          "background": {
+            "$type": "color",
+            "$value": "{df.theme.chromatic2.20}"
+          },
+          "dfLogo": {
+            "$type": "color",
+            "$value": "{df.theme.chromatic2.50}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{df.theme.neutral.100}"
+          },
+          "subtext": {
+            "$type": "color",
+            "$value": "{df.theme.chromatic2.90}"
+          }
+        }
+      }
+    },
+    "df": {
+      "button": {
+        "onDark": {
+          "primary": {
+            "main": {
+              "default": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.60}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.60}"
+                }
+              },
+              "hovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.80}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.80}"
+                }
+              },
+              "active": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                }
+              },
+              "pressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                }
+              },
+              "activeHovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.80}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.80}"
+                }
+              },
+              "activePressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                }
+              }
+            },
+            "alt": {
+              "default": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.60}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.60}"
+                }
+              },
+              "hovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.80}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.80}"
+                }
+              },
+              "active": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.30}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                }
+              },
+              "pressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.30}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                }
+              },
+              "activeHovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.80}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.80}"
+                }
+              },
+              "activePressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.30}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                }
+              }
+            }
+          },
+          "danger": {
+            "main": {
+              "default": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.60}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.60}"
+                }
+              },
+              "hovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.80}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.80}"
+                }
+              },
+              "active": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.90}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.90}"
+                }
+              },
+              "pressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.90}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.90}"
+                }
+              },
+              "activeHovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.80}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.80}"
+                }
+              },
+              "activePressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.90}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.90}"
+                }
+              }
+            },
+            "alt": {
+              "default": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.60}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.60}"
+                }
+              },
+              "hovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.20}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.80}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.80}"
+                }
+              },
+              "active": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.30}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.90}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.90}"
+                }
+              },
+              "pressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.30}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.90}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.90}"
+                }
+              },
+              "activeHovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.20}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.80}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.80}"
+                }
+              },
+              "activePressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.30}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.90}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.90}"
+                }
+              }
+            }
+          },
+          "neutral": {
+            "main": {
+              "default": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                }
+              },
+              "hovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                }
+              },
+              "active": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                }
+              },
+              "pressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                }
+              },
+              "activeHovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                }
+              },
+              "activePressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                }
+              }
+            },
+            "alt": {
+              "default": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                }
+              },
+              "hovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.20}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                }
+              },
+              "active": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.30}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                }
+              },
+              "pressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.30}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                }
+              },
+              "activeHovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.20}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                }
+              },
+              "activePressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.30}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                }
+              }
+            }
+          },
+          "disabled": {
+            "main": {
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.30}"
+              },
+              "background": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.50}"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.30}"
+              }
+            },
+            "alt": {
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.50}"
+              },
+              "background": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.30}"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.50}"
+              }
+            }
+          }
+        }
+      },
+      "navbar": {
+        "color": {
+          "alt": {
+            "active": {
+              "border": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              }
+            },
+            "activeHovered": {
+              "background": {
+                "$type": "color",
+                "$value": "{df.theme.primary.90}"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              }
+            },
+            "activePressed": {
+              "border": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              }
+            },
+            "default": {
+              "border": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              }
+            },
+            "hovered": {
+              "background": {
+                "$type": "color",
+                "$value": "{df.theme.primary.90}"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              }
+            },
+            "pressed": {
+              "background": {
+                "$type": "color",
+                "$value": "{df.theme.primary.80}"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              }
+            }
+          },
+          "dropdown": {
+            "alt": {
+              "active": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.80}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                }
+              },
+              "activeHovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                }
+              },
+              "activePressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.80}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                }
+              },
+              "default": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                }
+              },
+              "hovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                }
+              },
+              "pressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.80}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                }
+              }
+            },
+            "main": {
+              "active": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.50}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                }
+              },
+              "activeHovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.40}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                }
+              },
+              "activePressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.50}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                }
+              },
+              "default": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                }
+              },
+              "hovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.40}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                }
+              },
+              "pressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.50}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                }
+              }
+            }
+          },
+          "inert": {
+            "alt": {
+              "background": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.100}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              }
+            },
+            "main": {
+              "background": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.100}"
+              }
+            }
+          },
+          "main": {
+            "active": {
+              "border": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.110}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.110}"
+              }
+            },
+            "activeHovered": {
+              "background": {
+                "$type": "color",
+                "$value": "{df.theme.primary.40}"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.110}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.110}"
+              }
+            },
+            "activePressed": {
+              "border": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.110}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.110}"
+              }
+            },
+            "default": {
+              "border": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.110}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.110}"
+              }
+            },
+            "hovered": {
+              "background": {
+                "$type": "color",
+                "$value": "{df.theme.primary.40}"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.110}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.110}"
+              }
+            },
+            "pressed": {
+              "background": {
+                "$type": "color",
+                "$value": "{df.theme.primary.50}"
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.110}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.110}"
+              }
+            }
+          },
+          "productName": {
+            "alt": {
+              "default": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                }
+              },
+              "hovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                }
+              },
+              "pressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.80}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.20}"
+                }
+              }
+            },
+            "main": {
+              "default": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                }
+              },
+              "hovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.40}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                }
+              },
+              "pressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.50}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.110}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "badge": {
+        "soft": {
+          "color": {
+            "chromatic1": {
+              "default": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.chromatic1.20}"
+                }
+              },
+              "hovered": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.chromatic1.20}"
+                }
+              },
+              "pressed": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.chromatic1.20}"
+                }
+              }
+            },
+            "chromatic2": {
+              "default": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.chromatic2.20}"
+                }
+              },
+              "hovered": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.chromatic2.20}"
+                }
+              },
+              "pressed": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.chromatic2.20}"
+                }
+              }
+            },
+            "danger": {
+              "default": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.20}"
+                }
+              },
+              "hovered": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.20}"
+                }
+              },
+              "pressed": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.danger.20}"
+                }
+              }
+            },
+            "info": {
+              "default": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.info.20}"
+                }
+              },
+              "hovered": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.info.20}"
+                }
+              },
+              "pressed": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.info.20}"
+                }
+              }
+            },
+            "neutral": {
+              "default": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                }
+              },
+              "hovered": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                }
+              },
+              "pressed": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                }
+              }
+            },
+            "success": {
+              "default": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.success.20}"
+                }
+              },
+              "hovered": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.success.20}"
+                }
+              },
+              "pressed": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.success.20}"
+                }
+              }
+            },
+            "tip": {
+              "default": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.tip.20}"
+                }
+              },
+              "hovered": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.tip.20}"
+                }
+              },
+              "pressed": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.tip.20}"
+                }
+              }
+            },
+            "warning": {
+              "default": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.warning.20}"
+                }
+              },
+              "hovered": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.warning.20}"
+                }
+              },
+              "pressed": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.warning.20}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "topnav": {
+        "color": {
+          "environmentBanner": {
+            "soft": {
+              "chromatic1": {
+                "default": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.chromatic1.20}"
+                  }
+                },
+                "hovered": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.chromatic1.20}"
+                  }
+                },
+                "pressed": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.chromatic1.20}"
+                  }
+                }
+              },
+              "chromatic2": {
+                "default": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.chromatic2.20}"
+                  }
+                },
+                "hovered": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.chromatic2.20}"
+                  }
+                },
+                "pressed": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.chromatic2.20}"
+                  }
+                }
+              },
+              "danger": {
+                "default": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.danger.20}"
+                  }
+                },
+                "hovered": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.danger.20}"
+                  }
+                },
+                "pressed": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.danger.20}"
+                  }
+                }
+              },
+              "info": {
+                "default": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.info.20}"
+                  }
+                },
+                "hovered": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.info.20}"
+                  }
+                },
+                "pressed": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.info.20}"
+                  }
+                }
+              },
+              "neutral": {
+                "default": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.neutral.0}"
+                  }
+                },
+                "hovered": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.neutral.0}"
+                  }
+                },
+                "pressed": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.neutral.0}"
+                  }
+                }
+              },
+              "success": {
+                "default": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.success.20}"
+                  }
+                },
+                "hovered": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.success.20}"
+                  }
+                },
+                "pressed": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.success.20}"
+                  }
+                }
+              },
+              "tip": {
+                "default": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.tip.20}"
+                  }
+                },
+                "hovered": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.tip.20}"
+                  }
+                },
+                "pressed": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.tip.20}"
+                  }
+                }
+              },
+              "warning": {
+                "default": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.warning.20}"
+                  }
+                },
+                "hovered": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.warning.20}"
+                  }
+                },
+                "pressed": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{df.theme.warning.20}"
+                  }
+                }
+              }
+            }
+          },
+          "inert": {
+            "basic": {
+              "background": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.100}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              }
+            },
+            "mirror": {
+              "background": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{df.theme.neutral.100}"
+              }
+            }
+          },
+          "mirror": {
+            "primary": {
+              "default": {
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                }
+              },
+              "hovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.40}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                }
+              },
+              "pressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.50}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                }
+              },
+              "active": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.50}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                }
+              },
+              "activeHovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.40}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                }
+              },
+              "activePressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.50}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                }
+              }
+            },
+            "neutral": {
+              "default": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.0}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                }
+              },
+              "hovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.20}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                }
+              },
+              "pressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.30}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                }
+              },
+              "active": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.30}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                }
+              },
+              "activeFocus": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.30}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                }
+              },
+              "activeHovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.20}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                }
+              },
+              "activePressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.30}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.neutral.100}"
+                }
+              }
+            }
+          },
+          "productName": {
+            "mirror": {
+              "default": {
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                }
+              },
+              "hovered": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.30}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.90}"
+                }
+              },
+              "pressed": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.40}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.80}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{df.theme.primary.80}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "footer": {
+        "color": {
+          "inert": {
+            "primary": {
+              "background": {
+                "$type": "color",
+                "$value": "{df.theme.primary.20}"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

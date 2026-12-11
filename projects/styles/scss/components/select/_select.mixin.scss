@@ -1,0 +1,7 @@
+@use 'sass:selector';
+
+@mixin ngs-root($child) {
+  @at-root #{selector.replace(&, '.ng-select', '.ng-select' + $child)} {
+    @content;
+  }
+}

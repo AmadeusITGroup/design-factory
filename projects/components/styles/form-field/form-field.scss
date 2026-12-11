@@ -1,0 +1,60 @@
+.df-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-spacing-3);
+}
+
+.df-form-field-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--df-spacing-3);
+}
+
+.df-form-field-horizontal {
+  flex-flow: row wrap;
+  align-items: center;
+
+  .df-form-field-feedback {
+    flex-flow: row wrap;
+    align-items: center;
+  }
+}
+
+.df-error {
+  font-size: var(--df-typo-sizing-small);
+  color: var(--df-color-danger-alt-default-foreground);
+  line-height: 1.125rem;
+
+  .df-error-icon {
+    display: inline-block;
+    margin-inline-end: var(--df-spacing-2);
+  }
+}
+
+.df-hint {
+  display: block;
+  font-size: var(--df-typo-sizing-small);
+  color: var(--df-color-subtext-foreground);
+  line-height: 1.125rem;
+}
+
+.df-form-field-sm .df-error {
+  font-size: var(--df-typo-sizing-xsmall);
+  line-height: 0.8125rem;
+}
+
+.df-form-field-lg .df-error {
+  font-size: var(--df-typo-sizing-default);
+  line-height: 1.25;
+}
+
+.df-form-field-sm .df-hint {
+  font-size: var(--df-typo-sizing-xsmall);
+  line-height: 0.8125rem;
+}
+
+.df-form-field-lg .df-hint {
+  font-size: var(--df-typo-sizing-default);
+  line-height: 1.25;
+}

@@ -1,0 +1,82 @@
+@use 'sass:math';
+
+@mixin setSliderSize($barSize, $pointerSize, $fontSize, $df-slider-tick-height, $df-slider-tick-width) {
+  $midPointerSize: math.div($pointerSize, 2);
+  $midBarSize: math.div($barSize, 2);
+
+  height: $barSize;
+
+  .ngx-slider-bar-wrapper {
+    // override
+    margin-top: -$midPointerSize;
+    padding-top: $midPointerSize;
+    height: $pointerSize;
+  }
+
+  .ngx-slider-bar {
+    // override
+    height: $barSize;
+    border-radius: $midBarSize;
+  }
+
+  .ngx-slider-selection {
+    // override
+    border-radius: $midBarSize;
+  }
+
+  .ngx-slider-pointer {
+    // override
+    width: $pointerSize;
+    height: $pointerSize;
+    top: -$midPointerSize + $midBarSize;
+    border-radius: $midPointerSize;
+  }
+
+  .ngx-slider-bubble {
+    // override
+    bottom: $midPointerSize;
+    font-size: $fontSize;
+  }
+
+  .ngx-slider-ticks {
+    // override
+    top: -(math.div($df-slider-tick-height - $barSize, 2));
+  }
+
+  .ngx-slider-tick {
+    // override
+    margin-left: $midPointerSize - math.div($df-slider-tick-width, 2); // for centering
+  }
+
+  &.vertical {
+    // override
+    width: $barSize;
+
+    .ngx-slider-bar-wrapper {
+      margin: 0 0 0 (-$midPointerSize);
+      padding: 0 0 0 $midPointerSize;
+      width: $barSize;
+    }
+
+    .ngx-slider-bar {
+      width: $barSize;
+    }
+
+    .ngx-slider-pointer {
+      left: 0;
+      inset-inline-start: -$midPointerSize + $midBarSize !important;
+    }
+
+    .ngx-slider-bubble {
+      inset-inline-start: $midPointerSize + 0.125rem;
+    }
+
+    .ngx-slider-ticks {
+      inset-inline-start: - math.div($df-slider-tick-height, 2) + $midBarSize;
+    }
+
+    .ngx-slider-tick {
+      margin-top: $midPointerSize - math.div($df-slider-tick-width, 2); // for centering
+    }
+  }
+}

@@ -1,0 +1,382 @@
+name: PR
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+    branches: [main, release/**]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Install dependencies
+        run: npm ci --no-audit --prefer-offline
+      - name: Setup Playwright
+        run: npx playwright install chromium-headless-shell --with-deps
+      - name: Styles visual parity
+        id: styles-visual-parity
+        run: npm run e2e:styles -- --update-snapshots=none
+      - name: Upload styles visual parity failures
+        if: ${{ failure() && steps.styles-visual-parity.outcome == 'failure' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: styles-visual-parity-results
+          path: projects/styles/e2e/test-results
+          retention-days: 7
+      - name: Unit tests library
+        run: npm run test:ci
+      - name: Unit tests demo
+        run: npm run test:demo
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      snapshotReview: ${{ steps.select.outputs.snapshotReview }}
+      reactChecks: ${{ steps.select.outputs.reactChecks }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Diff the tested merge result against the base it was merged into.
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Select PR checks
+        id: select
+        run: |
+          node --test scripts/ci/*.spec.js
+          npm run ci:pr:plan -- --base 'HEAD^1'
+  snapshot-review:
+    name: Snapshot review
+    needs: plan
+    if: needs.plan.outputs.snapshotReview == 'true'
+    permissions:
+      contents: read
+      pull-requests: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Git repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Install dependencies
+        run: npm ci --no-audit --prefer-offline
+      - name: Generate snapshot report
+        id: snapshot-report
+        run: |
+          npm run e2e:snapshot-report -- --base 'HEAD^1'
+          SNAPSHOT_COUNT=$(node -p "require('./snapshot-report/summary.json').snapshots.length")
+          echo "count=$SNAPSHOT_COUNT" >> "$GITHUB_OUTPUT"
+      - name: Upload snapshot report
+        id: snapshot-artifact
+        if: steps.snapshot-report.outputs.count != '0'
+        uses: actions/upload-artifact@v7
+        with:
+          path: snapshot-report/snapshot-report.html
+          retention-days: 7
+          archive: false
+      - name: Generate snapshot review comment
+        env:
+          ARTIFACT_URL: ${{ steps.snapshot-artifact.outputs.artifact-url }}
+        run: node scripts/generate-snapshot-comment.js
+      - name: Get GitHub App token for comment
+        uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ secrets.DESIGN_FACTORY_CLIENT_ID }}
+          private-key: ${{ secrets.DESIGN_FACTORY_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: design-factory.design-system
+      - name: Update persistent snapshot review comment
+        uses: actions/github-script@v9
+        env:
+          SNAPSHOT_COUNT: ${{ steps.snapshot-report.outputs.count }}
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          script: |
+            const fs = require("node:fs");
+            const marker = "<!-- snapshot-review-report -->";
+            const body = fs.readFileSync("snapshot-report/comment.md", "utf8");
+            const snapshotCount = Number.parseInt(process.env.SNAPSHOT_COUNT, 10);
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              per_page: 100
+            });
+            const existingComment = comments.find(
+              (comment) => comment.user?.type === "Bot" && comment.body?.includes(marker)
+            );
+
+            if (!existingComment && snapshotCount === 0) {
+              core.info("No snapshot changes or existing snapshot review comment.");
+              return;
+            }
+
+            if (existingComment) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existingComment.id,
+                body
+              });
+              return;
+            }
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body
+            });
+  e2e-suite:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: e2e-components-1
+            command: npm run e2e:components -- --shard=1/3
+          - name: e2e-components-2
+            command: npm run e2e:components -- --shard=2/3
+          - name: e2e-components-3
+            command: npm run e2e:components -- --shard=3/3
+          - name: e2e-portal-1
+            command: npm run e2e:portal -- --shard=1/2
+          - name: e2e-portal-2
+            command: npm run e2e:portal -- --shard=2/2
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Install dependencies
+        run: npm ci --no-audit --prefer-offline
+      - name: Setup Playwright
+        run: npx playwright install chromium-headless-shell --with-deps
+      - name: Build tokens
+        run: npm run build -w projects/tokens
+      - name: Run suite
+        run: |
+          set -o pipefail
+          mkdir -p e2e-results
+          ${{ matrix.command }} 2>&1 | tee e2e-results/e2e-tests.log
+      - name: Collect snapshot changes
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          mkdir -p e2e-results
+          git ls-files --cached --others --exclude-standard -z -- \
+            projects/{components,portal}/e2e/src/specs/{_snapshots,_a11y} |
+            git add -A --pathspec-from-file=- --pathspec-file-nul
+          git diff --cached --binary --full-index --no-renames > e2e-results/screenshots.patch
+          if [ -s e2e-results/screenshots.patch ]; then
+            echo "Snapshot changes detected; e2e-tests will publish the combined patch."
+            exit 1
+          fi
+          if [ -f e2e-results/e2e-tests.log ] && grep -q "is re-generated, writing actual" e2e-results/e2e-tests.log; then
+            echo "Snapshots were regenerated and reverted. Check tests sharing the same snapshot path."
+            exit 1
+          fi
+      - name: Upload suite results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: e2e-results
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+  e2e-tests:
+    needs: [plan, e2e-suite, react-experimental]
+    if: ${{ always() }}
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download suite results
+        uses: actions/download-artifact@v8
+        with:
+          pattern: e2e-*
+          path: e2e-artifacts
+      - name: Combine snapshot patches
+        id: snapshots
+        run: |
+          patches=(e2e-artifacts/*/screenshots.patch)
+          if [ "${#patches[@]}" -ne 5 ]; then
+            echo "Expected snapshot results from all five E2E jobs."
+            exit 1
+          fi
+          for patch in "${patches[@]}"; do
+            if [ -s "$patch" ]; then
+              git apply --3way --index "$patch"
+            fi
+          done
+          git diff --cached --binary --full-index --no-renames > screenshots.patch
+          if [ -s screenshots.patch ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload snapshot patch
+        id: upload-snapshot
+        if: steps.snapshots.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: screenshots.patch
+          overwrite: true
+          retention-days: 1
+      - name: Get GitHub App token for comment
+        if: ${{ !cancelled() && (steps.upload-snapshot.outcome == 'success' || steps.snapshots.outcome == 'failure') }}
+        uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ secrets.DESIGN_FACTORY_CLIENT_ID }}
+          private-key: ${{ secrets.DESIGN_FACTORY_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: design-factory.design-system
+      - name: Comment on PR
+        if: ${{ !cancelled() && steps.app-token.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          ARTIFACT_URL: ${{ steps.upload-snapshot.outputs.artifact-url }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -n "$ARTIFACT_URL" ]; then
+            body="**Snapshots test failed**. Download [screenshots.zip]($ARTIFACT_URL) and apply it with \`git apply screenshots.patch\`."
+          else
+            body="**Snapshot results could not be combined**. Check the [E2E job logs and suite artifacts]($RUN_URL) for missing results or conflicting snapshots."
+          fi
+          gh pr comment "$PR_NUMBER" --body "$body"
+      - name: Check E2E results
+        if: ${{ always() }}
+        env:
+          PLAN_RESULT: ${{ needs.plan.result }}
+          SUITES_RESULT: ${{ needs.e2e-suite.result }}
+          SNAPSHOTS_RESULT: ${{ steps.snapshots.outcome }}
+          SNAPSHOTS_CHANGED: ${{ steps.snapshots.outputs.changed }}
+          REACT_CHECKS: ${{ needs.plan.outputs.reactChecks }}
+          REACT_RESULT: ${{ needs.react-experimental.result }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          test "$PLAN_RESULT" = success
+          test "$SUITES_RESULT" = success
+          test "$SNAPSHOTS_RESULT" = success
+          test "$SNAPSHOTS_CHANGED" != true
+          if [[ "$REACT_CHECKS" == true && "$HEAD_REF" == devin/react/* ]]; then
+            test "$REACT_RESULT" = success
+          fi
+  react-experimental:
+    name: react-experimental
+    needs: plan
+    if: needs.plan.outputs.reactChecks == 'true'
+    # Informative for team pull requests, required by e2e-tests for Devin React pull requests.
+    continue-on-error: ${{ !startsWith(github.head_ref, 'devin/react/') }}
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Install dependencies
+        run: npm ci --no-audit --prefer-offline
+      - name: Setup Playwright
+        run: npx playwright install chromium-headless-shell --with-deps
+      - name: Build tokens
+        run: npm run build -w projects/tokens
+      - name: Typecheck React
+        run: npm run typecheck:react
+      - name: Run React unit tests
+        run: npm run test:react
+      - name: Run React E2E tests
+        run: npm run e2e:components:react
+      - name: Upload experimental React results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: experimental-react-e2e-results
+          path: projects/components/e2e/test-results
+          retention-days: 7
+  linting:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Compare the tested merge commit with its base parent.
+          fetch-depth: 2
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Install dependencies
+        id: install
+        run: npm ci --no-audit --prefer-offline
+      - name: Check formatting and lint changed files
+        if: &installed ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npx lint-staged --config scripts/ci/lint-staged.json --diff='HEAD^1..HEAD' --diff-filter=ACMRT
+      - name: Stylelint components
+        if: *installed
+        run: npm run stylelint:components
+      - name: Stylelint library
+        if: *installed
+        run: npm run stylelint
+      - name: Stylelint demo
+        if: *installed
+        run: npm run stylelint:demo
+      - name: Validate image ratios
+        if: *installed
+        run: npm run validate-image-ratios -w projects/portal/portal-app
+      - name: Validate no unused images
+        if: *installed
+        run: npm run validate-no-unused-images -w projects/portal/portal-app
+      - name: Type checks
+        if: *installed
+        run: npm run typecheck
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Git repository
+        uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Set versions
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version.split(/[-+]/, 1)[0]")
+          node ./scripts/set-version.js "$VERSION-PR.$PR_NUMBER"
+      - name: Install dependencies
+        run: npm ci --no-audit --prefer-offline
+      - name: Build library
+        run: npm run build
+      - name: Build demo
+        run: npm run build:demo -- --define=\"GITHUB_EDIT_URL=\'https://github.com/${{ github.event.pull_request.head.repo.full_name }}/edit/${{ github.head_ref }}\'\"

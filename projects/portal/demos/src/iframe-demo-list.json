@@ -1,0 +1,218 @@
+[
+  {
+    "tag": "df-demo-skiplinks-deprecated-basic",
+    "importName": "DfdSkipLinksDeprecatedBasic",
+    "importFile": "./skiplinks-deprecated/basic/skip-links-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-skiplinks-deprecated-basic",
+    "title": "Basic",
+    "componentName": "Skip Links"
+  },
+  {
+    "tag": "df-demo-sidenav-basic-with-icon",
+    "importName": "DfDemoSidenavBasicWithIcon",
+    "importFile": "./sidenav/sidenav-basic-with-icon/sidenav-basic-with-icon",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-sidenav-basic-with-icon",
+    "title": "Basic with icon",
+    "componentName": "Sidenav"
+  },
+  {
+    "tag": "df-demo-sidenav-basic-no-icon",
+    "importName": "DfDemoSidenavBasicNoIcon",
+    "importFile": "./sidenav/sidenav-basic-no-icon/sidenav-basic-no-icon",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-sidenav-basic-no-icon",
+    "title": "Basic no icon",
+    "componentName": "Sidenav"
+  },
+  {
+    "tag": "df-demo-scrollspy-basic",
+    "importName": "DfDemoScrollSpyBasic",
+    "importFile": "./scrollspy/basic/scrollspy-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-scrollspy-basic",
+    "title": "Basic Usage",
+    "componentName": "Scrollspy"
+  },
+  {
+    "tag": "df-demo-scrollspy-status",
+    "importName": "DfDemoScrollSpyStatus",
+    "importFile": "./scrollspy/status/scrollspy-status",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-scrollspy-status",
+    "title": "Status Indicators",
+    "componentName": "Scrollspy"
+  },
+  {
+    "tag": "df-demo-scrollspy-service",
+    "importName": "DfDemoScrollSpyService",
+    "importFile": "./scrollspy/service/scrollspy-service",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-scrollspy-service",
+    "title": "Using the Service",
+    "componentName": "Scrollspy"
+  },
+  {
+    "tag": "df-demo-pagination-routed",
+    "importName": "DfDemoPaginationRouted",
+    "importFile": "./pagination/routed/pagination-routed",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-pagination-routed",
+    "title": "Routed Pagination",
+    "componentName": "Pagination"
+  },
+  {
+    "tag": "df-demo-pagination-routed-input",
+    "importName": "DfDemoPaginationRoutedInput",
+    "importFile": "./pagination/routed-input/pagination-routed-input",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-pagination-routed-input",
+    "title": "Routed Input Pagination",
+    "componentName": "Pagination"
+  },
+  {
+    "tag": "df-demo-pagination-states-sizes",
+    "importName": "DfDemoPaginationStatesSizes",
+    "importFile": "./pagination/states-sizes/pagination-states-sizes",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-pagination-states-sizes",
+    "title": "States and Sizes",
+    "componentName": "Pagination"
+  },
+  {
+    "tag": "df-demo-alert-deprecated-page",
+    "importName": "DfdAlertPage",
+    "importFile": "./alert-deprecated/page/alert-page",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-alert-deprecated-page",
+    "title": "Page alert",
+    "componentName": "Alert"
+  },
+  {
+    "tag": "df-demo-alert-banner",
+    "importName": "DfDemoAlertBanner",
+    "importFile": "./alert/banner/alert-banner",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-alert-banner",
+    "title": "Banner alert",
+    "componentName": "Alert"
+  },
+  {
+    "tag": "df-demo-dark-mode-showcase",
+    "importName": "DfDemoDarkModeShowcase",
+    "importFile": "./dark-mode/showcase/showcase",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-dark-mode-showcase",
+    "title": "Showcase",
+    "componentName": "Dark Mode"
+  },
+  {
+    "tag": "df-demo-topnav-brand",
+    "importName": "DfDemoTopNavBrand",
+    "importFile": "./topnav/brand/topnav-brand",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-topnav-brand",
+    "title": "Brand",
+    "componentName": "TopNav"
+  },
+  {
+    "tag": "df-demo-topnav-navigation-flat",
+    "importName": "DfDemoTopNavNavigationFlat",
+    "importFile": "./topnav/navigation/flat/topnav-navigation-flat",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-topnav-navigation-flat",
+    "title": "Flat navigation",
+    "componentName": "TopNav"
+  },
+  {
+    "tag": "df-demo-topnav-navigation-tree",
+    "importName": "DfDemoTopNavNavigationTree",
+    "importFile": "./topnav/navigation/tree/topnav-navigation-tree",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-topnav-navigation-tree",
+    "title": "Tree navigation",
+    "componentName": "TopNav"
+  },
+  {
+    "tag": "df-demo-topnav-quick-actions",
+    "importName": "DfDemoTopNavQuickActions",
+    "importFile": "./topnav/quick-actions/topnav-quick-actions",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-topnav-quick-actions",
+    "title": "Quick actions",
+    "componentName": "TopNav"
+  },
+  {
+    "tag": "df-demo-topnav-environment-banner",
+    "importName": "DfDemoTopNavEnvironmentBanner",
+    "importFile": "./topnav/environment-banner/topnav-environment-banner",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-topnav-environment-banner",
+    "title": "Environment banner",
+    "componentName": "TopNav"
+  },
+  {
+    "tag": "df-demo-pattern-cookies",
+    "importName": "DfdPatternCookies",
+    "importFile": "./patterns/cookies/cookies",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-pattern-cookies",
+    "title": "Cookies pattern",
+    "componentName": "Pattern"
+  },
+  {
+    "tag": "df-demo-drawer-overlay-basic",
+    "importName": "DfDemoDrawerOverlayBasic",
+    "importFile": "./drawer/overlay/basic/drawer-overlay-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-drawer-overlay-basic",
+    "title": "Overlay Basic",
+    "componentName": "Drawer"
+  },
+  {
+    "tag": "df-demo-drawer-inline-basic",
+    "importName": "DfDemoDrawerInlineBasic",
+    "importFile": "./drawer/inline/basic/drawer-inline-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-drawer-inline-basic",
+    "title": "Inline Basic",
+    "componentName": "Drawer"
+  },
+  {
+    "tag": "df-demo-modal-mobile",
+    "importName": "DfDemoModalMobile",
+    "importFile": "./modal/mobile/modal-mobile",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-modal-mobile",
+    "title": "Mobile modal",
+    "componentName": "Modal"
+  },
+  {
+    "tag": "df-demo-tabset-can-select",
+    "importName": "DfDemoTabsetCanSelect",
+    "importFile": "./tabset/can-select/tabset-can-select",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-can-select",
+    "title": "Guarding selection",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-closable",
+    "importName": "DfDemoTabsetClosable",
+    "importFile": "./tabset/closable/tabset-closable",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-closable",
+    "title": "Closing tabs",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-navigation",
+    "importName": "DfDemoTabsetNavigation",
+    "importFile": "./tabset/navigation/tabset-navigation",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-navigation",
+    "title": "Routed navigation",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-navigation-matching",
+    "importName": "DfDemoTabsetNavigationMatching",
+    "importFile": "./tabset/navigation-matching/tabset-navigation-matching",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-navigation-matching",
+    "title": "Route matching and parameters",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-navigation-guard",
+    "importName": "DfDemoTabsetNavigationGuard",
+    "importFile": "./tabset/navigation-guard/tabset-navigation-guard",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-navigation-guard",
+    "title": "Guarded navigation",
+    "componentName": "Tabset"
+  },
+  {
+    "tag": "df-demo-tabset-navigation-panel",
+    "importName": "DfDemoTabsetNavigationPanel",
+    "importFile": "./tabset/navigation-panel/tabset-navigation-panel",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tabset-navigation-panel",
+    "title": "External routed panel",
+    "componentName": "Tabset"
+  }
+]

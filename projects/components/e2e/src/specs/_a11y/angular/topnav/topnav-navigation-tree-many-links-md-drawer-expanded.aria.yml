@@ -1,0 +1,35 @@
+- banner:
+    - navigation "Main":
+        - button "Toggle navigation menu"
+        - link "Amadeus Design Factory":
+            - /url: /
+- dialog:
+    - navigation:
+        - list:
+            - listitem:
+                - link "Home":
+                    - /url: /home
+            - listitem:
+                - button "Features" [expanded]
+                - list:
+                    - listitem:
+                        - link "First Feature":
+                            - /url: /topnav/navigation-tree
+                    - listitem:
+                        - link "Amadeus.com":
+                            - /url: https://amadeus.com/en
+                            - text: ''
+            - listitem:
+                - link "Pricing":
+                    - /url: /pricing
+            - listitem:
+                - link "Policy":
+                    - /url: /policy
+            - listitem:
+                - link "Google.com":
+                    - /url: https://www.google.com/
+                    - text: ''
+            - listitem:
+                - button "Blog"
+        - button "Toggle minimized sidenav"
+- main: Content

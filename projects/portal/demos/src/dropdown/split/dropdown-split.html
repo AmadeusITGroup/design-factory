@@ -1,0 +1,9 @@
+<df-button-group aria-label="Split button">
+  <button dfButton>Save</button>
+  <button [dfDropdownToggle]="menu" aria-label="More save options"></button>
+</df-button-group>
+<df-dropdown #menu>
+  <button dfDropdownItem>Save and close</button>
+  <button dfDropdownItem>Save as draft</button>
+  <button dfDropdownItem>Save as template</button>
+</df-dropdown>

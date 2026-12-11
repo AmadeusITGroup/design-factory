@@ -1,0 +1,71 @@
+@use '@design-factory/styles/scss/mixins/shadows' as shadows;
+@use '@design-factory/styles/scss/mixins/transitions' as transitions;
+@include transitions.df-fade;
+@include transitions.df-hidden;
+
+.df-popover {
+  z-index: 1070;
+  display: block;
+  width: max-content;
+  max-width: 50vw;
+  padding: var(--df-spacing-5);
+  font-size: var(--df-typo-sizing-default);
+  color: var(--df-color-inert-neutral-main-foreground);
+  overflow-wrap: break-word;
+  text-align: start;
+  background-color: var(--df-color-inert-neutral-main-background);
+  background-clip: padding-box;
+  border: 1px solid var(--df-color-inert-neutral-main-border);
+  border-radius: var(--df-borderRadius-main-medium);
+
+  @include shadows.box-shadow;
+
+  @media (width < 576px) {
+    max-width: min(270px, calc(100vw - 2 * var(--df-spacing-4)));
+  }
+
+  .df-popover-header {
+    display: block;
+    margin-bottom: var(--df-spacing-3);
+    font-size: var(--df-typo-sizing-2xlarge);
+    font-weight: var(--df-typo-weight-medium);
+    line-height: 1.3;
+  }
+
+  .df-popover-body {
+    display: block;
+    font-size: var(--df-typo-sizing-default);
+    line-height: 1.25;
+
+    > :last-child {
+      margin-block: 0;
+    }
+  }
+
+  // Figma line heights; there are no matching tokens yet.
+  &.df-popover-sm {
+    border-radius: var(--df-borderRadius-main-small);
+
+    .df-popover-header {
+      font-size: var(--df-typo-sizing-large);
+      line-height: 1.5rem;
+    }
+
+    .df-popover-body {
+      font-size: var(--df-typo-sizing-small);
+      line-height: 1.125rem;
+    }
+  }
+
+  &.df-popover-lg {
+    .df-popover-header {
+      font-size: var(--df-typo-sizing-3xlarge);
+      line-height: 1.75rem;
+    }
+
+    .df-popover-body {
+      font-size: var(--df-typo-sizing-large);
+      line-height: 1.5;
+    }
+  }
+}

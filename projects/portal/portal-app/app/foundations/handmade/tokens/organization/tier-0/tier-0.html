@@ -1,0 +1,20 @@
+<df-accordion itemHeadingLevel="3" addon="icon">
+  <df-accordion-item iconClass="fa-light fa-folder">
+    <ng-template dfAccordionItemTitle> Tier 0 examples </ng-template>
+    <ng-template dfAccordionItemBody>
+      <div class="row">
+        @for (path of exampleTokens; track path) {
+          @let token = getTier0TokenValue(path);
+          <df-demo-token-example
+            class="col-sm-6 col-12 my-3"
+            [path]="path"
+            [value]="token().$value"
+            [figmaName]="getFigmaName(path)"
+            [type]="token().$type"
+            [enableCopy]="false"
+          />
+        }
+      </div>
+    </ng-template>
+  </df-accordion-item>
+</df-accordion>

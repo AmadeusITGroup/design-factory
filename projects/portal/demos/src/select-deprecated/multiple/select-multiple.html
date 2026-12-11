@@ -1,0 +1,55 @@
+<form>
+  <div class="mb-5">
+    <df-label for="exampleSelectNgSelectMultiple1" class="mb-3">Angular multiple select (recommended)</df-label>
+    <ng-select
+      labelForId="exampleSelectNgSelectMultiple1"
+      [items]="githubUsers()"
+      [multiple]="true"
+      bindLabel="login"
+      placeholder="Select Github users"
+      name="exampleSelectNgSelectMultiple1"
+      [(ngModel)]="selectedUsers2"
+      [closeOnSelect]="false"
+      [clearSearchOnAdd]="true"
+    >
+      <ng-template ng-notfound-tmp />
+      <ng-template ng-multi-label-tmp let-items="items">
+        @for (item of items ? items.slice(0, numberOfItem) : []; track item; let i = $index) {
+          <div class="ng-value">
+            <span class="ng-value-label">{{ item.login }}</span>
+            @if (i + 1 < items.length) {
+              <span aria-hidden="true">, </span>
+            }
+          </div>
+        }
+        @if (items.length > numberOfItem) {
+          <div class="ng-value">
+            <span class="ng-value-label">+{{ items.length - numberOfItem }} others...</span>
+          </div>
+        }
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index" let-search="searchTerm">
+        <div class="form-check">
+          <input
+            name="exampleSelectNgSelectMultiple1-{{ index }}"
+            type="checkbox"
+            [ngModel]="item$.selected"
+            class="form-check-input"
+            aria-hidden="true"
+          />
+          <span class="form-check-label" [dfOptionHighlight]="search">{{ item.login }}</span>
+        </div>
+      </ng-template>
+    </ng-select>
+  </div>
+  <div class="mb-5">
+    <df-label for="exampleSelectNativeMultiple1" class="mb-3">Native multiple select</df-label>
+    <select multiple="" class="form-control form-select" id="exampleSelectNativeMultiple1">
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+      <option>4</option>
+      <option disabled>5</option>
+    </select>
+  </div>
+</form>

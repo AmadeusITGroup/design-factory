@@ -1,0 +1,38 @@
+<h3>Horizontal</h3>
+<span id="layoutHorizontalSimpleSliderId">Label</span>
+<ngx-slider
+  [formControl]="horizontalSimpleSlider.control"
+  #s1
+  [options]="horizontalSimpleSlider.options"
+  [dfSliderDirection]="s1"
+/>
+<form [formGroup]="horizontalRangeSlider.controlGroup">
+  <span>Label</span>
+  <ngx-slider formControlName="control" #s2 [options]="horizontalRangeSlider.options" [dfSliderDirection]="s2" />
+</form>
+<h3>Vertical</h3>
+<div class="container-fluid">
+  <div class="row mb-1">
+    <div class="col-6">
+      <span id="layoutVerticalSimpleSliderId">Label</span>
+    </div>
+    <div class="col-6">
+      <span>Label</span>
+    </div>
+  </div>
+  <div class="row" style="height: 300px">
+    <div class="col-6">
+      <ngx-slider
+        [formControl]="verticalSimpleSlider.control"
+        #s3
+        [options]="verticalSimpleSlider.options"
+        [dfSliderDirection]="s3"
+      />
+    </div>
+    <div class="col-6">
+      <form [formGroup]="verticalRangeSlider.controlGroup" class="h-100">
+        <ngx-slider formControlName="control" #s4 [options]="verticalRangeSlider.options" [dfSliderDirection]="s4" />
+      </form>
+    </div>
+  </div>
+</div>

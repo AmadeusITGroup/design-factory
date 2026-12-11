@@ -1,0 +1,153 @@
+@use 'sass:map';
+@use 'tag.mixins' as tag-mixin;
+@use '@design-factory/styles/scss/mixins/transitions' as transitions;
+
+$tag-close-widths: (
+  'default': 1.5rem,
+  'lg': 1.75rem
+);
+
+.df-tag,
+.df-tag-button {
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--df-borderRadius-main-rounded);
+  font-weight: var(--df-typo-weight-medium);
+  line-height: 1.5;
+  white-space: nowrap;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  padding: 0;
+
+  @include transitions.df-transition(
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    outline-color 0.15s ease-in-out
+  );
+  @include tag-mixin.df-tag-size('default');
+
+  > .df-tag-label,
+  > .df-tag-action {
+    @include tag-mixin.df-tag-content-spacing;
+  }
+
+  > .df-tag-label {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0;
+    padding-inline: map.get(tag-mixin.$tag-sizes, 'default', 'padding-inline') var(--df-spacing-1);
+  }
+
+  > .df-tag-action,
+  > .df-tag-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 100%;
+    padding-block: 0;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    background-color: transparent;
+
+    @include transitions.df-transition(color 0.15s ease-in-out, background-color 0.15s ease-in-out);
+  }
+
+  > .df-tag-action {
+    padding-inline: map.get(tag-mixin.$tag-sizes, 'default', 'padding-inline');
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+    text-align: start;
+  }
+
+  > .df-tag-close {
+    flex: 0 0 map.get($tag-close-widths, 'default');
+    width: map.get($tag-close-widths, 'default');
+    padding-inline: 0;
+    border-start-end-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+
+  > .df-tag-action:only-child {
+    border-radius: inherit;
+  }
+
+  &:focus-visible {
+    outline-color: var(--df-badge-solid-color-focus-main-border);
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: 2px solid transparent;
+  }
+
+  &[aria-disabled='true'] > :is(.df-tag-action, .df-tag-close) {
+    cursor: not-allowed;
+  }
+
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+}
+
+.df-tag-button {
+  user-select: none;
+}
+
+@each $type in map.keys(tag-mixin.$tag-types) {
+  :is(.df-tag, .df-tag-button).df-tag-#{$type} {
+    @if $type == 'white' {
+      &:focus-visible {
+        outline-color: var(--df-badge-solid-color-focus-alt-border);
+      }
+    }
+
+    @each $appearance in ('soft', 'outline') {
+      &.df-tag-#{$appearance} {
+        @include tag-mixin.df-tag-colors($type, $appearance);
+
+        &:not([aria-disabled='true']) {
+          > :is(.df-tag-action, .df-tag-close):hover {
+            @include tag-mixin.df-tag-button-state-colors($type, $appearance, 'hovered');
+          }
+
+          > :is(.df-tag-action, .df-tag-close):active {
+            @include tag-mixin.df-tag-button-state-colors($type, $appearance, 'pressed');
+          }
+        }
+
+        &[aria-disabled='true'] {
+          @include tag-mixin.df-tag-disabled-colors($type, $appearance);
+        }
+      }
+    }
+  }
+}
+
+@each $size in ('lg') {
+  $size-settings: map.get(tag-mixin.$tag-sizes, $size);
+
+  :is(.df-tag, .df-tag-button).df-tag-#{$size} {
+    @include tag-mixin.df-tag-size($size);
+
+    padding: 0;
+
+    > .df-tag-label {
+      padding-inline: map.get($size-settings, 'padding-inline') var(--df-spacing-1);
+    }
+
+    > .df-tag-action {
+      padding-inline: map.get($size-settings, 'padding-inline');
+    }
+
+    > .df-tag-close {
+      flex-basis: map.get($tag-close-widths, $size);
+      width: map.get($tag-close-widths, $size);
+    }
+  }
+}

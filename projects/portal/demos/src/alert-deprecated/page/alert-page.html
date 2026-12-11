@@ -1,0 +1,64 @@
+<df-app-container>
+  <df-topnav [superheader]="true">
+    <df-topnav-brand product="Design Factory" />
+    <df-topnav-navigation>
+      <df-topnav-navigation-link label="Home" href="javascript:void(0);" />
+      <df-topnav-navigation-link label="Features" href="javascript:void(0);" />
+    </df-topnav-navigation>
+  </df-topnav>
+  <main class="p-4 p-md-7">
+    <p>The page alert should be displayed at the top of the page, just below the topnav.</p>
+    @for (alert of alerts(); track alert) {
+      @if (alert.displayAlert) {
+        <ngb-alert
+          dfInsertAlertIcon
+          class="df-page-alert df-superheader"
+          [type]="alert.type"
+          (closed)="closeAlert(alert)"
+          >{{ alert.message }}</ngb-alert
+        >
+      }
+    }
+    <div class="row g-3">
+      <div class="col-auto">
+        <button
+          type="button"
+          class="btn btn-outline-primary me-2 mb-2 mb-md-0"
+          (click)="displayAlertWithGivenType('success')"
+        >
+          Display success alert
+        </button>
+      </div>
+      <div class="col-auto">
+        <button
+          type="button"
+          class="btn btn-outline-primary me-2 mb-2 mb-md-0"
+          (click)="displayAlertWithGivenType('warning')"
+        >
+          Display warning alert
+        </button>
+      </div>
+      <div class="col-auto">
+        <button
+          type="button"
+          class="btn btn-outline-primary me-2 mb-2 mb-md-0"
+          (click)="displayAlertWithGivenType('info')"
+        >
+          Display info alert
+        </button>
+      </div>
+      <div class="col-auto">
+        <button
+          type="button"
+          class="btn btn-outline-primary me-2 mb-2 mb-md-0"
+          (click)="displayAlertWithGivenType('danger')"
+        >
+          Display error alert
+        </button>
+      </div>
+      <div class="col-auto">
+        <button type="button" class="btn btn-primary me-2 mb-2 mb-md-0" (click)="reset()">Reset</button>
+      </div>
+    </div>
+  </main>
+</df-app-container>

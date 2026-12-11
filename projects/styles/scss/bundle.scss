@@ -1,0 +1,121 @@
+// Overriding bootstrap is done in this way:
+// We declare sass vars BEFORE bootstrap sass vars.
+// We redefine mixins and functions AFTER bootstrap mixins and functions.
+// We declare component css override AFTER bootstrap component css.
+
+@import 'variables';
+@import 'bootstrap/maps';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/mixins-override';
+@import 'amadeus-font';
+@import 'source-sans-pro-font';
+@import 'components/fonts/multi-lang.mixins';
+@import 'common.mixins';
+
+@import 'components/navbar-deprecated/navbar.mixins';
+
+// Root
+@import 'bootstrap/scss/root';
+@import 'common.root';
+
+/** BOOTSTRAP IMPORTS **/
+// Components
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/images';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/tables';
+@import 'bootstrap/scss/forms';
+@import 'bootstrap/scss/buttons';
+@import 'bootstrap/scss/transitions';
+@import 'bootstrap/scss/dropdown';
+@import 'bootstrap/scss/button-group';
+@import 'bootstrap/scss/nav';
+@import 'bootstrap/scss/navbar';
+@import 'bootstrap/scss/card';
+@import 'bootstrap/scss/accordion';
+@import 'bootstrap/scss/breadcrumb';
+@import 'bootstrap/scss/pagination';
+@import 'bootstrap/scss/badge';
+@import 'bootstrap/scss/alert';
+@import 'bootstrap/scss/progress';
+@import 'bootstrap/scss/list-group';
+@import 'bootstrap/scss/close';
+@import 'bootstrap/scss/modal';
+@import 'bootstrap/scss/tooltip';
+@import 'bootstrap/scss/popover';
+@import 'bootstrap/scss/carousel';
+@import 'bootstrap/scss/spinners';
+@import 'bootstrap/scss/utilities';
+@import 'bootstrap/scss/offcanvas';
+@import 'bootstrap/scss/placeholders';
+@import 'bootstrap/scss/toasts';
+
+// Helpers
+@import 'bootstrap/helpers';
+
+// Utilities
+@import 'bootstrap/utilities-override';
+@import 'bootstrap/scss/utilities/api';
+
+/** DESIGN FACTORY IMPORTS **/
+@import '@design-factory/tokens/css/root-dark';
+
+// Shared link styles
+@import 'link';
+
+@import 'common';
+@import 'icons';
+@import 'components/fonts/typography';
+@import 'components/fonts/fonts';
+@import 'components/accordion/accordion';
+@import 'components/separator/separator';
+@import 'components/button/button';
+@import 'components/media/media';
+@import 'components/modal/modal';
+@import 'components/typeahead/typeahead';
+@import 'components/alert/alert';
+@import 'components/datepicker/datepicker';
+@import 'components/form/form';
+@import 'components/pagination/pagination';
+@import 'components/badge/badge';
+@import 'components/icon/amadeus-icon';
+@import 'components/navbar-deprecated/navbar';
+@import 'components/tabs/tabs';
+@import 'components/checkbox/checkbox';
+@import 'components/radio/radio';
+@import 'components/toggle/toggle';
+@import 'components/inputs/inputs';
+@import 'components/card/card';
+@import 'components/link/link';
+@import 'components/list-group/list-group';
+@import 'components/brand-color/brand-color';
+@import 'components/table/table';
+@import 'components/table/advancedtables';
+@import 'components/popover/popover';
+@import 'components/slider/slider';
+@import 'components/select/select';
+@import 'components/dropdown/dropdown';
+@import 'components/collapse/collapse';
+@import 'components/progressbar/progressbar';
+@import 'components/spinner/spinner';
+@import 'components/rating/rating';
+@import 'components/speechbubble/speechbubble';
+@import 'components/list/list';
+@import 'components/breadcrumbs/breadcrumbs';
+@import 'components/stepper/stepper';
+@import 'components/carousel/carousel';
+@import 'components/footer/footer';
+@import 'components/toast/toast';
+@import 'components/scrollspy/scrollspy';
+@import 'components/timepicker/timepicker';
+@import 'components/tooltip/tooltip';
+@import 'components/waves/waves';
+
+@import 'bootstrap/rtl-styles-override';
+
+// AgnosUI 0.11 styles vendored for the legacy Slider and Tree components.
+@import 'vendor/agnos-ui/slider';
+@import 'vendor/agnos-ui/tree';

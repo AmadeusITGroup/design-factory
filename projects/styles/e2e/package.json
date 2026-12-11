@@ -1,0 +1,24 @@
+{
+  "name": "@design-factory/styles-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4303 --strictPort",
+    "e2e": "wireit"
+  },
+  "dependencies": {
+    "@design-factory/styles": "0.0.0-SNAPSHOT"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "vite": "^8.1.5"
+  },
+  "wireit": {
+    "e2e": {
+      "command": "playwright test",
+      "dependencies": [
+        "..:build"
+      ]
+    }
+  }
+}

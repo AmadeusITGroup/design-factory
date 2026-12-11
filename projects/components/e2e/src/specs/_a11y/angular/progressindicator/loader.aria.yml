@@ -1,0 +1,3 @@
+- main:
+    - progressbar "Loading flights"
+    - progressbar "Loading booking"

@@ -1,0 +1,19 @@
+// Demo layout for the list-group routes
+.list-group-stage {
+  padding: var(--df-spacing-3);
+
+  h3 {
+    margin: 0 0 var(--df-spacing-3);
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+
+  > * + h3,
+  > .df-list-group + .df-list-group {
+    margin-top: var(--df-spacing-4);
+  }
+
+  .list-group-narrow {
+    max-width: 20rem;
+  }
+}

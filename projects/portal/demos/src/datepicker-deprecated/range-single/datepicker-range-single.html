@@ -1,0 +1,95 @@
+<p>Example of the range selection</p>
+
+<form class="row" autocomplete="off">
+  <div
+    class="col-lg-5"
+    [placement]="myPlacement"
+    [autoClose]="'outside'"
+    ngbDropdown
+    #drop1="ngbDropdown"
+    container="body"
+    (openChange)="dfDatepickerRS1.openChange($event)"
+  >
+    <div class="w-100 d-flex flex-nowrap">
+      <df-label for="datepicker-singlerange-from-date1" class="w-50 mb-3">From date:</df-label>
+      <df-label for="datepicker-singlerange-to-date1" class="w-50 mb-3">To date:</df-label>
+    </div>
+    <div class="mb-5 w-100 d-flex flex-nowrap" dfDatepickerRange dfDemoDatepickerRangeAnchor>
+      <div class="input-group w-50">
+        <input
+          id="datepicker-singlerange-from-date1"
+          #dpSRFromDate1
+          class="form-control"
+          placeholder="DD/MM/YYYY"
+          name="datepicker-singlerange-from-date1"
+          [value]="dfDatepickerRS1.fromDateAsStr"
+          (input)="dfDatepickerRS1.updateFrom(dpSRFromDate1.value)"
+          [disabled]="isDisabled()"
+        />
+        <div class="input-group-append">
+          <span class="input-group-text fa-light fa-long-arrow-right"></span>
+        </div>
+      </div>
+      <div class="input-group w-50">
+        <input
+          id="datepicker-singlerange-to-date1"
+          #dpSRToDate1
+          class="form-control"
+          placeholder="DD/MM/YYYY"
+          name="datepicker-singlerange-to-date1"
+          [value]="dfDatepickerRS1.toDateAsStr"
+          (input)="dfDatepickerRS1.updateTo(dpSRToDate1.value)"
+          [disabled]="isDisabled()"
+        />
+        <div class="input-group-append">
+          <button
+            #buttonTofocus1
+            class="input-group-text fa-light fa-calendar"
+            type="button"
+            (click)="dfDatepickerRS1.toggle(drop1, buttonTofocus1, datepicker1)"
+            [disabled]="isDisabled()"
+            aria-controls="dropdownMenu"
+          >
+            <span class="visually-hidden">Toggle datepicker</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div ngbDropdownMenu class="df-datepicker-range-dropdown" id="dropdownMenu">
+      <ngb-datepicker
+        #datepicker1="ngbDatepicker"
+        class="show"
+        [displayMonths]="2"
+        [dayTemplate]="dayTemplate1"
+        [outsideDays]="'collapsed'"
+        [navigation]="'arrows'"
+        [showWeekNumbers]="false"
+        [startDate]="getNgbDpStartDate(dfDatepickerRS1.startDate)"
+        (dateSelect)="dfDatepickerRS1.onDateSelection($event)"
+      >
+        <ng-template #dayTemplate1 let-date let-disabled="disabled" let-focused="focused" let-selected="selected">
+          <div
+            class="df-datepicker-date"
+            [class.df-datepicker-date-disabled]="disabled"
+            [class.df-datepicker-date-focused]="focused"
+            [class.df-datepicker-date-selected]="dfDatepickerRS1.isSelected(date)"
+            [class.df-datepicker-date-from]="dfDatepickerRS1.isFrom(date)"
+            [class.df-datepicker-date-to]="dfDatepickerRS1.isTo(date)"
+            [class.df-datepicker-date-between]="dfDatepickerRS1.isBetween(date)"
+            (mouseenter)="dfDatepickerRS1.hoveredDate = date"
+            (mouseleave)="dfDatepickerRS1.hoveredDate = null"
+          >
+            {{ date.day }}
+          </div>
+        </ng-template>
+      </ngb-datepicker>
+    </div>
+  </div>
+</form>
+
+<button dfButton class="my-5" (click)="toggleDisabled()">
+  {{ isDisabled() ? 'Enable' : 'Disable' }} the Datepicker range
+</button>
+
+<pre>From date model: {{ dfDatepickerRS1.fromDate | json }}</pre>
+<pre>To date model: {{ dfDatepickerRS1.toDate | json }}</pre>

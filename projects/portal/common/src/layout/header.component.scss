@@ -1,0 +1,51 @@
+@use 'sass:math';
+
+header {
+  .navigation-dropdown {
+    cursor: pointer;
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  img.component {
+    width: 15.625rem;
+  }
+}
+.contextual-nav {
+  .toc-nav {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+.img-header-col {
+  background-color: var(--df-color-primary-soft-default-background);
+  padding-inline-end: 0;
+  margin-inline-end: calc(var(--df-gutter-x) * 0.5);
+}
+
+.img-header {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  border-bottom-right-radius: var(--df-border-radius-xl) !important;
+
+  df-md-img {
+    margin-bottom: 0;
+
+    img {
+      background-color: transparent;
+    }
+  }
+
+  img {
+    border-top-left-radius: var(--df-border-radius-xl) !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 378px;
+    max-width: none;
+  }
+}

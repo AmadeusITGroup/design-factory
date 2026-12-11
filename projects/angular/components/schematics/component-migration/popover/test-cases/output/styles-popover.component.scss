@@ -1,0 +1,12 @@
+/* TODO(df-migration popover.style): [human] Legacy popover selector uses .popover. Review the style mapping in .df-migration/popover/guide.md. */
+.popover { color: red; }
+/* TODO(df-migration popover.style): [human] Legacy popover selector uses .popover-header. Review the style mapping in .df-migration/popover/guide.md. */
+.popover-header { font-weight: bold; }
+/* TODO(df-migration popover.style): [human] Legacy popover selector uses .popover-body. Review the style mapping in .df-migration/popover/guide.md. */
+.popover-body { padding: 1rem; }
+/* TODO(df-migration popover.style): [human] Legacy popover selector uses .popover-arrow. Review the style mapping in .df-migration/popover/guide.md. */
+.popover-arrow { display: none; }
+/* TODO(df-migration popover.style): [human] Legacy popover selector uses .popover-sm. Review the style mapping in .df-migration/popover/guide.md. */
+.popover-sm { border-radius: 2px; }
+/* TODO(df-migration popover.style): [human] Legacy popover selector uses .popover-body. Review the style mapping in .df-migration/popover/guide.md. */
+.design-factory-v2 .popover-body { padding: 1rem; }

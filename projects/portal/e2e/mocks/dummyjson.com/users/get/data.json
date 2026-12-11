@@ -1,0 +1,13 @@
+{
+  "headers": {
+    "access-control-allow-origin": "*",
+    "content-type": "application/json; charset=utf-8"
+  },
+  "ignoredHeaders": {},
+  "bodyFileName": "body.json",
+  "status": {
+    "code": 200,
+    "message": "OK"
+  },
+  "time": 0
+}

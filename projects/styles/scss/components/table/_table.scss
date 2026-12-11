@@ -1,0 +1,19 @@
+.table {
+  > caption:first-child {
+    & + thead,
+    & + tbody {
+      border-top: 0;
+    }
+  }
+
+  caption {
+    font-size: var(--df-typo-sizing-small);
+  }
+  th {
+    font-size: var(--df-typo-sizing-small);
+  }
+  thead,
+  tfoot {
+    border-bottom: 1px solid var(--df-color-neutral-main-default-border);
+  }
+}

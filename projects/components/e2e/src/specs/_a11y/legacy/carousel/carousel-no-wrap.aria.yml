@@ -1,0 +1,10 @@
+- tablist:
+    - tab "Slide 1 of 3 First slide This carousel does not wrap after the last slide." [selected]
+    - tab "Slide 2 of 3 Middle slide This carousel does not wrap after the last slide."
+    - tab "Slide 3 of 3 Last slide This carousel does not wrap after the last slide."
+- tabpanel:
+    - text: Slide 1 of 3
+    - heading "First slide" [level=3]
+    - paragraph: This carousel does not wrap after the last slide.
+- button "Previous"
+- button "Next"

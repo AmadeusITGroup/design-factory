@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../../node_modules/@angular-devkit/schematics/collection-schema.json",
+  "schematics": {
+    "ng-add": {
+      "description": "Add design factory angular to the project and install dependencies.",
+      "factory": "./ng-add/index",
+      "schema": "./ng-add/schema.json"
+    },
+    "ai-rules": {
+      "description": "Generate AI assistant rule files for Design Factory documentation.",
+      "factory": "./ai-rules/index",
+      "schema": "./ai-rules/schema.json"
+    },
+    "migrate-alert": {
+      "description": "Scan or migrate legacy alert usages in an Angular project.",
+      "factory": "./component-migration/alert/index",
+      "schema": "./component-migration/alert/schema.json"
+    },
+    "migrate-badge": {
+      "description": "Scan or migrate legacy badge usages in an Angular project.",
+      "factory": "./component-migration/badge/index",
+      "schema": "./component-migration/badge/schema.json"
+    },
+    "migrate-breadcrumb": {
+      "description": "Scan or migrate legacy breadcrumb usages in an Angular project.",
+      "factory": "./component-migration/breadcrumb/index",
+      "schema": "./component-migration/breadcrumb/schema.json"
+    },
+    "component-migration": {
+      "description": "Scan an Angular project for legacy Design Factory component usages.",
+      "factory": "./component-migration/index",
+      "schema": "./component-migration/schema.json"
+    },
+    "migrate-button": {
+      "description": "Scan or migrate legacy button usages in an Angular project.",
+      "factory": "./component-migration/button/index",
+      "schema": "./component-migration/button/schema.json"
+    },
+    "migrate-buttongroup": {
+      "description": "Scan or migrate legacy button group usages in an Angular project.",
+      "factory": "./component-migration/buttongroup/index",
+      "schema": "./component-migration/buttongroup/schema.json"
+    },
+    "migrate-card": {
+      "description": "Scan or migrate legacy Card usages, with AI and human-only follow-up markers.",
+      "factory": "./component-migration/card/index",
+      "schema": "./component-migration/card/schema.json"
+    },
+    "migrate-checkbox": {
+      "description": "Scan or migrate legacy checkbox and checkbox-button usages in an Angular project.",
+      "factory": "./component-migration/checkbox/index",
+      "schema": "./component-migration/checkbox/schema.json"
+    },
+    "migrate-input": {
+      "description": "Scan or migrate legacy labels, textual/numeric inputs, textareas and associated hints in an Angular project.",
+      "factory": "./component-migration/input/index",
+      "schema": "./component-migration/input/schema.json"
+    },
+    "migrate-accordion": {
+      "description": "Scan or migrate legacy accordion usages in an Angular project.",
+      "factory": "./component-migration/accordion/index",
+      "schema": "./component-migration/accordion/schema.json"
+    },
+    "migrate-dropdown": {
+      "description": "Scan or migrate legacy dropdown usages in an Angular project.",
+      "factory": "./component-migration/dropdown/index",
+      "schema": "./component-migration/dropdown/schema.json"
+    },
+    "migrate-modal": {
+      "description": "Scan or migrate legacy modal usages in an Angular project.",
+      "factory": "./component-migration/modal/index",
+      "schema": "./component-migration/modal/schema.json"
+    },
+    "migrate-pagination": {
+      "description": "Scan or migrate legacy pagination usages in an Angular project.",
+      "factory": "./component-migration/pagination/index",
+      "schema": "./component-migration/pagination/schema.json"
+    },
+    "migrate-radio": {
+      "description": "Scan or migrate legacy radio usages in an Angular project.",
+      "factory": "./component-migration/radio/index",
+      "schema": "./component-migration/radio/schema.json"
+    },
+    "migrate-rating": {
+      "description": "Scan or migrate legacy rating usages in an Angular project.",
+      "factory": "./component-migration/rating/index",
+      "schema": "./component-migration/rating/schema.json"
+    },
+    "migrate-separator": {
+      "description": "Scan or migrate legacy separator usages in an Angular project.",
+      "factory": "./component-migration/separator/index",
+      "schema": "./component-migration/separator/schema.json"
+    },
+    "migrate-tabset": {
+      "description": "Scan or migrate legacy tabset usages in an Angular project.",
+      "factory": "./component-migration/tabset/index",
+      "schema": "./component-migration/tabset/schema.json"
+    },
+    "migrate-toast": {
+      "description": "Scan or migrate legacy toast usages in an Angular project.",
+      "factory": "./component-migration/toast/index",
+      "schema": "./component-migration/toast/schema.json"
+    },
+    "migrate-toggle": {
+      "description": "Scan or migrate legacy toggle usages in an Angular project.",
+      "factory": "./component-migration/toggle/index",
+      "schema": "./component-migration/toggle/schema.json"
+    },
+    "migrate-tooltip": {
+      "description": "Scan or migrate legacy tooltip usages in an Angular project.",
+      "factory": "./component-migration/tooltip/index",
+      "schema": "./component-migration/tooltip/schema.json"
+    },
+    "migrate-slider": {
+      "description": "Scan legacy ngx-slider and AgnosUI slider usages and prepare the AI-assisted migration in an Angular project.",
+      "factory": "./component-migration/slider/index",
+      "schema": "./component-migration/slider/schema.json"
+    },
+    "migrate-placeholder": {
+      "description": "Scan or migrate CSS loading placeholders to skeletons in an Angular project.",
+      "factory": "./component-migration/placeholder/index",
+      "schema": "./component-migration/placeholder/schema.json"
+    },
+    "migrate-popover": {
+      "description": "Scan or migrate legacy popover usages in an Angular project.",
+      "factory": "./component-migration/popover/index",
+      "schema": "./component-migration/popover/schema.json"
+    },
+    "component-migration-next-steps": {
+      "description": "Print final component migration next steps.",
+      "factory": "./component-migration/next-steps/index",
+      "private": true
+    }
+  }
+}

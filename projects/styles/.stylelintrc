@@ -1,0 +1,6 @@
+{
+  "extends": ["../../.stylelintrc"],
+  "rules": {
+    "scss/dollar-variable-default": [true, { "ignore": "local" }]
+  }
+}

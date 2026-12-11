@@ -1,0 +1,8 @@
+// Re-write of bootstrap carousel css vars as they were set in :root in bootstrap _carousel.scss
+#{$df-css-namespace-selector} {
+  .carousel {
+    --#{$prefix}carousel-indicator-active-bg: #{$carousel-indicator-active-bg};
+    --#{$prefix}carousel-caption-color: #{$carousel-caption-color};
+    --#{$prefix}carousel-control-icon-filter: #{$carousel-control-icon-filter};
+  }
+}

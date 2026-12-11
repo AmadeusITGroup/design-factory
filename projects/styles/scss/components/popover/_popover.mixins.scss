@@ -1,0 +1,13 @@
+@mixin popover-sizing($padding, $gap, $headerFontSize, $bodyFontSize, $borderRadius) {
+  padding: $padding;
+  border-radius: $borderRadius;
+
+  .popover-header {
+    font-size: $headerFontSize;
+    margin-bottom: $gap;
+  }
+
+  .popover-body {
+    font-size: $bodyFontSize;
+  }
+}

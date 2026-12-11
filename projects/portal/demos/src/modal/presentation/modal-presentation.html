@@ -1,0 +1,15 @@
+<button dfButton (click)="modal.open()">Open informative modal</button>
+
+<df-modal #modal type="info" width="lg" centered>
+  <ng-template>
+    <df-modal-header>Schedule changed</df-modal-header>
+
+    <df-modal-body>
+      <p>Your departure time has moved by 20 minutes. Review the updated itinerary before continuing.</p>
+    </df-modal-body>
+
+    <df-modal-actions>
+      <button dfButton dfModalClose autofocus>Continue</button>
+    </df-modal-actions>
+  </ng-template>
+</df-modal>

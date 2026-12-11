@@ -1,0 +1,21 @@
+<form novalidate>
+  <fieldset role="radiogroup" aria-labelledby="radio-group-1">
+    <legend id="radio-group-1">Select your option:</legend>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" id="exampleRadiosGroup1" value="option1" [formField]="form" />
+      <label class="form-check-label" for="exampleRadiosGroup1"> Option 1 </label>
+    </div>
+
+    <div class="form-check">
+      <input class="form-check-input" type="radio" id="exampleRadiosGroup2" value="option2" [formField]="form" />
+      <label class="form-check-label" for="exampleRadiosGroup2"> Option 2 </label>
+    </div>
+
+    <div class="form-check">
+      <input class="form-check-input" type="radio" id="exampleRadiosGroup3" value="option3" [formField]="form" />
+      <label class="form-check-label" for="exampleRadiosGroup3"> Option 3 </label>
+    </div>
+  </fieldset>
+  <div class="form-text text-muted">This is a help message.</div>
+  <button dfButton class="mt-5 mb-2 mb-md-0 me-2" (click)="form().reset('')">Reset</button>
+</form>

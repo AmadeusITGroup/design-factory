@@ -1,0 +1,19 @@
+- heading "Static rows with actions" [level=3]
+- list "Auditors":
+    - listitem:
+        - text: /Jane Cooper Lead auditor \d+ Nov/
+        - button "More actions for Jane Cooper": 
+    - listitem:
+        - text: Wade Warren Reviewer 3 Oct
+        - button "More actions for Wade Warren": 
+    - listitem:
+        - text: /Esther Howard Observer \d+ Sep/
+        - button "More actions for Esther Howard": 
+- heading "As buttons" [level=3]
+- group "Endpoints":
+    - button "Bookings /v2/bookings GET"
+    - button "Payments /v2/payments POST"
+    - button "Archive /v1/archive GET" [disabled]
+- heading "Long content" [level=3]
+- list:
+    - listitem: /A title long enough to wrap on several lines without any truncation by the component A description that also wraps on several lines; truncation is up to the consumer \d+/

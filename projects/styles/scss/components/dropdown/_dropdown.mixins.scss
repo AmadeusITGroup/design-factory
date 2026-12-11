@@ -1,0 +1,24 @@
+@use 'sass:map';
+
+@mixin df-sizes($size) {
+  $dropdown-sizing: (
+    'sm': (
+      line-height: 1.125rem,
+      font-size: var(--df-typo-sizing-small),
+      padding-y: 0.5rem //8px
+    ),
+    'lg': (
+      line-height: 1.6875rem,
+      font-size: var(--df-typo-sizing-large),
+      padding-y: 0.6563rem // 10.5px
+    )
+  );
+  &.df-dropdown-menu-#{$size} {
+    .dropdown-item {
+      line-height: map.get($dropdown-sizing, $size, 'line-height');
+      font-size: map.get($dropdown-sizing, $size, 'font-size');
+      $padding-y: map.get($dropdown-sizing, $size, 'padding-y');
+      --df-dropdown-item-padding-y: #{$padding-y};
+    }
+  }
+}

@@ -1,0 +1,14 @@
+$navbar-padding-y: 0 !default;
+$navbar-padding-x: 0 !default;
+
+$navbar-brand-font-size: var(--df-typo-sizing-large) !default;
+$navbar-brand-margin-end: 0px !default; // default 1rem
+
+$navbar-toggler-padding-y: 0.125rem !default;
+$navbar-toggler-padding-x: 0 !default;
+$navbar-toggler-border-radius: var(--df-borderRadius-main-medium) !default;
+
+$navbar-light-color: var(--df-navbar-color-inert-alt-foreground) !default;
+$navbar-brand-height: calc(var(--df-typo-sizing-large) * $line-height-base) !default;
+
+$navbar-light-toggler-icon-bg: none !default;

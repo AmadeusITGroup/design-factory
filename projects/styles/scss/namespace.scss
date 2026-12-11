@@ -1,0 +1,189 @@
+// Overriding bootstrap is done in this way:
+// We declare sass vars BEFORE bootstrap sass vars.
+// We redefine mixins and functions AFTER bootstrap mixins and functions.
+// We declare component css override AFTER bootstrap component css.
+
+@import 'variables';
+@import 'bootstrap/maps';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/mixins-override';
+@import 'amadeus-font';
+@import 'source-sans-pro-font';
+@import 'components/fonts/icon-font-faces';
+@import 'components/fonts/multi-lang.mixins';
+@import 'common.mixins';
+@import 'bootstrap/scss/root';
+@import 'common.root';
+
+@import 'components/navbar-deprecated/navbar.mixins';
+
+@import '@design-factory/tokens/css/root-dark';
+
+:root {
+  // beautiful media service ONLY works when breakpoints css vars are defined at root level :)
+  @each $breakpoint, $value in $grid-breakpoints {
+    --df-breakpoint-#{$breakpoint}: #{$value};
+  }
+}
+
+$df-css-namespace-selector: '.design-factory-v2' !default;
+
+/* stylelint-disable no-invalid-position-at-import-rule */
+@import 'components/button/button.namespace';
+
+#{$df-css-namespace-selector} {
+  @import 'bootstrap/scss/reboot';
+  @import 'bootstrap/scss/type';
+  @import 'bootstrap/scss/images';
+  @import 'bootstrap/scss/containers';
+  @import 'bootstrap/scss/grid';
+  @import 'bootstrap/scss/tables';
+  @import 'bootstrap/scss/forms';
+  @import 'bootstrap/scss/buttons';
+  @import 'bootstrap/scss/transitions';
+  @import 'bootstrap/scss/dropdown';
+  @import 'bootstrap/scss/button-group';
+  @import 'bootstrap/scss/nav';
+  @import 'bootstrap/scss/navbar';
+  @import 'bootstrap/scss/card';
+  @import 'bootstrap/scss/accordion';
+  @import 'bootstrap/scss/breadcrumb';
+  @import 'bootstrap/scss/pagination';
+  @import 'bootstrap/scss/badge';
+  @import 'bootstrap/scss/alert';
+  @import 'bootstrap/scss/progress';
+  @import 'bootstrap/scss/list-group';
+  @import 'bootstrap/scss/close';
+  @import 'bootstrap/scss/modal';
+  @import 'bootstrap/scss/tooltip';
+  @import 'bootstrap/scss/popover';
+  @import 'bootstrap/scss/carousel';
+  @import 'bootstrap/scss/spinners';
+  @import 'bootstrap/scss/utilities';
+  @import 'bootstrap/scss/offcanvas';
+  @import 'bootstrap/scss/placeholders';
+  @import 'bootstrap/scss/toasts';
+
+  // Helpers
+  @import 'bootstrap/helpers';
+
+  // Utilities
+  @import 'bootstrap/utilities-override';
+  @import 'bootstrap/scss/utilities/api';
+
+  // Shared link styles
+  @import 'link';
+
+  /** DESIGN FACTORY IMPORTS **/
+  @import 'common';
+  @import 'components/fonts/icon-font';
+  @import 'components/fonts/font-awesome-icons';
+  @import 'components/fonts/font-awesome-icons-brands';
+  @import 'components/fonts/typography';
+  @import 'components/fonts/fonts';
+  @import 'components/accordion/accordion';
+  @import 'components/separator/separator';
+  @import 'components/button/button';
+  @import 'components/media/media';
+  @import 'components/modal/modal';
+  @import 'components/typeahead/typeahead';
+  @import 'components/alert/alert';
+  @import 'components/datepicker/datepicker';
+  @import 'components/form/form';
+  @import 'components/pagination/pagination';
+  @import 'components/badge/badge';
+  @import 'components/icon/amadeus-icon';
+  @import 'components/navbar-deprecated/navbar';
+  @import 'components/tabs/tabs';
+  @import 'components/checkbox/checkbox';
+  @import 'components/radio/radio';
+  @import 'components/toggle/toggle';
+  @import 'components/inputs/inputs';
+  @import 'components/card/card';
+  @import 'components/link/link';
+  @import 'components/list-group/list-group';
+  @import 'components/brand-color/brand-color';
+  @import 'components/table/table';
+  @import 'components/table/advancedtables';
+  @import 'components/popover/popover';
+  @import 'components/slider/slider';
+  @import 'components/select/select';
+  @import 'components/dropdown/dropdown';
+  @import 'components/collapse/collapse';
+  @import 'components/progressbar/progressbar';
+  @import 'components/spinner/spinner';
+  @import 'components/rating/rating';
+  @import 'components/speechbubble/speechbubble';
+  @import 'components/list/list';
+  @import 'components/breadcrumbs/breadcrumbs';
+  @import 'components/stepper/stepper';
+  @import 'components/carousel/carousel';
+  @import 'components/footer/footer';
+  @import 'components/toast/toast';
+  @import 'components/scrollspy/scrollspy';
+  @import 'components/timepicker/timepicker';
+  @import 'components/tooltip/tooltip';
+  @import 'components/waves/waves';
+
+  // AgnosUI 0.11 styles vendored for the legacy Slider and Tree components.
+  @import 'vendor/agnos-ui/slider';
+  @import 'vendor/agnos-ui/tree';
+
+  // body
+  margin: 0;
+  font-family: var(--df-body-font-family);
+  font-size: var(--df-body-font-size);
+  font-weight: var(--df-body-font-weight);
+  line-height: var(--df-body-line-height);
+  color: var(--df-body-color);
+  text-align: var(--df-body-text-align);
+  background-color: var(--df-body-bg);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+
+  // root level CSS, mostly from bootstrap _reboot.scss
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+
+  a > code {
+    color: inherit;
+  }
+
+  // making sure ag-grid legacy styles are used
+  --ag-legacy-styles-loaded: 'true';
+
+  // fixes display of validation feedback, coming from bootstrap _forms.scss
+  @each $state, $data in $form-validation-states {
+    @if ($state == 'valid' or $state == 'invalid') {
+      .was-validated :#{$state},
+      .is-#{$state} {
+        ~ .#{$state}-feedback,
+        ~ .#{$state}-tooltip {
+          display: block;
+        }
+      }
+    } @else {
+      .is-#{$state} {
+        ~ .#{$state}-feedback,
+        ~ .#{$state}-tooltip {
+          display: block;
+        }
+      }
+    }
+  }
+}
+
+@import 'components/carousel/carousel.namespace';
+@import 'components/datepicker/datepicker.namespace';
+@import 'components/dropdown/dropdown.namespace';
+@import 'components/modal/modal.namespace';
+@import 'components/pagination/pagination.namespace';
+@import 'components/popover/popover.namespace';
+@import 'components/select/select.namespace';
+@import 'components/spinner/spinner.namespace';
+@import 'components/tooltip/tooltip.namespace';
+@import 'components/typeahead/typeahead.namespace';
+@import 'bootstrap/rtl-styles-override';
+/* stylelint-enable no-invalid-position-at-import-rule */

@@ -1,0 +1,8 @@
+@use '../../common.variables' as df;
+
+$toast-padding-y: 0.5625rem !default;
+$toast-padding-x: var(--df-spacing-5) !default;
+$toast-border-radius: var(--df-borderRadius-main-small) !default;
+$toast-border-width: 0 !default;
+$toast-font-size: var(--df-typo-sizing-small) !default;
+$toast-box-shadow: df.$df-box-shadow !default;

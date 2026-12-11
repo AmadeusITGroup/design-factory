@@ -1,0 +1,40 @@
+<ng-template #popContent>
+  <p class="mb-3">Vivamus sagittis lacus vel augue laoreet rutrum faucibus.</p>
+  <p class="mb-0">
+    <a href="javascript:void(0);">Learn more</a>
+  </p>
+</ng-template>
+
+<p>
+  You can easily override open and close triggers by specifying event names (separated by <code>:</code>) in the
+  <code>triggers</code> property.
+</p>
+
+<button
+  dfButton
+  appearance="outline"
+  [ngbPopover]="popContent"
+  triggers="mouseenter:mouseleave"
+  popoverTitle="Pop title"
+>
+  Hover over me!
+</button>
+
+<df-separator class="my-6" />
+<p>Alternatively you can take full manual control over popover opening / closing events.</p>
+
+<button
+  dfButton
+  appearance="outline"
+  class="me-2"
+  placement="top auto"
+  [ngbPopover]="popContent"
+  triggers="manual"
+  #p="ngbPopover"
+  (click)="p.open()"
+  popoverTitle="Pop title"
+>
+  Click me to open a popover
+</button>
+<br />
+<button dfButton appearance="outline" class="me-2 mt-3" (click)="p.close()">Click me to close a popover</button>

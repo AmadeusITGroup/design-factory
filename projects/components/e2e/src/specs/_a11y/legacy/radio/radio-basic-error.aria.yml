@@ -1,0 +1,21 @@
+- radiogroup "Select your option:":
+    - text: ''
+    - radio "Option 1"
+    - text: Option 1
+    - radio "Option 2"
+    - text: Option 2
+- text:  Please select an option.
+- radiogroup "Select your option:":
+    - text: ''
+    - radio "Option 1"
+    - text: Option 1
+    - radio "Option 2"
+    - text: Option 2
+- text:  Please select an option.
+- radiogroup "Select your option:":
+    - text: ''
+    - radio "Option 1"
+    - text: Option 1
+    - radio "Option 2"
+    - text: Option 2
+- text:  Please select an option.

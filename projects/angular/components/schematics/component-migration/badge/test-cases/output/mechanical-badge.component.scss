@@ -1,0 +1,45 @@
+/* TODO(df-migration badge.style): [human] Legacy badge selector uses .badge. Review the style mapping in .df-migration/badge/guide.md. */
+.badge {
+  color: red;
+}
+
+/* TODO(df-migration badge.style): [human] Legacy badge selector uses .badge. Review the style mapping in .df-migration/badge/guide.md. */
+.badge.bg-success {
+  color: green;
+}
+
+/* TODO(df-migration badge.style): [human] Legacy badge selector uses .df-badge-outline-success, .df-badge-outline-custom. Review the style mapping in .df-migration/badge/guide.md. */
+.df-badge-outline-success,
+.df-badge-outline-custom {
+  border: 1px solid;
+}
+
+/* TODO(df-migration badge.style): [human] Legacy badge selector uses .df-badge-dot. Review the style mapping in .df-migration/badge/guide.md. */
+.df-badge-dot {
+  display: inline-flex;
+}
+
+/* TODO(df-migration badge.style): [human] Legacy badge selector uses .df-badge-sm, .df-badge-lg, .df-badge-xl. Review the style mapping in .df-migration/badge/guide.md. */
+.df-badge-sm,
+.df-badge-lg,
+.df-badge-xl {
+  font-size: 0.75rem;
+}
+
+/* TODO(df-migration badge.style): [human] Legacy badge selector uses .df-badge-icon. Review the style mapping in .df-migration/badge/guide.md. */
+.df-badge-icon {
+  margin-inline-end: 0.25rem;
+}
+
+/* TODO(df-migration badge.style): [human] Legacy badge selector uses .df-closable. Review the style mapping in .df-migration/badge/guide.md. */
+.df-closable {
+  padding-inline-end: 0.5rem;
+}
+
+.bg-success {
+  color: green;
+}
+
+.floating-badge {
+  display: block;
+}

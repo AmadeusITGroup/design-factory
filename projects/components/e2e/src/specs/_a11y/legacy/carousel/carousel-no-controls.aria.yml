@@ -1,0 +1,8 @@
+- tablist:
+    - tab "Slide 1 of 3 No mouse navigation This carousel hides navigation arrows and indicators." [selected]
+    - tab "Slide 2 of 3 No mouse navigation This carousel hides navigation arrows and indicators."
+    - tab "Slide 3 of 3 No mouse navigation This carousel hides navigation arrows and indicators."
+- tabpanel:
+    - text: Slide 1 of 3
+    - heading "No mouse navigation" [level=3]
+    - paragraph: This carousel hides navigation arrows and indicators.

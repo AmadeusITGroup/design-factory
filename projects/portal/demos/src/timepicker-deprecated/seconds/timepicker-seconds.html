@@ -1,0 +1,6 @@
+<ngb-timepicker [(ngModel)]="time" [seconds]="seconds" />
+<button dfButton appearance="outline" size="sm" [variant]="seconds ? 'primary' : 'danger'" (click)="toggleSeconds()">
+  Seconds - {{ seconds ? 'ON' : 'OFF' }}
+</button>
+<df-separator class="my-6" />
+<pre>Selected time: {{ time | json }}</pre>

@@ -1,0 +1,39 @@
+<form novalidate autocomplete="off" class="row">
+  <div class="col-md-6">
+    <div class="mb-5">
+      <label for="exampleFormControlText" class="form-label">Text example</label>
+      <input type="text" class="form-control" id="exampleFormControlText" placeholder="Name" />
+    </div>
+    <div class="mb-5">
+      <label for="exampleFormControlNumber" class="form-label">Number example</label>
+      <input type="number" class="form-control" id="exampleFormControlNumber" placeholder="Age" />
+    </div>
+    <div class="mb-5">
+      <label for="exampleFormControlEmail" class="form-label">Email example</label>
+      <input type="email" class="form-control" id="exampleFormControlEmail" placeholder="name@example.com" />
+    </div>
+    <div class="mb-5">
+      <label for="exampleFormControlPassword" class="form-label">Password example</label>
+      <input type="password" class="form-control" id="exampleFormControlPassword" value="Apassword" />
+    </div>
+    <div class="mb-5">
+      <span class="form-label" id="input-file-label">Example file input</span>
+      <div class="col mb-3">
+        <label for="upload">
+          <span
+            class="btn btn-outline-primary"
+            tabindex="0"
+            role="button"
+            aria-controls="upload"
+            dfTriggerClick
+            aria-describedby="input-file-label"
+            >Browse</span
+          >
+          <input type="file" id="upload" class="d-none" (change)="onFileChange($event)" />
+        </label>
+        <span class="pt-2 ms-2" id="file-text" role="status">{{ fileText() }}</span>
+      </div>
+      <df-progressbar [value]="percentDone()" [maxValue]="100" [ariaLabel]="'File uploading status'" />
+    </div>
+  </div>
+</form>

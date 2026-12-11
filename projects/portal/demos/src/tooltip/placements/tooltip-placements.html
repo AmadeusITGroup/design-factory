@@ -1,0 +1,35 @@
+<p>Recommended (don't specify a placement):</p>
+<div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent">default</button>
+</div>
+
+<p><code>'auto'</code>, <code>'vertical'</code> and <code>'horizontal'</code> shortcuts:</p>
+<div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent" dfTooltipPlacement="auto">auto</button>
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent" dfTooltipPlacement="vertical">vertical</button>
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent" dfTooltipPlacement="horizontal">horizontal</button>
+</div>
+
+<p>Vertical placements:</p>
+<div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent" dfTooltipPlacement="top">top</button>
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent" dfTooltipPlacement="top-start">top-start</button>
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent" dfTooltipPlacement="top-end">top-end</button>
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent" dfTooltipPlacement="bottom">bottom</button>
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent" dfTooltipPlacement="bottom-start">
+    bottom-start
+  </button>
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent" dfTooltipPlacement="bottom-end">bottom-end</button>
+</div>
+
+<p>Horizontal placements:</p>
+<div class="d-flex flex-column align-items-center gap-3">
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent" dfTooltipPlacement="end">end</button>
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent" dfTooltipPlacement="end-end">end-end</button>
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent" dfTooltipPlacement="end-start">end-start</button>
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent" dfTooltipPlacement="start">start</button>
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent" dfTooltipPlacement="start-end">start-end</button>
+  <button dfButton appearance="outline" [dfTooltip]="tooltipContent" dfTooltipPlacement="start-start">
+    start-start
+  </button>
+</div>

@@ -1,0 +1,14 @@
+@for (alert of alerts(); track alert) {
+  <ngb-alert dfInsertAlertIcon [type]="alert.type" (closed)="closeAlert(alert)">
+    @if (alert.message) {
+      {{ alert.message }}
+    } @else {
+      This alert can handle text on <strong>multiple lines</strong>! When this happens, the icon stays at the top left
+      of the component and the text is automatically wrapped to the next line.
+      <hr />
+      <div>This also works perfectly with all kind of contents!</div>
+      <div><strong>Multiple divs</strong> do not break the display neither.</div>
+    }
+  </ngb-alert>
+}
+<button type="button" class="btn btn-primary" (click)="reset()">Reset</button>

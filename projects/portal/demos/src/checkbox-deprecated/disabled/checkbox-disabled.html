@@ -1,0 +1,27 @@
+<form>
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" value="" id="defaultStateCheck1" disabled />
+    <label class="form-check-label" for="defaultStateCheck1">Disabled checkbox</label>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" value="" id="defaultStateCheck2" disabled checked />
+    <label class="form-check-label" for="defaultStateCheck2">Disabled checkbox</label>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" value="" id="defaultStateCheck5" disabled [indeterminate]="true" />
+    <label class="form-check-label" for="defaultStateCheck5">Disabled partial checkbox</label>
+  </div>
+  <!-- Indeterminate can be in both checked or not, this is up to the dev to know what they need in their app -->
+  <div class="form-check">
+    <input
+      class="form-check-input"
+      type="checkbox"
+      value=""
+      id="defaultStateCheck6"
+      disabled
+      checked
+      [indeterminate]="true"
+    />
+    <label class="form-check-label" for="defaultStateCheck6">Disabled partial checkbox (in checked state)</label>
+  </div>
+</form>

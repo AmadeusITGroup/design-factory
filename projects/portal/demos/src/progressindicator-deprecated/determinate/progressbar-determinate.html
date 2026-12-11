@@ -1,0 +1,26 @@
+<p>Basic:</p>
+<df-progressbar [value]="20" [ariaLabel]="'Example progress bar basic with value 20'" />
+<df-progressbar class="mt-3" [value]="100" [ariaLabel]="'Example progress bar basic with value 100'" />
+<df-progressbar class="mt-3" [value]="8" [ariaLabel]="'Example progress bar basic with value 8'" />
+<df-separator class="my-6" />
+<p>With text:</p>
+<df-progressbar [value]="20" [text]="'Uploading...'" [ariaLabel]="'Example progress bar with static text'" />
+<df-progressbar
+  class="mt-3"
+  [value]="30"
+  [text]="'Dynamic text... %PERCENTAGE%'"
+  [ariaLabel]="'Example progress bar with dynamic text'"
+/>
+<df-separator class="my-6" />
+<p>With descriptive label:</p>
+<p id="progressbar-determinate-descriptive" class="mb-3">Example progress bar with descriptive label</p>
+<df-progressbar [value]="20" [ariaLabelledBy]="'progressbar-determinate-descriptive'" />
+<df-separator class="my-6" />
+<p>Dark background version:</p>
+<div class="dark-background-parent p-4">
+  <df-progressbar
+    class="df-dark-background-version"
+    [value]="34"
+    [ariaLabel]="'Example dark background progress bar'"
+  />
+</div>

@@ -1,0 +1,10 @@
+- button "Top" [expanded]
+- dialog "Popover top":
+    - heading "Popover top" [level=3]
+    - paragraph: Popover content with several words.
+    - paragraph: Additional content.
+- button "Bottom"
+- button "Left"
+- button "Right"
+- button "Small"
+- button "Large"

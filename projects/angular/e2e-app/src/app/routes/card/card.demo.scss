@@ -1,0 +1,54 @@
+.card-stage {
+  box-sizing: border-box;
+  max-width: 760px;
+  padding: 24px;
+
+  > fieldset {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    > legend {
+      margin-block-end: var(--df-spacing-3);
+      padding: 0;
+    }
+  }
+}
+
+// Stacks the static, checkbox and radio card groups with space between them.
+#card-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 24px;
+
+  :is(df-card, button[dfCardButton], a[dfCardLink]) {
+    width: 320px;
+  }
+}
+
+.card-choice-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-spacing-3);
+
+  :is(df-card-radio, df-card-checkbox) {
+    width: 210px;
+  }
+
+  @media (width >= 576px) {
+    flex-flow: row wrap;
+  }
+}
+
+.card-description {
+  display: block;
+  margin-block: 0 var(--df-spacing-5);
+}

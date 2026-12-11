@@ -1,0 +1,5 @@
+- button "Before"
+- paragraph:
+    - text: Amadeus Selling Platform Connect is the next-generation booking and fulfillment for travel agencies.
+    - button "See more" [disabled]
+- button "After"

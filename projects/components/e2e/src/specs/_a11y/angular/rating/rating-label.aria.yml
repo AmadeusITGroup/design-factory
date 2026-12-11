@@ -1,0 +1,6 @@
+- text: Small
+- slider "Small"
+- text: Medium
+- slider "Medium"
+- text: Large
+- slider "Large"

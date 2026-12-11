@@ -1,0 +1,19 @@
+ngb-tooltip-window.tooltip .tooltip-inner {
+  overflow-wrap: anywhere;
+}
+
+.show {
+  opacity: 1;
+}
+
+[ngbTooltip] {
+  cursor: help;
+}
+
+.bs-tooltip-top .tooltip-arrow {
+  margin-block-end: 0.25rem;
+}
+
+[dfTooltipTruncate] {
+  display: block;
+}

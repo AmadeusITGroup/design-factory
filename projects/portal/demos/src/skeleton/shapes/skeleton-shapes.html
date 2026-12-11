@@ -1,0 +1,23 @@
+<div class="d-flex flex-column gap-6" style="max-width: 24rem">
+  <div>
+    <p class="mb-2">Circle</p>
+    <df-skeleton variant="circle" width="4rem" [animated]="animated()" />
+  </div>
+  <div>
+    <p class="mb-2">Rectangle</p>
+    <df-skeleton variant="rectangle" height="8rem" [animated]="animated()" />
+  </div>
+  <div>
+    <p class="mb-2">Form field</p>
+    <df-skeleton variant="form-field" height="lg" [animated]="animated()" />
+  </div>
+  <div>
+    <p class="mb-2">Button</p>
+    <df-skeleton variant="button" height="sm" [animated]="animated()" />
+  </div>
+  <df-separator />
+  <div>
+    <df-label class="mb-2" [for]="animationToggle">Animation</df-label>
+    <df-toggle #animationToggle [(checked)]="animated">{{ animated() ? 'On' : 'Off' }}</df-toggle>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+/* TODO(df-migration modal.style): [human] Legacy modal selector uses .modal-header, .modal-body, .modal-footer. Review the style mapping in .df-migration/modal/guide.md. */
+.modal-header,
+.modal-body,
+.modal-footer {
+  padding: 1rem;
+}
+
+/* TODO(df-migration modal.style): [human] Legacy modal selector uses .modal-dialog, .modal-xl, .modal-content. Review the style mapping in .df-migration/modal/guide.md. */
+.modal-dialog.modal-xl .modal-content {
+  min-height: 20rem;
+}
+
+/* TODO(df-migration modal.style): [human] Legacy modal selector uses .modal-open. Review the style mapping in .df-migration/modal/guide.md. */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* TODO(df-migration modal.style): [human] Legacy modal selector uses .modal-static. Review the style mapping in .df-migration/modal/guide.md. */
+.modal-static {
+  transform: none;
+}
+
+.application-modal-content {
+  display: block;
+}

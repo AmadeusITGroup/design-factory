@@ -1,0 +1,141 @@
+// required for table, waves and footer styles
+@import '@design-factory/styles/scss/sass-variables';
+@import 'bootstrap/scss/mixins';
+
+// TODO necessary until we wrap the footer
+@import '@design-factory/styles/scss/components/footer/footer';
+// TODO necessary until we wrap the waves of progress
+@import '@design-factory/styles/scss/components/waves/waves';
+// TODO necessary until we wrap the table
+@import 'bootstrap/scss/tables';
+@import '@design-factory/styles/scss/components/table/table';
+
+// TODO necessary until we wrap skip links and use them in the portal
+/* stylelint-disable no-invalid-position-at-import-rule */
+df-demo-app-skip-links {
+  @import 'bootstrap/scss/list-group';
+  @import '@design-factory/styles/scss/components/list-group/list-group';
+}
+/* stylelint-enable no-invalid-position-at-import-rule */
+
+// Remove outline for skip to content targets
+#content,
+#components,
+#nav {
+  outline: none;
+}
+
+a.title-fragment {
+  opacity: 0;
+  border-bottom: 0;
+  transition: opacity 125ms ease;
+  line-height: 0.85em;
+  font-size: 0.85em;
+  position: absolute;
+  outline: none;
+
+  margin-inline-start: -1.4em;
+
+  &:hover {
+    border-bottom: 0;
+  }
+}
+
+// Display the anchor link on hover of the title
+h2.title {
+  display: flex;
+  align-items: center;
+  &:hover {
+    & > .title-fragment {
+      opacity: 1;
+    }
+  }
+
+  .title-fragment:focus {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+router-outlet.df-scroll-content {
+  & + * {
+    overflow-y: auto;
+    flex-grow: 1;
+    flex-basis: 0;
+    scroll-padding-top: var(--df-spacing-5);
+    scrollbar-gutter: stable;
+  }
+}
+
+.df-scroll-content:not(router-outlet) {
+  overflow-y: auto;
+  flex-grow: 1;
+  flex-basis: 0;
+  scroll-padding-top: var(--df-spacing-5);
+  scrollbar-gutter: stable;
+}
+
+.df-main-content {
+  min-width: 0;
+}
+
+// as we have MANY sidenav items, scrollbar is likely to appear and does a horizontal layout shift of the content of the sidenav body...
+.df-sidenav .df-sidenav-body {
+  scrollbar-gutter: stable;
+}
+
+.table-api tr:last-of-type {
+  border-bottom: none;
+
+  td {
+    border-bottom: none;
+  }
+}
+
+// TODO necessary until we wrap the collapse and use it in the portal
+df-portal-common-demo-code-tabs .code-container {
+  &.collapse:not(.show) {
+    display: none;
+  }
+
+  &.collapsing {
+    height: 0;
+    overflow: hidden;
+    @include transition($transition-collapse);
+  }
+}
+
+.df-tabset-tab[data-tab-title] {
+  --df-internal-tab-title: attr(data-tab-title);
+
+  .df-tabset-label {
+    flex-direction: column;
+    gap: 0;
+
+    &::before {
+      content: var(--df-internal-tab-title);
+      font-weight: var(--df-typo-weight-bold);
+      visibility: hidden;
+      height: 0;
+      overflow: hidden;
+      display: block;
+    }
+  }
+}
+
+.df-app-portal-container .df-sidenav-button .df-icon {
+  display: inline-flex;
+  justify-content: center;
+  width: 20px;
+}
+
+.df-demo-topnav-github {
+  margin-inline-start: calc(-1 * var(--df-spacing-4));
+}

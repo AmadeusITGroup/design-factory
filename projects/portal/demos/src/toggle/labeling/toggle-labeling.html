@@ -1,0 +1,9 @@
+<df-label class="mb-2" [for]="myToggle">Connection</df-label>
+<df-toggle class="mb-6" #myToggle [(checked)]="forId">{{ forId() ? 'Enabled' : 'Disabled' }}</df-toggle>
+
+<df-label class="mb-2" id="toggle-labeling-outside">Connection</df-label>
+<df-toggle class="mb-6" [(checked)]="outside" aria-labelledby="toggle-labeling-outside">
+  {{ outside() ? 'Enabled' : 'Disabled' }}
+</df-toggle>
+<br />
+<df-toggle [(checked)]="bare" aria-label="Connection" />

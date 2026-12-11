@@ -1,0 +1,13 @@
+<div class="d-flex flex-wrap gap-3 mb-4">
+  @for (city of cities(); track city) {
+    <df-tag
+      type="info"
+      appearance="soft"
+      [aria-label]="city + '. Press Delete to remove'"
+      (closeRequested)="remove($index)"
+      >{{ city }}</df-tag
+    >
+  }
+</div>
+
+<button #resetButton dfButton appearance="outline" (click)="reset()">Reset</button>

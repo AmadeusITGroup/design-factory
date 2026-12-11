@@ -1,0 +1,33 @@
+<h3>As links</h3>
+<div class="list-group">
+  @for (item of items; track item; let index = $index) {
+    <a
+      href="javascript:void(0);"
+      class="list-group-item list-group-item-action"
+      [class.active]="selected() === index"
+      [attr.aria-disabled]="disabled === index ? true : null"
+      [attr.tabindex]="disabled === index ? -1 : 0"
+      [class.disabled]="disabled === index"
+      [attr.aria-current]="selected() === index ? true : null"
+      (click)="onClick(index)"
+      >{{ item.airportName }}</a
+    >
+  }
+</div>
+<br />
+
+<h3>As buttons</h3>
+<div class="list-group">
+  @for (item of items; track item; let index = $index) {
+    <button
+      type="button"
+      class="list-group-item list-group-item-action"
+      [class.active]="selected() === index"
+      [attr.disabled]="disabled === index ? true : null"
+      [attr.aria-current]="selected() === index ? true : null"
+      (click)="onClick(index)"
+    >
+      {{ item.airportName }}
+    </button>
+  }
+</div>

@@ -1,0 +1,42 @@
+<df-accordion #myAccordion itemHeadingLevel="3">
+  <df-accordion-item id="programmatic-first" expanded>
+    <ng-template dfAccordionItemTitle>First item</ng-template>
+    <ng-template dfAccordionItemBody>Content of the first accordion item.</ng-template>
+  </df-accordion-item>
+
+  <df-accordion-item id="programmatic-second">
+    <ng-template dfAccordionItemTitle>Second item</ng-template>
+    <ng-template dfAccordionItemBody>Content of the second accordion item.</ng-template>
+  </df-accordion-item>
+
+  <df-accordion-item #thirdItem id="programmatic-third">
+    <ng-template dfAccordionItemTitle>Third item</ng-template>
+    <ng-template dfAccordionItemBody>Content of the third accordion item.</ng-template>
+  </df-accordion-item>
+</df-accordion>
+
+<df-separator class="my-6" />
+
+<div class="d-inline-grid gap-4 demo-grid-columns">
+  <span class="fw-semibold mb-0 align-self-center">Accordion API</span>
+  <div class="d-flex gap-2 flex-wrap">
+    <button dfButton appearance="outline" size="sm" (click)="myAccordion.toggle('programmatic-first')">
+      Toggle first
+    </button>
+    <button dfButton appearance="outline" size="sm" (click)="myAccordion.expand('programmatic-second')">
+      Expand second
+    </button>
+    <button dfButton appearance="outline" size="sm" (click)="myAccordion.collapse('programmatic-second')">
+      Collapse second
+    </button>
+    <button dfButton appearance="outline" size="sm" (click)="myAccordion.expandAll()">Expand all</button>
+    <button dfButton appearance="outline" size="sm" (click)="myAccordion.collapseAll()">Collapse all</button>
+  </div>
+
+  <span class="fw-semibold mb-0 align-self-center">Item API</span>
+  <div class="d-flex gap-2 flex-wrap">
+    <button dfButton appearance="outline" size="sm" (click)="thirdItem.toggle()">Toggle third</button>
+    <button dfButton appearance="outline" size="sm" (click)="thirdItem.expand()">Expand third</button>
+    <button dfButton appearance="outline" size="sm" (click)="thirdItem.collapse()">Collapse third</button>
+  </div>
+</div>

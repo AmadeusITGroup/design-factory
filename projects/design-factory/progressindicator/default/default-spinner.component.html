@@ -1,0 +1,9 @@
+<div [class]="contentClass()" [attr.role]="isGlobalSpinner() ? 'alert' : 'status'">
+  <span class="visually-hidden">
+    @if (ariaLabel(); as ariaLabel) {
+      {{ ariaLabel }}
+    } @else {
+      <ng-container i18n="@@df.progressindicator.default.spinner.ariaLabel">Loading...</ng-container>
+    }
+  </span>
+</div>

@@ -1,0 +1,110 @@
+@use '@design-factory/styles/scss/mixins/transitions' as df-transitions;
+
+@mixin df-topnav-navigation-link($status, $active: false) {
+  // !important needed to override default link styles when combined with DF style bundle
+  color: var(--df-topnav-color-mirror-primary-#{$status}-foreground) !important;
+  background-color: var(--df-topnav-color-mirror-primary-#{$status}-background) !important;
+
+  &:focus-visible::before {
+    box-shadow:
+      inset 0 0 0 2px var(--df-topnav-color-mirror-primary-#{$status}-background),
+      inset 0 0 0 4px var(--df-topnav-color-mirror-primary-#{$status}-border);
+  }
+
+  @if $active {
+    &.df-topnav-navigation-link-active::after {
+      border-bottom-color: var(--df-topnav-color-mirror-primary-#{$status}-border);
+    }
+  }
+}
+
+.df-topnav-navigation-link {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: var(--df-spacing-5);
+  outline: none;
+  position: relative;
+  gap: var(--df-spacing-3);
+  text-decoration: none;
+
+  // !important needed to override default link styles when combined with DF style bundle
+  background-color: var(--df-topnav-color-inert-mirror-background) !important;
+  color: var(--df-topnav-color-mirror-neutral-default-foreground) !important;
+
+  &:focus-visible {
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-shadow:
+        inset 0 0 0 2px var(--df-topnav-color-inert-mirror-background),
+        inset 0 0 0 4px var(--df-topnav-color-mirror-neutral-default-border);
+    }
+  }
+
+  // !important needed to override default link styles when combined with DF style bundle
+  box-shadow: none !important;
+  border: 0;
+  border-bottom: 0 !important;
+
+  span[data-text] {
+    text-align: center;
+
+    &::before {
+      content: attr(data-text);
+      font-weight: var(--df-typo-weight-bold);
+      visibility: hidden;
+      height: 0;
+      overflow: hidden;
+      display: block;
+    }
+  }
+
+  &:hover {
+    @include df-topnav-navigation-link('hovered');
+  }
+
+  &:active {
+    @include df-topnav-navigation-link('pressed');
+  }
+
+  &.df-topnav-navigation-link-active {
+    color: var(--df-topnav-color-mirror-primary-active-foreground) !important;
+    font-weight: var(--df-typo-weight-bold);
+
+    &:focus-visible {
+      &::before {
+        bottom: 0.1875rem;
+        box-shadow:
+          inset 0 0 0 2px var(--df-topnav-color-inert-mirror-background),
+          inset 0 0 0 4px var(--df-topnav-color-mirror-primary-active-border);
+      }
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-bottom: 0.1875rem solid var(--df-topnav-color-mirror-primary-active-border);
+    }
+
+    &:hover {
+      @include df-topnav-navigation-link('activeHovered', true);
+    }
+
+    &:active {
+      @include df-topnav-navigation-link('activePressed', true);
+    }
+  }
+}
+
+.df-topnav-navigation .df-topnav-navigation-link {
+  // Keep the component transition above the namespaced DF link transition.
+  @include df-transitions.df-transition(
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out
+  );
+}

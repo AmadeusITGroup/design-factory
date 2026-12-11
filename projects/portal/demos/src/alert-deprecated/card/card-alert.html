@@ -1,0 +1,36 @@
+<div class="card">
+  <div class="card-header">
+    <p>This is a 2-nd layer Card</p>
+  </div>
+  <ngb-alert dfInsertAlertIcon class="df-card-alert" [type]="alerts[0].type" [dismissible]="false">
+    {{ alerts[0].message }} , an example with alert inside a 2-nd layer card
+  </ngb-alert>
+  <div class="card-body">
+    <div class="card">
+      <div class="card-header">
+        <p>This is a 3-rd layer Card</p>
+      </div>
+      <ngb-alert dfInsertAlertIcon class="df-card-alert" [type]="alerts[1].type" [dismissible]="false">
+        {{ alerts[1].message }} , an example with alert inside card-body in 2-nd layer card
+      </ngb-alert>
+      <div class="card-body">
+        <div class="card">
+          <div class="card-header">
+            <p>This is a 4-th layer Card</p>
+          </div>
+          <ngb-alert dfInsertAlertIcon class="df-card-alert" [type]="alerts[2].type" [dismissible]="false">
+            {{ alerts[2].message }} , an example with alert inside card in 3-rd layer card
+          </ngb-alert>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <p>This is a sibling of the 4-th layer Card</p>
+          </div>
+          <ngb-alert dfInsertAlertIcon class="df-card-alert" [type]="alerts[3].type" [dismissible]="false">
+            {{ alerts[3].message }} , an example with alert inside card in 3-rd layer card
+          </ngb-alert>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

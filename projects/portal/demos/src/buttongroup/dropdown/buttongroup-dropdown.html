@@ -1,0 +1,12 @@
+<df-button-group aria-label="Button group with dropdown">
+  <button dfButton>First</button>
+  <button dfButton>Second</button>
+  <button dfButton>Third</button>
+  <button [dfDropdownToggle]="menu" appearance="outline">Dropdown</button>
+</df-button-group>
+<df-dropdown #menu>
+  <button dfDropdownItem>Item 1</button>
+  <button dfDropdownItem>Item 2</button>
+  <df-separator />
+  <button dfDropdownItem>Item 3</button>
+</df-dropdown>

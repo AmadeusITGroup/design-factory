@@ -1,0 +1,18 @@
+/* TODO(df-migration breadcrumb.style): [human] Legacy breadcrumb selector uses .breadcrumb. Review the style mapping in .df-migration/breadcrumb/guide.md. */
+.breadcrumb {
+  margin-bottom: 0;
+}
+
+/* TODO(df-migration breadcrumb.style): [human] Legacy breadcrumb selector uses .breadcrumb-item. Review the style mapping in .df-migration/breadcrumb/guide.md. */
+.breadcrumb-item.active {
+  font-weight: 600;
+}
+
+/* TODO(df-migration breadcrumb.style): [human] Legacy breadcrumb selector uses .df-breadcrumb-icon. Review the style mapping in .df-migration/breadcrumb/guide.md. */
+.df-breadcrumb-icon {
+  display: none;
+}
+
+.unrelated-class {
+  color: red;
+}

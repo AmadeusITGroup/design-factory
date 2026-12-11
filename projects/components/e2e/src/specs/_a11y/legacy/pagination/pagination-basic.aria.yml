@@ -1,0 +1,23 @@
+- navigation "Default pagination":
+    - list:
+        - listitem:
+            - link "Previous":
+                - /url: ''
+        - listitem:
+            - link "1":
+                - /url: ''
+        - listitem:
+            - link "2":
+                - /url: ''
+        - listitem:
+            - link "3":
+                - /url: ''
+        - listitem:
+            - link "4":
+                - /url: ''
+        - listitem:
+            - link "5":
+                - /url: ''
+        - listitem:
+            - link "Next":
+                - /url: ''

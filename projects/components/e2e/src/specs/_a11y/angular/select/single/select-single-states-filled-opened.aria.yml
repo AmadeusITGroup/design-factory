@@ -1,0 +1,11 @@
+- text: Cities
+- combobox "Cities" [expanded]: London
+- button "Clear selection"
+- listbox "Cities":
+    - option "Paris"
+    - option "London" [selected]
+    - option "Lyon"
+    - option "Rome"
+    - option "Berlin" [disabled]
+- button "After select"
+- status "Model": london

@@ -1,0 +1,18 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+html:root {
+  color-scheme: light;
+
+  --df-theme-primary-50: #3a8bff;
+
+  /* Tier 3 Scoped tokens */
+  .btn,
+  .df-btn,
+  .btn-close,
+  .ng-arrow-wrapper,
+  .df-topnav-drawer-button {
+    --df-button-solid-mirror-color-primary-default-background: var(--df-theme-primary-50);
+  }
+}

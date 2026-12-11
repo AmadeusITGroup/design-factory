@@ -1,0 +1,44 @@
+<form class="row" autocomplete="off">
+  <div class="col-lg-3">
+    <df-label class="mb-3" for="datepicker-popup">Date to pick</df-label>
+    <div class="input-group">
+      <input
+        id="datepicker-popup"
+        #dpin
+        class="form-control df-input-withicon"
+        placeholder="YYYY-MM-DD"
+        aria-label="Date"
+        name="dp"
+        [(ngModel)]="model"
+        ngbDatepicker
+        #dp="ngbDatepicker"
+        [displayMonths]="1"
+        [navigation]="'arrows'"
+        [outsideDays]="'collapsed'"
+        [showWeekNumbers]="false"
+        [dayTemplate]="dpdt"
+        [markDisabled]="isDisabled"
+        (dateSelect)="dpin.focus()"
+      />
+      <div class="input-group-append">
+        <button class="input-group-text fa-light fa-calendar" (click)="dp.toggle()" type="button">
+          <span class="visually-hidden">Toggle datepicker</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <ng-template #dpdt let-date let-disabled="disabled" let-focused="focused" let-selected="selected">
+    <div
+      class="df-datepicker-date"
+      [class.df-datepicker-date-disabled]="disabled"
+      [class.df-datepicker-date-focused]="focused"
+      [class.df-datepicker-date-selected]="selected"
+      role="link"
+    >
+      {{ date.day }}
+    </div>
+  </ng-template>
+</form>
+
+<df-separator class="my-6" />
+<pre>Model: {{ model() | json }}</pre>

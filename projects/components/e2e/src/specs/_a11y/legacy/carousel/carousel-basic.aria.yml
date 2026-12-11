@@ -1,0 +1,10 @@
+- tablist:
+    - tab "Slide 1 of 3 First slide label Nulla vitae elit libero, a pharetra augue mollis interdum." [selected]
+    - tab "Slide 2 of 3 Second slide label"
+    - tab "Slide 3 of 3 Third slide label Praesent commodo cursus magna, vel scelerisque nisl consectetur."
+- tabpanel:
+    - text: Slide 1 of 3
+    - heading "First slide label" [level=3]
+    - paragraph: Nulla vitae elit libero, a pharetra augue mollis interdum.
+- button "Previous"
+- button "Next"

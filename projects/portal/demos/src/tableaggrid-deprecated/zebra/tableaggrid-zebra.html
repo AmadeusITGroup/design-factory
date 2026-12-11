@@ -1,0 +1,27 @@
+<ag-grid-angular
+  id="df-myGrid-zebra-odd"
+  class="df-table ag-theme-alpine df-table-striped-odd"
+  style="width: 700px"
+  [rowData]="rowData"
+  [columnDefs]="columnDefs"
+  [gridOptions]="gridOptions"
+  [defaultColDef]="defaultColDef"
+  domLayout="autoHeight"
+  theme="legacy"
+  [modules]="modules"
+/>
+<df-separator class="my-6" />
+<h3>Neutral header and zebra coloring</h3>
+
+<ag-grid-angular
+  id="df-myGrid-zebra-even"
+  class="df-table ag-theme-alpine df-table-striped-even df-table-neutral-alt-header"
+  style="width: 700px"
+  [rowData]="rowData"
+  [columnDefs]="columnDefs"
+  [gridOptions]="gridOptions"
+  [defaultColDef]="defaultColDef"
+  domLayout="autoHeight"
+  theme="legacy"
+  [modules]="modules"
+/>

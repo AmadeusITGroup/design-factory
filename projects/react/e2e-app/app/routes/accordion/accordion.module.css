@@ -1,0 +1,9 @@
+.badge {
+  color: var(--df-badge-solid-color-neutral-default-foreground);
+  background-color: var(--df-badge-solid-color-neutral-default-background);
+  border-radius: 100vh;
+  font-size: var(--df-typo-sizing-xsmall);
+  height: 1.25rem;
+  padding-inline: var(--df-spacing-3);
+  font-weight: var(--df-typo-weight-medium);
+}

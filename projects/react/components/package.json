@@ -1,0 +1,204 @@
+{
+  "name": "@design-factory/react",
+  "description": "Experimental React implementation of Design Factory components",
+  "license": "BSD-3-Clause",
+  "version": "0.0.0-SNAPSHOT",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./accordion": {
+      "types": "./dist/accordion/index.d.ts",
+      "default": "./dist/accordion.js"
+    },
+    "./accordion/styles.css": "./dist/accordion.css",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./icon": {
+      "types": "./dist/icon/index.d.ts",
+      "default": "./dist/icon.js"
+    },
+    "./icon/styles.css": "./dist/icon.css",
+    "./button": {
+      "types": "./dist/button/index.d.ts",
+      "default": "./dist/button.js"
+    },
+    "./button/styles.css": "./dist/button.css",
+    "./buttongroup": {
+      "types": "./dist/buttongroup/index.d.ts",
+      "default": "./dist/buttongroup.js"
+    },
+    "./buttongroup/styles.css": "./dist/buttongroup.css",
+    "./dropdown": {
+      "types": "./dist/dropdown/index.d.ts",
+      "default": "./dist/dropdown.js"
+    },
+    "./dropdown/styles.css": "./dist/dropdown.css",
+    "./separator": {
+      "types": "./dist/separator/index.d.ts",
+      "default": "./dist/separator.js"
+    },
+    "./separator/styles.css": "./dist/separator.css",
+    "./alert": {
+      "types": "./dist/alert/index.d.ts",
+      "default": "./dist/alert.js"
+    },
+    "./alert/styles.css": "./dist/alert.css",
+    "./badge": {
+      "types": "./dist/badge/index.d.ts",
+      "default": "./dist/badge.js"
+    },
+    "./badge/styles.css": "./dist/badge.css",
+    "./breadcrumb": {
+      "types": "./dist/breadcrumb/index.d.ts",
+      "default": "./dist/breadcrumb.js"
+    },
+    "./breadcrumb/styles.css": "./dist/breadcrumb.css",
+    "./card": {
+      "types": "./dist/card/index.d.ts",
+      "default": "./dist/card.js"
+    },
+    "./card/styles.css": "./dist/card.css",
+    "./tag": {
+      "types": "./dist/tag/index.d.ts",
+      "default": "./dist/tag.js"
+    },
+    "./tag/styles.css": "./dist/tag.css",
+    "./form-field": {
+      "types": "./dist/form-field/index.d.ts",
+      "default": "./dist/form-field.js"
+    },
+    "./form-field/styles.css": "./dist/form-field.css",
+    "./input": {
+      "types": "./dist/input/index.d.ts",
+      "default": "./dist/input.js"
+    },
+    "./input/styles.css": "./dist/input.css",
+    "./toggle": {
+      "types": "./dist/toggle/index.d.ts",
+      "default": "./dist/toggle.js"
+    },
+    "./toggle/styles.css": "./dist/toggle.css",
+    "./checkbox": {
+      "types": "./dist/checkbox/index.d.ts",
+      "default": "./dist/checkbox.js"
+    },
+    "./checkbox/styles.css": "./dist/checkbox.css",
+    "./rating": {
+      "types": "./dist/rating/index.d.ts",
+      "default": "./dist/rating.js"
+    },
+    "./rating/styles.css": "./dist/rating.css",
+    "./radio": {
+      "types": "./dist/radio/index.d.ts",
+      "default": "./dist/radio.js"
+    },
+    "./radio/styles.css": "./dist/radio.css",
+    "./tooltip": {
+      "types": "./dist/tooltip/index.d.ts",
+      "default": "./dist/tooltip.js"
+    },
+    "./tooltip/styles.css": "./dist/tooltip.css",
+    "./tooltip/overflow": {
+      "types": "./dist/tooltip/overflow/index.d.ts",
+      "default": "./dist/tooltip/overflow.js"
+    },
+    "./tooltip/overflow/styles.css": "./dist/tooltip/overflow.css"
+  },
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "scripts": {
+    "generate-icons": "wireit",
+    "build": "wireit",
+    "typecheck": "wireit",
+    "test": "wireit"
+  },
+  "peerDependencies": {
+    "@amadeus-it-group/tansu": "^2.0.0",
+    "@floating-ui/dom": "^1.6.12",
+    "esm-env": "^1.2.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "dependencies": {
+    "@design-factory/core": "0.0.0-SNAPSHOT",
+    "clsx": "^2.1.1"
+  },
+  "devDependencies": {
+    "@design-factory/components-styles": "0.0.0-SNAPSHOT",
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "sass": "^1.101.0",
+    "vite": "^8.1.5"
+  },
+  "wireit": {
+    "generate-icons": {
+      "command": "node scripts/generate-icons.js",
+      "files": [
+        "scripts/generate-icons.js",
+        "../../components/icons/svg/**/*.svg"
+      ],
+      "output": [
+        "src/icon/component-icons.gen.tsx"
+      ]
+    },
+    "build": {
+      "command": "vite build && tsc -p tsconfig.build.json && node scripts/prepare-package.js && node ../../../scripts/cleanPackageJson.js dist/package.json",
+      "dependencies": [
+        "../../components/core:build",
+        "generate-icons"
+      ],
+      "files": [
+        "src/**",
+        "vite.config.ts",
+        "tsconfig*.json",
+        "package.json",
+        "scripts/prepare-package.js",
+        "../README.md",
+        "../../components/styles/button/**",
+        "../../components/styles/buttongroup/**",
+        "../../components/styles/card/**",
+        "../../components/styles/dropdown/**",
+        "../../components/styles/icon/**",
+        "../../components/styles/separator/**",
+        "../../components/styles/alert/**",
+        "../../components/styles/accordion/**",
+        "../../components/styles/badge/**",
+        "../../components/styles/breadcrumb/**",
+        "../../components/styles/tag/**",
+        "../../components/styles/form-field/**",
+        "../../components/styles/checkbox/**",
+        "../../components/styles/label/**",
+        "../../components/styles/tooltip/**",
+        "../../components/styles/rating/**",
+        "../../components/styles/radio/**",
+        "../../../LICENSE",
+        "../../../scripts/cleanPackageJson.js",
+        "../../../tsconfig.json"
+      ],
+      "output": [
+        "dist/**"
+      ]
+    },
+    "typecheck": {
+      "command": "tsc --noEmit",
+      "dependencies": [
+        "../../components/core:build",
+        "generate-icons"
+      ]
+    },
+    "test": {
+      "command": "vitest run",
+      "dependencies": [
+        "../../components/core:build",
+        "generate-icons"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<form [formRoot]="form">
+  <div class="row row-cols-1 row-cols-xl-2 g-5 mb-5">
+    <df-form-field>
+      <df-label>Last Name</df-label>
+      <input dfInput type="text" [formField]="form.lastName" autocomplete="family-name" />
+      <df-error on="required">Please provide the field.</df-error>
+      <df-error on="minLength maxLength">Field must be between 2 and 20 characters long.</df-error>
+      <df-error on="pattern">Field must contain only alphabetic characters.</df-error>
+    </df-form-field>
+    <df-form-field>
+      <df-label>First Name</df-label>
+      <input dfInput type="text" [formField]="form.firstName" autocomplete="given-name" />
+      <df-error on="required">Please provide the field.</df-error>
+      <df-error on="minLength maxLength">Field must be between 2 and 20 characters long.</df-error>
+      <df-error on="pattern">Field must contain only alphabetic characters.</df-error>
+    </df-form-field>
+  </div>
+  <div class="d-flex gap-5">
+    <button dfButton type="submit">Submit</button>
+    <button dfButton type="reset" appearance="outline" (click)="reset()">Reset</button>
+  </div>
+</form>

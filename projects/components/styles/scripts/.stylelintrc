@@ -1,0 +1,17 @@
+{
+  "extends": ["../.stylelintrc"],
+  "referenceFiles": ["../../../tokens/css/root-light.css", "../../../tokens/css/root-dark.css"],
+  "rules": {
+    "declaration-property-value-no-unknown": true,
+    "selector-no-invalid": true,
+    "selector-no-unmatchable": true,
+    "selector-type-no-unknown": true,
+    "value-no-invalid": true,
+    "rule-empty-line-before": null,
+    "selector-attribute-quotes": null,
+    "at-rule-empty-line-before": null,
+    "selector-not-notation": null,
+    "custom-property-empty-line-before": null,
+    "declaration-empty-line-before": null
+  }
+}

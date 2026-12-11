@@ -1,0 +1,8 @@
+.vertical-separator {
+  width: 1px;
+  color: var(--df-color-inert-neutral-main-border);
+  background-color: currentColor;
+  display: inline-block;
+  height: 100%;
+  opacity: $hr-opacity;
+}

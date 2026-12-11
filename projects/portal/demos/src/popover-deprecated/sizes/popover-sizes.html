@@ -1,0 +1,52 @@
+<ng-template #popContentDefault>
+  <p class="mb-3">Vivamus sagittis lacus vel augue laoreet rutrum faucibus.</p>
+  <p class="mb-0">
+    <a href="javascript:void(0);">Learn more</a>
+  </p>
+</ng-template>
+
+<ng-template #popContentSmall>
+  <p class="mb-3">Vivamus sagittis lacus vel augue laoreet rutrum faucibus.</p>
+  <p class="mb-0">
+    <a href="javascript:void(0);">Learn more</a>
+  </p>
+</ng-template>
+
+<ng-template #popContentLarge>
+  <p class="mb-4">Vivamus sagittis lacus vel augue laoreet rutrum faucibus.</p>
+  <p class="mb-0">
+    <a href="javascript:void(0);">Learn more</a>
+  </p>
+</ng-template>
+
+<div class="row g-3">
+  <div class="col-auto">
+    <button
+      dfButton
+      appearance="outline"
+      class="me-2"
+      [ngbPopover]="popContentSmall"
+      popoverTitle="Pop title"
+      popoverClass="popover-sm"
+    >
+      Small
+    </button>
+  </div>
+  <div class="col-auto">
+    <button dfButton appearance="outline" class="me-2" [ngbPopover]="popContentDefault" popoverTitle="Pop title">
+      Default
+    </button>
+  </div>
+  <div class="col-auto">
+    <button
+      dfButton
+      appearance="outline"
+      class="me-2"
+      [ngbPopover]="popContentLarge"
+      popoverTitle="Pop title"
+      popoverClass="popover-lg"
+    >
+      Large
+    </button>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+@use '@design-factory/styles/scss/mixins/transitions' as df-transitions;
+
+@mixin control-container() {
+  display: block;
+  font-family: inherit;
+  font-size: var(--df-typo-sizing-default);
+  font-weight: var(--df-typo-weight-regular);
+  line-height: 1.5;
+  margin: 0;
+  color: var(--df-color-neutral-alt-default-foreground);
+  appearance: none;
+  background-color: var(--df-color-neutral-alt-default-background);
+  background-clip: padding-box;
+  border: 1px solid var(--df-color-input-border);
+  border-radius: var(--df-borderRadius-main-medium);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  padding-inline: var(--df-spacing-3);
+
+  @include df-transitions.df-transition(border-color 0.15s ease-in-out, outline-color 0.15s ease-in-out);
+}

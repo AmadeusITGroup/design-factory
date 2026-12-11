@@ -1,0 +1,36 @@
+<div dir="rtl">
+  <p class="text-muted small mb-3">This section is wrapped in a <code>dir="rtl"</code> container</p>
+
+  <df-label [for]="dirSingleSlider">Single</df-label>
+  <df-slider min="0" max="100" #dirSingleSlider [(value)]="singleValue" [flip]="flip()" />
+
+  <df-label class="mt-5 d-block">Range</df-label>
+  <df-range-slider min="0" max="100" [(value)]="rangeValue" [flip]="flip()" [ariaLabel]="rangeAriaLabel" />
+
+  <div class="mt-8 d-flex gap-0">
+    <df-label [for]="dirVerticalSingleSlider" class="flex-fill">Vertical single</df-label>
+    <df-label class="flex-fill">Vertical range</df-label>
+  </div>
+  <div class="d-flex gap-0 slider-container">
+    <div class="flex-fill">
+      <df-slider vertical min="0" max="100" #dirVerticalSingleSlider [(value)]="verticalSingleValue" [flip]="flip()" />
+    </div>
+    <div class="flex-fill">
+      <df-range-slider
+        vertical
+        min="0"
+        max="100"
+        [(value)]="verticalRangeValue"
+        [flip]="flip()"
+        [ariaLabel]="rangeAriaLabel"
+      />
+    </div>
+  </div>
+</div>
+
+<df-separator class="my-6" />
+
+<div class="d-inline-grid gap-4 toggle-grid-columns">
+  <df-label [for]="flipToggle">Flip</df-label>
+  <df-toggle #flipToggle [(checked)]="flip" />
+</div>

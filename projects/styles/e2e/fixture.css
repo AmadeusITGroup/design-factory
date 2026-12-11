@@ -1,0 +1,10 @@
+.swatch {
+  display: grid;
+  width: 5.5rem;
+  height: 5.5rem;
+  place-items: center;
+}
+
+.contrast-sample {
+  background-color: #757575;
+}

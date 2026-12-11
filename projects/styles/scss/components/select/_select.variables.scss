@@ -1,0 +1,18 @@
+$form-select-bg-size: 16px 16px !default; // In pixels because image dimensions
+//TODO: we are forced to use the color instead of the token
+$form-select-indicator: url('data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3C!--!Font%20Awesome%20Pro%20v6.7.2%20by%20%40fontawesome%20-%20https%3A%2F%2Ffontawesome.com%20License%20-%20https%3A%2F%2Ffontawesome.com%2Flicense%20(Commercial%20License)%20Copyright%202026%20Fonticons%2C%20Inc.--%3E%3Cpath%20fill%3D%22%230c66e1%22%20d%3D%22M267.3%20395.3c-6.2%206.2-16.4%206.2-22.6%200l-192-192c-6.2-6.2-6.2-16.4%200-22.6s16.4-6.2%2022.6%200L256%20361.4%20436.7%20180.7c6.2-6.2%2016.4-6.2%2022.6%200s6.2%2016.4%200%2022.6l-192%20192z%22%2F%3E%3C%2Fsvg%3E') !default;
+
+$form-select-disabled-color: var(--df-color-disabled-main-foreground) !default;
+$form-select-disabled-bg: var(--df-color-disabled-main-background) !default;
+
+$form-select-color: var(--df-color-inert-neutral-main-foreground) !default;
+$form-select-bg: var(--df-color-inert-neutral-main-pageBackground) !default;
+
+$form-select-padding-x: $input-padding-x !default;
+$form-select-indicator-padding: calc(#{$form-select-padding-x} * 3) !default; // Extra padding for background-image
+$form-select-feedback-icon-padding-end: calc(
+  #{$form-select-padding-x} * 2.5 + #{$form-select-indicator-padding}
+) !default;
+
+$form-select-focus-box-shadow: none !default;
+$form-select-focus-border-color: unset !default;

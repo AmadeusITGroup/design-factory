@@ -1,0 +1,114 @@
+<div class="row">
+  <div class="col-lg-6 col-12">
+    <df-input-group class="mb-3">
+      <span class="fal fa-search"></span>
+      <input
+        type="search"
+        [formField]="iconSearchTermForm"
+        dfInput
+        placeholder="Search icons"
+        aria-label="Search icons"
+      />
+      <df-input-clear />
+    </df-input-group>
+  </div>
+  <div class="col-lg-6 col-12 mb-3">
+    <p class="my-2">{{ getIconList(selectedIconType()).length }} matching results</p>
+  </div>
+</div>
+
+<df-tabset aria-label="Icon categories" [selected]="selectedIconType()" (selectedChange)="selectTab($event)">
+  <df-tab [id]="iconType.LIGHT">
+    <ng-template dfTabLabel> <span class="fa-light fa-plane" aria-hidden="true"></span>Light-300 </ng-template>
+    <ng-template dfTabContent>
+      <p class="fst-italic">
+        To use this style you need to append the <strong>fa-light</strong> class.
+        <br />
+        Example: &lt;span class="fa-light fa-plane"&gt;&lt;/span&gt;
+        <span class="fa-solid fa-arrow-right px-5"></span> <span class="fa-light fa-plane"></span>
+      </p>
+      <ng-container *ngTemplateOutlet="iconExample; context: { iconType: iconType.LIGHT }" />
+    </ng-template>
+  </df-tab>
+  <df-tab [id]="iconType.SOLID">
+    <ng-template dfTabLabel> <span class="fa-solid fa-plane" aria-hidden="true"></span>Solid-900 </ng-template>
+    <ng-template dfTabContent>
+      <p class="fst-italic">
+        To use this style you need to append the <strong>fa-solid</strong> class.
+        <br />
+        Example: &lt;span class="fa-solid fa-plane"&gt;&lt;/span&gt;
+        <span class="fa-solid fa-arrow-right px-5"></span>
+        <span class="fa-solid fa-plane"></span>
+      </p>
+      <ng-container *ngTemplateOutlet="iconExample; context: { iconType: iconType.SOLID }" />
+    </ng-template>
+  </df-tab>
+  <df-tab [id]="iconType.BRAND">
+    <ng-template dfTabLabel> <span class="fa-light fa-copyright" aria-hidden="true"></span>Brand </ng-template>
+    <ng-template dfTabContent>
+      <p class="fst-italic">
+        To use this style you need to append the <strong>fa-brands</strong> class.
+        <br />
+        Example: &lt;span class="fa-brands fa-wikipedia-w"&gt;&lt;/span&gt;
+        <span class="fa-solid fa-arrow-right px-5"></span>
+        <span class="fa-brands fa-wikipedia-w"></span>
+      </p>
+      <ng-container *ngTemplateOutlet="iconExample; context: { iconType: iconType.BRAND }" />
+    </ng-template>
+  </df-tab>
+  <df-tab [id]="iconType.DF_LIGHT">
+    <ng-template dfTabLabel> <span class="icon-df-logo" aria-hidden="true"></span>DF icons light </ng-template>
+    <ng-template dfTabContent>
+      <p class="fst-italic">
+        To use this style you need to append the <strong>df-icon-light</strong> class.
+        <br />
+        Example: &lt;span class="df-icon-light icon-df-logo"&gt;&lt;/span&gt;
+        <span class="fa-solid fa-arrow-right px-5"></span>
+        <span class="df-icon-light icon-df-logo"></span>
+      </p>
+      <ng-container *ngTemplateOutlet="iconExample; context: { iconType: iconType.DF_LIGHT }" />
+    </ng-template>
+  </df-tab>
+  <df-tab [id]="iconType.DF_SOLID">
+    <ng-template dfTabLabel>
+      <span class="df-icon-solid icon-df-logo" aria-hidden="true"></span>DF icons solid
+    </ng-template>
+    <ng-template dfTabContent>
+      <p class="fst-italic">
+        To use this style you need to append the <strong>df-icon-solid</strong> class.
+        <br />
+        Example: &lt;span class="df-icon-solid icon-df-logo"&gt;&lt;/span&gt;
+        <span class="fa-solid fa-arrow-right px-5"></span>
+        <span class="df-icon-solid icon-df-logo"></span>
+      </p>
+      <ng-container *ngTemplateOutlet="iconExample; context: { iconType: iconType.DF_SOLID }" />
+    </ng-template>
+  </df-tab>
+</df-tabset>
+
+<ng-template #iconExample let-iconType="iconType">
+  @let iconList = getIconList(iconType);
+  <div class="row">
+    @for (icon of iconList | slice: (page() - 1) * pageSize : (page() - 1) * pageSize + pageSize; track icon) {
+      <div class="col-6 col-sm-4 col-lg-3">
+        <span class="container-icon">
+          <span [class]="[iconType, icon]"></span>
+        </span>
+        {{ icon }}
+      </div>
+    }
+  </div>
+  @if (iconList.length > pageSize) {
+    <div class="row pt-3 justify-content-center">
+      <div class="col-auto">
+        <df-pagination
+          aria-label="Icon search result pages"
+          [(page)]="page"
+          [pageSize]="pageSize"
+          [collectionSize]="iconList.length"
+          boundaryLinks
+        />
+      </div>
+    </div>
+  }
+</ng-template>

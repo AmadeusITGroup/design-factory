@@ -1,0 +1,23 @@
+<div class="d-flex flex-column align-items-start gap-4">
+  <df-checkbox-button-group aria-label="Content types">
+    <df-checkbox-button [formField]="contentTypesForm.images">Images</df-checkbox-button>
+    <df-checkbox-button [formField]="contentTypesForm.videos">Videos</df-checkbox-button>
+    <df-checkbox-button [formField]="contentTypesForm.documents">Documents</df-checkbox-button>
+  </df-checkbox-button-group>
+  <pre>Selected: {{ contentTypesForm().value() | json }}</pre>
+
+  <df-checkbox-button-group appearance="outline" aria-label="Statuses">
+    <df-checkbox-button [formField]="statusesForm.active">Active</df-checkbox-button>
+    <df-checkbox-button [formField]="statusesForm.pending">Pending</df-checkbox-button>
+    <df-checkbox-button [formField]="statusesForm.archived">Archived</df-checkbox-button>
+  </df-checkbox-button-group>
+  <pre>Selected: {{ statusesForm().value() | json }}</pre>
+
+  <df-checkbox-button-group size="sm" appearance="outline" spaced aria-label="Available times">
+    <df-checkbox-button [formField]="availableTimesForm.sixThirty">06:30</df-checkbox-button>
+    <df-checkbox-button [formField]="availableTimesForm.sevenThirty">07:30</df-checkbox-button>
+    <df-checkbox-button [formField]="availableTimesForm.eightThirty">08:30</df-checkbox-button>
+    <df-checkbox-button [formField]="availableTimesForm.nineThirty">09:30</df-checkbox-button>
+  </df-checkbox-button-group>
+  <pre>Selected: {{ availableTimesForm().value() | json }}</pre>
+</div>

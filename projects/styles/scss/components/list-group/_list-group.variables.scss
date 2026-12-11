@@ -1,0 +1,21 @@
+$list-group-color: var(--df-color-neutral-alt-default-foreground) !default;
+$list-group-bg: var(--df-color-primary-alt-default-background) !default;
+$list-group-border-color: var(--df-color-inert-neutral-main-border) !default;
+$list-group-border-width: 1px !default;
+$list-group-border-radius: var(--df-borderRadius-main-medium) !default;
+
+$list-group-item-padding-y: 0.6875rem !default; // 11.5px
+$list-group-item-padding-x: var(--df-spacing-5) !default;
+
+$list-group-hover-bg: var(--df-color-primary-alt-hovered-background) !default;
+$list-group-active-color: var(--df-color-neutral-alt-active-foreground) !default;
+$list-group-active-bg: var(--df-color-primary-alt-active-background) !default;
+
+$list-group-disabled-color: var(--df-color-disabled-main-foreground) !default;
+$list-group-disabled-bg: var(--df-color-disabled-main-background) !default;
+
+$list-group-action-color: var(--df-color-neutral-alt-default-foreground) !default;
+$list-group-action-hover-color: var(--df-color-neutral-alt-hovered-foreground) !default;
+
+$list-group-action-active-color: var(--df-color-neutral-alt-active-foreground) !default;
+$list-group-action-active-bg: var(--df-color-primary-alt-active-background) !default;

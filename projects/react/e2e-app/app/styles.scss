@@ -1,0 +1,8 @@
+@use '@design-factory/styles/scss/namespace' with (
+  $df-enable-rtl: true
+);
+
+// Minimal global styles for next-generation components
+@use '@design-factory/styles/scss/core';
+@use '@design-factory/styles/scss/icons';
+@use '@design-factory/styles/scss/amadeus-font';

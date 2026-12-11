@@ -1,0 +1,19 @@
+- group "Select your option(s)":
+    - text: ''
+    - checkbox "Option 1" [checked]
+    - text: Option 1
+    - checkbox "Option 2" [checked]
+    - text: Option 2
+    - checkbox "Option 3" [checked]
+    - text: Option 3
+- group "Select your option(s)":
+    - text: ''
+    - checkbox "Options summary" [checked=mixed]
+    - text: Options summary
+    - checkbox "Option 1" [checked]
+    - text: Option 1
+    - checkbox "Option 2"
+    - text: Option 2
+    - checkbox "Option 3" [checked]
+    - text: Option 3  Error message goes here
+- text: Select at least 1 option. This is a help message.

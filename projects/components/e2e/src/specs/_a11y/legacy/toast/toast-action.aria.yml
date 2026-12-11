@@ -1,0 +1,8 @@
+- alert:
+    - text: This is a toast with action
+    - button " Undo"
+- alert:
+    - text: This is a toast with action
+    - button " Undo"
+    - button "Close this toast message": 
+- button "Reset"

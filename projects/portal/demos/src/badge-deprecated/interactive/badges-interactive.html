@@ -1,0 +1,129 @@
+<section>
+  <h3>Status</h3>
+  <span
+    (click)="onClick('Success')"
+    (keyup)="onKey('Success', $event)"
+    class="badge bg-success me-3"
+    role="button"
+    tabindex="0"
+    >Success</span
+  >
+  <span
+    (click)="onClick('Error')"
+    (keyup)="onKey('Error', $event)"
+    class="badge bg-danger me-3"
+    role="button"
+    tabindex="0"
+    >Error</span
+  >
+  <span
+    (click)="onClick('Warning')"
+    (keyup)="onKey('Warning', $event)"
+    class="badge bg-warning me-3"
+    role="button"
+    tabindex="0"
+    >Warning</span
+  >
+  <span (click)="onClick('Info')" (keyup)="onKey('Info', $event)" class="badge bg-info me-3" role="button" tabindex="0"
+    >Info</span
+  >
+  <span
+    (click)="onClick('Neutral')"
+    (keyup)="onKey('Neutral', $event)"
+    class="badge bg-neutral me-3"
+    role="button"
+    tabindex="0"
+    >Neutral</span
+  >
+  <span
+    (click)="onClick('Chromatic1')"
+    (keyup)="onKey('Chromatic1', $event)"
+    class="badge bg-chromatic1 me-3"
+    role="button"
+    tabindex="0"
+    >Chromatic1</span
+  >
+  <span
+    (click)="onClick('Chromatic2')"
+    (keyup)="onKey('Chromatic2', $event)"
+    class="badge bg-chromatic2 me-3"
+    role="button"
+    tabindex="0"
+    >Chromatic2</span
+  >
+  <span (click)="onClick('Tip')" (keyup)="onKey('Tip', $event)" class="badge bg-tip me-3" role="button" tabindex="0"
+    >Tip</span
+  >
+  <span class="p-2 bg-neutral d-inline-flex">
+    <span (click)="onClick('White')" (keyup)="onKey('White', $event)" class="badge bg-white" role="button" tabindex="0"
+      >White</span
+    >
+  </span>
+
+  <h3 class="mt-4">Status in soft</h3>
+  <span
+    (click)="onClick('Success in soft')"
+    (keyup)="onKey('Success in soft', $event)"
+    class="badge bg-success-soft me-3"
+    role="button"
+    tabindex="0"
+    >Success</span
+  >
+  <span
+    (click)="onClick('Error in soft')"
+    (keyup)="onKey('Error in soft', $event)"
+    class="badge bg-danger-soft me-3"
+    role="button"
+    tabindex="0"
+    >Error</span
+  >
+  <span
+    (click)="onClick('Warning in soft')"
+    (keyup)="onKey('Warning in soft', $event)"
+    class="badge bg-warning-soft me-3"
+    role="button"
+    tabindex="0"
+    >Warning</span
+  >
+  <span
+    (click)="onClick('Info in soft')"
+    (keyup)="onKey('Info in soft', $event)"
+    class="badge bg-info-soft me-3"
+    role="button"
+    tabindex="0"
+    >Info</span
+  >
+  <span
+    (click)="onClick('Neutral in soft')"
+    (keyup)="onKey('Neutral in soft', $event)"
+    class="badge bg-neutral-soft me-3"
+    role="button"
+    tabindex="0"
+    >Neutral</span
+  >
+  <span
+    (click)="onClick('Chromatic1 in soft')"
+    (keyup)="onKey('Chromatic1 in soft', $event)"
+    class="badge bg-chromatic1-soft me-3"
+    role="button"
+    tabindex="0"
+    >Chromatic1</span
+  >
+  <span
+    (click)="onClick('Chromatic2 in soft')"
+    (keyup)="onKey('Chromatic2 in soft', $event)"
+    class="badge bg-chromatic2-soft me-3"
+    role="button"
+    tabindex="0"
+    >Chromatic2</span
+  >
+  <span
+    (click)="onClick('Tip in soft')"
+    (keyup)="onKey('Tip in soft', $event)"
+    class="badge bg-tip-soft me-3"
+    role="button"
+    tabindex="0"
+    >Tip</span
+  >
+</section>
+<pre class="mt-2">{{ badgeActionText() }}</pre>

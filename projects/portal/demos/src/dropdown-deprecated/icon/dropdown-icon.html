@@ -1,0 +1,40 @@
+<div class="d-flex gap-3">
+  <div ngbDropdown>
+    <button type="button" class="btn btn-primary" id="dropdownIcon1" ngbDropdownToggle>
+      <span class="fa-light fa-plane" aria-hidden="true"></span>
+      Primary dropdown
+    </button>
+    <div ngbDropdownMenu aria-labelledby="dropdownIcon1">
+      @for (label of options; track label; let id = $index) {
+        <button
+          type="button"
+          ngbDropdownItem
+          class="dropdown-item"
+          [class.active]="id === dropdownSelected[0]()"
+          (click)="dropdownSelect(0, id)"
+        >
+          {{ label }}
+        </button>
+      }
+    </div>
+  </div>
+  <div ngbDropdown>
+    <button type="button" class="btn btn-outline-primary" id="dropdownIcon2" ngbDropdownToggle>
+      <span class="fa-light fa-plane" aria-hidden="true"></span>
+      Secondary dropdown
+    </button>
+    <div ngbDropdownMenu aria-labelledby="dropdownIcon2">
+      @for (label of options; track label; let id = $index) {
+        <button
+          type="button"
+          ngbDropdownItem
+          class="dropdown-item"
+          [class.active]="id === dropdownSelected[1]()"
+          (click)="dropdownSelect(1, id)"
+        >
+          {{ label }}
+        </button>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<div>
+  <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+    <button type="button" class="btn btn-outline-primary">1</button>
+    <button type="button" class="btn btn-outline-primary">2</button>
+
+    <div ngbDropdown class="btn-group" role="group">
+      <button class="btn btn-outline-primary dropdown-toggle" id="btnDropdownNested1" ngbDropdownToggle>
+        Toggle dropdown
+      </button>
+      <div ngbDropdownMenu aria-labelledby="btnDropdownNested1">
+        <button ngbDropdownItem class="dropdown-item">Action - 1</button>
+        <button ngbDropdownItem class="dropdown-item">Another Action</button>
+        <button ngbDropdownItem class="dropdown-item">Something else is here</button>
+      </div>
+    </div>
+  </div>
+</div>

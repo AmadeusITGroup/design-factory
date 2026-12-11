@@ -1,0 +1,112 @@
+{
+  "name": "@design-factory/components-styles",
+  "description": "Shared SCSS primitives for DF components",
+  "license": "BSD-3-Clause",
+  "version": "0.0.0-SNAPSHOT",
+  "private": true,
+  "scripts": {
+    "stylelint": "wireit",
+    "stylelint:scss": "wireit",
+    "stylelint:css": "wireit"
+  },
+  "peerDependencies": {
+    "@design-factory/styles": "0.0.0-SNAPSHOT",
+    "@design-factory/tokens": "0.0.0-SNAPSHOT"
+  },
+  "peerDependenciesMeta": {
+    "@design-factory/styles": {
+      "optional": true
+    },
+    "@design-factory/tokens": {
+      "optional": true
+    }
+  },
+  "exports": {
+    "./accordion": "./accordion/accordion.scss",
+    "./accordion/accordion-item": "./accordion/accordion-item.scss",
+    "./accordion/accordion-item-interactive": "./accordion/accordion-item-interactive.scss",
+    "./accordion/accordion-item-selectable": "./accordion/accordion-item-selectable.scss",
+    "./alert": "./alert/alert.scss",
+    "./badge": "./badge/badge.scss",
+    "./breadcrumb": "./breadcrumb/breadcrumb.scss",
+    "./button": "./button/button.scss",
+    "./buttongroup": "./buttongroup/buttongroup.scss",
+    "./buttongroup/checkbox-button": "./buttongroup/checkbox-button.scss",
+    "./buttongroup/radiobutton": "./buttongroup/radiobutton.scss",
+    "./card": "./card/card.scss",
+    "./card/checkbox": "./card/card-checkbox.scss",
+    "./card/radio": "./card/card-radio.scss",
+    "./checkbox": "./checkbox/checkbox.scss",
+    "./checkbox-group": "./checkbox/checkbox-group.scss",
+    "./dropdown": "./dropdown/dropdown.scss",
+    "./form-field": "./form-field/form-field.scss",
+    "./label": "./label/label.scss",
+    "./list-group": "./list-group/list-group.scss",
+    "./modal": "./modal/modal.scss",
+    "./pagination": "./pagination/pagination.scss",
+    "./popover": "./popover/popover.scss",
+    "./progressindicator/loader": "./progressindicator/loader.scss",
+    "./progressindicator/progressbar": "./progressindicator/progressbar.scss",
+    "./icon": "./icon/icon.scss",
+    "./input": "./input/input.scss",
+    "./input-group": "./input/input-group.scss",
+    "./textarea": "./input/textarea.scss",
+    "./radio": "./radio/radio.scss",
+    "./select": "./select/select.scss",
+    "./rating": "./rating/rating.scss",
+    "./separator": "./separator/separator.scss",
+    "./skeleton": "./skeleton/skeleton.scss",
+    "./scrollspy": "./scrollspy/scrollspy.scss",
+    "./tag": "./tag/tag.scss",
+    "./tooltip": "./tooltip/tooltip.scss",
+    "./tooltip/overflow-tooltip": "./tooltip/overflow-tooltip.scss",
+    "./topnav/app-container": "./topnav/app-container.scss",
+    "./topnav/env-banner": "./topnav/env-banner.scss",
+    "./topnav/brand": "./topnav/brand.scss",
+    "./topnav/link": "./topnav/link.scss",
+    "./topnav/navigation": "./topnav/navigation.scss",
+    "./topnav/quick-actions": "./topnav/quick-actions.scss",
+    "./topnav/topnav": "./topnav/topnav.scss",
+    "./drawer": "./drawer/drawer.scss",
+    "./sidenav": "./sidenav/sidenav.scss",
+    "./tabset": "./tabset/tabset.scss",
+    "./slider": "./slider/slider.scss",
+    "./toggle": "./toggle/toggle.scss",
+    "./toast": "./toast/toast.scss"
+  },
+  "sideEffects": [
+    "*/*.scss",
+    "**/*.scss"
+  ],
+  "wireit": {
+    "stylelint:scss": {
+      "command": "stylelint \"**/*.scss\"",
+      "dependencies": [
+        "../../stylelint:build"
+      ]
+    },
+    "build-validation-css": {
+      "command": "node ./scripts/build-validation-css.js",
+      "files": [
+        "scripts/build-validation-css.js",
+        "**/*.scss"
+      ],
+      "output": [
+        "scripts/validation.gen.css"
+      ]
+    },
+    "stylelint:css": {
+      "command": "stylelint scripts/validation.gen.css",
+      "dependencies": [
+        "../../stylelint:build",
+        "build-validation-css"
+      ]
+    },
+    "stylelint": {
+      "dependencies": [
+        "stylelint:scss",
+        "stylelint:css"
+      ]
+    }
+  }
+}

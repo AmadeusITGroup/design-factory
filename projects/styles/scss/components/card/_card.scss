@@ -1,0 +1,167 @@
+.card.btn {
+  --df-btn-font-weight: var(--df-typo-weight-regular);
+}
+
+.card {
+  box-shadow: var(--df-card-box-shadow);
+
+  .btn {
+    --df-inner-box-shadow-color: var(--df-color-inert-neutral-main-background);
+  }
+
+  .card-title {
+    font-weight: var(--df-typo-weight-medium);
+  }
+
+  .card-text {
+    margin-block-end: var(--df-spacing-5);
+
+    &:last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  .card-subtitle {
+    margin-block-end: var(--df-spacing-5);
+  }
+
+  &.btn.btn-outline-primary {
+    display: block;
+    text-align: start;
+    color: var(--df-color-neutral-alt-default-foreground);
+    border: 1px solid var(--df-color-inert-neutral-main-border);
+    border-radius: var(--df-borderRadius-main-small);
+    height: inherit;
+
+    &:focus-visible {
+      --df-box-shadow-color: var(--df-color-focus-main-border);
+
+      &:not(:hover):not(:active) {
+        color: var(--df-color-neutral-alt-default-foreground);
+        border-color: var(--df-color-inert-neutral-main-border);
+      }
+    }
+
+    &:not([aria-disabled='true']):not([disabled]):not(.disabled) {
+      &.df-card-selected {
+        background-color: var(--df-color-primary-alt-active-background);
+      }
+
+      &:hover {
+        background-color: var(--df-color-primary-alt-hovered-background);
+        border-color: var(--df-color-inert-neutral-main-border);
+
+        &:active {
+          background-color: var(--df-btn-active-bg);
+          border-color: var(--df-color-inert-neutral-main-border);
+        }
+      }
+
+      &:active {
+        border-color: var(--df-color-inert-neutral-main-border);
+      }
+    }
+
+    &[aria-disabled='true'],
+    &[aria-disabled='true']:hover,
+    &[aria-disabled='true']:active,
+    &.disabled,
+    &[disabled],
+    &[disabled]:hover,
+    &[disabled]:active,
+    &.disabled:hover,
+    &.disabled:active {
+      --df-secondary-color: var(
+        --df-color-disabled-main-foreground
+      ); //Override text-muted color TODO check when doing wrappers
+
+      color: var(--df-color-disabled-main-foreground);
+      background-color: var(--df-color-disabled-main-background);
+
+      cursor: not-allowed;
+    }
+  }
+}
+
+.card-group,
+.df-accordion-card {
+  //redefine BS variables to use for card group and accordion card //TODO: remove when removing accordion cards
+  --df-card-box-shadow: #{$card-box-shadow};
+  --df-card-border-radius: #{$card-border-radius};
+}
+
+.df-accordion-card {
+  box-shadow: var(--df-card-box-shadow);
+  border-radius: var(--df-card-border-radius);
+
+  &.card,
+  & > .card {
+    box-shadow: none;
+
+    .card-header {
+      border-bottom-width: 0;
+      background-color: var(--df-color-inert-neutral-main-background);
+    }
+
+    .card-body {
+      border-top: none;
+    }
+
+    &:not(:last-of-type) {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      border-bottom-width: 0;
+    }
+
+    &:not(:first-of-type) {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+
+      border-top: 1px solid var(--df-color-inert-neutral-main-border);
+    }
+
+    &:last-of-type .card-header {
+      border-bottom-left-radius: var(--df-card-border-radius);
+      border-bottom-right-radius: var(--df-card-border-radius);
+    }
+  }
+}
+
+@include media-breakpoint-up(md) {
+  .card-group {
+    box-shadow: var(--df-card-box-shadow);
+    border-radius: var(--df-card-border-radius);
+
+    .card {
+      border-radius: 0;
+
+      &:not(:last-of-type) {
+        border-inline-end: 1px solid var(--df-color-inert-neutral-main-border);
+      }
+
+      .card-img-top {
+        border-radius: 0;
+      }
+
+      &:first-of-type {
+        border-end-start-radius: var(--df-card-border-radius);
+
+        &,
+        & .card-img-top {
+          border-start-start-radius: var(--df-card-border-radius);
+          border-start-end-radius: 0;
+        }
+      }
+
+      &:last-of-type {
+        border-end-end-radius: var(--df-card-border-radius);
+
+        &,
+        & .card-img-top {
+          border-start-end-radius: var(--df-card-border-radius);
+          border-start-start-radius: 0;
+        }
+      }
+    }
+  }
+}

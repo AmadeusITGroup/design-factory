@@ -1,0 +1,96 @@
+<p>
+  Language fonts support is not enabled by default. To enable this - need to add parent selector for language on root
+  HTML tag (e.g. <code>lang</code> attribute) and attach language font faces using
+  <code>df-fonts-multi-lang-*</code> SCSS mixins.
+</p>
+
+<h1 class="text-primary">Cyrillic</h1>
+<p>Fonts to support letters from Russian, Ukrainian, Belarusian, Bulgarian, Macedonian languages.</p>
+<p>SCSS mixin to use: <code>df-fonts-multi-lang-cyrillic($parent-selector)</code>.</p>
+<p>Example: <code>&#64;include df-fonts-multi-lang-cyrillic(':lang(ua)');</code></p>
+
+<div lang="ua">
+  <h1 class="display-1">АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШҐЄІЇЎ</h1>
+  <h1>АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШҐЄІЇЎ</h1>
+  <p>АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШҐЄІЇЎ</p>
+</div>
+
+<df-separator class="mt-5 mb-5" />
+<h1 class="text-primary">Cyrillic extended</h1>
+<p>Fonts to support letters from Kazakh, Tajik, Kirghiz, Mongolian languages.</p>
+<p>SCSS mixin to use: <code>df-fonts-multi-lang-cyrillic-extended($parent-selector)</code>.</p>
+<p>Example: <code>&#64;include df-fonts-multi-lang-cyrillic-extended(':lang(kk)');</code></p>
+<div lang="kk">
+  <h1 class="display-1">АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШӮӯФфХхҲҳЧчҶҷӘҒҚҢӨҰҮҺІөзңкк</h1>
+  <h1>АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШӮӯФфХхҲҳЧчҶҷӘҒҚҢӨҰҮҺІөзңкк</h1>
+  <p>АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШӮӯФфХхҲҳЧчҶҷӘҒҚҢӨҰҮҺІөзңкк</p>
+</div>
+<df-separator class="mt-5 mb-5" />
+<h1 class="text-primary">Georgian</h1>
+<p>SCSS mixin to use: <code>df-fonts-multi-lang-georgian($parent-selector)</code>.</p>
+<p>Example: <code>&#64;include df-fonts-multi-lang-georgian(':lang(ka)');</code></p>
+<div lang="ka">
+  <h1 class="display-1">აბგდევზჱთიკლმნჲოპჟრსტჳუფქღყშჩცძწჭხჴჯჰჵჶჷჸ</h1>
+  <h1>აბგდევზჱთიკლმნჲოპჟრსტჳუფქღყშჩცძწჭხჴჯჰჵჶჷჸ</h1>
+  <p>აბგდევზჱთიკლმნჲოპჟრსტჳუფქღყშჩცძწჭხჴჯჰჵჶჷჸ</p>
+</div>
+<df-separator class="mt-5 mb-5" />
+<h1 class="text-primary">Hebrew</h1>
+<p>SCSS mixin to use: <code>df-fonts-multi-lang-hebrew($parent-selector)</code>.</p>
+<p>Example: <code>&#64;include df-fonts-multi-lang-hebrew(':lang(he)');</code></p>
+<div lang="he">
+  <h1 class="display-1">אבּבגדהוזחטיכּלמנסעפּפצקרשׁשׂתּת</h1>
+  <h1>אבּבגדהוזחטיכּלמנסעפּפצקרשׁשׂתּת</h1>
+  <p>אבּבגדהוזחטיכּלמנסעפּפצקרשׁשׂתּת</p>
+</div>
+<df-separator class="mt-5 mb-5" />
+<h1 class="text-primary">Arabic</h1>
+<p>SCSS mixin to use <code>df-fonts-multi-lang-arabic($parent-selector)</code>.</p>
+<p>Example: <code>&#64;include df-fonts-multi-lang-arabic(':lang(ar)');</code></p>
+<div lang="ar">
+  <h1 class="display-1">ابتثجحخدذرزسشصضطظعغفقكلمنهوي</h1>
+  <h1>ابتثجحخدذرزسشصضطظعغفقكلمنهوي</h1>
+  <p>ابتثجحخدذرزسشصضطظعغفقكلمنهوي</p>
+</div>
+<df-separator class="mt-5 mb-5" />
+<h1 class="text-primary">Chinese</h1>
+<p>SCSS mixin to use: <code>df-fonts-multi-lang-chinese($parent-selector)</code>.</p>
+<p>Example: <code>&#64;include df-fonts-multi-lang-chinese(':lang(zh)');</code></p>
+<div lang="zh">
+  <h1 class="display-1">诶比西迪伊艾弗吉艾尺艾杰开艾勒艾马艾娜哦屁吉吾艾儿艾丝提伊吾维豆贝尔维艾克斯吾艾贼德</h1>
+  <h1>诶比西迪伊艾弗吉艾尺艾杰开艾勒艾马艾娜哦屁吉吾艾儿艾丝提伊吾维豆贝尔维艾克斯吾艾贼德</h1>
+  <p>诶比西迪伊艾弗吉艾尺艾杰开艾勒艾马艾娜哦屁吉吾艾儿艾丝提伊吾维豆贝尔维艾克斯吾艾贼德</p>
+</div>
+<df-separator class="mt-5 mb-5" />
+<h1 class="text-primary">Japanese</h1>
+<p>SCSS mixin to use: <code>df-fonts-multi-lang-japanese($parent-selector)</code>.</p>
+<p>Example: <code>&#64;include df-fonts-multi-lang-japanese(':lang(ja)');</code></p>
+<div lang="ja">
+  <h1 class="display-1">
+    ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖ゙゚゛゜ゝゞゟ
+  </h1>
+  <h1>
+    ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖ゙゚゛゜ゝゞゟ
+  </h1>
+  <p>
+    ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖ゙゚゛゜ゝゞゟ
+  </p>
+</div>
+<df-separator class="mt-5 mb-5" />
+<h1 class="text-primary">Korean</h1>
+<p>SCSS mixin to use: <code>df-fonts-multi-lang-korean($parent-selector)</code>.</p>
+<p>Example: <code>&#64;include df-fonts-multi-lang-korean(':lang(ko)');</code></p>
+<div lang="ko">
+  <h1 class="display-1">
+    ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㆁ ㅋ ㅌ ㅍ ㅈ ㅊ ㅿ ㅇ ㅎ ㅏ ㅑ ㅓ ㅕ ㅗ ㅛ ㅜ ㅠ ㅡ ㅣ ㆍㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅈ ㅊ ㅋ ㅌ ㅍ
+    ㅎ ㄲ ㄸ ㅃ ㅆ ㅉ ㅇ ㅏ ㅑ ㅓ ㅕ ㅗ ㅛ ㅜ ㅠ ㅡ ㅣ ㅐ ㅒ ㅔ ㅖ ㅚ ㅟ ㅢ ㅘ ㅝ ㅙ ㅞ
+  </h1>
+  <h1>
+    ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㆁ ㅋ ㅌ ㅍ ㅈ ㅊ ㅿ ㅇ ㅎ ㅏ ㅑ ㅓ ㅕ ㅗ ㅛ ㅜ ㅠ ㅡ ㅣ ㆍㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅈ ㅊ ㅋ ㅌ ㅍ
+    ㅎ ㄲ ㄸ ㅃ ㅆ ㅉ ㅇ ㅏ ㅑ ㅓ ㅕ ㅗ ㅛ ㅜ ㅠ ㅡ ㅣ ㅐ ㅒ ㅔ ㅖ ㅚ ㅟ ㅢ ㅘ ㅝ ㅙ ㅞ
+  </h1>
+  <p>
+    ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㆁ ㅋ ㅌ ㅍ ㅈ ㅊ ㅿ ㅇ ㅎ ㅏ ㅑ ㅓ ㅕ ㅗ ㅛ ㅜ ㅠ ㅡ ㅣ ㆍㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅈ ㅊ ㅋ ㅌ ㅍ
+    ㅎ ㄲ ㄸ ㅃ ㅆ ㅉ ㅇ ㅏ ㅑ ㅓ ㅕ ㅗ ㅛ ㅜ ㅠ ㅡ ㅣ ㅐ ㅒ ㅔ ㅖ ㅚ ㅟ ㅢ ㅘ ㅝ ㅙ ㅞ
+  </p>
+</div>

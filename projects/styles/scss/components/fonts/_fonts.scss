@@ -1,0 +1,39 @@
+.df-recommend,
+.df-not-recommend,
+.df-warning {
+  font-size: 1.125rem;
+  font-weight: var(--df-typo-weight-regular);
+  line-height: 1.1;
+  border-bottom: 3px solid;
+  padding-bottom: var(--df-spacing-3);
+  margin-bottom: var(--df-spacing-5);
+
+  &:before {
+    font-family: 'Font Awesome 6 Pro', sans-serif;
+    font-weight: 900;
+    margin-inline-end: var(--df-spacing-3);
+  }
+}
+
+.df-recommend {
+  color: var(--df-color-success-alt-default-foreground);
+  &:before {
+    content: '\f058'; // fa-check-circle
+  }
+}
+
+.df-not-recommend {
+  color: var(--df-color-danger-alt-default-foreground);
+  &:before {
+    content: '\f056'; // fa-minus-circle
+  }
+}
+
+.df-warning {
+  color: var(--df-color-warning-alt-default-foreground);
+  border-color: var(--df-color-warning-alt-default-border);
+  &:before {
+    content: '\f071'; // fa-exclamation-triangle
+    color: var(--df-color-icon-warning-foreground);
+  }
+}

@@ -1,0 +1,17 @@
+.df-separator {
+  display: block;
+  background-color: var(--df-color-inert-neutral-main-border);
+  border: 0;
+  margin: 0;
+}
+
+.df-separator-horizontal {
+  width: 100%;
+  height: 1px;
+}
+
+.df-separator-vertical {
+  display: inline-block;
+  width: 1px;
+  height: 100%;
+}

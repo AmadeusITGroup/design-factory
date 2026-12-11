@@ -1,0 +1,17 @@
+<div class="d-flex flex-column gap-5">
+  <div>
+    <df-label class="mb-2" [for]="defaultRating">Default</df-label>
+    <df-rating #defaultRating [(value)]="rating" />
+    <p class="mb-0">
+      Value: <strong>{{ rating() }}</strong>
+    </p>
+  </div>
+
+  <div>
+    <df-label class="mb-2" [for]="resettable">Resettable</df-label>
+    <df-rating #resettable [(value)]="resettableRating" resettable />
+    <p class="mb-0">
+      Value: <strong>{{ resettableRating() ?? 'null' }}</strong>. Select the current value again to clear it.
+    </p>
+  </div>
+</div>

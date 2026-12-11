@@ -1,0 +1,19 @@
+ngb-toast.toast-warning {
+  border-width: 2px;
+}
+
+.toast .toast-body {
+  padding: 0;
+}
+
+.toast-container {
+  position: fixed;
+}
+
+[dfInsertToastIcon].df-toast-subtle {
+  margin-block-end: 1rem;
+}
+
+.floating-centered-toast {
+  margin-inline: auto;
+}

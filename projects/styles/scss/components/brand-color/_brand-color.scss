@@ -1,0 +1,6 @@
+@use 'brand-color.mixins' as brand-color-mixins;
+
+// We need this mixin to achieve the outline focus in buttons on different backgrounds
+@each $key, $utility in $utilities {
+  @include brand-color-mixins.df-bg-color-css-var($utility);
+}

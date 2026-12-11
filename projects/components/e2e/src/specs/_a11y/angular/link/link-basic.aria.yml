@@ -1,0 +1,5 @@
+- paragraph:
+    - text: Visit the
+    - link "documentation":
+        - /url: /destination
+    - text: for more details.

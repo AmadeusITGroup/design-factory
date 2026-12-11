@@ -1,0 +1,5 @@
+- text: Before (no margin)
+- separator
+- text: After (no margin) Before with margin
+- separator
+- text: After with margin

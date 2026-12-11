@@ -1,0 +1,91 @@
+<form class="form-sm" [formGroup]="pageNbrOfItemsGroup" novalidate>
+  <ng-template #myItemsPerPage>
+    <div class="form-group ms-auto d-flex flex-nowrap df-pagination-secondary-elements">
+      <df-label [for]="pageSizeSelect" class="d-flex align-items-center text-nowrap" size="sm">Items per page</df-label>
+      <df-select #pageSizeSelect class="ms-3" size="sm" [options]="pageSizeOptions" formControlName="list" />
+    </div>
+  </ng-template>
+  <div class="d-flex flex-column">
+    <div class="d-flex flex-row-reverse">
+      <button
+        dfIconButton
+        appearance="outline"
+        variant="neutral"
+        [dfPopover]="columnsPopover"
+        aria-label="Select the columns"
+        class="fal fa-cog"
+      ></button>
+      <df-popover #columnsPopover placement="bottom-end auto">
+        <ng-template>
+          <df-popover-header>Select the columns</df-popover-header>
+          <df-popover-body>
+            <form [formGroup]="popupGroup" novalidate>
+              <div formArrayName="checkboxArray">
+                @for (item of columnDefs; track item; let i = $index) {
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" [id]="item.field" [formControlName]="i" />
+                    <label class="form-check-label" [for]="item.field">{{ item.field }}</label>
+                    <!-- did not custom the checkbox label: need to think of a solution here (translation...)-->
+                  </div>
+                }
+              </div>
+            </form>
+          </df-popover-body>
+        </ng-template>
+      </df-popover>
+    </div>
+    <br />
+    <div class="d-flex flex-column align-items-stretch">
+      <ag-grid-angular
+        id="myGrid2"
+        class="df-table ag-theme-alpine df-aggrid-filtered"
+        [rowData]="rowData"
+        [columnDefs]="columnDefs"
+        [gridOptions]="gridOptions"
+        [suppressMenuHide]="true"
+        [rowSelection]="rowSelectionOptions"
+        [postSortRows]="postSortRows"
+        (cellKeyDown)="launchToggleWithEnter($event)"
+        [paginationPageSize]="paginationAgGridPageSize()"
+        [pagination]="true"
+        [suppressPaginationPanel]="true"
+        [domLayout]="domLayout"
+        (paginationChanged)="handleEvent($event)"
+        (modelUpdated)="handleEvent($event)"
+        (filterChanged)="onFilterChanged($event)"
+        (sortChanged)="onSortChanged()"
+        theme="legacy"
+        [modules]="modules"
+      />
+      <div class="d-flex justify-content-between align-items-center w-100 my-5">
+        <span class="d-flex align-items-center df-pagination-secondary-elements">
+          {{ tableItemsNumber() }} of {{ collectionSize() }} items</span
+        >
+        <div
+          [class.start-0]="!isSmallScreen()"
+          [class.position-absolute]="!isSmallScreen()"
+          [class.end-0]="!isSmallScreen()"
+          class="d-flex justify-content-center"
+        >
+          @if (collectionSize() > paginationPageSize()) {
+            <df-pagination-input
+              [pageSize]="paginationPageSize()"
+              [collectionSize]="collectionSize()"
+              [page]="page()"
+              aria-label="Default pagination"
+              (pageChange)="onBtPage($event)"
+              [boundaryLinks]="!isSmallScreen()"
+              size="sm"
+            />
+          }
+        </div>
+        @if (!isSmallScreen()) {
+          <ng-container [ngTemplateOutlet]="myItemsPerPage" />
+        }
+      </div>
+      @if (isSmallScreen()) {
+        <ng-container [ngTemplateOutlet]="myItemsPerPage" />
+      }
+    </div>
+  </div>
+</form>

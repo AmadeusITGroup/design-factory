@@ -1,0 +1,21 @@
+<p>Custom rating template provided as child element</p>
+
+<div class="d-flex align-items-center">
+  <span class="h3 mb-0 rating-label">{{ currentRate() | number: '1.1' }}</span>
+  <ngb-rating
+    [(rate)]="currentRate"
+    [ariaValueText]="ariaText"
+    [max]="5"
+    aria-label="rating with custom template"
+    class="my-0"
+  >
+    <ng-template let-fill="fill">
+      <span class="df-rating-decimal fa-light fa-heart">
+        <span [style.width.%]="fill" class="df-rating-decimal-half fa-solid fa-heart"></span>
+      </span>
+    </ng-template>
+  </ngb-rating>
+</div>
+
+<div>In the customisation above the filled character <em>shall overlap</em> the empty one.</div>
+<div>This depends on how the operating system renders the font.</div>

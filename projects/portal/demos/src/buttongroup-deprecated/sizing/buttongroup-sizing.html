@@ -1,0 +1,94 @@
+<h3>Small</h3>
+<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+  @for (b of horizontal; track b) {
+    <button type="button" class="btn btn-outline-primary">{{ b }}</button>
+  }
+</div>
+<br />
+<br />
+<div class="btn-group-vertical btn-group-sm" role="group" aria-label="Basic example">
+  @for (b of vertical; track b) {
+    <button type="button" class="btn btn-outline-primary">{{ b }}</button>
+  }
+</div>
+<br />
+<br />
+<div class="btn-group btn-group-sm" role="group" aria-label="Basic example with dropdown">
+  <button type="button" class="btn btn-outline-primary">1</button>
+  <button type="button" class="btn btn-outline-primary">2</button>
+
+  <div ngbDropdown class="btn-group btn-group-sm" role="group">
+    <button class="btn btn-outline-primary dropdown-toggle" id="btnDropdownNestedSmall1" ngbDropdownToggle>
+      Toggle dropdown
+    </button>
+    <div ngbDropdownMenu aria-labelledby="btnDropdownNestedSmall1" class="df-dropdown-menu-sm">
+      <button ngbDropdownItem class="dropdown-item">Action - 1</button>
+      <button ngbDropdownItem class="dropdown-item">Another Action</button>
+      <button ngbDropdownItem class="dropdown-item">Something else is here</button>
+    </div>
+  </div>
+</div>
+<hr />
+
+<h3>Default</h3>
+<div class="btn-group" role="group" aria-label="Basic example">
+  @for (b of horizontal; track b) {
+    <button type="button" class="btn btn-outline-primary">{{ b }}</button>
+  }
+</div>
+<br />
+<br />
+<div class="btn-group-vertical" role="group" aria-label="Basic example">
+  @for (b of vertical; track b) {
+    <button type="button" class="btn btn-outline-primary">{{ b }}</button>
+  }
+</div>
+<br />
+<br />
+<div class="btn-group" role="group" aria-label="Basic example with dropdown">
+  <button type="button" class="btn btn-outline-primary">1</button>
+  <button type="button" class="btn btn-outline-primary">2</button>
+
+  <div ngbDropdown class="btn-group" role="group">
+    <button class="btn btn-outline-primary dropdown-toggle" id="btnDropdownNestedDefault1" ngbDropdownToggle>
+      Toggle dropdown
+    </button>
+    <div ngbDropdownMenu aria-labelledby="btnDropdownNestedDefault1">
+      <button ngbDropdownItem class="dropdown-item">Action - 1</button>
+      <button ngbDropdownItem class="dropdown-item">Another Action</button>
+      <button ngbDropdownItem class="dropdown-item">Something else is here</button>
+    </div>
+  </div>
+</div>
+<hr />
+
+<h3>Large</h3>
+<div class="btn-group btn-group-lg" role="group" aria-label="Basic example">
+  @for (b of horizontal; track b) {
+    <button type="button" class="btn btn-outline-primary">{{ b }}</button>
+  }
+</div>
+<br />
+<br />
+<div class="btn-group-vertical btn-group-lg" role="group" aria-label="Basic example">
+  @for (b of vertical; track b) {
+    <button type="button" class="btn btn-outline-primary">{{ b }}</button>
+  }
+</div>
+<br />
+<br />
+<div class="btn-group btn-group-lg" role="group" aria-label="Basic example with dropdown">
+  <button type="button" class="btn btn-outline-primary">1</button>
+  <button type="button" class="btn btn-outline-primary">2</button>
+
+  <div ngbDropdown class="btn-group btn-group-lg" role="group">
+    <button class="btn btn-outline-primary dropdown-toggle" id="btnDropdownNestedLarge1" ngbDropdownToggle>
+      Toggle dropdown
+    </button>
+    <div ngbDropdownMenu aria-labelledby="btnDropdownNestedLarge1" class="df-dropdown-menu-lg">
+      <button ngbDropdownItem class="dropdown-item">Action - 1</button>
+      <button ngbDropdownItem class="dropdown-item">Another Action</button>
+      <button ngbDropdownItem class="dropdown-item">Something else is here</button>
+    </div>
+  </div>
+</div>

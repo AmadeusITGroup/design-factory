@@ -1,0 +1,30 @@
+@use 'sass:map';
+
+@mixin rtl {
+  @if $df-enable-rtl {
+    [dir='rtl'] & {
+      @content;
+    }
+  }
+}
+
+@mixin ltr {
+  @if $df-enable-rtl {
+    [dir='ltr'] &,
+    html:not([dir='rtl']) & {
+      @content;
+    }
+  } @else {
+    @content;
+  }
+}
+
+@function get-font-sizing($extension, $ratio, $font-size-to-scale: $font-size-base, $body: false) {
+  $df-size-ratios-font: (
+    'sm': var(--df-typo-sizing-small),
+    'lg': var(--df-typo-sizing-large),
+    'md': var(--df-typo-sizing-default),
+    'xl': var(--df-typo-sizing-2xlarge)
+  );
+  @return map.get($df-size-ratios-font, $extension);
+}

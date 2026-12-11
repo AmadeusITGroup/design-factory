@@ -1,0 +1,8 @@
+{
+  "extends": "../../../tsconfig.spec.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/spec"
+  },
+  "include": ["app/**/*.spec.ts", "app/**/*.d.ts", "*.d.ts"],
+  "exclude": ["./scripts/**"]
+}

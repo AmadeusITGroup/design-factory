@@ -1,0 +1,146 @@
+@use '@design-factory/styles/scss/mixins/transitions' as df-transitions;
+
+.df-topnav-quick-actions {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--df-spacing-5);
+}
+
+.df-topnav-quick-actions-desktop {
+  display: contents;
+
+  @media (width < 992px) {
+    display: none;
+  }
+}
+
+.df-topnav-quick-actions-mobile {
+  display: contents;
+
+  @media (width >= 992px) {
+    display: none;
+  }
+}
+
+.df-dropdown .df-dropdown-item.df-topnav-quick-action-dropdown-item {
+  display: flex;
+  gap: var(--df-spacing-3);
+}
+
+@mixin df-topnav-drawer-button($status) {
+  color: var(--df-color-neutral-alt-#{$status}-foreground);
+  background-color: var(--df-color-primary-alt-#{$status}-background);
+
+  &:not(:disabled):focus-visible {
+    box-shadow:
+      0 0 0 2px var(--df-color-primary-alt-#{$status}-background),
+      0 0 0 4px var(--df-color-focus-main-border);
+  }
+
+  .df-topnav-drawer-button-icon {
+    color: var(--df-color-primary-alt-#{$status}-foreground);
+  }
+}
+
+.df-drawer {
+  &.df-topnav-quick-actions-drawer {
+    // overriding drawer that I am failing to use
+    position: absolute !important;
+  }
+
+  &.df-topnav-quick-actions-drawer-mobile {
+    --df-drawer-size: 100vw;
+    --df-drawer-max-size: 100vw;
+
+    top: var(--df-navbar-height, 3.5rem) !important;
+    height: calc(100dvh - var(--df-navbar-height, 3.5rem)) !important;
+  }
+
+  &.df-topnav-quick-actions-drawer {
+    display: flex;
+    flex-direction: column;
+    padding: var(--df-spacing-5);
+    background-color: var(--df-color-primary-subtle-background);
+    overflow-y: auto;
+    scrollbar-color: var(--df-color-primary-soft-default-foreground) var(--df-color-inert-neutral-main-background);
+
+    .df-drawer-container {
+      // The outer drawer handles scrolling without clipping focus rings and dropdown shadows.
+      overflow: visible;
+    }
+  }
+
+  .df-topnav-drawer-buttons-container {
+    display: flex;
+    flex-direction: column;
+
+    // not sure why only one pixel
+    gap: 1px;
+  }
+
+  .df-topnav-drawer-button {
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    padding-inline: var(--df-spacing-5);
+    border-radius: var(--df-borderRadius-main-medium);
+    gap: var(--df-spacing-3);
+    border: none;
+    outline: none;
+    box-shadow: none;
+    user-select: none;
+    position: relative;
+    cursor: pointer;
+    background-color: var(--df-color-primary-subtle-background);
+    color: var(--df-color-neutral-alt-default-foreground);
+
+    @include df-transitions.df-transition(
+      color 0.15s ease-in-out,
+      background-color 0.15s ease-in-out,
+      box-shadow 0.15s ease-in-out
+    );
+
+    &:not(:disabled) .df-topnav-drawer-button-icon {
+      color: var(--df-color-primary-alt-default-foreground);
+    }
+
+    &:not(:disabled):focus-visible {
+      z-index: 1;
+      box-shadow:
+        0 0 0 2px var(--df-color-primary-subtle-background),
+        0 0 0 4px var(--df-color-focus-main-border);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      color: var(--df-button-text-basic-color-disabled-foreground);
+    }
+
+    &:not(:disabled):hover {
+      @include df-topnav-drawer-button('hovered');
+    }
+
+    &:not(:disabled):active {
+      @include df-topnav-drawer-button('pressed');
+    }
+  }
+
+  .df-topnav-drawer-button-icon-end {
+    margin-inline-start: auto;
+  }
+
+  .df-topnav-drawer-divider {
+    margin-top: var(--df-spacing-2);
+    margin-bottom: var(--df-spacing-5);
+    background-color: var(--df-color-neutral-alt-default-border);
+  }
+
+  .df-topnav-quick-action-dropdown-drawer {
+    position: relative;
+  }
+
+  .df-topnav-quick-action-dropdown-drawer .df-dropdown {
+    min-width: 100%;
+  }
+}

@@ -1,0 +1,26 @@
+/* TODO(df-migration toggle.style): [human] Legacy toggle selector uses .form-switch. Review the style mapping in .df-migration/toggle/guide.md. */
+.form-switch {
+  display: inline-block;
+}
+
+/* TODO(df-migration toggle.style): [human] Legacy toggle selector uses .df-form-switch-container. Review the style mapping in .df-migration/toggle/guide.md. */
+.df-form-switch-container {
+  gap: 0.5rem;
+}
+
+/* TODO(df-migration toggle.style): [human] Legacy toggle selector uses .df-form-switch-name, .df-form-switch-name-disabled. Review the style mapping in .df-migration/toggle/guide.md. */
+.df-form-switch-name,
+.df-form-switch-name-disabled {
+  font-weight: 600;
+}
+
+/* TODO(df-migration toggle.style): [human] Legacy toggle selector uses .df-switch-success, .df-toggle-primary. Review the style mapping in .df-migration/toggle/guide.md. */
+.df-switch-success,
+.df-toggle-primary {
+  color: green;
+}
+
+/* TODO(df-migration toggle.style): [human] Legacy toggle selector uses .form-switch-sm. Review the style mapping in .df-migration/toggle/guide.md. */
+.form-switch-sm {
+  min-height: 1rem;
+}

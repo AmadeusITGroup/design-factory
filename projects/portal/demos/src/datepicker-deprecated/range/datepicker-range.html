@@ -1,0 +1,80 @@
+<p>Example of the range selection</p>
+
+<form class="row g-5">
+  <div class="col-lg-3">
+    <df-label for="from-date" class="d-inline-block">From date:</df-label>
+    <div class="input-group df-w-0 position-absolute">
+      <input
+        name="datepicker"
+        class="form-control"
+        ngbDatepicker
+        #dppop="ngbDatepicker"
+        [autoClose]="'outside'"
+        [showWeekNumbers]="false"
+        (dateSelect)="onDateSelection($event)"
+        [displayMonths]="2"
+        [placement]="['bottom-left', 'top-left']"
+        [navigation]="'arrows'"
+        [dayTemplate]="dayTemplate"
+        [outsideDays]="'collapsed'"
+        [startDate]="getNgbDpStartDate(startDate)"
+        tabindex="-1"
+        aria-hidden="true"
+      />
+      <ng-template #dayTemplate let-date let-disabled="disabled" let-focused="focused" let-selected="selected">
+        <div
+          class="df-datepicker-date"
+          [class.df-datepicker-date-disabled]="disabled"
+          [class.df-datepicker-date-focused]="focused"
+          [class.df-datepicker-date-selected]="isSelected(date)"
+          [class.df-datepicker-date-from]="isFrom(date)"
+          [class.df-datepicker-date-to]="isTo(date)"
+          [class.df-datepicker-date-between]="isBetween(date)"
+          (mouseenter)="hoveredDate = date"
+          (mouseleave)="hoveredDate = null"
+        >
+          {{ date.day }}
+        </div>
+      </ng-template>
+    </div>
+    <div class="input-group">
+      <input
+        id="from-date"
+        #dpFromDate
+        class="form-control df-input-withicon"
+        placeholder="DD/MM/YYYY"
+        name="from-date"
+        [value]="formatter.format(fromDate)"
+        (input)="fromDate = parseInput(fromDate, dpFromDate.value)"
+      />
+      <div class="input-group-append">
+        <button class="input-group-text fa-light fa-calendar" (click)="toggle(fromDate, dppop)" type="button">
+          <span class="visually-hidden">Toggle datepicker</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-3">
+    <df-label for="to-date" class="d-inline-block">To date:</df-label>
+    <div class="input-group">
+      <input
+        id="to-date"
+        #dpToDate
+        class="form-control df-input-withicon"
+        placeholder="DD/MM/YYYY"
+        name="to-date"
+        [value]="formatter.format(toDate)"
+        (input)="toDate = parseInput(toDate, dpToDate.value)"
+      />
+      <div class="input-group-append">
+        <button class="input-group-text fa-light fa-calendar" (click)="toggle(toDate, dppop)" type="button">
+          <span class="visually-hidden">Toggle datepicker</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</form>
+
+<df-separator class="my-6" />
+<pre>From date model: {{ fromDate | json }}</pre>
+<pre>To date model: {{ toDate | json }}</pre>

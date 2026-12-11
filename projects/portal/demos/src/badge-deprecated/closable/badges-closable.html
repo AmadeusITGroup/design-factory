@@ -1,0 +1,393 @@
+<h3>Basic</h3>
+
+<h4>Status</h4>
+<div class="badge rounded-pill df-closable bg-success me-3">
+  Success
+  <button (click)="onClickClosableBadge('basic success', true)" aria-label="Close badge success" type="button">
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+<div class="badge rounded-pill df-closable bg-danger me-3">
+  Error
+  <button (click)="onClickClosableBadge('basic error', true)" aria-label="Close badge error" type="button">
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+<div class="badge rounded-pill df-closable bg-warning me-3">
+  Warning
+  <button (click)="onClickClosableBadge('basic warning', true)" aria-label="Close badge warning" type="button">
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+<div class="badge rounded-pill df-closable bg-info me-3">
+  Info
+  <button (click)="onClickClosableBadge('basic info', true)" aria-label="Close badge info" type="button">
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+<div class="badge rounded-pill df-closable bg-neutral me-3">
+  Neutral
+  <button (click)="onClickClosableBadge('basic neutral', true)" aria-label="Close badge neutral" type="button">
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+<div class="badge rounded-pill df-closable bg-chromatic1 me-3">
+  Chromatic1
+  <button (click)="onClickClosableBadge('basic chromatic1', true)" aria-label="Close badge chromatic1" type="button">
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+<div class="badge rounded-pill df-closable bg-chromatic2 me-3">
+  Chromatic2
+  <button (click)="onClickClosableBadge('basic chromatic2', true)" aria-label="Close badge chromatic2" type="button">
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+<div class="badge rounded-pill df-closable bg-tip me-3">
+  Tip
+  <button (click)="onClickClosableBadge('basic tip', true)" aria-label="Close badge tip" type="button">
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+<span class="p-2 bg-neutral d-inline-flex">
+  <div class="badge rounded-pill df-closable bg-white me-3">
+    White
+    <button (click)="onClickClosableBadge('basic white', true)" aria-label="Close badge white" type="button">
+      <span aria-hidden="true" class="fa-light fa-times"></span>
+    </button>
+  </div>
+</span>
+<h4 class="mt-4">Status in soft</h4>
+<div class="badge rounded-pill df-closable bg-success-soft me-3">
+  Success
+  <button
+    (click)="onClickClosableBadge('basic success in soft', true)"
+    aria-label="Close badge success in soft"
+    type="button"
+  >
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+<div class="badge rounded-pill df-closable bg-danger-soft me-3">
+  Error
+  <button
+    (click)="onClickClosableBadge('basic error in soft', true)"
+    aria-label="Close badge error in soft"
+    type="button"
+  >
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+<div class="badge rounded-pill df-closable bg-warning-soft me-3">
+  Warning
+  <button
+    (click)="onClickClosableBadge('basic warning in soft', true)"
+    aria-label="Close badge warning in soft"
+    type="button"
+  >
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+<div class="badge rounded-pill df-closable bg-info-soft me-3">
+  Info
+  <button
+    (click)="onClickClosableBadge('basic info in soft', true)"
+    aria-label="Close badge info in soft"
+    type="button"
+  >
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+<div class="badge rounded-pill df-closable bg-neutral-soft me-3">
+  Neutral
+  <button (click)="onClickClosableBadge('basic light', true)" aria-label="Close badge light" type="button">
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+<div class="badge rounded-pill df-closable bg-chromatic1-soft me-3">
+  Chromatic1
+  <button
+    (click)="onClickClosableBadge('basic chromatic1 in soft', true)"
+    aria-label="Close badge chromatic1 in soft"
+    type="button"
+  >
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+<div class="badge rounded-pill df-closable bg-chromatic2-soft me-3">
+  Chromatic2
+  <button
+    (click)="onClickClosableBadge('basic chromatic2 in soft', true)"
+    aria-label="Close badge chromatic2 in soft"
+    type="button"
+  >
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+<div class="badge rounded-pill df-closable bg-tip-soft me-3">
+  Tip
+  <button (click)="onClickClosableBadge('basic tip in soft', true)" aria-label="Close badge tip in soft" type="button">
+    <span aria-hidden="true" class="fa-light fa-times"></span>
+  </button>
+</div>
+
+<h3 class="mt-6">Interactive</h3>
+
+<h4>Status</h4>
+<div
+  (keyup)="onKeyClosableBadge('interactive success', $event)"
+  aria-label="Interactive badge success. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+  class="badge df-closable bg-success me-3"
+  role="group"
+  tabindex="0"
+>
+  <span (click)="onClickClosableBadge('interactive success', false)" aria-hidden="true" role="button">Success</span>
+  <button (click)="onClickClosableBadge('interactive success', true)" aria-hidden="true" tabindex="-1" type="button">
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+<div
+  (keyup)="onKeyClosableBadge('interactive error', $event)"
+  aria-label="Interactive badge error. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+  class="badge df-closable bg-danger me-3"
+  role="group"
+  tabindex="0"
+>
+  <span (click)="onClickClosableBadge('interactive error', false)" aria-hidden="true" role="button">Error</span>
+  <button (click)="onClickClosableBadge('interactive error', true)" aria-hidden="true" tabindex="-1" type="button">
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+<div
+  (keyup)="onKeyClosableBadge('interactive warning', $event)"
+  aria-label="Interactive badge warning. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+  class="badge df-closable bg-warning me-3"
+  role="group"
+  tabindex="0"
+>
+  <span (click)="onClickClosableBadge('interactive warning', false)" aria-hidden="true" role="button">Warning</span>
+  <button (click)="onClickClosableBadge('interactive warning', true)" aria-hidden="true" tabindex="-1" type="button">
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+<div
+  (keyup)="onKeyClosableBadge('interactive info', $event)"
+  aria-label="Interactive badge info. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+  class="badge df-closable bg-info me-3"
+  role="group"
+  tabindex="0"
+>
+  <span (click)="onClickClosableBadge('interactive info', false)" aria-hidden="true" role="button">Info</span>
+  <button (click)="onClickClosableBadge('interactive info', true)" aria-hidden="true" tabindex="-1" type="button">
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+
+<div
+  (keyup)="onKeyClosableBadge('interactive soft', $event)"
+  aria-label="Interactive badge light. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+  class="badge df-closable bg-neutral me-3"
+  role="group"
+  tabindex="0"
+>
+  <span (click)="onClickClosableBadge('interactive soft', false)" aria-hidden="true" role="button">Neutral</span>
+  <button (click)="onClickClosableBadge('interactive soft', true)" aria-hidden="true" tabindex="-1" type="button">
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+<div
+  (keyup)="onKeyClosableBadge('interactive chromatic1', $event)"
+  aria-label="Interactive badge chromatic1. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+  class="badge df-closable bg-chromatic1 me-3"
+  role="group"
+  tabindex="0"
+>
+  <span (click)="onClickClosableBadge('interactive chromatic1', false)" aria-hidden="true" role="button"
+    >Chromatic1</span
+  >
+  <button (click)="onClickClosableBadge('interactive chromatic1', true)" aria-hidden="true" tabindex="-1" type="button">
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+<div
+  (keyup)="onKeyClosableBadge('interactive chromatic2', $event)"
+  aria-label="Interactive badge chromatic2. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+  class="badge df-closable bg-chromatic2 me-3"
+  role="group"
+  tabindex="0"
+>
+  <span (click)="onClickClosableBadge('interactive chromatic2', false)" aria-hidden="true" role="button"
+    >Chromatic2</span
+  >
+  <button (click)="onClickClosableBadge('interactive chromatic2', true)" aria-hidden="true" tabindex="-1" type="button">
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+<div
+  (keyup)="onKeyClosableBadge('interactive tip', $event)"
+  aria-label="Interactive badge tip. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+  class="badge df-closable bg-tip me-3"
+  role="group"
+  tabindex="0"
+>
+  <span (click)="onClickClosableBadge('interactive tip', false)" aria-hidden="true" role="button">Tip</span>
+  <button (click)="onClickClosableBadge('interactive tip', true)" aria-hidden="true" tabindex="-1" type="button">
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+<span class="p-2 bg-neutral d-inline-flex">
+  <div
+    (keyup)="onKeyClosableBadge('interactive white', $event)"
+    aria-label="Interactive badge white. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+    class="badge df-closable bg-white me-3"
+    role="group"
+    tabindex="0"
+  >
+    <span (click)="onClickClosableBadge('interactive white', false)" aria-hidden="true" role="button">White</span>
+    <button (click)="onClickClosableBadge('interactive white', true)" aria-hidden="true" tabindex="-1" type="button">
+      <span class="fa-light fa-times"></span>
+    </button>
+  </div>
+</span>
+
+<h4 class="mt-4">Status in soft</h4>
+<div
+  (keyup)="onKeyClosableBadge('interactive success in soft', $event)"
+  aria-label="Interactive badge success in soft. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+  class="badge df-closable bg-success-soft me-3"
+  role="group"
+  tabindex="0"
+>
+  <span (click)="onClickClosableBadge('interactive success in soft', false)" aria-hidden="true" role="button"
+    >Success</span
+  >
+  <button
+    (click)="onClickClosableBadge('interactive success in soft', true)"
+    aria-hidden="true"
+    tabindex="-1"
+    type="button"
+  >
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+<div
+  (keyup)="onKeyClosableBadge('interactive error in soft', $event)"
+  aria-label="Interactive badge error in soft. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+  class="badge df-closable bg-danger-soft me-3"
+  role="group"
+  tabindex="0"
+>
+  <span (click)="onClickClosableBadge('interactive error in soft', false)" aria-hidden="true" role="button">Error</span>
+  <button
+    (click)="onClickClosableBadge('interactive error in soft', true)"
+    aria-hidden="true"
+    tabindex="-1"
+    type="button"
+  >
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+<div
+  (keyup)="onKeyClosableBadge('interactive warning in soft', $event)"
+  aria-label="Interactive badge warning in soft. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+  class="badge df-closable bg-warning-soft me-3"
+  role="group"
+  tabindex="0"
+>
+  <span (click)="onClickClosableBadge('interactive warning in soft', false)" aria-hidden="true" role="button"
+    >Warning</span
+  >
+  <button
+    (click)="onClickClosableBadge('interactive warning in soft', true)"
+    aria-hidden="true"
+    tabindex="-1"
+    type="button"
+  >
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+<div
+  (keyup)="onKeyClosableBadge('interactive info', $event)"
+  aria-label="Interactive badge info in soft. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+  class="badge df-closable bg-info-soft me-3"
+  role="group"
+  tabindex="0"
+>
+  <span (click)="onClickClosableBadge('interactive info in soft', false)" aria-hidden="true" role="button">Info</span>
+  <button
+    (click)="onClickClosableBadge('interactive info in soft', true)"
+    aria-hidden="true"
+    tabindex="-1"
+    type="button"
+  >
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+<div
+  (keyup)="onKeyClosableBadge('interactive soft', $event)"
+  aria-label="Interactive badge light. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+  class="badge df-closable bg-neutral-soft me-3"
+  role="group"
+  tabindex="0"
+>
+  <span (click)="onClickClosableBadge('interactive soft', false)" aria-hidden="true" role="button">Neutral</span>
+  <button (click)="onClickClosableBadge('interactive soft', true)" aria-hidden="true" tabindex="-1" type="button">
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+<div
+  role="group"
+  class="badge df-closable bg-chromatic1-soft me-3"
+  tabindex="0"
+  (keyup)="onKeyClosableBadge('interactive chromatic1 in soft', $event)"
+  aria-label="Interactive badge chromatic1 in soft. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+>
+  <span role="button" aria-hidden="true" (click)="onClickClosableBadge('interactive chromatic1 in soft', false)"
+    >Chromatic1</span
+  >
+  <button
+    type="button"
+    aria-hidden="true"
+    tabindex="-1"
+    (click)="onClickClosableBadge('interactive chromatic1 in soft', true)"
+  >
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+<div
+  (keyup)="onKeyClosableBadge('interactive chromatic2 in soft', $event)"
+  aria-label="Interactive badge chromatic2 in soft. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+  class="badge df-closable bg-chromatic2-soft me-3"
+  role="group"
+  tabindex="0"
+>
+  <span (click)="onClickClosableBadge('interactive chromatic2 in soft', false)" aria-hidden="true" role="button"
+    >Chromatic2</span
+  >
+  <button
+    (click)="onClickClosableBadge('interactive chromatic2 in soft', true)"
+    aria-hidden="true"
+    tabindex="-1"
+    type="button"
+  >
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+<div
+  (keyup)="onKeyClosableBadge('interactive tip in soft', $event)"
+  aria-label="Interactive badge tip in soft. Press Enter to trigger the interactive action or Backspace or Del to trigger the close action"
+  class="badge df-closable bg-tip-soft me-3"
+  role="group"
+  tabindex="0"
+>
+  <span (click)="onClickClosableBadge('interactive tip in soft', false)" aria-hidden="true" role="button">Tip</span>
+  <button
+    (click)="onClickClosableBadge('interactive tip in soft', true)"
+    aria-hidden="true"
+    tabindex="-1"
+    type="button"
+  >
+    <span class="fa-light fa-times"></span>
+  </button>
+</div>
+<pre class="mt-6">{{ textStatus() }}</pre>

@@ -1,0 +1,20 @@
+/* TODO(df-migration separator.style): [human] Legacy separator selector uses hr. Review the style mapping in .df-migration/separator/guide.md. */
+hr,
+.content > hr {
+  border-color: red;
+}
+
+/* TODO(df-migration separator.style): [human] Legacy separator selector uses .vertical-separator. Review the style mapping in .df-migration/separator/guide.md. */
+.vertical-separator {
+  width: 2px;
+}
+
+/* TODO(df-migration separator.style): [human] Legacy separator selector uses .dropdown-divider. Review the style mapping in .df-migration/separator/guide.md. */
+.dropdown-divider {
+  margin-block: 0.5rem;
+}
+
+.custom-separator,
+df-separator {
+  opacity: 0.8;
+}

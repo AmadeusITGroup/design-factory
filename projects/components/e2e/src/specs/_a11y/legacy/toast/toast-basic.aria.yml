@@ -1,0 +1,10 @@
+- heading "Solid" [level=3]
+- alert: This is a success toast
+- alert: This is an error toast
+- alert: This is an info toast
+- alert: This is a warning toast
+- heading "Subtle" [level=3]
+- alert: This is a success toast
+- alert: This is an error toast
+- alert: This is an info toast
+- alert: This is a warning toast

@@ -1,0 +1,4 @@
+- link "View itinerary See the flights and dates for your upcoming trip. Departing next week":
+    - /url: /card/basic
+- link "Past itinerary This trip has ended and its itinerary is no longer available." [disabled]:
+    - /url: https://www.google.com/

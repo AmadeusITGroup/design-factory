@@ -1,0 +1,28 @@
+<div class="d-flex gap-4 p-5">
+  <df-scrollspy-menu class="scrollspy-menu" [scrollSpy]="spy" aria-label="Booking sections">
+    <df-scrollspy-item fragment="status-trip">Trip details</df-scrollspy-item>
+    <df-scrollspy-item fragment="status-passengers" status="warning">Passengers</df-scrollspy-item>
+    <df-scrollspy-item fragment="status-payment" status="error" statusLabel="2 invalid fields">
+      Payment
+    </df-scrollspy-item>
+    <df-scrollspy-item fragment="status-confirmation">Confirmation</df-scrollspy-item>
+  </df-scrollspy-menu>
+
+  <div dfScrollSpy #spy="dfScrollSpy" class="p-3 rounded-2 scrollspy-content">
+    <h3 dfScrollSpyFragment="status-trip">Trip details</h3>
+    <p>Review the selected itinerary, departure time, arrival time, and fare conditions.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna fermentum iaculis.</p>
+
+    <h3 dfScrollSpyFragment="status-passengers">Passengers</h3>
+    <p>Some passenger information may require attention before the booking can be completed.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna fermentum iaculis.</p>
+
+    <h3 dfScrollSpyFragment="status-payment">Payment</h3>
+    <p>Correct the invalid payment fields indicated in the form before continuing.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna fermentum iaculis.</p>
+
+    <h3 dfScrollSpyFragment="status-confirmation">Confirmation</h3>
+    <p>Confirm the itinerary and passenger details, then submit the booking.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna fermentum iaculis.</p>
+  </div>
+</div>

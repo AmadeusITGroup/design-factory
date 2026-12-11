@@ -1,0 +1,83 @@
+.carousel {
+  //TODO: needs to be redone with wrappers
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--df-inner-box-shadow-color, var(--df-body-bg)),
+      0 0 0 4px var(--df-color-neutral-main-default-border);
+  }
+
+  &.df-carousel-isFirst {
+    .carousel-control-prev-icon {
+      display: none;
+    }
+
+    .carousel-control-prev {
+      cursor: initial;
+    }
+  }
+
+  &.df-carousel-isLast {
+    .carousel-control-next-icon {
+      display: none;
+      cursor: not-allowed;
+    }
+
+    .carousel-control-next {
+      cursor: initial;
+    }
+  }
+
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    border-radius: var(--df-borderRadius-main-medium);
+    background-color: var(
+      --df-color-neutral-main-default-background
+    ); //using T2 because not a button => TODO: remove it with wrappers
+    &:hover {
+      background-color: var(
+        --df-color-neutral-main-hovered-background
+      ); //using T2 because not a button => TODO: remove it with wrappers
+    }
+
+    background-image: none;
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: none;
+      background-color: var(
+        --df-color-neutral-main-default-foreground
+      ); //using T2 because not a button => TODO: remove it with wrappers
+      mask-repeat: no-repeat;
+      mask-size: 50% 50%;
+      mask-position: center;
+    }
+  }
+
+  .carousel-control-prev-icon {
+    &::after {
+      mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='black'><path d='m130.51937,239.025 194.35,-194.34 c9.37,-9.37 24.57,-9.37 33.94,0 l22.67,22.67 c9.36,9.36 9.37,24.52 0.04,33.9 l-154.03,154.74 154.02,154.75 c9.34,9.38 9.32,24.54 -0.04,33.9 l-22.67,22.67 c-9.37,9.37 -24.57,9.37 -33.94,0 l-194.34,-194.35 c-9.37,-9.37 -9.37,-24.57 0,-33.94z'/></svg>");
+    }
+  }
+
+  .carousel-control-next-icon {
+    &::after {
+      mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='black'><path d='m381.47632,272.9705 -194.344,194.343 c-9.373,9.373 -24.569,9.373 -33.941,0 l-22.667,-22.667 c-9.357,-9.357 -9.375,-24.522 -0.04,-33.901 l154.021,-154.746 -154.021,-154.745 c-9.335,-9.379 -9.317,-24.544 0.04,-33.901 l22.667,-22.667 c9.373,-9.373 24.569,-9.373 33.941,0 l194.343,194.343 c9.373,9.372 9.373,24.568 10e-4,33.941z'/></svg>");
+    }
+  }
+
+  .carousel-caption {
+    background-color: rgb(#000, 0.55); //There is no token
+    bottom: 0; // override
+    // default value is 20 + 20 of the caption bottom - 10px BS carousel indicator hit area
+    padding-bottom: 30px; // override
+    padding-top: 0.75rem; // override as no variable is set
+  }
+
+  .carousel-indicators {
+    //10px BS carousel indicator hit area
+    bottom: -10px;
+  }
+}

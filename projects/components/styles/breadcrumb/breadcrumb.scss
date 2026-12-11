@@ -1,0 +1,106 @@
+.df-breadcrumb {
+  .df-breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--df-spacing-2);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .df-breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+
+    &.df-hidden {
+      display: none;
+    }
+  }
+
+  .df-breadcrumb-separator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--df-color-inert-neutral-main-foreground);
+    margin-inline-start: var(--df-spacing-2);
+
+    // Ensure the separator is vertically centered with the links (which always have a border-bottom)
+    border-bottom: 1px solid transparent;
+
+    // need higher specificity to override default icon sizing
+    &.df-icon-svg {
+      width: 1.25rem;
+      height: 1.5rem;
+    }
+  }
+
+  // Decorative back-arrow rendered by DfBreadcrumbLink as a <df-icon> inside the link itself
+  // (rather than a sibling element), so it inherits the link's color straight from the `a` scope,
+  // with no extra token scoping needed. Visibility is driven by DfBreadcrumbLink's own signals,
+  // not CSS — this only sizes it.
+  .df-breadcrumb-back-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    // need higher specificity to override default icon sizing
+    &.df-icon-svg {
+      width: 1.25rem;
+      height: 1.5rem;
+    }
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--df-spacing-2);
+    border-bottom: 1px solid transparent;
+
+    &:focus-visible {
+      border-bottom-color: currentcolor;
+    }
+
+    &:hover {
+      border-bottom-color: currentcolor;
+    }
+
+    &:active {
+      border-bottom-color: currentcolor;
+    }
+
+    // Suppress visited state: breadcrumbs show hierarchy, not navigation history
+    &:visited {
+      color: var(--df-link-color-primary-default-foreground);
+
+      &:hover {
+        color: var(--df-link-color-primary-hovered-foreground);
+        background-color: var(--df-link-color-primary-hovered-background);
+        border-bottom-color: currentcolor;
+      }
+
+      &:active {
+        color: var(--df-link-color-primary-pressed-foreground);
+        background-color: var(--df-link-color-primary-pressed-background);
+        border-bottom-color: currentcolor;
+      }
+    }
+  }
+
+  [aria-current='page'] {
+    display: inline-flex;
+    gap: var(--df-spacing-2);
+    color: var(--df-color-inert-neutral-main-foreground);
+    font-weight: var(--df-typo-weight-medium);
+  }
+}
+
+[dir='rtl'] .df-breadcrumb {
+  .df-breadcrumb-separator {
+    transform: scaleX(-1);
+  }
+
+  .df-breadcrumb-back-arrow {
+    transform: scaleX(-1);
+  }
+}

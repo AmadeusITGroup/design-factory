@@ -1,0 +1,79 @@
+<nav class="navbar navbar-expand-lg bg-dark-primary mb-3">
+  <button
+    class="navbar-toggler"
+    type="button"
+    data-toggle="collapse"
+    data-target="#nav1-text"
+    aria-controls="nav1-text"
+    [attr.aria-expanded]="!navbarCollapsed()"
+    aria-label="Toggle navigation"
+    (click)="toggleFirstCollapse()"
+  >
+    <svg class="navbar-toggler-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
+      <path
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-miterlimit="10"
+        stroke-width="2"
+        d="M4 7h22M4 15h22M4 23h22"
+      />
+    </svg>
+  </button>
+  <a class="navbar-brand" href="javascript:void(0);">Design Factory</a>
+  <div [ngbCollapse]="navbarCollapsed()" class="collapse navbar-collapse" id="nav1-text">
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item active">
+        <a class="nav-link" href="javascript:void(0);" (click)="navbarCollapsed.set(true)">
+          Home <span class="visually-hidden">(current)</span></a
+        >
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="javascript:void(0);" (click)="navbarCollapsed.set(true)">Features</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="javascript:void(0);" (click)="navbarCollapsed.set(true)">Pricing</a>
+      </li>
+    </ul>
+    <span class="navbar-text mx-3">Navbar text with an inline element</span>
+  </div>
+</nav>
+
+<nav class="navbar navbar-expand-lg">
+  <button
+    class="navbar-toggler"
+    type="button"
+    data-toggle="collapse"
+    data-target="#nav2-text"
+    aria-controls="nav2-text"
+    [attr.aria-expanded]="!navbarCollapsed2()"
+    aria-label="Toggle navigation"
+    (click)="toggleSecondCollapse()"
+  >
+    <svg class="navbar-toggler-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
+      <path
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-miterlimit="10"
+        stroke-width="2"
+        d="M4 7h22M4 15h22M4 23h22"
+      />
+    </svg>
+  </button>
+  <a class="navbar-brand" href="javascript:void(0);">Design Factory</a>
+  <div [ngbCollapse]="navbarCollapsed2()" class="collapse navbar-collapse" id="nav2-text">
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item active">
+        <a class="nav-link" href="javascript:void(0);" (click)="navbarCollapsed2.set(true)">
+          Home <span class="visually-hidden">(current)</span></a
+        >
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="javascript:void(0);" (click)="navbarCollapsed2.set(true)">Features</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="javascript:void(0);" (click)="navbarCollapsed2.set(true)">Pricing</a>
+      </li>
+    </ul>
+    <span class="navbar-text mx-3">Navbar text with an inline element</span>
+  </div>
+</nav>

@@ -1,0 +1,4 @@
+- text: Cities
+- combobox "Cities": Select cities
+- button "After select"
+- status "Model"

@@ -1,0 +1,13 @@
+<form novalidate>
+  <df-form-field>
+    <df-label>Preference</df-label>
+    <df-radio-group [formField]="form">
+      <df-radio value="option1">Option 1</df-radio>
+      <df-radio value="option2">Option 2</df-radio>
+      <df-radio value="option3">Option 3</df-radio>
+    </df-radio-group>
+    <df-error on="required">Please select one option.</df-error>
+  </df-form-field>
+
+  <button dfButton class="mt-4" appearance="outline" (click)="reset()">Reset</button>
+</form>

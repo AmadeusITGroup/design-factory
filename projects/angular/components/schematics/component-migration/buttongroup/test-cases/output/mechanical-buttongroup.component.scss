@@ -1,0 +1,21 @@
+/* TODO(df-migration buttongroup.style): [human] Legacy buttongroup selector uses .btn-group, .btn-group-vertical. Review the style mapping in .df-migration/buttongroup/guide.md. */
+.btn-group,
+.btn-group-vertical {
+  gap: 0.25rem;
+}
+
+/* TODO(df-migration buttongroup.style): [human] Legacy buttongroup selector uses .df-btn-group-spaced. Review the style mapping in .df-migration/buttongroup/guide.md. */
+.df-btn-group-spaced > .btn {
+  margin-inline-end: 0.5rem;
+}
+
+/* TODO(df-migration buttongroup.style): [human] Legacy buttongroup selector uses .btn-toolbar, .btn-group-toggle. Review the style mapping in .df-migration/buttongroup/guide.md. */
+.btn-toolbar .btn-group-toggle {
+  display: flex;
+}
+
+/* TODO(df-migration buttongroup.style): [human] Legacy buttongroup selector uses .btn-group-sm, .btn-group-lg. Review the style mapping in .df-migration/buttongroup/guide.md. */
+.btn-group-sm,
+.btn-group-lg {
+  min-height: 2rem;
+}

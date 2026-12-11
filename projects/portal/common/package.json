@@ -1,0 +1,119 @@
+{
+  "name": "@design-factory/df-portal-common",
+  "version": "0.0.0-SNAPSHOT",
+  "type": "module",
+  "peerDependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/router": "^22.0.0",
+    "@design-factory/angular": "0.0.0-SNAPSHOT",
+    "@design-factory/design-factory": "0.0.0-SNAPSHOT",
+    "@design-factory/tokens": "0.0.0-SNAPSHOT",
+    "@stackblitz/sdk": "^1.11.0",
+    "entities": "^6.0.1",
+    "marked": "^18.0.5",
+    "shiki": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@stackblitz/sdk": {
+      "optional": true
+    }
+  },
+  "sideEffects": false,
+  "exports": {
+    "./tags/components.json": {
+      "default": "./tags/components.json"
+    },
+    "./demo.template.ts": {
+      "node": "./demo.template.ts"
+    },
+    "./demo-csr.template.ts": {
+      "node": "./demo-csr.template.ts"
+    },
+    "./demo-iframe.template.ts": {
+      "node": "./demo-iframe.template.ts"
+    },
+    "./markedRenderer": {
+      "default": "./markedRenderer.js"
+    },
+    ".": "./src/index.ts",
+    "./components/code": "./components/code/index.ts",
+    "./components/demo": "./components/demo/index.ts",
+    "./components/guidelines": "./components/guidelines/index.ts",
+    "./components/title": "./components/title/index.ts",
+    "./services/toast": "./services/toast/index.ts",
+    "./services/tokens": "./services/tokens/index.ts",
+    "./tags/df-md-accordion": "./tags/df-md-accordion/index.ts",
+    "./tags/df-md-accordion-item": "./tags/df-md-accordion-item/index.ts",
+    "./tags/df-md-alert": "./tags/df-md-alert/index.ts",
+    "./tags/df-md-badge": "./tags/df-md-badge/index.ts",
+    "./tags/df-md-button": "./tags/df-md-button/index.ts",
+    "./tags/df-md-caption": "./tags/df-md-caption/index.ts",
+    "./tags/df-md-card": "./tags/df-md-card/index.ts",
+    "./tags/df-md-col-2": "./tags/df-md-col-2/index.ts",
+    "./tags/df-md-col-3": "./tags/df-md-col-3/index.ts",
+    "./tags/df-md-col-item": "./tags/df-md-col-item/index.ts",
+    "./tags/df-md-component-migration-alert": "./tags/df-md-component-migration-alert/index.ts",
+    "./tags/df-md-donts": "./tags/df-md-donts/index.ts",
+    "./tags/df-md-dos": "./tags/df-md-dos/index.ts",
+    "./tags/df-md-icon-button": "./tags/df-md-icon-button/index.ts",
+    "./tags/df-md-iframe": "./tags/df-md-iframe/index.ts",
+    "./tags/df-md-img": "./tags/df-md-img/index.ts",
+    "./tags/df-md-layout-header": "./tags/df-md-layout-header/index.ts",
+    "./tags/df-md-release-notes-badge": "./tags/df-md-release-notes-badge/index.ts",
+    "./tags/df-md-tab": "./tags/df-md-tab/index.ts",
+    "./tags/df-md-tabset": "./tags/df-md-tabset/index.ts",
+    "./tags/df-md-token-value": "./tags/df-md-token-value/index.ts",
+    "./tags/df-md-warning": "./tags/df-md-warning/index.ts"
+  },
+  "scripts": {
+    "build": "wireit",
+    "test": "wireit"
+  },
+  "wireit": {
+    "test": {
+      "command": "ng test df-portal-common --coverage",
+      "dependencies": [
+        "build:entrypoints"
+      ]
+    },
+    "build:entrypoints": {
+      "command": "ng run df-portal-common:generate-entrypoints",
+      "files": [
+        "../../../angular.json",
+        "md-components/components.json"
+      ],
+      "output": [
+        "tags/**"
+      ]
+    },
+    "watch:build:entrypoints": {
+      "command": "ng run df-portal-common:generate-entrypoints --watch",
+      "service": {
+        "readyWhen": {
+          "lineMatches": "Generated .*"
+        }
+      }
+    },
+    "build": {
+      "command": "ng build df-portal-common --configuration production && copyfiles -f ../../../LICENSE dist && node ../../../scripts/cleanPackageJson.js dist/package.json",
+      "dependencies": [
+        "build:entrypoints",
+        "../../angular/components:build",
+        "../../design-factory:build"
+      ],
+      "files": [
+        "**",
+        "!**/*.spec.ts",
+        "!tsconfig.spec.json",
+        "../../../angular.json",
+        "../../../tsconfig.json",
+        "../../../LICENSE",
+        "../../../scripts/cleanPackageJson.js"
+      ],
+      "output": [
+        "dist"
+      ]
+    }
+  }
+}

@@ -1,0 +1,109 @@
+@use '@design-factory/styles/scss/mixins/shadows' as shadows;
+@use './accordion.mixins' as accordion-mixin;
+
+.df-accordion .df-accordion-item {
+  // Button
+  button.df-accordion-button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: var(--df-spacing-4) var(--df-spacing-5);
+    font-weight: var(--df-typo-weight-bold);
+    color: var(--df-color-neutral-alt-default-foreground);
+    background-color: var(--df-color-neutral-alt-default-background);
+
+    // for the separator variant, we will add the border bottom
+    border: 0 solid var(--df-color-inert-neutral-main-border);
+
+    // Icon (chevron)
+    > .df-accordion-chevron {
+      color: var(--df-color-primary-alt-default-foreground);
+    }
+
+    @include accordion-mixin.chevron-rotation('> .df-accordion-chevron');
+
+    // Button content wrapper
+    .df-accordion-button-content {
+      display: flex;
+      align-items: center;
+      flex-grow: 1;
+      min-width: 0;
+
+      // Two-column grid when block subtitle is present:
+      // | addon | title    |
+      // |       | subtitle |
+      &:has(> .df-accordion-subtitle-block) {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+
+        > .df-accordion-title-block {
+          grid-column: 2;
+
+          // Keep the title↔subtitle gap on the subtitle so it inflates the
+          // second grid row instead of the first. Otherwise the title's bottom
+          // margin grows row 1 and the addon (centered in that row) shifts
+          // vertically when the block subtitle is toggled on/off (flex ↔ grid).
+          margin-bottom: 0;
+        }
+
+        > .df-accordion-subtitle-block {
+          grid-column: 2;
+          margin-top: var(--df-spacing-2);
+        }
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      @include shadows.focus-inset-box-shadow(
+        var(--df-color-inert-neutral-main-pageBackground),
+        var(--df-color-neutral-alt-default-foreground)
+      );
+    }
+
+    &:hover {
+      @include accordion-mixin.button-hover;
+
+      &:focus-visible {
+        @include shadows.focus-inset-box-shadow(
+          var(--df-color-primary-alt-hovered-background),
+          var(--df-color-neutral-alt-default-foreground)
+        );
+      }
+
+      :is(.df-accordion-subtitle-block, .df-accordion-subtitle-inline) {
+        color: var(--df-color-neutral-alt-hovered-foreground);
+      }
+
+      > .df-accordion-chevron {
+        color: var(--df-color-primary-alt-hovered-foreground);
+      }
+    }
+
+    &:active {
+      > .df-accordion-chevron {
+        color: var(--df-color-primary-alt-pressed-foreground);
+      }
+
+      :is(.df-accordion-subtitle-block, .df-accordion-subtitle-inline) {
+        color: var(--df-color-neutral-alt-pressed-foreground);
+      }
+    }
+
+    // Disabled state
+    &:disabled {
+      @include accordion-mixin.button-disabled;
+
+      :is(.df-accordion-subtitle-block, .df-accordion-subtitle-inline, .df-accordion-number) {
+        color: var(--df-color-disabled-main-foreground);
+      }
+
+      > .df-accordion-chevron {
+        color: var(--df-color-disabled-main-foreground);
+      }
+    }
+  }
+}

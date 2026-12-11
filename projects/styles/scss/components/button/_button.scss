@@ -1,0 +1,186 @@
+@use 'button.mixins' as btn-mixins;
+@use '../../common.variables' as df;
+
+.btn {
+  --df-box-shadow-color: var(--df-btn-focus-shadow);
+  --df-btn-focus-box-shadow: #{df.$df-focus-box-shadow}; // override BS
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--df-spacing-3);
+
+  &.btn-sm {
+    --df-btn-border-radius: var(--df-button-borderRadius-main-small);
+    gap: var(--df-spacing-2);
+  }
+
+  &.btn-lg {
+    --df-btn-border-radius: var(--df-button-borderRadius-main-large);
+    gap: var(--df-spacing-4);
+  }
+
+  @include btn-mixins.disabled-solid(
+    'basic'
+  ); // disabled styles for solid buttons it will work for all .btn not only btn-{$status}
+
+  &:is(.disabled, :disabled) {
+    &:is(:first-child:active, .active, .show) {
+      color: var(--df-btn-disabled-color);
+      background-color: var(--df-btn-disabled-bg);
+      border-color: var(--df-btn-disabled-border-color);
+      @include box-shadow(none);
+    }
+
+    cursor: not-allowed;
+    pointer-events: auto; // override
+  }
+
+  &:focus-visible:not(:hover):not(:active) {
+    // workaround for high contrast mode that doesn't display box-shadow
+    @media (prefers-contrast: more) {
+      outline: 2px solid transparent;
+    }
+  }
+
+  // TODO - Rework the placeholder component and the style of the button
+  &.placeholder {
+    display: inline-block;
+    background-color: currentColor;
+    opacity: $placeholder-opacity-max;
+    pointer-events: none;
+  }
+}
+
+.btn-check:checked + .btn:is(.disabled, :disabled),
+:not(.btn-check) + .btn:is(.disabled, :disabled):active {
+  color: var(--df-btn-disabled-color);
+  background-color: var(--df-btn-disabled-bg);
+  border-color: var(--df-btn-disabled-border-color);
+  @include box-shadow(none);
+}
+
+// TODO - deprecate / remove in favor of btn btn-sm btn-outline-neutral df-btn-tertiary df-btn-icononly fal fa-xmark
+.btn-close {
+  --df-box-shadow-width: 2px;
+
+  &:hover {
+    background-color: var(--df-button-text-basic-color-neutral-hovered-background);
+  }
+
+  &:active {
+    background-color: var(--df-button-text-basic-color-neutral-pressed-background);
+  }
+}
+
+.show > .btn:not(:disabled):not(.disabled).dropdown-toggle {
+  &:not(.nav-link) {
+    color: var(--df-btn-active-color);
+    background-color: var(--df-btn-active-bg);
+  }
+}
+
+.df-btn-icononly {
+  --df-btn-border-width: 1px;
+  --df-btn-padding-x: 0;
+  --df-btn-padding-y: 0;
+
+  width: 2.25rem;
+  height: 2.25rem;
+
+  &.btn-sm {
+    width: 1.875rem;
+    height: 1.875rem;
+  }
+
+  &.btn-lg {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+// Spaced button group override
+.btn-group {
+  &.df-btn-group-spaced {
+    flex-wrap: wrap;
+
+    > .btn {
+      flex: 0 1 auto;
+      margin-bottom: 0.5rem;
+      margin-inline-end: var(--df-spacing-4);
+    }
+
+    &.btn-group-sm {
+      @include btn-mixins.df-reset-buttongroup-radius($btn-border-radius-sm);
+    }
+
+    &.btn-group-lg {
+      @include btn-mixins.df-reset-buttongroup-radius($btn-border-radius-lg);
+    }
+
+    &:not(.btn-group-sm):not(.btn-group-lg) {
+      @include btn-mixins.df-reset-buttongroup-radius($btn-border-radius);
+    }
+  }
+}
+
+@each $style in ('basic', 'mirror') {
+  @each $status in ('primary', 'danger', neutral) {
+    @include btn-mixins.style-btn($style, $status);
+    @include btn-mixins.style-btn-outline($style, $status);
+    @include btn-mixins.style-btn-text($style, $status);
+  }
+}
+@each $status in ('primary', 'danger', neutral) {
+  .btn-outline-#{$status},
+  .df-btn-outline-#{$status}-mirror {
+    &.df-btn-transparent {
+      --df-btn-bg: transparent;
+    }
+  }
+}
+
+//Button Group
+.btn-check {
+  $btn-variants: (
+    'btn-primary': 'button-solid-basic-color-primary',
+    'df-btn-primary-mirror': 'button-solid-mirror-color-primary',
+    'btn-outline-primary': 'button-outline-basic-color-primary',
+    'df-btn-outline-primary-mirror': 'button-outline-mirror-color-primary'
+  );
+
+  // === START unchecked state ===
+  &:focus-visible {
+    @each $class, $token in $btn-variants {
+      @include btn-mixins.btn-check-focused($class, $token, 'default');
+    }
+  }
+
+  @each $class, $token in $btn-variants {
+    @include btn-mixins.btn-check-hover($class, $token, 'hovered');
+  }
+  // === END unchecked state ===
+
+  &:checked {
+    &:focus-visible {
+      @each $class, $token in $btn-variants {
+        @include btn-mixins.btn-check-focused($class, $token, 'active');
+      }
+    }
+
+    @each $class, $token in $btn-variants {
+      @include btn-mixins.btn-check-hover($class, $token, 'activeHovered');
+    }
+  }
+
+  &:is(.disabled, :disabled) {
+    + .btn {
+      cursor: not-allowed;
+      pointer-events: auto;
+      color: var(--df-btn-disabled-color);
+      background-color: var(--df-btn-disabled-bg);
+      border-color: var(--df-btn-disabled-border-color);
+      opacity: var(--df-btn-disabled-opacity);
+    }
+  }
+}

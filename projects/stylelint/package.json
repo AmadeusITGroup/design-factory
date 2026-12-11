@@ -1,0 +1,97 @@
+{
+  "name": "@design-factory/stylelint-plugins",
+  "description": "Amadeus design system stylelint plugins",
+  "license": "BSD-3-Clause",
+  "version": "0.0.0-SNAPSHOT",
+  "type": "module",
+  "main": "./index.js",
+  "module": "./index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "wireit",
+    "test": "wireit",
+    "typecheck": "wireit",
+    "typecheck:scripts": "tsc -p scripts/tsconfig.json"
+  },
+  "devDependencies": {
+    "@design-factory/tokens": "0.0.0-SNAPSHOT",
+    "copyfiles": "^2.4.1",
+    "stylelint": "^18.0.0",
+    "vite": "^8.0.0",
+    "vitest": "^5.0.0"
+  },
+  "peerDependencies": {
+    "@design-factory/styles": "0.0.0-SNAPSHOT",
+    "@design-factory/tokens": "0.0.0-SNAPSHOT"
+  },
+  "peerDependenciesMeta": {
+    "@design-factory/styles": {
+      "optional": true
+    },
+    "@design-factory/tokens": {
+      "optional": true
+    }
+  },
+  "wireit": {
+    "typecheck": {
+      "command": "tsc",
+      "dependencies": [
+        "extract-bootstrap-css-vars",
+        "extract-tokens"
+      ]
+    },
+    "extract-bootstrap-css-vars": {
+      "command": "node scripts/extract-bootstrap-css-vars.ts",
+      "files": [
+        "scripts/extract-bootstrap-css-vars.ts",
+        "../../node_modules/bootstrap/dist/css/bootstrap.css"
+      ],
+      "output": [
+        "src/rules/df-token-validation/bootstrap-css-vars.gen.ts"
+      ]
+    },
+    "extract-tokens": {
+      "command": "node scripts/generate-token-list.ts",
+      "dependencies": [
+        "../tokens:build:sass"
+      ],
+      "files": [
+        "scripts/generate-token-list.ts",
+        "../tokens/css/root-light.css"
+      ],
+      "output": [
+        "src/rules/df-token-validation/tokens.gen.ts"
+      ]
+    },
+    "build": {
+      "command": "vite build && copyfiles README.md package.json dist && copyfiles -f ../../LICENSE dist && node ../../scripts/cleanPackageJson.js dist/package.json",
+      "dependencies": [
+        "extract-bootstrap-css-vars",
+        "extract-tokens",
+        "../tokens:build"
+      ],
+      "files": [
+        "src/**/*.ts",
+        "!src/**/*.spec.ts",
+        "../../node_modules/bootstrap/dist/css/bootstrap.css",
+        "../../node_modules/bootstrap/package.json",
+        "vite.config.ts",
+        "tsconfig.json",
+        "README.md",
+        "package.json",
+        "../../scripts/cleanPackageJson.js"
+      ],
+      "output": [
+        "dist/**"
+      ]
+    },
+    "test": {
+      "command": "vitest run",
+      "dependencies": [
+        "build"
+      ]
+    }
+  }
+}

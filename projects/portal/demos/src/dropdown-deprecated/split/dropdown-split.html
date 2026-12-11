@@ -1,0 +1,29 @@
+<p>Bootstrap split buttons and dropdowns on button groups are supported with the existing dropdown directives.</p>
+
+<div class="btn-group me-3">
+  <button type="button" class="btn btn-primary">Split me</button>
+  <div class="btn-group" ngbDropdown role="group" aria-label="Button group with nested dropdown">
+    <button type="button" class="btn btn-primary dropdown-toggle-split" ngbDropdownToggle>
+      <span class="visually-hidden">Toggle Dropdown</span>
+    </button>
+    <div class="dropdown-menu" ngbDropdownMenu>
+      <button type="button" ngbDropdownItem class="dropdown-item">One</button>
+      <button type="button" ngbDropdownItem class="dropdown-item">Two</button>
+      <button type="button" ngbDropdownItem class="dropdown-item">Four!</button>
+    </div>
+  </div>
+</div>
+
+<div class="btn-group me-3">
+  <button type="button" class="btn btn-outline-primary">Split me</button>
+  <div class="btn-group" ngbDropdown role="group" aria-label="Button group with nested dropdown">
+    <button type="button" class="btn btn-outline-primary dropdown-toggle-split" ngbDropdownToggle>
+      <span class="visually-hidden">Toggle Dropdown</span>
+    </button>
+    <div class="dropdown-menu" ngbDropdownMenu>
+      <button type="button" ngbDropdownItem class="dropdown-item">One</button>
+      <button type="button" ngbDropdownItem class="dropdown-item">Two</button>
+      <button type="button" ngbDropdownItem class="dropdown-item">Four!</button>
+    </div>
+  </div>
+</div>

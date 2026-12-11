@@ -1,0 +1,34 @@
+.demo-grid {
+  --buttongroup-demo-grid-background: chartreuse;
+
+  &.mirror {
+    --buttongroup-demo-grid-background: #3f5f00;
+  }
+
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+  background-color: var(--buttongroup-demo-grid-background);
+}
+
+:host-context([data-df-theme='dark']) .demo-grid {
+  --buttongroup-demo-grid-background: #3f5f00;
+
+  &.mirror {
+    --buttongroup-demo-grid-background: chartreuse;
+  }
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.demo-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 8px;
+}

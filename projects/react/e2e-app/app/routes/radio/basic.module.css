@@ -1,0 +1,12 @@
+.container {
+  padding: 0.75rem;
+  background-color: chartreuse;
+}
+
+:global([data-df-theme='dark']) .container {
+  background-color: #3f5f00;
+}
+
+.container > :global(.df-form-field) {
+  margin-bottom: 1rem;
+}

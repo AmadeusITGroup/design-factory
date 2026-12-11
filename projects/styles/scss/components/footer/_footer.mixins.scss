@@ -1,0 +1,36 @@
+@mixin footer-link() {
+  color: var(--df-footer-color-link-primary-default-foreground);
+  border-bottom-color: var(--df-footer-color-link-primary-default-foreground);
+  --df-box-shadow-color: var(--df-footer-color-link-primary-default-border);
+
+  &:hover {
+    color: var(--df-footer-color-link-primary-hovered-foreground);
+    border-bottom-color: var(--df-footer-color-link-primary-hovered-foreground);
+    background-color: var(--df-footer-color-link-primary-hovered-background);
+    --df-box-shadow-color: var(--df-footer-color-link-primary-hovered-border);
+  }
+
+  &:active {
+    color: var(--df-footer-color-link-primary-pressed-foreground);
+    border-bottom-color: var(--df-footer-color-link-primary-pressed-foreground);
+    background-color: var(--df-footer-color-link-primary-pressed-background);
+    --df-box-shadow-color: var(--df-footer-color-link-primary-pressed-border);
+  }
+}
+
+@mixin footer-link-visited() {
+  color: var(--df-footer-color-link-visited-default-foreground);
+  border-bottom-color: var(--df-footer-color-link-visited-default-foreground);
+
+  &:hover {
+    color: var(--df-footer-color-link-visited-hovered-foreground);
+    border-bottom-color: var(--df-footer-color-link-visited-hovered-foreground);
+    background-color: var(--df-footer-color-link-visited-hovered-background);
+  }
+
+  &:active {
+    color: var(--df-footer-color-link-visited-pressed-foreground);
+    border-bottom-color: var(--df-footer-color-link-visited-pressed-foreground);
+    background-color: var(--df-footer-color-link-visited-pressed-background);
+  }
+}

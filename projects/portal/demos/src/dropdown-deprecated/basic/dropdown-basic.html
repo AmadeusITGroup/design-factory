@@ -1,0 +1,77 @@
+<div class="d-flex gap-3 mb-3">
+  <div ngbDropdown class="d-inline-block">
+    <button type="button" class="btn btn-primary" id="dropdownBasic1" ngbDropdownToggle>Primary dropdown</button>
+    <div ngbDropdownMenu aria-labelledby="dropdownBasic1">
+      @for (label of options; track label; let id = $index) {
+        <button
+          type="button"
+          ngbDropdownItem
+          class="dropdown-item"
+          [class.active]="id === dropdownSelected[0]()"
+          [disabled]="label === 'Disabled'"
+          (click)="dropdownSelect(0, id)"
+        >
+          {{ label }}
+        </button>
+      }
+    </div>
+  </div>
+  <div ngbDropdown placement="top-right">
+    <button type="button" class="btn btn-primary" id="dropdownBasic2" ngbDropdownToggle>Primary dropup</button>
+    <div ngbDropdownMenu aria-labelledby="dropdownBasic2">
+      @for (label of options; track label; let id = $index) {
+        <button
+          type="button"
+          ngbDropdownItem
+          class="dropdown-item"
+          [class.active]="id === dropdownSelected[1]()"
+          [disabled]="label === 'Disabled'"
+          (click)="dropdownSelect(1, id)"
+        >
+          {{ label }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+<div class="d-flex gap-3">
+  <div ngbDropdown>
+    <button type="button" class="btn btn-outline-primary" id="dropdownBasic3" ngbDropdownToggle>
+      Secondary dropdown
+    </button>
+    <div ngbDropdownMenu aria-labelledby="dropdownBasic3">
+      @for (label of options; track label; let id = $index) {
+        <button
+          type="button"
+          ngbDropdownItem
+          class="dropdown-item"
+          [class.active]="id === dropdownSelected[2]()"
+          [disabled]="label === 'Disabled'"
+          (click)="dropdownSelect(2, id)"
+        >
+          {{ label }}
+        </button>
+      }
+    </div>
+  </div>
+  <div ngbDropdown placement="top-right">
+    <button type="button" class="btn btn-outline-primary" id="dropdownBasic4" ngbDropdownToggle>
+      Secondary dropup
+    </button>
+    <div ngbDropdownMenu aria-labelledby="dropdownBasic4">
+      @for (label of options; track label; let id = $index) {
+        <button
+          type="button"
+          ngbDropdownItem
+          class="dropdown-item"
+          [class.active]="id === dropdownSelected[3]()"
+          [disabled]="label === 'Disabled'"
+          (click)="dropdownSelect(3, id)"
+        >
+          {{ label }}
+        </button>
+      }
+    </div>
+  </div>
+</div>

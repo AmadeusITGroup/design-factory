@@ -1,0 +1,36 @@
+<ng-template #content let-c="close" let-d="dismiss">
+  <div
+    class="modal-header border-bottom-0 pt-6"
+    [class.df-warning-modal]="type() === 'warning'"
+    [class.df-info-modal]="type() === 'info'"
+    [class.df-danger-modal]="type() === 'error'"
+  >
+    <span
+      aria-hidden="true"
+      class="alert-modal-icon me-4"
+      [class.fa-exclamation-triangle]="type() === 'warning'"
+      [class.fa-info-circle]="type() === 'info'"
+      [class.fa-minus-circle]="type() === 'error'"
+    >
+    </span>
+    <h2 [id]="headingId" class="modal-title">Force sign in</h2>
+    <button type="button" class="btn-close" aria-label="Close Force sign in" (click)="d('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <p>
+      <strong>The username entered is being used in another session:</strong>
+    </p>
+    <p>
+      To go back to the 'Sign In' page and log in with another username, click on 'Close'.<br />
+      To disconnect the opened session and continue with the log in, click on 'Force Sign In'.
+    </p>
+  </div>
+  <div class="modal-footer border-top-0 pb-6">
+    <button dfButton appearance="outline" class="me-5" (click)="c('Close click')">Close</button>
+    <button dfButton (click)="c('Force Sign In click')">Force Sign In</button>
+  </div>
+</ng-template>
+
+<button dfButton class="m-2" (click)="open(content, 'warning')">Launch warning modal</button>
+<button dfButton class="m-2" (click)="open(content, 'info')">Launch info modal</button>
+<button dfButton class="m-2" (click)="open(content, 'error')">Launch error modal</button>

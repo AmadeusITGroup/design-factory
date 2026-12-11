@@ -1,0 +1,14 @@
+<div class="d-flex flex-wrap align-items-center gap-3">
+  <button dfButton appearance="outline" [dfPopover]="popover" [dfPopoverDisabled]="true">Disabled trigger</button>
+  <button dfButton appearance="outline" (click)="popover.open()">Open</button>
+  <df-popover #popover [(opened)]="opened">
+    <ng-template>
+      <df-popover-header>Programmatic control</df-popover-header>
+      <df-popover-body>
+        <p>The trigger is disabled, so this popover is opened and closed from code.</p>
+        <button dfButton appearance="outline" size="sm" (click)="popover.close()">Close</button>
+      </df-popover-body>
+    </ng-template>
+  </df-popover>
+</div>
+<p class="mt-3 mb-0">Opened: {{ opened() }}</p>

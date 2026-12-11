@@ -1,0 +1,98 @@
+[
+  {
+    "tag": "df-demo-tableaggrid-deprecated-interactive",
+    "importName": "DfdTableaggridDeprecatedInteractive",
+    "importFile": "./tableaggrid-deprecated/interactive/tableaggrid-interactive",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tableaggrid-deprecated-interactive",
+    "title": "Interactive",
+    "componentName": "Advanced table"
+  },
+  {
+    "tag": "df-demo-tableaggrid-deprecated-advanced",
+    "importName": "DfdTableaggridDeprecatedAdvanced",
+    "importFile": "./tableaggrid-deprecated/advanced/tableaggrid-advanced",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tableaggrid-deprecated-advanced",
+    "title": "Advanced",
+    "componentName": "Advanced table"
+  },
+  {
+    "tag": "df-demo-tableaggrid-deprecated-card",
+    "importName": "DfdTableaggridDeprecatedCard",
+    "importFile": "./tableaggrid-deprecated/card/tableaggrid-card",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tableaggrid-deprecated-card",
+    "title": "Sorting pagination on card",
+    "componentName": "Advanced table"
+  },
+  {
+    "tag": "df-demo-tableaggrid-deprecated-expandable",
+    "importName": "DfdTableaggridDeprecatedExpandable",
+    "importFile": "./tableaggrid-deprecated/expandable/tableaggrid-expandable",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tableaggrid-deprecated-expandable",
+    "title": "Expandable",
+    "componentName": "Advanced table"
+  },
+  {
+    "tag": "df-demo-tableaggrid-deprecated-filtering",
+    "importName": "DfdTableaggridDeprecatedFiltering",
+    "importFile": "./tableaggrid-deprecated/filtering/tableaggrid-filtering",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tableaggrid-deprecated-filtering",
+    "title": "Filtering",
+    "componentName": "Advanced table"
+  },
+  {
+    "tag": "df-demo-tableaggrid-deprecated-globalsearch",
+    "importName": "DfdTableaggridDeprecatedGlobalsearch",
+    "importFile": "./tableaggrid-deprecated/globalsearch/tableaggrid-globalsearch",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tableaggrid-deprecated-globalsearch",
+    "title": "Global search",
+    "componentName": "Advanced table"
+  },
+  {
+    "tag": "df-demo-tableaggrid-deprecated-hidecolumn",
+    "importName": "DfdTableaggridDeprecatedHidecolumn",
+    "importFile": "./tableaggrid-deprecated/hidecolumn/tableaggrid-hidecolumn",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tableaggrid-deprecated-hidecolumn",
+    "title": "Hide column",
+    "componentName": "Advanced table"
+  },
+  {
+    "tag": "df-demo-tableaggrid-deprecated-inlineediting",
+    "importName": "DfdTableaggridDeprecatedInlineediting",
+    "importFile": "./tableaggrid-deprecated/inlineediting/tableaggrid-inlineediting",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tableaggrid-deprecated-inlineediting",
+    "title": "Inline editing",
+    "componentName": "Advanced table"
+  },
+  {
+    "tag": "df-demo-tableaggrid-deprecated-pagination",
+    "importName": "DfdTableaggridDeprecatedPagination",
+    "importFile": "./tableaggrid-deprecated/pagination/tableaggrid-pagination",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tableaggrid-deprecated-pagination",
+    "title": "Pagination",
+    "componentName": "Advanced table"
+  },
+  {
+    "tag": "df-demo-tableaggrid-deprecated-selectable",
+    "importName": "DfdTableaggridDeprecatedSelectable",
+    "importFile": "./tableaggrid-deprecated/selectable/tableaggrid-selectable",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tableaggrid-deprecated-selectable",
+    "title": "Selectable",
+    "componentName": "Advanced table"
+  },
+  {
+    "tag": "df-demo-tableaggrid-deprecated-sorting",
+    "importName": "DfdTableaggridDeprecatedSorting",
+    "importFile": "./tableaggrid-deprecated/sorting/tableaggrid-sorting",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tableaggrid-deprecated-sorting",
+    "title": "Sorting",
+    "componentName": "Advanced table"
+  },
+  {
+    "tag": "df-demo-tableaggrid-deprecated-zebra",
+    "importName": "DfdTableaggridDeprecatedZebra",
+    "importFile": "./tableaggrid-deprecated/zebra/tableaggrid-zebra",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-tableaggrid-deprecated-zebra",
+    "title": "Zebra variation",
+    "componentName": "Advanced table"
+  }
+]

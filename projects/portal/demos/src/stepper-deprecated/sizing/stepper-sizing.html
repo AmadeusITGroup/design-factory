@@ -1,0 +1,26 @@
+<h3>Small</h3>
+<div dfStepper class="df-stepper-sm mb-5"></div>
+
+<h3>Normal</h3>
+<div dfStepper class="mb-5"></div>
+
+<h3>Large</h3>
+<div dfStepper class="df-stepper-lg mb-5"></div>
+
+<div class="mt-2 mb-2">
+  @for (step of currentStepperState().steps; track step; let ii = $index) {
+    <div role="tabpanel" [class.d-none]="currentStepperState().active !== ii" [id]="step.ariaControl">
+      This is step {{ ii + 1 }}
+    </div>
+  }
+</div>
+<df-separator class="my-6" />
+<form novalidate>
+  <div class="col-4">
+    <h3 class="text-uppercase text-muted fs-6">Layout</h3>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="sizeControlCheck0" [formField]="inlineForm" />
+      <label class="form-check-label" for="sizeControlCheck0">Inline</label>
+    </div>
+  </div>
+</form>

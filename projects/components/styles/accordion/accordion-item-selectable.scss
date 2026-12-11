@@ -1,0 +1,93 @@
+@use './accordion.mixins' as accordion-mixin;
+@use '../radio/radio.mixins' as radio-mixins;
+@use '@design-factory/styles/scss/mixins/shadows' as shadows;
+
+.df-accordion.df-accordion-selectable {
+  .df-accordion-radio-input {
+    @include radio-mixins.input-base;
+    @include radio-mixins.input-disabled;
+
+    margin-inline-end: var(--df-spacing-3);
+
+    // The focus is handled at accordion button level
+    outline: none;
+  }
+
+  .df-accordion-subtitle-inline {
+    margin-inline-end: 0;
+  }
+
+  .df-accordion-button {
+    width: auto;
+    display: block;
+    padding-inline: var(--df-spacing-5);
+
+    &:has(.df-accordion-radio-input:checked) {
+      &:not(:hover):has(:focus-visible) {
+        @include shadows.focus-inset-box-shadow(
+          var(--df-color-primary-alt-active-background),
+          var(--df-color-neutral-alt-default-foreground)
+        );
+      }
+
+      &:hover {
+        @include accordion-mixin.button-hover;
+      }
+
+      background-color: var(--df-color-primary-alt-active-background);
+      color: var(--df-color-neutral-alt-active-foreground);
+
+      :is(.df-accordion-subtitle-block, .df-accordion-subtitle-inline) {
+        color: var(--df-color-neutral-alt-active-foreground);
+      }
+    }
+
+    &:hover {
+      @include accordion-mixin.button-hover;
+
+      &:has(:focus-visible) {
+        @include shadows.focus-inset-box-shadow(
+          var(--df-color-primary-alt-hovered-background),
+          var(--df-color-neutral-alt-default-foreground)
+        );
+      }
+
+      :is(.df-accordion-subtitle-block, .df-accordion-subtitle-inline) {
+        color: var(--df-color-neutral-alt-hovered-foreground);
+      }
+    }
+
+    &.df-disabled {
+      @include accordion-mixin.button-disabled;
+    }
+
+    .df-accordion-title-container {
+      font-weight: var(--df-typo-weight-bold);
+      display: flex;
+      align-items: center;
+      flex-grow: 1;
+    }
+
+    // Two-column grid when block subtitle is present so title and subtitle
+    // line up under the addon column regardless of icon vs number width.
+    .df-accordion-title-block-wrapper {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+
+      > .df-accordion-title-block,
+      > .df-accordion-subtitle-block {
+        grid-column: 2;
+      }
+    }
+
+    &:has(:focus-visible) {
+      outline: none;
+
+      @include shadows.focus-inset-box-shadow(
+        var(--df-color-inert-neutral-main-pageBackground),
+        var(--df-color-neutral-alt-default-foreground)
+      );
+    }
+  }
+}

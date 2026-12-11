@@ -1,0 +1,27 @@
+<ng-template #popContent>
+  <p class="mb-3">Vivamus sagittis lacus vel augue laoreet rutrum faucibus.</p>
+  <p class="mb-0">
+    <a href="javascript:void(0);">Learn more</a>
+  </p>
+</ng-template>
+
+<p>
+  Set the <code>container</code> property to "body" to have the popover be appended to the body instead of the
+  triggering element's parent. This option is useful if the element triggering the popover is inside an element that
+  clips its contents (i.e. <code>overflow: hidden</code>).
+</p>
+
+<div class="row">
+  <div class="col-auto">
+    <div class="card p-7">
+      <div class="card-body flex-column d-flex gap-3">
+        <button dfButton appearance="outline" class="mb-2" [ngbPopover]="popContent" popoverTitle="Default Popover">
+          Default popover
+        </button>
+        <button dfButton appearance="outline" [ngbPopover]="popContent" popoverTitle="Body Popover" container="body">
+          Popover appended to body
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

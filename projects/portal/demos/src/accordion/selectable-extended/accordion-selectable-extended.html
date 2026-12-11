@@ -1,0 +1,28 @@
+<form>
+  <df-accordion-selectable [itemHeadingLevel]="3" ariaLabel="Payment method" [formField]="f">
+    @for (item of items; track item) {
+      <df-accordion-item-selectable [id]="item.id" [value]="item.value">
+        <ng-template dfAccordionItemTitle>
+          <span class="d-flex align-items-center">
+            <span>{{ item.name }}</span>
+            @if (item.badgeValue !== undefined) {
+              <df-badge class="ms-3" type="warning" size="sm">{{ item.badgeValue }}</df-badge>
+            }
+          </span>
+        </ng-template>
+        <ng-template dfAccordionItemSelectableSubsection>
+          @if (item.data || item.subtitle) {
+            <div class="fw-normal lh-sm">
+              <span>{{ item.subtitle }}</span>
+              <br />
+              <span>{{ item.data }}</span>
+            </div>
+          }
+        </ng-template>
+        <ng-template dfAccordionItemBody>
+          <ng-template [ngComponentOutlet]="item.content" />
+        </ng-template>
+      </df-accordion-item-selectable>
+    }
+  </df-accordion-selectable>
+</form>

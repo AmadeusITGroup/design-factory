@@ -1,0 +1,44 @@
+@use '../../common.variables' as df;
+
+$form-check-input-indeterminate-bg-color: var(--df-color-primary-main-default-background) !default;
+$form-check-input-indeterminate-border-color: var(--df-color-primary-main-default-border) !default;
+
+// we don't support boostrap form-range but have to set this variable to avoid sass compilation error
+$form-range-thumb-active-bg: tint-color($primary, 70%) !default;
+
+$form-text-margin-top: var(--df-spacing-3) !default;
+$form-text-color: var(--df-color-neutral-alt-default-foreground) !default;
+
+$form-label-margin-bottom: var(--df-spacing-3) !default;
+
+// Putting stuff for bootstrap file upload but it is not part of our examples...
+$form-file-button-color: var(--df-button-outline-basic-color-primary-default-foreground) !default;
+$form-file-button-bg: var(--df-button-outline-basic-color-primary-default-background) !default;
+$form-file-button-hover-bg: var(--df-button-outline-basic-color-primary-hovered-background) !default;
+
+$form-feedback-valid-color: var(--df-color-success-alt-default-foreground) !default;
+$form-feedback-invalid-color: var(--df-color-danger-alt-default-foreground) !default;
+
+$form-validation-states: (
+  'valid': (
+    'color': var(--df-color-success-alt-default-foreground),
+    // not used as we set $enable-validation-icons to false
+    'icon': '',
+    'tooltip-color': var(--df-color-success-main-default-foreground),
+    'tooltip-bg-color': var(--df-color-success-main-default-background),
+    'focus-box-shadow': df.$df-focus-box-shadow,
+    'border-color': var(--df-color-success-alt-default-border)
+  ),
+  'invalid': (
+    'color': var(--df-color-danger-alt-default-foreground),
+    // not used as we set $enable-validation-icons to false
+    'icon': '',
+    'tooltip-color': var(--df-color-danger-main-default-foreground),
+    'tooltip-bg-color': var(--df-color-danger-main-default-background),
+    'focus-box-shadow': df.$df-focus-box-shadow,
+    'border-color': var(--df-color-danger-alt-default-border)
+  )
+) !default;
+
+// cannot set css var here due to how it is used in bootstrap floating-label
+$form-floating-padding-x: $df-spacing-3 !default;

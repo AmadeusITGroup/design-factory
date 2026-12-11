@@ -1,0 +1,13 @@
+/* TODO(df-migration placeholder.style): [human] Legacy placeholder selector uses .placeholder. Review the style mapping in .df-migration/placeholder/guide.md. */
+.placeholder {
+  width: 10rem;
+}
+
+/* TODO(df-migration placeholder.style): [human] Legacy placeholder selector uses .placeholder-glow, .placeholder-sm. Review the style mapping in .df-migration/placeholder/guide.md. */
+.placeholder-glow > .placeholder-sm {
+  opacity: 0.8;
+}
+
+.unrelated {
+  color: red;
+}

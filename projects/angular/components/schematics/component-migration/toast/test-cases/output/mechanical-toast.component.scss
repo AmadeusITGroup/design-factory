@@ -1,0 +1,22 @@
+/* TODO(df-migration toast.style): [human] Legacy toast selector uses .toast-warning, ngb-toast. Review the style mapping in .df-migration/toast/guide.md. */
+ngb-toast.toast-warning {
+  border-width: 2px;
+}
+
+/* TODO(df-migration toast.style): [human] Legacy toast selector uses .toast, .toast-body. Review the style mapping in .df-migration/toast/guide.md. */
+.toast .toast-body {
+  padding: 0;
+}
+
+.toast-container {
+  position: fixed;
+}
+
+/* TODO(df-migration toast.style): [human] Legacy toast selector uses .df-toast-subtle, [dfInsertToastIcon]. Review the style mapping in .df-migration/toast/guide.md. */
+[dfInsertToastIcon].df-toast-subtle {
+  margin-block-end: 1rem;
+}
+
+.floating-centered-toast {
+  margin-inline: auto;
+}

@@ -1,0 +1,23 @@
+/* TODO(df-migration accordion.style): [human] Legacy accordion selector uses .accordion-item, [ngbAccordion]. Review the style mapping in .df-migration/accordion/guide.md. */
+[ngbAccordion] .accordion-item {
+  border-width: 2px;
+}
+
+.collapsed {
+  opacity: 0.8;
+}
+
+/* TODO(df-migration accordion.style): [human] Legacy accordion selector uses .df-accordion-withsep. Review the style mapping in .df-migration/accordion/guide.md. */
+.df-accordion-withsep {
+  border-bottom-width: 1px;
+}
+
+/* TODO(df-migration accordion.style): [human] Legacy accordion selector uses .accordion-body. Review the style mapping in .df-migration/accordion/guide.md. */
+.accordion-body {
+  padding: 2rem;
+}
+
+/* TODO(df-migration accordion.style): [human] Legacy accordion selector uses .df-accordion-radio. Review the style mapping in .df-migration/accordion/guide.md. */
+.df-accordion-radio {
+  margin-block: 1rem;
+}

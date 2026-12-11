@@ -1,0 +1,10 @@
+.container {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.container :global(.fa-brands.fa-google::before),
+.container :global(.fab.fa-google::before) {
+  content: '\f1a0';
+}

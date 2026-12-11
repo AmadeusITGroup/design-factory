@@ -1,0 +1,287 @@
+@use 'sass:map';
+@use '../../common.variables' as df;
+@use 'navbar.mixins' as navbar-mixins;
+
+.navbar {
+  min-height: 3.5rem;
+
+  --df-inner-box-shadow-color: var(--df-navbar-color-inert-alt-background);
+
+  background-color: var(--df-navbar-color-inert-alt-background);
+  font-size: var(--df-typo-sizing-default);
+  box-shadow: df.$df-box-shadow;
+
+  // avoids anti-aliasing issues when focusing toggler button
+  .navbar-toggler {
+    background-color: var(--df-navbar-color-inert-alt-background);
+  }
+
+  .navbar-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-inline-start: var(--df-spacing-5);
+    color: var(--df-navbar-color-inert-subtext-foreground);
+  }
+
+  .nav-item.dropdown {
+    .btn {
+      --df-btn-bg: transparent;
+    }
+  }
+
+  > .navbar-collapse {
+    overflow: visible;
+  }
+
+  .navbar-toggler-icon {
+    width: 2.25rem;
+    height: 1.5rem;
+  }
+
+  .navbar-brand {
+    border-bottom: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    font-weight: var(--df-typo-weight-medium);
+    padding: calc((3.5rem - var(--df-typo-sizing-large) * $line-height-base) / 2) var(--df-spacing-5);
+
+    font-family: var(--df-typo-font-primaryFamily), var(--df-typo-font-secondaryFamily);
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: df.$df-focus-inset-box-shadow;
+    }
+
+    @include navbar-mixins.navlink(--df-navbar-color-productName-alt);
+  }
+
+  &.bg-dark-primary {
+    --df-navbar-color: var(--df-navbar-color-inert-main-foreground);
+    --df-inner-box-shadow-color: var(--df-navbar-color-inert-main-background);
+
+    background-color: var(--df-navbar-color-inert-main-background);
+
+    .navbar-text {
+      color: var(--df-navbar-color-inert-main-foreground);
+    }
+
+    .navbar-brand {
+      background-color: var(--df-navbar-color-inert-main-background);
+      @include navbar-mixins.navlink(--df-navbar-color-productName-main);
+    }
+
+    .navbar-nav {
+      .nav-link {
+        &.dropdown-toggle {
+          @include navbar-mixins.navlink(--df-navbar-color-dropdown-main);
+        }
+
+        &:not(.dropdown-toggle) {
+          @include navbar-mixins.navlink(--df-navbar-color-main);
+        }
+      }
+
+      :is(.active > .nav-link, .nav-link.active) {
+        &.dropdown-toggle {
+          @include navbar-mixins.navlink-active(--df-navbar-color-dropdown-main);
+        }
+
+        &:not(.dropdown-toggle) {
+          @include navbar-mixins.navlink-active(--df-navbar-color-main);
+        }
+      }
+    }
+
+    .navbar-toggler {
+      background-color: var(--df-navbar-color-inert-main-background);
+
+      @include navbar-mixins.navlink(--df-navbar-color-main);
+    }
+  }
+
+  .navbar-nav {
+    .nav-link {
+      padding: calc((3.5rem - var(--df-typo-sizing-default) * $line-height-base) / 2) var(--df-spacing-5);
+      outline: none;
+      position: relative;
+      // important needed to override bootstrap focus style for buttons with :first-child
+      box-shadow: none !important;
+
+      &:focus-visible {
+        &:before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          box-shadow: #{df.$df-focus-inset-box-shadow};
+        }
+      }
+
+      &.dropdown-toggle {
+        @include navbar-mixins.navlink(--df-navbar-color-dropdown-alt);
+      }
+
+      &:not(.dropdown-toggle) {
+        @include navbar-mixins.navlink(--df-navbar-color-alt);
+      }
+
+      &.btn {
+        border-top: inherit;
+        border-right: inherit;
+        border-left: inherit;
+        border-radius: inherit;
+      }
+
+      span[data-text] {
+        text-align: center;
+
+        &::before {
+          content: attr(data-text);
+          font-weight: var(--df-typo-weight-bold);
+          visibility: hidden;
+          height: 0;
+          overflow: hidden;
+          display: block;
+        }
+      }
+    }
+
+    :is(.active > .nav-link, .nav-link.active) {
+      &:focus-visible {
+        &:before {
+          bottom: 0.1875rem;
+        }
+      }
+
+      &:after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-bottom-width: 0.1875rem;
+        border-bottom-style: solid;
+      }
+
+      &.dropdown-toggle {
+        @include navbar-mixins.navlink-active(--df-navbar-color-dropdown-alt);
+      }
+
+      &:not(.dropdown-toggle) {
+        font-weight: var(--df-typo-weight-bold);
+        @include navbar-mixins.navlink-active(--df-navbar-color-alt);
+      }
+    }
+  }
+}
+
+.navbar-toggler {
+  margin-left: var(--df-spacing-3);
+  margin-right: var(--df-spacing-3);
+  border: 0;
+  display: inline-flex;
+  justify-items: center;
+  align-items: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+
+  &:focus {
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: #{df.$df-focus-box-shadow};
+  }
+
+  @include navbar-mixins.navlink(--df-navbar-color-alt);
+}
+
+.navbar-expand {
+  @each $breakpoint in map.keys($grid-breakpoints) {
+    $next: breakpoint-next($breakpoint, $grid-breakpoints);
+    $infix: breakpoint-infix($next, $grid-breakpoints);
+
+    &#{$infix} {
+      @include media-breakpoint-down($next) {
+        .navbar-nav {
+          :is(.active > .nav-link, .nav-link.active) {
+            &:focus-visible:before {
+              bottom: 0;
+              inset-inline-start: 0.1875rem;
+            }
+
+            &:after {
+              border-bottom-style: none;
+              border-inline-start-style: solid;
+            }
+          }
+
+          .nav-link.btn {
+            width: 100%;
+            justify-content: inherit;
+          }
+
+          .nav-item.dropdown {
+            .dropdown-menu {
+              margin: 0 1rem;
+              box-shadow: none;
+            }
+          }
+
+          &:last-of-type {
+            .nav-item.dropdown:last-of-type {
+              .dropdown-menu {
+                margin-bottom: calc((3.5rem - (var(--df-typo-sizing-default) * $line-height-base)) / 2);
+              }
+            }
+          }
+        }
+      }
+
+      @include media-breakpoint-up($next) {
+        .navbar-collapse.d#{$infix}-none {
+          display: none !important;
+        }
+      }
+    }
+  }
+}
+
+@include media-breakpoint-up(lg) {
+  :is(
+    .navbar-brand,
+    .navbar-collapse,
+    .navbar-nav,
+    .navbar-nav .nav-item,
+    .navbar-nav .nav-link,
+    .navbar-nav .dropdown-toggle
+  ) {
+    height: 100%;
+  }
+}
+
+.df-superheader {
+  box-shadow: df.$df-box-shadow;
+
+  .navbar:not(.bg-dark-primary) + .navbar:not(.bg-dark-primary) {
+    border-top: 1px solid var(--df-color-inert-neutral-main-border);
+  }
+
+  .navbar {
+    box-shadow: none;
+  }
+}
+
+router-outlet.df-scroll-content {
+  & + * {
+    overflow-y: auto;
+    flex-grow: 1;
+    flex-basis: 0;
+  }
+}
+
+.df-scroll-content:not(router-outlet) {
+  overflow-y: auto;
+  flex-grow: 1;
+  flex-basis: 0;
+}
