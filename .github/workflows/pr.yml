@@ -93,60 +93,6 @@ jobs:
           path: snapshot-report/snapshot-report.html
           retention-days: 7
           archive: false
-      - name: Generate snapshot review comment
-        env:
-          ARTIFACT_URL: ${{ steps.snapshot-artifact.outputs.artifact-url }}
-        run: node scripts/generate-snapshot-comment.js
-      - name: Get GitHub App token for comment
-        uses: actions/create-github-app-token@v3
-        id: app-token
-        with:
-          client-id: ${{ secrets.DESIGN_FACTORY_CLIENT_ID }}
-          private-key: ${{ secrets.DESIGN_FACTORY_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: design-factory.design-system
-      - name: Update persistent snapshot review comment
-        uses: actions/github-script@v9
-        env:
-          SNAPSHOT_COUNT: ${{ steps.snapshot-report.outputs.count }}
-        with:
-          github-token: ${{ steps.app-token.outputs.token }}
-          script: |
-            const fs = require("node:fs");
-            const marker = "<!-- snapshot-review-report -->";
-            const body = fs.readFileSync("snapshot-report/comment.md", "utf8");
-            const snapshotCount = Number.parseInt(process.env.SNAPSHOT_COUNT, 10);
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              per_page: 100
-            });
-            const existingComment = comments.find(
-              (comment) => comment.user?.type === "Bot" && comment.body?.includes(marker)
-            );
-
-            if (!existingComment && snapshotCount === 0) {
-              core.info("No snapshot changes or existing snapshot review comment.");
-              return;
-            }
-
-            if (existingComment) {
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: existingComment.id,
-                body
-              });
-              return;
-            }
-
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body
-            });
   e2e-suite:
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
@@ -248,29 +194,6 @@ jobs:
           path: screenshots.patch
           overwrite: true
           retention-days: 1
-      - name: Get GitHub App token for comment
-        if: ${{ !cancelled() && (steps.upload-snapshot.outcome == 'success' || steps.snapshots.outcome == 'failure') }}
-        uses: actions/create-github-app-token@v3
-        id: app-token
-        with:
-          client-id: ${{ secrets.DESIGN_FACTORY_CLIENT_ID }}
-          private-key: ${{ secrets.DESIGN_FACTORY_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: design-factory.design-system
-      - name: Comment on PR
-        if: ${{ !cancelled() && steps.app-token.outcome == 'success' }}
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          ARTIFACT_URL: ${{ steps.upload-snapshot.outputs.artifact-url }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          if [ -n "$ARTIFACT_URL" ]; then
-            body="**Snapshots test failed**. Download [screenshots.zip]($ARTIFACT_URL) and apply it with \`git apply screenshots.patch\`."
-          else
-            body="**Snapshot results could not be combined**. Check the [E2E job logs and suite artifacts]($RUN_URL) for missing results or conflicting snapshots."
-          fi
-          gh pr comment "$PR_NUMBER" --body "$body"
       - name: Check E2E results
         if: ${{ always() }}
         env:

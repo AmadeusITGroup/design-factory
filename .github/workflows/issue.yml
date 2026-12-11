@@ -22,7 +22,7 @@ jobs:
           client-id: ${{ secrets.DESIGN_FACTORY_CLIENT_ID }}
           private-key: ${{ secrets.DESIGN_FACTORY_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
-          repositories: design-factory.design-system
+          repositories: design-factory
       - name: Comment with appropriate team
         id: comment
         env:
