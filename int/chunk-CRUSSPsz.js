@@ -1,0 +1,1 @@
+import{t as i}from"./chunk-CXcUTlz2.js";import"./main-ICBTC4J6.js";export{i as NgbdFontsWrap};

@@ -1,0 +1,1 @@
+import{t as r}from"./chunk-BVWFOyAP.js";import"./main-ICBTC4J6.js";export{r as NgbdFontsTransform};

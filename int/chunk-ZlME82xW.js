@@ -1,0 +1,1 @@
+import{t as d}from"./chunk-DGlzgXFC.js";import"./main-ICBTC4J6.js";export{d as NgbdFontsWeight};

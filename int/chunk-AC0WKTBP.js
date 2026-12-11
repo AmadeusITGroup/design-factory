@@ -1,0 +1,1 @@
+import{t as a}from"./chunk-HmQvcD-V.js";import"./main-ICBTC4J6.js";export{a as NgbdFontsBlockquote};

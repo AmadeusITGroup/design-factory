@@ -1,0 +1,240 @@
+{
+  "$id": "https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/source.catalog.json",
+  "catalogId": "https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/catalog.json",
+  "protocolVersion": "1.0",
+  "title": "Design Factory A2UI Catalog",
+  "description": "The A2UI Basic Catalog with Design Factory renderers, plus the Design Factory only Accordion and Alert components.",
+  "components": {
+    "allOf": [
+      {
+        "$ref": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json#/components"
+      },
+      {
+        "Accordion": {
+          "type": "object",
+          "description": "Use Accordion to organize related sections that users can expand and collapse, such as FAQs, grouped settings, policy details, or progressive disclosure inside a page. Choose it when all sections belong to the same topic and users may need to compare or scan them. Do not use it for primary navigation, tabbed peer views, modal decisions, or long unrelated page content.",
+          "properties": {
+            "component": {
+              "const": "Accordion"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "description": "Accordion panels. Each item needs a concise title and a child component id for the collapsible body.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Stable item id used in actions and programmatic state. Provide one when the backend needs to identify which panel changed."
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Required short panel heading. Use a phrase that tells users what content will be revealed."
+                  },
+                  "child": {
+                    "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/Child",
+                    "description": "Required component id rendered inside the panel body. Use child content for details, controls, or explanatory text."
+                  },
+                  "subtitle": {
+                    "type": "string",
+                    "description": "Optional secondary heading text. Use only when the title needs brief supporting context."
+                  },
+                  "expanded": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether this panel is initially open. Open the most relevant item by default when it reduces user effort."
+                  },
+                  "disabled": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether this panel cannot be opened by the user. Use sparingly and explain the unavailable state in nearby content."
+                  },
+                  "iconClass": {
+                    "type": "string",
+                    "description": "Optional Font Awesome icon class shown when addon is icon. Use only when icons help distinguish items."
+                  },
+                  "number": {
+                    "type": "string",
+                    "description": "Optional visible number shown when addon is number. Use for ordered steps or ranked items."
+                  }
+                },
+                "required": [
+                  "title",
+                  "child"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "closeOthers": {
+              "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicBoolean",
+              "default": false,
+              "description": "Whether opening one item closes the others. Use true for focused reading or step based content. Use false when users may compare multiple sections."
+            },
+            "size": {
+              "type": "string",
+              "enum": [
+                "sm",
+                "md",
+                "lg"
+              ],
+              "description": "Visual size. Use md by default, sm in dense panels, and lg when the accordion is a prominent page section."
+            },
+            "arrowPosition": {
+              "type": "string",
+              "enum": [
+                "start",
+                "end"
+              ],
+              "description": "Chevron position. Use end for standard content sections. Use start when the chevron should lead scanning in dense lists."
+            },
+            "addon": {
+              "type": "string",
+              "enum": [
+                "none",
+                "icon",
+                "number"
+              ],
+              "description": "Optional leading addon. Use none for simple lists, icon for recognizable categories, and number for ordered steps."
+            },
+            "subtitleType": {
+              "type": "string",
+              "enum": [
+                "none",
+                "inline",
+                "block"
+              ],
+              "description": "How item subtitles are displayed. Use none when no subtitles are provided, inline for short secondary labels, and block for longer supporting text."
+            },
+            "separator": {
+              "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicBoolean",
+              "default": false,
+              "description": "Whether expanded items show a separator under the header. Use true when item boundaries need more visual clarity."
+            },
+            "itemHeadingLevel": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6,
+              "default": 2,
+              "description": "Semantic heading level for item headers. Choose the level that fits the surrounding document outline."
+            },
+            "action": {
+              "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/Action",
+              "description": "Action dispatched when an item expands or collapses. The event context includes itemId and expanded."
+            },
+            "weight": {
+              "$ref": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json#/$defs/Weight"
+            }
+          },
+          "required": [
+            "component",
+            "items"
+          ]
+        },
+        "Alert": {
+          "type": "object",
+          "description": "Use Alert to communicate important contextual feedback such as success confirmations, warnings, errors, status changes, or tips. Choose it for short messages that should stay visible near the related task or as a page banner. Do not use it for long instructions, modal decisions, or inline field validation.",
+          "properties": {
+            "component": {
+              "const": "Alert"
+            },
+            "title": {
+              "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString",
+              "description": "Required concise message that states what happened or what the user should know. Start with the key point."
+            },
+            "details": {
+              "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString",
+              "description": "Optional supporting text with context or follow up guidance. Keep it short and actionable."
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "success",
+                "info",
+                "warning",
+                "danger",
+                "tip"
+              ],
+              "default": "warning",
+              "description": "Semantic intent. Use success for completed actions, info for neutral status, warning for risks, danger for errors, and tip for helpful advice."
+            },
+            "appearance": {
+              "type": "string",
+              "enum": [
+                "default",
+                "banner"
+              ],
+              "description": "Visual placement. Use default for contextual alerts near content. Use banner for page level messages that affect the whole screen."
+            },
+            "size": {
+              "type": "string",
+              "enum": [
+                "sm",
+                "md",
+                "lg"
+              ],
+              "description": "Visual size. Use md unless the surrounding layout requires a more compact or more prominent message."
+            },
+            "expandable": {
+              "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicBoolean",
+              "default": false,
+              "description": "Whether details can be expanded and collapsed. Use when secondary information is useful but should not dominate the page."
+            },
+            "expanded": {
+              "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicBoolean",
+              "default": false,
+              "description": "Initial state for expandable details. Use true only when the details are immediately important."
+            },
+            "weight": {
+              "$ref": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json#/$defs/Weight"
+            }
+          },
+          "required": [
+            "component",
+            "title"
+          ]
+        },
+        "Card": {
+          "type": "object",
+          "description": "Use Card to group related content into a single surface with its own heading and body, such as a summary, a detail panel, or an item in a collection. Choose it when the content reads as one self-contained unit. Do not use it for page level banners, inline alerts, or as a layout primitive; use Row, Column, or List for arrangement.",
+          "properties": {
+            "component": {
+              "const": "Card"
+            },
+            "media": {
+              "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/Child",
+              "description": "Optional component id rendered as the card media, flush with the card edges above the header. Use for a leading image or visual."
+            },
+            "title": {
+              "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString",
+              "description": "Optional card heading shown in the card header. Provide a short phrase that names what the card contains. Omit it for a card with no header."
+            },
+            "subtitle": {
+              "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString",
+              "description": "Optional supporting heading text shown under the title. Use only when the title needs brief secondary context, and only alongside a title."
+            },
+            "child": {
+              "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/Child",
+              "description": "Required component id rendered inside the card body. Use it for the card's main content."
+            },
+            "caption": {
+              "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/Child",
+              "description": "Optional component id rendered as supporting caption text inside the body, after the main content. Use for secondary notes."
+            },
+            "actions": {
+              "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/Child",
+              "description": "Optional component id rendered in the card actions area below the body. Use for links or buttons that act on the card's content."
+            },
+            "weight": {
+              "$ref": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json#/$defs/Weight"
+            }
+          },
+          "required": [
+            "component",
+            "child"
+          ]
+        }
+      }
+    ]
+  }
+}

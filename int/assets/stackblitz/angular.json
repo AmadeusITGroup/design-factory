@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "demo": {
+      "root": "",
+      "sourceRoot": "src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {},
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/demo",
+            "index": "index.html",
+            "browser": "main.ts",
+            "polyfills": ["@angular/localize/init"],
+            "tsConfig": "tsconfig.json",
+            "extractLicenses": false,
+            "namedChunks": true,
+            "optimization": false,
+            "sourceMap": true,
+            "styles": ["@design-factory/styles/bundle.css"],
+            "stylePreprocessorOptions": {
+              "includePaths": ["./src", "node_modules"]
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "demo:build",
+            "prebundle": false
+          }
+        }
+      }
+    }
+  }
+}

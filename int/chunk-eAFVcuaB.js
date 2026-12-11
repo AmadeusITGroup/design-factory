@@ -1,0 +1,1 @@
+import{Rs as qS,Vs as sM,uc as zS}from"./main-ICBTC4J6.js";var p=[`*`];var i=class o{static{this.ɵfac=function(n){return new(n||o)}}static{this.ɵcmp=sM({type:o,selectors:[[`df-md-caption`]],hostAttrs:[1,`d-block`,`figure-caption`],ngContentSelectors:p,decls:1,vars:0,template:function(n,s){n&1&&(qS(),zS(0))},encapsulation:2})}};export{i as t};
