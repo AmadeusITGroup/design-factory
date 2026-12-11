@@ -336,6 +336,22 @@
     "title": "Progress bar indeterminate"
   },
   {
+    "tag": "df-demo-progressindicator-loader",
+    "importName": "DfDemoProgressindicatorLoader",
+    "importFile": "./progressindicator/loader/progressindicator-loader",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-progressindicator-loader",
+    "componentName": "Progress indicator",
+    "title": "Loader"
+  },
+  {
+    "tag": "df-demo-progressindicator-page-loader",
+    "importName": "DfDemoProgressindicatorPageLoader",
+    "importFile": "./progressindicator/page-loader/progressindicator-page-loader",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-progressindicator-page-loader",
+    "componentName": "Progress indicator",
+    "title": "Page loader"
+  },
+  {
     "tag": "df-demo-tooltip-basic",
     "importName": "DfDemoTooltipBasic",
     "importFile": "./tooltip/basic/tooltip-basic",

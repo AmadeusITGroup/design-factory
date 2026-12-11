@@ -1,0 +1,21 @@
+<div class="d-flex flex-wrap align-items-start gap-5 mb-5">
+  <df-loader>Loading flights</df-loader>
+  <df-loader aria-label="Loading booking" />
+  <df-loader [icon]="customIcon">Loading itinerary</df-loader>
+</div>
+
+<df-card>
+  <df-card-header>Seat availability</df-card-header>
+  <df-card-body>
+    <div class="seat-availability">
+      @if (loading()) {
+        <df-loader>Loading seat availability</df-loader>
+      } @else {
+        <p class="mb-0">12 seats available</p>
+      }
+    </div>
+    <button dfButton appearance="outline" [disabled]="loading()" (click)="refreshAvailability()">
+      Refresh availability
+    </button>
+  </df-card-body>
+</df-card>
