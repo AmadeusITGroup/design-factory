@@ -2,13 +2,11 @@
 order: 0
 ---
 
-# Creating a standard
+## Context
 
-<df-md-img class="d-block mb-5" url="assets/img/foundation/data-visualization/overview/creating_a_standard.webp"  darkurl="assets/img/foundation/data-visualization/overview/creating_a_standard_dark.webp" alt="creating a standard" widthpx="1554" heightpx="676"></df-md-img>
+This foundational page aims to establish uniform guidelines for all business units, enhance readability while reducing cognitive load, strengthen brand consistency, provide scalable recommendations that correspond with common chart types, and ensure adherence to accessibility and contrast standards.
 
-**Context :** This foundational page aims to establish uniform guidelines for all business units, enhance readability while reducing cognitive load, strengthen brand consistency, provide scalable recommendations that correspond with common chart types, and ensure adherence to accessibility and contrast standards.
-
-# When to use data visualization?
+<df-demo-dataviz-overview-charts class="d-block mb-5" />
 
 Use data visualization when you need to transform complex or large amounts of data into insights that are easy to understand. Visualization is appropriate when:
 

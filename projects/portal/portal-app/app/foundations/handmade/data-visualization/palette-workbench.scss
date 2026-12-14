@@ -1,0 +1,136 @@
+:host {
+  min-width: 0;
+}
+
+section {
+  margin-block: 2rem 3rem;
+  min-width: 0;
+}
+
+h2[id] {
+  scroll-margin-top: 7rem;
+}
+
+table code {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.token-reference code {
+  min-width: 0;
+}
+
+.swatch {
+  display: inline-block;
+  flex: 0 0 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--df-color-neutral-main-default-border);
+  border-radius: 4px;
+}
+
+.token-reference {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.light-reference {
+  background: var(--df-theme-neutral-0);
+  color: var(--df-theme-neutral-100);
+}
+
+.dark-reference {
+  background: var(--df-theme-neutral-100);
+  color: var(--df-theme-neutral-0);
+}
+
+.custom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+  margin-block: 1rem;
+}
+
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.color-pick {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.color-pick.selected {
+  outline: 2px solid var(--df-color-primary-main-default-background);
+  outline-offset: 2px;
+}
+
+.color-pick:disabled {
+  opacity: 0.4;
+}
+
+.custom-palette-order {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.custom-palette-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.custom-palette-name {
+  flex: 1 1 4rem;
+}
+
+.custom-palette-item .df-btn {
+  transition: none;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--df-color-primary-main-default-background);
+  outline-offset: 3px;
+}
+
+.chart-guidance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.chart-guidance li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chart-guidance-note {
+  margin-block: 1rem;
+  color: var(--df-color-neutral-main-default-secondary);
+}
+
+.palette-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.palette-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}

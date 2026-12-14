@@ -157,6 +157,7 @@
     "angular-eslint": "^22.0.0",
     "bootstrap": "5.3.9",
     "copyfiles": "^2.4.1",
+    "echarts": "^6.1.0",
     "entities": "^6.0.1",
     "eslint": "^10.0.0",
     "eslint-config-prettier": "^10.1.5",
