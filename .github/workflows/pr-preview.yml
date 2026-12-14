@@ -1,0 +1,152 @@
+name: PR preview
+
+on:
+  workflow_run:
+    workflows: [PR build]
+    types: [completed]
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  authorize:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.path == '.github/workflows/pr-build.yml' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      pr: ${{ steps.authorize.outputs.pr }}
+    steps:
+      - name: Find the PR
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REPO_ID: ${{ github.event.workflow_run.head_repository.id }}
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          [[ -n "$HEAD_REPO_ID" && -n "$HEAD_OWNER" && -n "$HEAD_BRANCH" && -n "$HEAD_SHA" ]] || exit 0
+          # Count closed matches too, so their runs cannot be mistaken for an open PR.
+          pr=$(gh api --method GET --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=all -f head="$HEAD_OWNER:$HEAD_BRANCH" -F per_page=100 |
+            jq -c --arg repo "$HEAD_REPO_ID" --arg branch "$HEAD_BRANCH" --arg sha "$HEAD_SHA" '
+              [ .[][] | select((.head.repo.id | tostring) == $repo and .head.ref == $branch and .head.sha == $sha)
+                      | select(.base.ref == "main" or (.base.ref | startswith("release/"))) ]
+              | select(length == 1) | .[0] | select(.state == "open")
+            ')
+          [[ -n "$pr" ]] || exit 0
+
+          echo "number=$(jq -r '.number' <<< "$pr")" >> "$GITHUB_OUTPUT"
+          echo "author=$(jq -r '.user.login' <<< "$pr")" >> "$GITHUB_OUTPUT"
+
+      - name: Get GitHub App token for team lookup
+        id: team-token
+        if: steps.source.outputs.number != ''
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.DESIGN_FACTORY_CLIENT_ID }}
+          private-key: ${{ secrets.DESIGN_FACTORY_PRIVATE_KEY }}
+          owner: AmadeusITGroup
+          repositories: design-factory
+          permission-members: read
+
+      - name: Verify active team membership
+        id: authorize
+        if: steps.source.outputs.number != ''
+        env:
+          TEAM_TOKEN: ${{ steps.team-token.outputs.token }}
+          PR_AUTHOR: ${{ steps.source.outputs.author }}
+          PR_NUMBER: ${{ steps.source.outputs.number }}
+        run: |
+          for team in design-factory-developers design-factory-designers; do
+            response="$RUNNER_TEMP/pr-preview-membership.json"
+            status=$(curl --silent --show-error --max-time 30 --output "$response" --write-out '%{http_code}' \
+              -H "Authorization: Bearer $TEAM_TOKEN" -H 'Accept: application/vnd.github+json' \
+              "$GITHUB_API_URL/orgs/AmadeusITGroup/teams/$team/memberships/$PR_AUTHOR")
+            case "$status" in
+              200)
+                if jq -e '.state == "active"' "$response" > /dev/null; then
+                  echo "pr=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+                  exit 0
+                fi
+                ;;
+              404) ;;
+              *) echo "::error::Team membership lookup returned HTTP $status"; exit 1 ;;
+            esac
+          done
+
+  deploy:
+    needs: authorize
+    if: needs.authorize.outputs.pr != ''
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pull-requests: read
+    concurrency:
+      group: gh-pages-deploy
+      queue: max
+    env:
+      PR_NUMBER: ${{ needs.authorize.outputs.pr }}
+    steps:
+      - name: Download portal preview
+        uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+          name: pr-preview-${{ needs.authorize.outputs.pr }}-${{ github.event.workflow_run.run_attempt }}
+          path: preview
+
+      - name: Set base href
+        run: find ./preview -path "./preview/assets" -prune -o -type f -name "*.html" -exec sed -i 's/<base href="\/"/<base href="\/design-factory\/pr-${{ needs.authorize.outputs.pr }}\/"/' {} +
+
+      - name: Get GitHub App token for publishing
+        id: pages-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.DESIGN_FACTORY_CLIENT_ID }}
+          private-key: ${{ secrets.DESIGN_FACTORY_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Check out gh-pages
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: pages
+          # GITHUB_TOKEN pushes do not trigger branch-based Pages builds.
+          token: ${{ steps.pages-token.outputs.token }}
+
+      - name: Publish preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          PR_NUMBER: ${{ needs.authorize.outputs.pr }}
+        run: |
+          current_sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" \
+            --jq 'select(.state == "open") | .head.sha')
+          [[ "$current_sha" == "$HEAD_SHA" ]] || exit 0
+
+          test -f preview/index.html
+          invalid=$(find preview \( -name .git -o ! \( -type f -o -type d \) \) -print -quit)
+          if [[ -n "$invalid" ]]; then
+            echo "::error::Preview artifact contains unexpected files"
+            exit 1
+          fi
+
+          cd pages
+          preview="pr-$PR_NUMBER"
+          git rm -r --ignore-unmatch -- "$preview"
+          mkdir -p -- "$preview"
+          cp -R -- ../preview/. "$preview/"
+          git add -A -- "$preview"
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "deploy: preview for PR #$PR_NUMBER"
+            git push origin HEAD:gh-pages
+          fi

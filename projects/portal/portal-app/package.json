@@ -54,7 +54,7 @@
       ]
     },
     "build": {
-      "command": "ng build demo --configuration production",
+      "command": "ng build demo",
       "dependencies": [
         "deps"
       ]

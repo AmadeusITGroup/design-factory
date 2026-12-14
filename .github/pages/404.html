@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found</title>
+    <script>
+      const preview = location.pathname.match(/^\/design-factory\/pr-[1-9]\d*\/(?=.)/);
+      if (preview) {
+        const entry = new URL(preview[0], location.origin);
+        entry.searchParams.set('__df_preview_path', location.pathname + location.search + location.hash);
+        location.replace(entry);
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Page not found</h1>
+    <p><a href="/design-factory/">Go to Design Factory</a></p>
+  </body>
+</html>

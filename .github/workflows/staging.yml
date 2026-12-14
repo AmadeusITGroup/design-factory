@@ -6,10 +6,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,3 +19,58 @@ jobs:
         run: npm ci --no-audit --prefer-offline
       - name: Build demo
         run: npm run build:demo
+      - name: Set base href
+        run: find ./projects/portal/portal-app/dist/browser -path "./projects/portal/portal-app/dist/browser/assets" -prune -o -type f -name "*.html" -exec sed -i 's/<base href="\/"/<base href="\/design-factory\/int\/"/' {} +
+      - name: Upload staging portal
+        uses: actions/upload-artifact@v7
+        with:
+          name: staging-portal
+          path: ./projects/portal/portal-app/dist/browser
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 5
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages-deploy
+      queue: max
+    steps:
+      - name: Download staging portal
+        uses: actions/download-artifact@v8
+        with:
+          name: staging-portal
+          path: staging
+      - name: Get GitHub App token for publishing
+        id: pages-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.DESIGN_FACTORY_CLIENT_ID }}
+          private-key: ${{ secrets.DESIGN_FACTORY_PRIVATE_KEY }}
+          permission-contents: write
+      - name: Check out gh-pages
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: pages
+          token: ${{ steps.pages-token.outputs.token }}
+      - name: Publish to gh-pages:/int
+        shell: bash
+        run: |
+          test -f staging/index.html
+          cd pages
+          current_main=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          [[ "$current_main" == "$GITHUB_SHA" ]] || exit 0
+
+          git rm -r --ignore-unmatch -- int
+          mkdir -p int
+          cp -R ../staging/. int/
+          git add -A -- int
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+          else
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "deploy: integration ${GITHUB_SHA} to /int/"
+            git push origin HEAD:gh-pages
+          fi

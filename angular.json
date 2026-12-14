@@ -91,6 +91,15 @@
               "server": "projects/portal/portal-app/main.server.ts",
               "outputMode": "static"
             },
+            "preview": {
+              "optimization": {
+                "styles": {
+                  "inlineCritical": false
+                }
+              },
+              "outputHashing": "bundles",
+              "browser": "projects/portal/portal-app/main.preview.ts"
+            },
             "e2e-portal": {
               "optimization": {
                 "styles": {

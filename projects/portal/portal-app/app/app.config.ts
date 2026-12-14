@@ -34,11 +34,11 @@ import { isPlatformBrowser } from '@angular/common';
 import { provideSignalFormsConfig } from '@angular/forms/signals';
 import { provideClientHydration } from '@angular/platform-browser';
 
-// This constant is defined at build time (via Angular's define mechanism, see angular.json and pr.yml)
+// This constant is defined at build time (see angular.json and pr-build.yml).
 declare const GITHUB_EDIT_URL: string;
 declare const NAMESPACE: boolean;
 
-export const appConfig = (isPortal = true): ApplicationConfig => {
+export const appConfig = (isPortal = true, { hydrate = true } = {}): ApplicationConfig => {
   const routerFeatures: RouterFeatures[] = [
     withRouterConfig({
       onSameUrlNavigation: 'reload',
@@ -94,7 +94,7 @@ export const appConfig = (isPortal = true): ApplicationConfig => {
         provide: TitleStrategy,
         useClass: CustomTitleStrategy
       },
-      provideClientHydration(),
+      ...(hydrate ? [provideClientHydration()] : []),
       provideFragmentScrolling(),
       { provide: DfThemeService, useClass: DfDemoThemeService },
       provideDfThemeService(),

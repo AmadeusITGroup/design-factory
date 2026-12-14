@@ -1,0 +1,51 @@
+name: PR cleanup
+
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  pull-requests: read
+
+jobs:
+  cleanup-preview:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages-deploy
+      queue: max
+    steps:
+      - name: Get GitHub App token for publishing
+        id: pages-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.DESIGN_FACTORY_CLIENT_ID }}
+          private-key: ${{ secrets.DESIGN_FACTORY_PRIVATE_KEY }}
+          permission-contents: write
+      - name: Checkout gh-pages
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          token: ${{ steps.pages-token.outputs.token }}
+
+      - name: Remove previews for closed PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for directory in pr-*/; do
+            [[ "$directory" =~ ^pr-([1-9][0-9]*)/$ ]] || continue
+            pr=${BASH_REMATCH[1]}
+            state=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq '.state')
+            if [[ "$state" == closed ]]; then
+              git rm -r -- "$directory"
+            fi
+          done
+
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "cleanup: remove closed PR previews"
+            git push origin HEAD:gh-pages
+          fi
