@@ -1,5 +1,9 @@
 {
   "name": "@design-factory/page-objects",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AmadeusITGroup/design-factory"
+  },
   "version": "0.0.0-SNAPSHOT",
   "description": "Design Factory page objects for Playwright tests.",
   "license": "BSD-3-Clause",

@@ -1,5 +1,9 @@
 {
   "name": "@design-factory/react",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AmadeusITGroup/design-factory"
+  },
   "description": "Experimental React implementation of Design Factory components",
   "license": "BSD-3-Clause",
   "version": "0.0.0-SNAPSHOT",

@@ -1,5 +1,9 @@
 {
   "name": "@design-factory/stylelint-plugins",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AmadeusITGroup/design-factory"
+  },
   "description": "Amadeus design system stylelint plugins",
   "license": "BSD-3-Clause",
   "version": "0.0.0-SNAPSHOT",

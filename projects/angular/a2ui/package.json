@@ -1,5 +1,9 @@
 {
   "name": "@design-factory/a2ui",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AmadeusITGroup/design-factory"
+  },
   "description": "Design Factory foundation for rendering A2UI agent generated UI",
   "license": "BSD-3-Clause",
   "version": "0.0.0-SNAPSHOT",
