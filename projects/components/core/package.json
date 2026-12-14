@@ -1,5 +1,9 @@
 {
   "name": "@design-factory/core",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AmadeusITGroup/design-factory"
+  },
   "description": "Internal package used by the Design Factory.",
   "version": "0.0.0-SNAPSHOT",
   "type": "module",

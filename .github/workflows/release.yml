@@ -68,6 +68,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+          package-manager-cache: false
       - name: Install dependencies
         run: npm ci --no-audit --prefer-offline
       - name: Set version
@@ -86,7 +87,8 @@ jobs:
           npm publish ./projects/components/page-objects/dist --registry https://registry.npmjs.org --access public --tag "${{ needs.compute_info.outputs.publishTag }}"
           npm publish ./projects/angular/components/dist --registry https://registry.npmjs.org --access public --tag "${{ needs.compute_info.outputs.publishTag }}"
           npm publish ./projects/angular/a2ui/dist --registry https://registry.npmjs.org --access public --tag "${{ needs.compute_info.outputs.publishTag }}"
-          rm ~/.npmrc
+      - name: Push release tag and branch
+        run: |
           git config --global user.name github-actions
           git config --global user.email github-actions@github.com
           git commit -a -m "${{ inputs.version }}"

@@ -1,5 +1,9 @@
 {
   "name": "@design-factory/df-portal-demo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AmadeusITGroup/design-factory"
+  },
   "version": "0.0.0-SNAPSHOT",
   "peerDependencies": {
     "@angular/common": "^22.0.0",
