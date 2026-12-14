@@ -1,6 +1,6 @@
 {
   "name": "@design-factory/components-e2e",
-  "version": "0.0.0-SNAPSHOT",
+  "version": "23.0.0-next.2",
   "private": true,
   "scripts": {
     "e2e": "wireit",

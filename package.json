@@ -1,7 +1,7 @@
 {
   "name": "@design-factory/design-factory",
   "license": "MIT",
-  "version": "0.0.0-SNAPSHOT",
+  "version": "23.0.0-next.2",
   "type": "module",
   "devEngines": {
     "runtime": {

@@ -1,6 +1,6 @@
 {
   "name": "@design-factory/angular-e2e-app",
-  "version": "0.0.0-SNAPSHOT",
+  "version": "23.0.0-next.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -15,7 +15,7 @@
     "express": "^5.1.0"
   },
   "devDependencies": {
-    "@design-factory/components-styles": "0.0.0-SNAPSHOT",
+    "@design-factory/components-styles": "23.0.0-next.2",
     "@types/express": "^5.0.1"
   },
   "wireit": {

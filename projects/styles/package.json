@@ -6,7 +6,7 @@
   },
   "description": "Amadeus design system styles",
   "license": "BSD-3-Clause",
-  "version": "0.0.0-SNAPSHOT",
+  "version": "23.0.0-next.2",
   "type": "module",
   "scripts": {
     "build": "wireit",
@@ -14,7 +14,7 @@
   },
   "peerDependencies": {
     "bootstrap": "5.3.9",
-    "@design-factory/tokens": "0.0.0-SNAPSHOT",
+    "@design-factory/tokens": "23.0.0-next.2",
     "ag-grid-community": "^35.0.0",
     "@ng-select/ng-select": "^23.0.0"
   },

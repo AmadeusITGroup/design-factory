@@ -1,6 +1,6 @@
 {
   "name": "@design-factory/react-e2e-app",
-  "version": "0.0.0-SNAPSHOT",
+  "version": "23.0.0-next.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,8 +10,8 @@
     "typecheck": "wireit"
   },
   "dependencies": {
-    "@design-factory/react": "0.0.0-SNAPSHOT",
-    "@design-factory/styles": "0.0.0-SNAPSHOT",
+    "@design-factory/react": "23.0.0-next.2",
+    "@design-factory/styles": "23.0.0-next.2",
     "@react-router/express": "8.5.3",
     "@react-router/node": "8.5.3",
     "express": "^5.1.0",

@@ -29,7 +29,7 @@
   },
   "description": "Amadeus design system",
   "license": "BSD-3-Clause",
-  "version": "0.0.0-SNAPSHOT",
+  "version": "23.0.0-next.2",
   "type": "module",
   "scripts": {
     "generate-ai-docs": "wireit",
@@ -80,7 +80,7 @@
     "@ng-select/ng-select": "^23.0.0",
     "ag-grid-angular": "^35.0.0",
     "ag-grid-community": "^35.0.0",
-    "@design-factory/styles": "0.0.0-SNAPSHOT"
+    "@design-factory/styles": "23.0.0-next.2"
   },
   "peerDependenciesMeta": {
     "ag-grid-angular": {

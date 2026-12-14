@@ -4,15 +4,15 @@
     "type": "git",
     "url": "https://github.com/AmadeusITGroup/design-factory"
   },
-  "version": "0.0.0-SNAPSHOT",
+  "version": "23.0.0-next.2",
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
     "@angular/forms": "^22.0.0",
     "@ng-bootstrap/ng-bootstrap": "~21.0.0",
-    "@design-factory/df-portal-common": "0.0.0-SNAPSHOT",
-    "@design-factory/design-factory": "0.0.0-SNAPSHOT",
-    "@design-factory/angular": "0.0.0-SNAPSHOT",
+    "@design-factory/df-portal-common": "23.0.0-next.2",
+    "@design-factory/design-factory": "23.0.0-next.2",
+    "@design-factory/angular": "23.0.0-next.2",
     "fuzzball": "^2.2.2",
     "rxjs": "^7.4.0"
   },

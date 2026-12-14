@@ -2,7 +2,7 @@
   "name": "@design-factory/components-styles",
   "description": "Shared SCSS primitives for DF components",
   "license": "BSD-3-Clause",
-  "version": "0.0.0-SNAPSHOT",
+  "version": "23.0.0-next.2",
   "private": true,
   "scripts": {
     "stylelint": "wireit",
@@ -10,8 +10,8 @@
     "stylelint:css": "wireit"
   },
   "peerDependencies": {
-    "@design-factory/styles": "0.0.0-SNAPSHOT",
-    "@design-factory/tokens": "0.0.0-SNAPSHOT"
+    "@design-factory/styles": "23.0.0-next.2",
+    "@design-factory/tokens": "23.0.0-next.2"
   },
   "peerDependenciesMeta": {
     "@design-factory/styles": {
