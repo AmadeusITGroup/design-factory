@@ -32,3 +32,5 @@ The heading should be short, direct, and visible on the screen, because **screen
 # Accessibility labels and annotations
 
 All interactive elements inside a Drawer must expose a clear accessible name so their purpose can be correctly announced by assistive technologies. Each button, link, input, or control must be identifiable through a visible label such as aria-label or aria-labelledby.
+
+The Drawer itself must also be named: an overlay drawer is a modal dialog, so mark its visible heading with `dfDrawerTitle` (its id is used as the drawer `aria-labelledby`) or set the `aria-labelledby` input directly.

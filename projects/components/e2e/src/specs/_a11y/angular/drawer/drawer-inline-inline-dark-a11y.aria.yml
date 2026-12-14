@@ -1,4 +1,4 @@
-- complementary:
+- complementary "Title goes here":
     - heading "Title goes here" [level=2]
     - button "Close Drawer": 
     - button "Secondary"

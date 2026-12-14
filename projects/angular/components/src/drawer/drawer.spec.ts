@@ -7,7 +7,8 @@ import {
   DfDrawerConfiguration,
   DfDrawerFooterTemplate,
   DfDrawerHeaderTemplate,
-  DfDrawerPosition
+  DfDrawerPosition,
+  DfDrawerTitle
 } from './drawer';
 
 @Component({
@@ -88,6 +89,41 @@ class DrawerTemplatesDefaultBodyComponent {}
   imports: [DfDrawer, DfDrawerBodyTemplate, DfDrawerFooterTemplate, DfDrawerHeaderTemplate]
 })
 class DrawerTemplatesBodyOverrideComponent {}
+
+@Component({
+  template: `
+    <df-drawer
+      #drawer
+      [keepInDom]="true"
+      [visible]="true"
+      [aria-labelledby]="labelledBy()"
+      [aria-describedby]="describedBy()"
+    >
+      <ng-template dfDrawerHeader>
+        <h2 dfDrawerTitle>Title</h2>
+      </ng-template>
+      Drawer content
+    </df-drawer>
+  `,
+  imports: [DfDrawer, DfDrawerHeaderTemplate, DfDrawerTitle]
+})
+class DrawerAccessibleNameComponent {
+  readonly labelledBy = signal<string | undefined>(undefined);
+  readonly describedBy = signal<string | undefined>(undefined);
+}
+
+@Component({
+  template: `
+    <df-drawer #drawer [keepInDom]="true" [visible]="true">
+      <ng-template dfDrawerHeader>
+        <h2 dfDrawerTitle id="my-title">Title</h2>
+      </ng-template>
+      Drawer content
+    </df-drawer>
+  `,
+  imports: [DfDrawer, DfDrawerHeaderTemplate, DfDrawerTitle]
+})
+class DrawerExplicitTitleIdComponent {}
 
 @Component({
   template: `
@@ -314,6 +350,59 @@ describe('DfDrawer', () => {
 
     expect(drawerElement.getAttribute('role')).toBe('dialog');
     expect(drawerElement.getAttribute('aria-modal')).toBe('true');
+  });
+
+  it('names the drawer after the dfDrawerTitle element id', async () => {
+    const titleFixture = TestBed.createComponent(DrawerAccessibleNameComponent);
+    await titleFixture.whenStable();
+
+    const drawerElement = getOverlayDrawer()!;
+    const titleId = drawerElement.querySelector('h2')!.id;
+    expect(titleId).not.toBe('');
+    expect(drawerElement.getAttribute('aria-labelledby')).toBe(titleId);
+  });
+
+  it('uses the explicit id set on the dfDrawerTitle element', async () => {
+    const titleFixture = TestBed.createComponent(DrawerExplicitTitleIdComponent);
+    await titleFixture.whenStable();
+
+    expect(getOverlayDrawer()!.getAttribute('aria-labelledby')).toBe('my-title');
+  });
+
+  it('gives precedence to the aria-labelledby input and falls back to the title id', async () => {
+    const titleFixture = TestBed.createComponent(DrawerAccessibleNameComponent);
+    await titleFixture.whenStable();
+
+    const drawerElement = getOverlayDrawer()!;
+    const titleId = drawerElement.querySelector('h2')!.id;
+
+    titleFixture.componentInstance.labelledBy.set('custom-label');
+    await titleFixture.whenStable();
+    expect(drawerElement.getAttribute('aria-labelledby')).toBe('custom-label');
+
+    titleFixture.componentInstance.labelledBy.set('other-label');
+    await titleFixture.whenStable();
+    expect(drawerElement.getAttribute('aria-labelledby')).toBe('other-label');
+
+    titleFixture.componentInstance.labelledBy.set(undefined);
+    await titleFixture.whenStable();
+    expect(drawerElement.getAttribute('aria-labelledby')).toBe(titleId);
+  });
+
+  it('applies aria-describedby and omits both attributes when nothing is set', async () => {
+    const titleFixture = TestBed.createComponent(DrawerAccessibleNameComponent);
+    titleFixture.componentInstance.describedBy.set('desc');
+    await titleFixture.whenStable();
+
+    expect(getOverlayDrawer()!.getAttribute('aria-describedby')).toBe('desc');
+
+    titleFixture.destroy();
+    const plainFixture = TestBed.createComponent(DrawerTemplatesDefaultBodyComponent);
+    await plainFixture.whenStable();
+
+    const drawerElement = getOverlayDrawer()!;
+    expect(drawerElement.hasAttribute('aria-labelledby')).toBe(false);
+    expect(drawerElement.hasAttribute('aria-describedby')).toBe(false);
   });
 });
 

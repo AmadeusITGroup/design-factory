@@ -29,6 +29,18 @@ encapsulation: ViewEncapsulation.None,
 
 <df-demo-drawer-overlay-basic-wrapped layout="compact" url="/demos/drawer-overlay-basic" height="500" />
 
+## Accessible name
+
+An overlay drawer is a modal dialog, so it must have an accessible name. Put `dfDrawerTitle` on the drawer's visible heading: its id is used as the drawer `aria-labelledby`. You can also set the `aria-labelledby` input directly (it takes precedence over `dfDrawerTitle`), or describe the drawer further with `aria-describedby`.
+
+```angular-html
+<df-drawer>
+  <ng-template dfDrawerHeader>
+    <h2 dfDrawerTitle>Title goes here</h2>
+  </ng-template>
+</df-drawer>
+```
+
 # Inline configuration
 
 Inline drawers are part of the document flow, so you need to handle the position by setting the `order` in your layout. See the example below for how to set this up.
