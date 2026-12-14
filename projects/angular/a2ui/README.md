@@ -70,7 +70,7 @@ provideDfA2UI({
 
 ## Theming
 
-Import the shared token bridge in a global stylesheet and add `.df-a2ui-theme` on a container that wraps the A2UI surface. The bridge does not import the component-specific style maps (`@design-factory/a2ui/components/*`): add one `@use` line for each component whose styling your surfaces need.
+Import the shared token bridge in a global stylesheet and add `.df-a2ui-theme` on a container that wraps the A2UI surface:
 
 ```scss
 @use '@design-factory/a2ui/token-bridge';

@@ -101,9 +101,7 @@ provideDfA2UI({
 
 The token bridge maps A2UI CSS variables to Design Factory design tokens. It only
 aliases `--a2ui-*` variables to `--df-*` tokens, so your app must already import the
-Design Factory styles bundle. It does not import the component-specific style maps
-(`@design-factory/a2ui/components/*`): add one `@use` line for each component whose styling your
-surfaces need. Import them in a global stylesheet:
+Design Factory styles bundle. Import both in a global stylesheet:
 
 **styles.scss**
 
