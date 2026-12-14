@@ -1,7 +1,8 @@
 import { DfButtonGroup } from '@design-factory/angular/buttongroup';
 import { NgTemplateOutlet } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { DfButton } from '@design-factory/angular/button';
+import { DfListGroup, DfListGroupItemButton } from '@design-factory/angular/list-group';
 import { DfPopoverConfig } from '@design-factory/design-factory/popover';
 import { NgbPopover, NgbPopoverConfig } from '@ng-bootstrap/ng-bootstrap/popover';
 import {
@@ -23,6 +24,8 @@ import {
     DfModalActions,
     DfModalBody,
     DfModalClose,
+    DfListGroup,
+    DfListGroupItemButton,
     NgbPopover,
     NgTemplateOutlet,
     DfModalDismiss,
@@ -30,4 +33,7 @@ import {
   ],
   providers: [{ provide: NgbPopoverConfig, useClass: DfPopoverConfig }] //add provider
 })
-export class DfdPopoverModal {}
+export class DfdPopoverModal {
+  readonly selectedCategory = signal('Adults');
+  readonly selectedPassengerTypeCode = signal('Adult');
+}

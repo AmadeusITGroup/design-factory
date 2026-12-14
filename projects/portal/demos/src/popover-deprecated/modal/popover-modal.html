@@ -7,18 +7,62 @@
     <button dfButton>Alphabetically</button>
   </df-button-group>
   <h5 class="mt-3">Categories</h5>
-  <ul class="list-group">
-    <li class="list-group-item active">Adults</li>
-    <li class="list-group-item">Agents</li>
-    <li class="list-group-item">Airline</li>
-    <li class="list-group-item">Baggage</li>
-    <li class="list-group-item">Cards</li>
+  <ul dfListGroup>
+    <li>
+      <button dfListGroupItem [active]="selectedCategory() === 'Adults'" (click)="selectedCategory.set('Adults')">
+        Adults
+      </button>
+    </li>
+    <li>
+      <button dfListGroupItem [active]="selectedCategory() === 'Agents'" (click)="selectedCategory.set('Agents')">
+        Agents
+      </button>
+    </li>
+    <li>
+      <button dfListGroupItem [active]="selectedCategory() === 'Airline'" (click)="selectedCategory.set('Airline')">
+        Airline
+      </button>
+    </li>
+    <li>
+      <button dfListGroupItem [active]="selectedCategory() === 'Baggage'" (click)="selectedCategory.set('Baggage')">
+        Baggage
+      </button>
+    </li>
+    <li>
+      <button dfListGroupItem [active]="selectedCategory() === 'Cards'" (click)="selectedCategory.set('Cards')">
+        Cards
+      </button>
+    </li>
   </ul>
   <h5 class="mt-3">Passenger type code</h5>
-  <ul class="list-group">
-    <li class="list-group-item active">Adult</li>
-    <li class="list-group-item">Adult standby</li>
-    <li class="list-group-item">Adult with age restriction</li>
+  <ul dfListGroup>
+    <li>
+      <button
+        dfListGroupItem
+        [active]="selectedPassengerTypeCode() === 'Adult'"
+        (click)="selectedPassengerTypeCode.set('Adult')"
+      >
+        Adult
+      </button>
+    </li>
+    <li>
+      <button
+        dfListGroupItem
+        [active]="selectedPassengerTypeCode() === 'Adult standby'"
+        (click)="selectedPassengerTypeCode.set('Adult standby')"
+      >
+        Adult standby
+      </button>
+    </li>
+    <li>
+      <button
+        dfListGroupItem
+        [active]="selectedPassengerTypeCode() === 'Adult with age restriction'"
+        (click)="selectedPassengerTypeCode.set('Adult with age restriction')"
+      >
+        Adult with age restriction
+      </button>
+    </li>
   </ul>
 </ng-template>
 
