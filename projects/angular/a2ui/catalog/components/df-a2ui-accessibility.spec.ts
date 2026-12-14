@@ -16,6 +16,7 @@ const CATALOG_ID = 'https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/cata
 // @accessibility and weight must land on the rendered DF element, not on the display: contents host.
 describe('DF renderers: @accessibility and weight on the DF element', () => {
   async function render(root: Record<string, unknown>, accessibility: unknown = { label: 'Custom label' }) {
+    TestBed.resetTestingModule();
     TestBed.configureTestingModule({ providers: [provideDfA2UI()] });
     TestBed.inject(A2uiRendererService).processMessages([
       { version: '1.0', createSurface: { surfaceId: 'a11y', catalogId: CATALOG_ID } },
@@ -67,5 +68,30 @@ describe('DF renderers: @accessibility and weight on the DF element', () => {
 
     expect(element.getAttribute('role') === 'group').toBe(false);
     expect(element.hasAttribute('aria-label')).toBe(false);
+  });
+
+  it('Toggle: the @accessibility description describes the switch input', async () => {
+    const toggle = { component: 'Toggle', value: false, label: 'Notifications' };
+
+    const dom = await render(toggle, { description: 'Sends a daily digest' });
+    const input = dom.querySelector('input[role="switch"]') as HTMLInputElement;
+    const describedBy = input.getAttribute('aria-describedby')!.split(' ');
+    const texts = describedBy.map((id) => dom.querySelector(`[id="${id}"]`)?.textContent?.trim());
+    expect(texts).toContain('Sends a daily digest');
+
+    const without = (await render(toggle, {})).querySelector('input[role="switch"]') as HTMLInputElement;
+    expect(without.getAttribute('aria-describedby')!.split(' ')).toHaveLength(1);
+  });
+
+  it('Toggle: the switch is named by the @accessibility label, else by the label, and df-toggle carries the flex', async () => {
+    const toggle = { component: 'Toggle', value: false, label: 'Notifications' };
+
+    const labelled = await render(toggle);
+    expect(labelled.querySelector('df-toggle')?.getAttribute('style')).toContain('flex');
+    expect((labelled.querySelector('df-toggle') as HTMLElement).style.flex).toContain('2');
+    expect(labelled.querySelector('input[role="switch"]')?.getAttribute('aria-label')).toBe('Custom label');
+
+    const unlabelled = await render(toggle, {});
+    expect(unlabelled.querySelector('input[role="switch"]')?.getAttribute('aria-label')).toBe('Notifications');
   });
 });

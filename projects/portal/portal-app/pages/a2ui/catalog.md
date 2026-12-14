@@ -22,6 +22,14 @@ This package ships the upstream A2UI 1.0 Basic Catalog rendered with Design Fact
 
 </df-md-alert>
 
+# Actions and controls
+
+<df-demo-a2ui-component-category category="actions"></df-demo-a2ui-component-category>
+
+# Actions and controls
+
+<df-demo-a2ui-component-category category="actions"></df-demo-a2ui-component-category>
+
 # Info and feedback
 
 <df-demo-a2ui-component-category category="feedback"></df-demo-a2ui-component-category>
