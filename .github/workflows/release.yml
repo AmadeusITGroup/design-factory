@@ -48,6 +48,7 @@ jobs:
   build_library_publish:
     runs-on: ubuntu-latest
     permissions:
+      id-token: write
       contents: write
     needs: [compute_info]
     if: ${{ inputs.version != '' }}
