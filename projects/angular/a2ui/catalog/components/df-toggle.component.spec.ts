@@ -18,19 +18,29 @@ function boundProperty<T>(value: T, onUpdate: (v: T) => void = () => {}): BoundP
   return { value: signal(value), raw: value, onUpdate };
 }
 
+function createToggle(props: Record<string, unknown>) {
+  TestBed.configureTestingModule({
+    providers: [A2uiRendererService, { provide: A2UI_RENDERER_CONFIG, useValue: { catalogs: [] } }]
+  });
+  const fixture = TestBed.createComponent(DfToggleComponent);
+  fixture.componentRef.setInput('surfaceId', 'surf1');
+  fixture.componentRef.setInput('componentId', 'toggle1');
+  fixture.componentRef.setInput('props', props);
+  return fixture;
+}
+
+async function renderToggle(props: Record<string, unknown>) {
+  const fixture = createToggle(props);
+  await fixture.whenStable();
+  return fixture;
+}
+
 describe('DfToggleComponent', () => {
   it('renders a df-toggle reflecting the bound value and projected label', async () => {
-    TestBed.configureTestingModule({
-      providers: [A2uiRendererService, { provide: A2UI_RENDERER_CONFIG, useValue: { catalogs: [] } }]
-    });
-    const fixture = TestBed.createComponent(DfToggleComponent);
-    fixture.componentRef.setInput('surfaceId', 'surf1');
-    fixture.componentRef.setInput('componentId', 'toggle1');
-    fixture.componentRef.setInput('props', {
+    const fixture = await renderToggle({
       value: boundProperty(true),
       label: boundProperty('Notifications')
     });
-    await fixture.whenStable();
 
     const toggle = fixture.debugElement.query(By.css('df-toggle'));
     expect(toggle).toBeTruthy();
@@ -41,14 +51,7 @@ describe('DfToggleComponent', () => {
 
   it('falls back to a generic accessible name and warns when neither label nor @accessibility.label is set', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    TestBed.configureTestingModule({
-      providers: [A2uiRendererService, { provide: A2UI_RENDERER_CONFIG, useValue: { catalogs: [] } }]
-    });
-    const fixture = TestBed.createComponent(DfToggleComponent);
-    fixture.componentRef.setInput('surfaceId', 'surf1');
-    fixture.componentRef.setInput('componentId', 'toggle1');
-    fixture.componentRef.setInput('props', { value: boundProperty(false) });
-    await fixture.whenStable();
+    const fixture = await renderToggle({ value: boundProperty(false) });
 
     const input = fixture.debugElement.query(By.css('input[role="switch"]')).nativeElement as HTMLInputElement;
     expect(input.getAttribute('aria-label')).toBe('Toggle');
@@ -57,14 +60,7 @@ describe('DfToggleComponent', () => {
   });
 
   it('disables the switch input when disabled is true', async () => {
-    TestBed.configureTestingModule({
-      providers: [A2uiRendererService, { provide: A2UI_RENDERER_CONFIG, useValue: { catalogs: [] } }]
-    });
-    const fixture = TestBed.createComponent(DfToggleComponent);
-    fixture.componentRef.setInput('surfaceId', 'surf1');
-    fixture.componentRef.setInput('componentId', 'toggle1');
-    fixture.componentRef.setInput('props', { value: boundProperty(false), disabled: boundProperty(true) });
-    await fixture.whenStable();
+    const fixture = await renderToggle({ value: boundProperty(false), disabled: boundProperty(true) });
 
     const input = fixture.debugElement.query(By.css('input[role="switch"]')).nativeElement as HTMLInputElement;
     expect(input.disabled).toBe(true);
@@ -72,14 +68,7 @@ describe('DfToggleComponent', () => {
 
   it('writes the new state back through onUpdate when toggled', async () => {
     const onUpdate = vi.fn();
-    TestBed.configureTestingModule({
-      providers: [A2uiRendererService, { provide: A2UI_RENDERER_CONFIG, useValue: { catalogs: [] } }]
-    });
-    const fixture = TestBed.createComponent(DfToggleComponent);
-    fixture.componentRef.setInput('surfaceId', 'surf1');
-    fixture.componentRef.setInput('componentId', 'toggle1');
-    fixture.componentRef.setInput('props', { value: boundProperty(false, onUpdate) });
-    await fixture.whenStable();
+    const fixture = await renderToggle({ value: boundProperty(false, onUpdate) });
 
     fixture.componentInstance.handleCheckedChange(true);
 
@@ -95,13 +84,7 @@ describe('DfToggleComponent', () => {
     } as unknown;
     const surfaceGroup = { getSurface: () => surface } as unknown;
 
-    TestBed.configureTestingModule({
-      providers: [A2uiRendererService, { provide: A2UI_RENDERER_CONFIG, useValue: { catalogs: [] } }]
-    });
-    const fixture = TestBed.createComponent(DfToggleComponent);
-    fixture.componentRef.setInput('surfaceId', 'surf1');
-    fixture.componentRef.setInput('componentId', 'toggle1');
-    fixture.componentRef.setInput('props', {
+    const fixture = createToggle({
       value: boundProperty(false),
       action: boundProperty({ event: { name: 'toggled' } })
     });
