@@ -1,0 +1,28 @@
+@use '@design-factory/styles/scss/mixins/utility' as utility;
+
+.df-carousel-slide {
+  position: relative;
+  display: block;
+
+  // The gap is a margin, so that Embla leaves it out after the last slide.
+  // The container must not have a margin: Embla measures the slides from the transformed container.
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  margin-inline-end: var(--df-spacing-5);
+}
+
+// Until Embla is ready (also with SSR), only the active slide is laid out, so the first render shows it.
+// The other slides are already inert, see the slide directive of the core widget.
+.df-carousel:not(.df-carousel-ready) .df-carousel-slide[inert] {
+  display: none;
+}
+
+// Embla adds the end margin of the last slide to the scroll length, so the last page would end with a gap
+.df-carousel:not(.df-carousel-loop) .df-carousel-slide:last-child {
+  margin-inline-end: 0;
+}
+
+// The carousel shows the caption on its band, this copy is read with the slide
+.df-carousel-slide-caption {
+  @include utility.df-visually-hidden;
+}
