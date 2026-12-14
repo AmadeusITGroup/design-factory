@@ -2,14 +2,20 @@ import type { Locator, Page } from '@playwright/test';
 
 export type State = 'hover' | 'active' | 'focus' | 'focus:hover' | 'focus:active';
 
+export type StateOptions = {
+  /** Custom focus routine; defaults to focusing the target, then Shift+Tab → Tab. */
+  focusTarget?: (target: Locator) => Promise<void>;
+};
+
+/** Converts a state to a file-name friendly string, e.g. `focus:hover` → `focus-hover`. */
+export function stateSuffix(state: State): string {
+  return state.replaceAll(':', '-');
+}
+
 export class StateController {
   constructor(private readonly page: Page) {}
 
-  async enter(
-    target: Locator,
-    state: State,
-    options?: { focusTarget?: (target: Locator) => Promise<void> }
-  ): Promise<void> {
+  async enter(target: Locator, state: State, options?: StateOptions): Promise<void> {
     const needsHover = state.includes('hover') || state === 'active';
     const needsFocus = state.includes('focus');
     const needsActive = state === 'active';
@@ -55,6 +61,28 @@ export class StateController {
     await this.page.evaluate(() => {
       (document.activeElement as HTMLElement | null)?.blur?.();
     });
+  }
+
+  /** Runs the callback with the state applied; the state is always exited, even if the callback throws. */
+  async withState<T>(target: Locator, state: State, callback: () => Promise<T>, options?: StateOptions): Promise<T> {
+    try {
+      await this.enter(target, state, options);
+      return await callback();
+    } finally {
+      await this.exit(state);
+    }
+  }
+
+  /** Runs the callback once per state, sequentially and in the given order. */
+  async forEachState(
+    target: Locator,
+    states: State[],
+    callback: (state: State) => Promise<void>,
+    options?: StateOptions
+  ): Promise<void> {
+    for (const state of states) {
+      await this.withState(target, state, () => callback(state), options);
+    }
   }
 
   private async focusTarget(target: Locator): Promise<void> {

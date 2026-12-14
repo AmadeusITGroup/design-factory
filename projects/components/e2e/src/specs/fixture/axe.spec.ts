@@ -20,6 +20,16 @@ test.describe('axe fixture contract @non-legacy', () => {
     await expect(axe()).rejects.toThrow(/incomplete/);
   });
 
+  test('collects findings across states', async ({ page, axeForStates }) => {
+    await page.setContent('<button id="target" style="width: 44px; height: 44px"></button>');
+
+    await axeForStates(page.locator('#target'), ['hover', 'focus'], { selector: '#target' });
+    expect(test.info().errors).toHaveLength(2);
+    expect(test.info().errors[0].message).toContain('axe in state "hover" (light, #target)');
+    expect(test.info().errors[1].message).toContain('axe in state "focus" (light, #target)');
+    test.fail();
+  });
+
   test('can ignore reviewed incomplete results', async ({ page, axe }) => {
     await page.setContent(`
       <main style="display: flex; gap: 24px">
