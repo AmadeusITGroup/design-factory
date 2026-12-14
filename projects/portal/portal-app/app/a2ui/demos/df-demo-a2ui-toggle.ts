@@ -1,5 +1,6 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { CompactDemoComponent } from '@design-factory/df-portal-common/components/demo';
+import { DfAlert, DfAlertDetails, DfAlertTitle } from '@design-factory/angular/alert';
 import { A2uiRendererService, SurfaceComponent } from '@a2ui/angular';
 
 type Messages = Parameters<A2uiRendererService['processMessages']>[0];
@@ -7,7 +8,7 @@ type Messages = Parameters<A2uiRendererService['processMessages']>[0];
 @Component({
   selector: 'df-demo-a2ui-toggle',
   standalone: true,
-  imports: [SurfaceComponent, CompactDemoComponent],
+  imports: [SurfaceComponent, CompactDemoComponent, DfAlert, DfAlertDetails, DfAlertTitle],
   template: `
     <df-portal-common-demo-compact [files]="files">
       <div class="df-a2ui-theme">
@@ -15,7 +16,12 @@ type Messages = Parameters<A2uiRendererService['processMessages']>[0];
           <a2ui-v09-surface surfaceId="demo-toggle" />
         }
         @if (lastAction(); as action) {
-          <pre class="mt-5 mb-0 p-3 bg-neutral-soft rounded small">{{ action }}</pre>
+          <df-alert class="d-block mt-5" type="info" [dismissible]="false" role="status">
+            <df-alert-title>Action received by the application</df-alert-title>
+            <df-alert-details>
+              <pre class="mb-0 small">{{ action }}</pre>
+            </df-alert-details>
+          </df-alert>
         }
       </div>
     </df-portal-common-demo-compact>

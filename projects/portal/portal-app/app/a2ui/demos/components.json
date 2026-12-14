@@ -35,11 +35,6 @@
     "importFile": "./df-demo-a2ui-toggle"
   },
   {
-    "tag": "df-demo-a2ui-toggle",
-    "importName": "DfA2uiDemoToggle",
-    "importFile": "./df-demo-a2ui-toggle"
-  },
-  {
     "tag": "df-demo-a2ui-standalone-catalog-link",
     "importName": "DfA2uiStandaloneCatalogLink",
     "importFile": "./df-a2ui-standalone-catalog-link"
