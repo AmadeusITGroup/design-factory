@@ -56,9 +56,10 @@ export class DfA2uiDemoToggle {
               id: 'toggle',
               component: 'Toggle',
               value: { '@path': '/notifications' },
-              label: 'Email notifications',
-              action: { event: { name: 'notificationsToggled' } },
-              '@accessibility': { label: 'Toggle email notifications' }
+              label: 'Notifications',
+              onLabel: 'On',
+              offLabel: 'Off',
+              action: { event: { name: 'notificationsToggled' } }
             }
           ]
         }

@@ -83,15 +83,19 @@ describe('DF renderers: @accessibility and weight on the DF element', () => {
     expect(without.getAttribute('aria-describedby')!.split(' ')).toHaveLength(1);
   });
 
-  it('Toggle: the switch is named by the @accessibility label, else by the label, and df-toggle carries the flex', async () => {
+  it('Toggle: the switch is named by the @accessibility label, else by the description label, and the wrapper carries the flex', async () => {
     const toggle = { component: 'Toggle', value: false, label: 'Notifications' };
 
     const labelled = await render(toggle);
-    expect(labelled.querySelector('df-toggle')?.getAttribute('style')).toContain('flex');
-    expect((labelled.querySelector('df-toggle') as HTMLElement).style.flex).toContain('2');
+    expect((labelled.querySelector('.df-a2ui-toggle') as HTMLElement).style.flex).toContain('2');
+    expect((labelled.querySelector('df-toggle') as HTMLElement).style.flex).toBe('');
     expect(labelled.querySelector('input[role="switch"]')?.getAttribute('aria-label')).toBe('Custom label');
 
     const unlabelled = await render(toggle, {});
-    expect(unlabelled.querySelector('input[role="switch"]')?.getAttribute('aria-label')).toBe('Notifications');
+    const input = unlabelled.querySelector('input[role="switch"]') as HTMLInputElement;
+    expect(input.hasAttribute('aria-label')).toBe(false);
+    expect(unlabelled.querySelector(`[id="${input.getAttribute('aria-labelledby')}"]`)?.textContent?.trim()).toBe(
+      'Notifications'
+    );
   });
 });

@@ -64,6 +64,9 @@ describe('Design Factory A2UI catalog JSON', () => {
     expect(toggleSchema.properties.value.$ref).toBe(
       'https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicBoolean'
     );
+    expect(Object.keys(toggleSchema.properties)).toEqual(
+      expect.arrayContaining(['label', 'onLabel', 'offLabel', 'weight'])
+    );
     expect(toggleSchema.required).toEqual(['component']);
   });
 

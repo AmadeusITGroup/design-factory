@@ -12,6 +12,8 @@ const ToggleSchema = z
   .object({
     value: DynamicBooleanSchema.default(false),
     label: DynamicStringSchema.optional(),
+    onLabel: DynamicStringSchema.optional(),
+    offLabel: DynamicStringSchema.optional(),
     disabled: DynamicBooleanSchema.default(false).optional(),
     action: ActionSchema.optional(),
     weight: z.number().optional()

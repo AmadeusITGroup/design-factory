@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { getTestBed, TestBed } from '@angular/core/testing';
+import { type ComponentFixture, getTestBed, TestBed } from '@angular/core/testing';
 import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
-import { getDebugNode, signal } from '@angular/core';
+import { getDebugNode, signal, type WritableSignal } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { A2uiRendererService, A2UI_RENDERER_CONFIG, SurfaceComponent, type BoundProperty } from '@a2ui/angular';
 import { provideDfA2UI } from '../../provide-df-a2ui';
@@ -36,27 +36,113 @@ async function renderToggle(props: Record<string, unknown>) {
 }
 
 describe('DfToggleComponent', () => {
-  it('renders a df-toggle reflecting the bound value and projected label', async () => {
-    const fixture = await renderToggle({
-      value: boundProperty(true),
-      label: boundProperty('Notifications')
-    });
+  it('renders a df-toggle reflecting the bound value', async () => {
+    const fixture = await renderToggle({ value: boundProperty(true), label: boundProperty('Notifications') });
 
-    const toggle = fixture.debugElement.query(By.css('df-toggle'));
-    expect(toggle).toBeTruthy();
+    expect(fixture.debugElement.query(By.css('df-toggle'))).toBeTruthy();
     const input = fixture.debugElement.query(By.css('input[type="checkbox"][role="switch"]'));
     expect(input.nativeElement.checked).toBe(true);
-    expect(fixture.nativeElement.textContent).toContain('Notifications');
   });
 
-  it('falls back to a generic accessible name and warns when neither label nor @accessibility.label is set', async () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const fixture = await renderToggle({ value: boundProperty(false) });
+  describe('labels', () => {
+    const stateText = (fixture: ComponentFixture<DfToggleComponent>) =>
+      (fixture.nativeElement as HTMLElement).querySelector('.df-toggle-content')?.textContent?.trim();
 
-    const input = fixture.debugElement.query(By.css('input[role="switch"]')).nativeElement as HTMLInputElement;
-    expect(input.getAttribute('aria-label')).toBe('Toggle');
-    expect(warn).toHaveBeenCalled();
-    warn.mockRestore();
+    it('renders the description label above the switch and associates it with the switch input', async () => {
+      const fixture = await renderToggle({ value: boundProperty(false), label: boundProperty('Notifications') });
+
+      const wrapper = (fixture.nativeElement as HTMLElement).querySelector('.df-a2ui-toggle')!;
+      const label = wrapper.querySelector('df-label label') as HTMLLabelElement;
+      const toggle = wrapper.querySelector('df-toggle')!;
+      expect(label.textContent?.trim()).toBe('Notifications');
+      expect(label.compareDocumentPosition(toggle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      const input = toggle.querySelector('input[role="switch"]') as HTMLInputElement;
+      expect(input.getAttribute('aria-labelledby')).toBe(label.id);
+      expect(input.hasAttribute('aria-label')).toBe(false);
+    });
+
+    it('shows onLabel or offLabel after the switch and follows the value', async () => {
+      const value = boundProperty(false);
+      const fixture = await renderToggle({
+        value,
+        onLabel: boundProperty('Enabled'),
+        offLabel: boundProperty('Disabled')
+      });
+      expect(stateText(fixture)).toBe('Disabled');
+
+      (value.value as WritableSignal<boolean>).set(true);
+      await fixture.whenStable();
+      expect(stateText(fixture)).toBe('Enabled');
+    });
+
+    it('switches the state label when the user toggles the switch', async () => {
+      const value = signal(false);
+      const fixture = await renderToggle({ value: { value, raw: false, onUpdate: (v: boolean) => value.set(v) } });
+      expect(stateText(fixture)).toBe('Off');
+
+      (fixture.nativeElement.querySelector('input[role="switch"]') as HTMLInputElement).click();
+      await fixture.whenStable();
+
+      expect(stateText(fixture)).toBe('On');
+    });
+
+    it('defaults the state label to On and Off', async () => {
+      expect(stateText(await renderToggle({ value: boundProperty(true) }))).toBe('On');
+      TestBed.resetTestingModule();
+      expect(stateText(await renderToggle({ value: boundProperty(false) }))).toBe('Off');
+    });
+
+    it('names the switch with @accessibility.label before the description label', async () => {
+      const fixture = await renderToggle({
+        value: boundProperty(false),
+        label: boundProperty('Notifications'),
+        '@accessibility': boundProperty({ label: 'Toggle email notifications' })
+      });
+
+      const input = fixture.nativeElement.querySelector('input[role="switch"]') as HTMLInputElement;
+      expect(input.getAttribute('aria-label')).toBe('Toggle email notifications');
+      expect(input.hasAttribute('aria-labelledby')).toBe(false);
+    });
+
+    it('falls back to a generic accessible name and warns when neither label nor @accessibility.label is set', async () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const fixture = await renderToggle({ value: boundProperty(false) });
+
+      const input = fixture.nativeElement.querySelector('input[role="switch"]') as HTMLInputElement;
+      expect(input.getAttribute('aria-label')).toBe('Toggle');
+      expect(warn).toHaveBeenCalled();
+      warn.mockRestore();
+    });
+  });
+
+  describe('clickable area', () => {
+    it('does not toggle when the wrapper is clicked outside the switch and its state text', async () => {
+      const onUpdate = vi.fn();
+      const fixture = await renderToggle({ value: boundProperty(false, onUpdate), weight: boundProperty(1) });
+
+      (fixture.nativeElement.querySelector('.df-a2ui-toggle') as HTMLElement).click();
+      await fixture.whenStable();
+
+      expect(onUpdate).not.toHaveBeenCalled();
+      expect((fixture.nativeElement.querySelector('input[role="switch"]') as HTMLInputElement).checked).toBe(false);
+    });
+
+    it('toggles when the state text is clicked', async () => {
+      const onUpdate = vi.fn();
+      const fixture = await renderToggle({ value: boundProperty(false, onUpdate) });
+
+      (fixture.nativeElement.querySelector('.df-toggle-content') as HTMLElement).click();
+      await fixture.whenStable();
+
+      expect(onUpdate).toHaveBeenCalledWith(true);
+    });
+
+    it('puts weight on the wrapper and not on df-toggle', async () => {
+      const fixture = await renderToggle({ value: boundProperty(false), weight: boundProperty(2) });
+
+      expect((fixture.nativeElement.querySelector('.df-a2ui-toggle') as HTMLElement).style.flex).toContain('2');
+      expect((fixture.nativeElement.querySelector('df-toggle') as HTMLElement).style.flex).toBe('');
+    });
   });
 
   it('disables the switch input when disabled is true', async () => {
