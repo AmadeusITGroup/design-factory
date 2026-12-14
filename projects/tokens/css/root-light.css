@@ -173,6 +173,17 @@ html:root {
   --df-spacing-10: 3.5rem;
   --df-spacing-11: 4rem;
   --df-spacing-12: 6rem;
+  --df-theme-teal-20: #99f6e4;
+  --df-theme-teal-30: #5eead4;
+  --df-theme-teal-40: #2dd4bf;
+  --df-theme-teal-50: #14b8a6;
+  --df-theme-teal-60: #0d9488;
+  --df-theme-teal-70: #0e7c7b;
+  --df-theme-lavender-20: #f4eaff;
+  --df-theme-lavender-30: #c4b5fd;
+  --df-theme-lavender-40: #a78bfa;
+  --df-theme-lavender-50: #8b5cf6;
+  --df-theme-lavender-60: #7c3aed;
   --df-color-neutral-main-default-background: #1a1a1a;
   --df-color-neutral-main-default-foreground: #ffffff;
   --df-color-neutral-main-default-border: #1a1a1a;
@@ -822,6 +833,12 @@ html:root {
   --df-color-dataVisualization-diverging-neutral-20: #fffeb0;
   --df-color-dataVisualization-diverging-neutral-30: #fdf092;
   --df-color-dataVisualization-diverging-neutral-40: #fdeb6d;
+  --df-color-dataVisualization-diverging-neutral-50: #fce649;
+  --df-color-dataVisualization-diverging-neutral-60: #e9cf1c;
+  --df-color-dataVisualization-diverging-neutral-70: #aa9b2d;
+  --df-color-dataVisualization-diverging-neutral-80: #74691c;
+  --df-color-dataVisualization-diverging-neutral-90: #564a00;
+  --df-color-dataVisualization-diverging-neutral-100: #2a2500;
   --df-color-dataVisualization-diverging-warning-10: #fff0e6;
   --df-color-dataVisualization-diverging-warning-20: #ffd9c4;
   --df-color-dataVisualization-diverging-warning-30: #ffa366;
@@ -838,15 +855,21 @@ html:root {
   --df-color-dataVisualization-categorical-default-sky: #104ea4;
   --df-color-dataVisualization-categorical-default-fuchsia: #ff9be3;
   --df-color-dataVisualization-categorical-default-tip: #9240cc;
+  --df-color-dataVisualization-categorical-alt-primary: #0a2f62;
+  --df-color-dataVisualization-categorical-alt-secondary: #ff79bd;
+  --df-color-dataVisualization-categorical-alt-crimson: #b2271f;
+  --df-color-dataVisualization-categorical-alt-sky: #9fc7ff;
+  --df-color-dataVisualization-categorical-alt-fuchsia: #993567;
+  --df-color-dataVisualization-categorical-alt-tip: #d396ff;
   --df-color-dataVisualization-categorical-neutral-10: #fafafa;
   --df-color-dataVisualization-categorical-neutral-30: #e6e6e6;
   --df-color-dataVisualization-categorical-neutral-60: #999999;
-  --df-color-dataVisualization-categorical-comparative-sky-main: #104ea4;
-  --df-color-dataVisualization-categorical-comparative-sky-alt: #9fc7ff;
-  --df-color-dataVisualization-categorical-comparative-fuchsia-main: #993567;
-  --df-color-dataVisualization-categorical-comparative-fuchsia-alt: #ff79bd;
-  --df-color-dataVisualization-categorical-comparative-violet-main: #9240cc;
-  --df-color-dataVisualization-categorical-comparative-violet-alt: #d396ff;
+  --df-color-dataVisualization-categorical-forest-80: #19571d;
+  --df-color-dataVisualization-categorical-pumpkin-30: #ffa366;
+  --df-color-dataVisualization-categorical-pumpkin-60: #fa6400;
+  --df-color-dataVisualization-categorical-canary-60: #e9cf1c;
+  --df-color-dataVisualization-categorical-crimson-80: #861d17;
+  --df-color-dataVisualization-categorical-sky-90: #000835;
   --df-color-dataVisualization-sequential-main-10: #ebf3ff;
   --df-color-dataVisualization-sequential-main-20: #c5d5f9;
   --df-color-dataVisualization-sequential-main-30: #9fc7ff;
@@ -856,6 +879,7 @@ html:root {
   --df-color-dataVisualization-sequential-main-70: #104ea4;
   --df-color-dataVisualization-sequential-main-80: #0a2f62;
   --df-color-dataVisualization-sequential-main-90: #000835;
+  --df-color-dataVisualization-sequential-main-100: #000521;
   --df-color-dataVisualization-sequential-alt-10: #f8eeff;
   --df-color-dataVisualization-sequential-alt-20: #e4c7ff;
   --df-color-dataVisualization-sequential-alt-30: #d396ff;
@@ -869,6 +893,13 @@ html:root {
   --df-color-dataVisualization-sequential-neutral-10: #fffce6;
   --df-color-dataVisualization-sequential-neutral-20: #fffeb0;
   --df-color-dataVisualization-sequential-neutral-30: #fdf092;
+  --df-color-dataVisualization-sequential-neutral-40: #fdeb6d;
+  --df-color-dataVisualization-sequential-neutral-50: #fce649;
+  --df-color-dataVisualization-sequential-neutral-60: #e9cf1c;
+  --df-color-dataVisualization-sequential-neutral-70: #aa9b2d;
+  --df-color-dataVisualization-sequential-neutral-80: #74691c;
+  --df-color-dataVisualization-sequential-neutral-90: #564a00;
+  --df-color-dataVisualization-sequential-neutral-100: #2a2500;
   --df-color-dataVisualization-sequential-positive-10: #f0ffec;
   --df-color-dataVisualization-sequential-positive-20: #c8ffc0;
   --df-color-dataVisualization-sequential-positive-30: #beffab;
@@ -878,10 +909,17 @@ html:root {
   --df-color-dataVisualization-sequential-positive-70: #3a862e;
   --df-color-dataVisualization-sequential-positive-80: #19571d;
   --df-color-dataVisualization-sequential-positive-90: #023a00;
+  --df-color-dataVisualization-sequential-positive-100: #0f190b;
+  --df-color-dataVisualization-sequential-negative-10: #ffeeed;
+  --df-color-dataVisualization-sequential-negative-20: #ffd7d7;
+  --df-color-dataVisualization-sequential-negative-30: #ff9794;
+  --df-color-dataVisualization-sequential-negative-40: #ff7471;
   --df-color-dataVisualization-sequential-negative-50: #ff514d;
   --df-color-dataVisualization-sequential-negative-60: #df3127;
   --df-color-dataVisualization-sequential-negative-70: #b2271f;
   --df-color-dataVisualization-sequential-negative-80: #861d17;
+  --df-color-dataVisualization-sequential-negative-90: #560900;
+  --df-color-dataVisualization-sequential-negative-100: #430f0c;
   --df-color-dataVisualization-sequential-muted-0: #ffffff;
   --df-color-dataVisualization-sequential-muted-10: #fafafa;
   --df-color-dataVisualization-sequential-muted-20: #f2f2f2;
@@ -891,6 +929,8 @@ html:root {
   --df-color-dataVisualization-sequential-muted-60: #999999;
   --df-color-dataVisualization-sequential-muted-70: #808080;
   --df-color-dataVisualization-sequential-muted-80: #666666;
+  --df-color-dataVisualization-sequential-muted-90: #333333;
+  --df-color-dataVisualization-sequential-muted-100: #1a1a1a;
   --df-color-dataVisualization-sequential-warning-10: #fff0e6;
   --df-color-dataVisualization-sequential-warning-20: #ffd9c4;
   --df-color-dataVisualization-sequential-warning-30: #ffa366;
@@ -902,6 +942,10 @@ html:root {
   --df-color-dataVisualization-sequential-warning-90: #5b2500;
   --df-color-dataVisualization-sequential-warning-100: #3b1800;
   --df-color-tooltip-background: #666666;
+  --df-color-dataVisualization-categorical-teal-50: #14b8a6;
+  --df-color-dataVisualization-categorical-teal-70: #0e7c7b;
+  --df-color-dataVisualization-categorical-lavender-40: #a78bfa;
+  --df-color-dataVisualization-categorical-lavender-60: #7c3aed;
 
   /* Tier 3 Scoped tokens */
   .btn,

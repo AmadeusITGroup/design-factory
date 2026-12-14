@@ -1,0 +1,66 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.example-panel {
+  display: grid;
+  gap: 1.5rem;
+  background: var(--df-theme-neutral-10);
+  color: var(--df-theme-neutral-100);
+  padding: 1.5rem;
+  margin-block: 1.5rem;
+  min-width: 0;
+}
+
+.example-controls {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.example-controls label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.example-controls .example-checkbox {
+  display: flex;
+  align-items: center;
+}
+
+.example-controls select {
+  background-color: var(--df-theme-neutral-0);
+  color: var(--df-theme-neutral-100);
+}
+
+.example-chart {
+  min-width: 0;
+}
+
+.example-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.example-swatch {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 1px solid var(--df-color-neutral-main-default-border);
+}
+
+.example-swatch:focus-visible {
+  outline: 2px solid var(--df-color-primary-main-default-background);
+  outline-offset: 3px;
+}
+
+@media (min-width: 992px) {
+  @container (min-width: 700px) {
+    .example-panel {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+}

@@ -428,6 +428,54 @@
           "$type": "color",
           "$value": "#34001f"
         }
+      },
+      "teal": {
+        "20": {
+          "$type": "color",
+          "$value": "{df.colorPalette.teal.20}"
+        },
+        "30": {
+          "$type": "color",
+          "$value": "{df.colorPalette.teal.30}"
+        },
+        "40": {
+          "$type": "color",
+          "$value": "{df.colorPalette.teal.40}"
+        },
+        "50": {
+          "$type": "color",
+          "$value": "{df.colorPalette.teal.50}"
+        },
+        "60": {
+          "$type": "color",
+          "$value": "{df.colorPalette.teal.60}"
+        },
+        "70": {
+          "$type": "color",
+          "$value": "{df.colorPalette.teal.70}"
+        }
+      },
+      "lavender": {
+        "20": {
+          "$type": "color",
+          "$value": "{df.colorPalette.lavender.20}"
+        },
+        "30": {
+          "$type": "color",
+          "$value": "{df.colorPalette.lavender.30}"
+        },
+        "40": {
+          "$type": "color",
+          "$value": "{df.colorPalette.lavender.40}"
+        },
+        "50": {
+          "$type": "color",
+          "$value": "{df.colorPalette.lavender.50}"
+        },
+        "60": {
+          "$type": "color",
+          "$value": "{df.colorPalette.lavender.60}"
+        }
       }
     },
     "typo": {

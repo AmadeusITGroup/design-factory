@@ -1,5 +1,40 @@
 [
   {
+    "tag": "df-demo-dataviz-overview-charts",
+    "importFile": "./handmade/data-visualization/overview-charts",
+    "importName": "DatavizOverviewChartsComponent"
+  },
+  {
+    "tag": "df-demo-accessible-chart-design",
+    "importFile": "./handmade/data-visualization/accessible-chart-design",
+    "importName": "AccessibleChartDesignComponent"
+  },
+  {
+    "tag": "df-demo-dataviz-encoding-example",
+    "importFile": "./handmade/data-visualization/encoding-example",
+    "importName": "DatavizEncodingExampleComponent"
+  },
+  {
+    "tag": "df-demo-palette-workbench",
+    "importFile": "./handmade/data-visualization/palette-workbench",
+    "importName": "DfdPaletteWorkbench"
+  },
+  {
+    "tag": "df-demo-semantic-colors",
+    "importFile": "./handmade/data-visualization/semantic-colors",
+    "importName": "SemanticColorsComponent"
+  },
+  {
+    "tag": "df-demo-semantic-neutral-tokens",
+    "importFile": "./handmade/data-visualization/semantic-colors",
+    "importName": "SemanticNeutralTokensComponent"
+  },
+  {
+    "tag": "df-demo-neutral-colors",
+    "importFile": "./handmade/data-visualization/semantic-colors",
+    "importName": "NeutralColorsComponent"
+  },
+  {
     "tag": "df-demo-design-tokens-tier-0",
     "importFile": "./handmade/tokens/organization/tier-0/tier-0",
     "importName": "DfdDesignTokensTier0"
