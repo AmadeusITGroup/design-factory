@@ -1,0 +1,21 @@
+<ul dfListGroup aria-label="Auditors">
+  @for (auditor of auditors; track auditor.id) {
+    <li dfListGroupItem>
+      <df-list-group-item-content>
+        <df-list-group-item-title>{{ auditor.name }}</df-list-group-item-title>
+        <df-list-group-item-description>{{ auditor.role }}</df-list-group-item-description>
+      </df-list-group-item-content>
+      <df-list-group-item-trailing>
+        {{ auditor.updated }}
+        <button
+          dfIconButton
+          variant="neutral"
+          appearance="text"
+          size="sm"
+          class="fa-light fa-ellipsis-vertical"
+          [attr.aria-label]="'More actions for ' + auditor.name"
+        ></button>
+      </df-list-group-item-trailing>
+    </li>
+  }
+</ul>
