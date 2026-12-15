@@ -14,7 +14,7 @@ Our extended color palette was intentionally made **symmetric**, meaning each co
 
 When using for example **df/color/primary/main/default/background** in light mode, the color was set as **primary-60** (`#0C66E1`). But for the Dark Mode we need to use a lighter primary, so using the mirror method we need to use **primary-50** (`#3A8BFF`) for the variable **df/color/primary/main/default/background** (see red line in the following image).
 
-![Dark mode mirror](/assets/img/foundation/design-tokens/dark-mode-mirror.webp)
+![Dark mode mirror](assets/img/foundation/design-tokens/dark-mode-mirror.webp)
 <df-md-caption>Here we can see the colors switch</df-md-caption>
 
 ## How to use it in Figma
@@ -68,4 +68,4 @@ Applications creating custom components should use Tier 2 or Tier 3 tokens to st
 
 If you cannot find the right variable, ask in the <a target="_blank" href="https://teams.microsoft.com/l/channel/19%3A4df92c241eac4d6eabd884830eabdb46%40thread.skype/Design%20Tokens?groupId=1ff908fc-ef5f-4666-8c63-b564173731d0&tenantId=b3f4f7c2-72ce-4192-aba4-d6c7719b5766">Design Tokens Teams channel (Amadeus only)</a> or [email the Design Factory team](mailto:DesignFactory@amadeus.com).
 
-<df-demo-dark-mode-showcase-wrapped url="/demos/dark-mode-showcase" height="550"></df-demo-dark-mode-showcase-wrapped>
+<df-demo-dark-mode-showcase-wrapped url="demos/dark-mode-showcase" height="550"></df-demo-dark-mode-showcase-wrapped>

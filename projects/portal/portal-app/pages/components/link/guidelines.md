@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img url="/assets/img/components/link/guidelines/anatomy_light.webp" darkurl="/assets/img/components/link/guidelines/anatomy_dark.webp" alt="Link anatomy" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/link/guidelines/anatomy_light.webp" darkurl="assets/img/components/link/guidelines/anatomy_dark.webp" alt="Link anatomy" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
 
 Icon left **(1)**: Optional. Adds semantic context and improves recognisability when the link's purpose benefits from a visual cue.
 Label **(2)**: The clickable text that describes the link destination. It must be specific and meaningful when read out of context.
@@ -16,7 +16,7 @@ External indicator **(3)**: Appears in the External configuration, signalling th
 
 The Basic Link is the default configuration for internal navigation within the product. It is used to guide users to another page, view, or section while maintaining a continuous experience.
 
-<df-md-img url="/assets/img/components/link/guidelines/basic_light.webp" darkurl="/assets/img/components/link/guidelines/basic_dark.webp" alt="Basic link" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/link/guidelines/basic_light.webp" darkurl="assets/img/components/link/guidelines/basic_dark.webp" alt="Basic link" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -36,7 +36,7 @@ The Basic Link is the default configuration for internal navigation within the p
 
 The external link variant is used when a link directs users outside the current product or ecosystem. It appears alongside an icon that visually signals the navigation change, making the context explicit, reducing the risk of unexpected behaviour, and ensuring users remain oriented and in control.
 
-<df-md-img url="/assets/img/components/link/guidelines/external_light.webp" darkurl="/assets/img/components/link/guidelines/external_dark.webp" alt="External link" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/link/guidelines/external_light.webp" darkurl="assets/img/components/link/guidelines/external_dark.webp" alt="External link" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -57,7 +57,7 @@ The external link variant is used when a link directs users outside the current 
 
 The With icon configuration adds a leading icon to the link label.
 
-<df-md-img url="/assets/img/components/link/guidelines/with_icon_light.webp" darkurl="/assets/img/components/link/guidelines/with_icon_dark.webp" alt="Link with icon" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/link/guidelines/with_icon_light.webp" darkurl="assets/img/components/link/guidelines/with_icon_dark.webp" alt="Link with icon" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -89,13 +89,13 @@ These exceptions remain limited and controlled, and should not be used outside c
 
 </df-md-alert>
 
-<df-md-img url="/assets/img/components/link/guidelines/underlined_light.webp" darkurl="/assets/img/components/link/guidelines/underlined_dark.webp" alt="Underlined and not underlined link" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/link/guidelines/underlined_light.webp" darkurl="assets/img/components/link/guidelines/underlined_dark.webp" alt="Underlined and not underlined link" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
 
 ## Button link
 
 A Button link is conceptually a Link, but visually styled to look like a Button. It behaves exactly like a link (it navigates the user to a new URL), but it is styled with a background color, border, and padding so it looks like a prominent button.
 
-<df-md-img url="/assets/img/components/link/guidelines/button_link_light.webp" darkurl="/assets/img/components/link/guidelines/button_link_dark.webp" alt="Button link" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/link/guidelines/button_link_light.webp" darkurl="assets/img/components/link/guidelines/button_link_dark.webp" alt="Button link" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -118,7 +118,7 @@ A Button link is conceptually a Link, but visually styled to look like a Button.
 
 The Visited state appears after the user has followed a link to its destination. It uses a distinct colour to help users track which links they have already explored, reducing cognitive load and accidental revisits.
 
-<df-md-img url="/assets/img/components/link/guidelines/visited_light.webp" darkurl="/assets/img/components/link/guidelines/visited_dark.webp" alt="Visited link state" widthpx="845" heightpx="116" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/link/guidelines/visited_light.webp" darkurl="assets/img/components/link/guidelines/visited_dark.webp" alt="Visited link state" widthpx="845" heightpx="116" widthpct="100"></df-md-img>
 
 ## When to use Disabled?
 
@@ -130,13 +130,13 @@ However, a disabled state may be supported in specific edge cases, where removin
 
 </df-md-alert>
 
-<df-md-img url="/assets/img/components/link/guidelines/disabled_light.webp" darkurl="/assets/img/components/link/guidelines/disabled_dark.webp" alt="Disabled link state" widthpx="845" heightpx="116" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/link/guidelines/disabled_light.webp" darkurl="assets/img/components/link/guidelines/disabled_dark.webp" alt="Disabled link state" widthpx="845" heightpx="116" widthpct="100"></df-md-img>
 
 # Sizes
 
 By default, a link inherits the size of its container or surrounding text, as it is an inline component. However the Button link can be pushed to use a specific size. When using a size, keep it consistent across your pages.
 
-<df-md-img url="/assets/img/components/link/guidelines/sizes_light.webp" darkurl="/assets/img/components/link/guidelines/sizes_dark.webp" alt="Link sizes" widthpx="845" heightpx="259" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/link/guidelines/sizes_light.webp" darkurl="assets/img/components/link/guidelines/sizes_dark.webp" alt="Link sizes" widthpx="845" heightpx="259" widthpct="100"></df-md-img>
 
 # Responsive behaviour
 

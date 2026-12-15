@@ -56,7 +56,7 @@ To update the paginated content, the parent can either listen to the router stat
 The following example binds the `page` query parameter to an input with `withComponentInputBinding()`,
 then uses that input to request the corresponding [DummyJSON user](https://dummyjson.com/) result page through `httpResource`.
 
-<df-demo-pagination-routed-wrapped layout="compact" url="/demos/pagination-routed" height="620" />
+<df-demo-pagination-routed-wrapped layout="compact" url="demos/pagination-routed" height="620" />
 
 ## Input Variant
 
@@ -64,7 +64,7 @@ Use `DfPaginationRoutedInput` when routed content has enough pages that direct p
 links. It combines the input variant's blur and Enter commit behavior with route synchronization.  
 Open the following example with the button **Open in a new tab** to observe the URL synchronization.
 
-<df-demo-pagination-routed-input-wrapped layout="compact" url="/demos/pagination-routed-input?page=1" height="500" />
+<df-demo-pagination-routed-input-wrapped layout="compact" url="demos/pagination-routed-input?page=1" height="500" />
 
 # States and Sizes
 
@@ -75,4 +75,4 @@ disabled state.
 `DfPaginationInput` and `DfPaginationRoutedInput` also support `readonly`. This prevents page entry and makes their
 navigation controls unavailable without marking the whole pagination component as disabled.
 
-<df-demo-pagination-states-sizes-wrapped layout="compact" url="/demos/pagination-states-sizes?page=5" height="360" />
+<df-demo-pagination-states-sizes-wrapped layout="compact" url="demos/pagination-states-sizes?page=5" height="360" />

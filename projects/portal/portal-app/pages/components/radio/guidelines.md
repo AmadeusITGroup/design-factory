@@ -10,7 +10,7 @@ The input area is a configurable slot that can hold any of the sub-components li
 
 </df-md-alert>
 
-<df-md-img containmode url="/assets/img/components/radio/guidelines/anatomy_light.webp" darkurl="/assets/img/components/radio/guidelines/anatomy_dark.webp" alt="Radio button anatomy" widthpx="476" heightpx="384" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/guidelines/anatomy_light.webp" darkurl="assets/img/components/radio/guidelines/anatomy_dark.webp" alt="Radio button anatomy" widthpx="476" heightpx="384" widthpct="100"></df-md-img>
 
 **Radio circle (1)** is the circular selection indicator. It displays one of two visual states: empty (unselected, a circle outline) or filled (selected, a circle with a solid inner dot). The circle has a visible border in default state and a filled centre when selected.
 
@@ -22,11 +22,11 @@ The **Radio Button** component supports two visual selection configurations.
 
 ## Unselected
 
-<df-md-img containmode url="/assets/img/components/radio/guidelines/config_unselected_light.webp" darkurl="/assets/img/components/radio/guidelines/config_unselected_dark.webp" alt="Radio button unselected variant" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/guidelines/config_unselected_light.webp" darkurl="assets/img/components/radio/guidelines/config_unselected_dark.webp" alt="Radio button unselected variant" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
 
 ## Selected
 
-<df-md-img containmode url="/assets/img/components/radio/guidelines/config_selected_light.webp" darkurl="/assets/img/components/radio/guidelines/config_selected_dark.webp" alt="Radio button selected variant" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/guidelines/config_selected_light.webp" darkurl="assets/img/components/radio/guidelines/config_selected_dark.webp" alt="Radio button selected variant" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -49,7 +49,7 @@ The **Radio Button** component supports two visual selection configurations.
 
 A **Radio Button Group** wraps multiple **Radio Button** items into a single mutually exclusive control.
 
-<df-md-img containmode url="/assets/img/components/radio/guidelines/config_group_proposer_light.webp" darkurl="/assets/img/components/radio/guidelines/config_group_proposer_dark.webp" alt="Radio Button Group" widthpx="428" heightpx="400" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/guidelines/config_group_proposer_light.webp" darkurl="assets/img/components/radio/guidelines/config_group_proposer_dark.webp" alt="Radio Button Group" widthpx="428" heightpx="400" widthpct="100"></df-md-img>
 
 ## How it works
 
@@ -70,15 +70,15 @@ When validation fails, for example when no option is selected in a required grou
 
 ## Small
 
-<df-md-img containmode url="/assets/img/components/radio/guidelines/size_small_light.webp" darkurl="/assets/img/components/radio/guidelines/size_small_dark.webp" alt="Radio button small size" widthpx="240" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/guidelines/size_small_light.webp" darkurl="assets/img/components/radio/guidelines/size_small_dark.webp" alt="Radio button small size" widthpx="240" heightpx="176" widthpct="100"></df-md-img>
 
 ## Medium (default)
 
-<df-md-img containmode url="/assets/img/components/radio/guidelines/size_medium_light.webp" darkurl="/assets/img/components/radio/guidelines/size_medium_dark.webp" alt="Radio button medium size" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/guidelines/size_medium_light.webp" darkurl="assets/img/components/radio/guidelines/size_medium_dark.webp" alt="Radio button medium size" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
 
 ## Large
 
-<df-md-img containmode url="/assets/img/components/radio/guidelines/size_large_light.webp" darkurl="/assets/img/components/radio/guidelines/size_large_dark.webp" alt="Radio button large size" widthpx="268" heightpx="182" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/guidelines/size_large_light.webp" darkurl="assets/img/components/radio/guidelines/size_large_dark.webp" alt="Radio button large size" widthpx="268" heightpx="182" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -105,25 +105,25 @@ The **Radio Button** component includes **default**, **focused**, **error**, and
 
 The resting interactive state. The radio circle has a neutral border and the label is fully readable.
 
-<df-md-img containmode url="/assets/img/components/radio/guidelines/state_default_light.webp" darkurl="/assets/img/components/radio/guidelines/state_default_dark.webp" alt="Radio button default state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/guidelines/state_default_light.webp" darkurl="assets/img/components/radio/guidelines/state_default_dark.webp" alt="Radio button default state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
 
 ## Error
 
 Validation failure state. The radio circle border turns red and the parent **Form Field** shows an error message.
 
-<df-md-img containmode url="/assets/img/components/radio/guidelines/state_error_light.webp" darkurl="/assets/img/components/radio/guidelines/state_error_dark.webp" alt="Radio button error state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/guidelines/state_error_light.webp" darkurl="assets/img/components/radio/guidelines/state_error_dark.webp" alt="Radio button error state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
 
 ## Disabled
 
 Non-interactive state. Users cannot focus, click, or select the option.
 
-<df-md-img containmode url="/assets/img/components/radio/guidelines/state_disabled_light.webp" darkurl="/assets/img/components/radio/guidelines/state_disabled_dark.webp" alt="Radio button disabled state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/guidelines/state_disabled_light.webp" darkurl="assets/img/components/radio/guidelines/state_disabled_dark.webp" alt="Radio button disabled state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
 
 ## Focused
 
 Keyboard focus state. A visible focus ring indicates which option is currently active for keyboard interaction.
 
-<df-md-img containmode url="/assets/img/components/radio/guidelines/state_focused_light.webp" darkurl="/assets/img/components/radio/guidelines/state_focused_dark.webp" alt="Radio button focused state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/guidelines/state_focused_light.webp" darkurl="assets/img/components/radio/guidelines/state_focused_dark.webp" alt="Radio button focused state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
 
 # Parent component
 

@@ -12,7 +12,7 @@ The former Badge component has been split into Badge and Tag. Informational (bad
 
 A tag is an interactive component that may contain an icon, a label and a closable button.
 
-<df-md-img containmode url="/assets/img/components/tag/anatomy_light_2x.webp" darkurl="/assets/img/components/tag/anatomy_dark_2x.webp" alt="Tag anatomy: 1, optional leading icon; 2, label; 3, optional close button" widthpx="656" heightpx="572" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tag/anatomy_light_2x.webp" darkurl="assets/img/components/tag/anatomy_dark_2x.webp" alt="Tag anatomy: 1, optional leading icon; 2, label; 3, optional close button" widthpx="656" heightpx="572" widthpct="100"></df-md-img>
 
 **Icon (1)** is optional and adds semantic value to increase context comprehension.
 
@@ -32,7 +32,7 @@ Tags are inherently interactive components. They must either trigger an action w
 
 A closable tag is useful when the tag represents a piece of user-controlled state that can be removed, but where clicking the tag itself has no meaningful secondary action.
 
-<df-md-img containmode url="/assets/img/components/tag/closable_light_2x.webp" darkurl="/assets/img/components/tag/closable_dark_2x.webp" alt="A Tag with a close button for removing it" widthpx="342" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tag/closable_light_2x.webp" darkurl="assets/img/components/tag/closable_dark_2x.webp" alt="A Tag with a close button for removing it" widthpx="342" heightpx="176" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -53,7 +53,7 @@ A closable tag is useful when the tag represents a piece of user-controlled stat
 
 An actionable tag makes choices visible and easy to adjust. They help users quickly select, compare, and refine options while keeping the current state clear and accessible.
 
-<df-md-img containmode url="/assets/img/components/tag/selectable_light_2x.webp" darkurl="/assets/img/components/tag/selectable_dark_2x.webp" alt="Actionable tags shown in unselected and selected states" widthpx="294" heightpx="248" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tag/selectable_light_2x.webp" darkurl="assets/img/components/tag/selectable_dark_2x.webp" alt="Actionable tags shown in unselected and selected states" widthpx="294" heightpx="248" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -76,7 +76,7 @@ An actionable tag makes choices visible and easy to adjust. They help users quic
 
 Tag has two appearances: **Soft** as the default, uses a tinted background visually differentiating it from the badge component while keeping a strong visual presence. **Outline** uses a border. These variants differ in visual presentation, but they are equal choices. Semantic meaning, hierarchy and priority come from the label/status, not from choosing Soft or Outline.
 
-<df-md-img containmode url="/assets/img/components/tag/main_solid_light_2x.webp" darkurl="/assets/img/components/tag/main_solid_dark_2x.webp" alt="Soft tag with a tinted background beside an outline tag with a border" widthpx="578" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tag/main_solid_light_2x.webp" darkurl="assets/img/components/tag/main_solid_dark_2x.webp" alt="Soft tag with a tinted background beside an outline tag with a border" widthpx="578" heightpx="176" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -98,7 +98,7 @@ Tag has two appearances: **Soft** as the default, uses a tinted background visua
 
 Colors allow users to better categorize content in a tag collection, effectively improving recognition and reducing the effort required to scan and differentiate items. **Blue ("Info" variant) is the default color** and should be used unless a specific categorization need exists.
 
-<df-md-img containmode url="/assets/img/components/tag/colors_light_2x.webp" darkurl="/assets/img/components/tag/colors_dark_2x.webp" alt="Tag categories shown with different soft and outline colors" widthpx="716" heightpx="392" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tag/colors_light_2x.webp" darkurl="assets/img/components/tag/colors_dark_2x.webp" alt="Tag categories shown with different soft and outline colors" widthpx="716" heightpx="392" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -125,7 +125,7 @@ White is designed for use on dark or saturated backgrounds where colored tags wo
 
 Medium and Large sizes support different densities and type scales.
 
-<df-md-img containmode url="/assets/img/components/tag/sizes_light_2x.webp" darkurl="/assets/img/components/tag/sizes_dark_2x.webp" alt="Medium and large tags with the same label, icon, and close button" widthpx="634" heightpx="192" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tag/sizes_light_2x.webp" darkurl="assets/img/components/tag/sizes_dark_2x.webp" alt="Medium and large tags with the same label, icon, and close button" widthpx="634" heightpx="192" widthpct="100"></df-md-img>
 
 ## Choose the right size
 

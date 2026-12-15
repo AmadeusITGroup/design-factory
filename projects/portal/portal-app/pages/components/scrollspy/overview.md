@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="/assets/img/components/scrollspy/overview/general_usage_light.webp" darkurl="/assets/img/components/scrollspy/overview/general_usage_dark.webp" alt="Scrollspy displayed alongside long-form content" widthpx="528" heightpx="616" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/scrollspy/overview/general_usage_light.webp" darkurl="assets/img/components/scrollspy/overview/general_usage_dark.webp" alt="Scrollspy displayed alongside long-form content" widthpx="528" heightpx="616" widthpct="100"></df-md-img>
 
 The Scrollspy component is used for in-page navigation within long-form content. It displays a vertical list of section links and automatically highlights the one corresponding to the section currently visible in the viewport.
 

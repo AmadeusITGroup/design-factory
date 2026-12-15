@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img containmode url="/assets/img/components/pagination/guidelines/anatomy_light.webp" darkurl="/assets/img/components/pagination/guidelines/anatomy_dark.webp" alt="Pagination anatomy" widthpx="840" heightpx="808" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/pagination/guidelines/anatomy_light.webp" darkurl="assets/img/components/pagination/guidelines/anatomy_dark.webp" alt="Pagination anatomy" widthpx="840" heightpx="808" widthpct="100"></df-md-img>
 
 **First/Previous buttons (1):** navigate to the first or previous page. Disabled when the user is on the first page.  
 **Page number items (2):** Clickable numbered items representing individual pages. Active page is highlighted.  
@@ -27,7 +27,7 @@ The Pagination has 3 configurations depending on context and use case.
 
 The Basic Pagination is the default configuration used for standard scenarios. It provides the core functionality without any additional contextual styling.
 
-<df-md-img containmode url="/assets/img/components/pagination/guidelines/main_basic_light.webp" darkurl="/assets/img/components/pagination/guidelines/main_basic_dark.webp" alt="Pagination basic variant" widthpx="840" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/pagination/guidelines/main_basic_light.webp" darkurl="assets/img/components/pagination/guidelines/main_basic_dark.webp" alt="Pagination basic variant" widthpx="840" heightpx="200" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -48,7 +48,7 @@ The Basic Pagination is the default configuration used for standard scenarios. I
 
 The Input Pagination replaces page number items with a text input field, allowing users to jump directly to a specific page. It is suited for content sets with many pages where sequential browsing is impractical.
 
-<df-md-img containmode url="/assets/img/components/pagination/guidelines/main_input_light.webp" darkurl="/assets/img/components/pagination/guidelines/main_input_dark.webp" alt="Pagination input variant" widthpx="714" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/pagination/guidelines/main_input_light.webp" darkurl="assets/img/components/pagination/guidelines/main_input_dark.webp" alt="Pagination input variant" widthpx="714" heightpx="200" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -69,7 +69,7 @@ The Input Pagination replaces page number items with a text input field, allowin
 
 The With ellipses Pagination truncates the page number sequence with an ellipsis indicator when the total page count is large. It preserves the first, last, and surrounding pages while collapsing the middle range.
 
-<df-md-img containmode url="/assets/img/components/pagination/guidelines/main_with_ellipses_light.webp" darkurl="/assets/img/components/pagination/guidelines/main_with_ellipses_dark.webp" alt="Pagination with ellipses variant" widthpx="760" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/pagination/guidelines/main_with_ellipses_light.webp" darkurl="assets/img/components/pagination/guidelines/main_with_ellipses_dark.webp" alt="Pagination with ellipses variant" widthpx="760" heightpx="200" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -91,7 +91,7 @@ The With ellipses Pagination truncates the page number sequence with an ellipsis
 In case of doubt we recommend using the medium size which is the standard size for Design Factory.  
 When using a size, try to keep the same all across your pages.
 
-<df-md-img containmode url="/assets/img/components/pagination/guidelines/sizes_light.webp" darkurl="/assets/img/components/pagination/guidelines/sizes_dark.webp" alt="Pagination sizes" widthpx="1056" heightpx="452" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/pagination/guidelines/sizes_light.webp" darkurl="assets/img/components/pagination/guidelines/sizes_dark.webp" alt="Pagination sizes" widthpx="1056" heightpx="452" widthpct="100"></df-md-img>
 
 # Interactions
 

@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="/assets/img/components/pagination/overview/general_usage_light.webp" darkurl="/assets/img/components/pagination/overview/general_usage_dark.webp" alt="Pagination general usage" widthpx="840" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/pagination/overview/general_usage_light.webp" darkurl="assets/img/components/pagination/overview/general_usage_dark.webp" alt="Pagination general usage" widthpx="840" heightpx="200" widthpct="100"></df-md-img>
 
 Use a Pagination when you need to:
 

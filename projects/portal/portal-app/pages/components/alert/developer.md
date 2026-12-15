@@ -74,4 +74,4 @@ at page level when it should span the full content width.
 
 <df-demo-alert-card-wrapped layout="compact"></df-demo-alert-card-wrapped>
 
-<df-demo-alert-banner-wrapped url="/demos/alert-banner" height="200" layout="compact"></df-demo-alert-banner-wrapped>
+<df-demo-alert-banner-wrapped url="demos/alert-banner" height="200" layout="compact"></df-demo-alert-banner-wrapped>

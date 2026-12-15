@@ -14,7 +14,7 @@ The Checkbox component renders a native `<input type="checkbox">` element, which
 
 Provide checkbox label text as content inside `<df-checkbox>`. The component handles the `<label for="id">` association automatically.
 
-<df-md-img containmode url="/assets/img/components/checkbox/accessibility/semantic_role_label_light.webp" darkurl="/assets/img/components/checkbox/accessibility/semantic_role_label_dark.webp" alt="Semantic role label example" widthpx="254" heightpx="300" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/accessibility/semantic_role_label_light.webp" darkurl="assets/img/components/checkbox/accessibility/semantic_role_label_dark.webp" alt="Semantic role label example" widthpx="254" heightpx="300" widthpct="100"></df-md-img>
 
 Visible label: the component associates the text with the checkbox → SR reads: "Label, checkbox, not checked"
 
@@ -24,7 +24,7 @@ The component handles the visual rendering of all states (checked, unchecked, in
 
 ### Selection states
 
-<df-md-img containmode url="/assets/img/components/checkbox/accessibility/states_example_light.webp" darkurl="/assets/img/components/checkbox/accessibility/states_example_dark.webp" alt="Selection states example" widthpx="254" heightpx="340" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/accessibility/states_example_light.webp" darkurl="assets/img/components/checkbox/accessibility/states_example_dark.webp" alt="Selection states example" widthpx="254" heightpx="340" widthpct="100"></df-md-img>
 
 **Built in:**
 
@@ -36,7 +36,7 @@ Bind the `indeterminate` input on `<df-checkbox>` when the checkbox represents a
 
 ### Disabled state
 
-<df-md-img containmode url="/assets/img/components/checkbox/accessibility/disabled_state_example_light.webp" darkurl="/assets/img/components/checkbox/accessibility/disabled_state_example_dark.webp" alt="Disabled state example" widthpx="254" heightpx="340" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/accessibility/disabled_state_example_light.webp" darkurl="assets/img/components/checkbox/accessibility/disabled_state_example_dark.webp" alt="Disabled state example" widthpx="254" heightpx="340" widthpct="100"></df-md-img>
 
 **Built in:**
 
@@ -48,7 +48,7 @@ Set the `disabled` input on `<df-checkbox>` or on `<df-checkbox-group>` to disab
 
 ### Error state
 
-<df-md-img containmode url="/assets/img/components/checkbox/accessibility/error_state_example_light.webp" darkurl="/assets/img/components/checkbox/accessibility/error_state_example_dark.webp" alt="Error state example" widthpx="254" heightpx="300" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/accessibility/error_state_example_light.webp" darkurl="assets/img/components/checkbox/accessibility/error_state_example_dark.webp" alt="Error state example" widthpx="254" heightpx="300" widthpct="100"></df-md-img>
 
 **Built in:**
 
@@ -60,7 +60,7 @@ Place `<df-error>` elements inside the parent `<df-form-field>`. The component s
 
 ### Required / Mandatory state
 
-<df-md-img containmode url="/assets/img/components/checkbox/accessibility/mandatory_example_light.webp" darkurl="/assets/img/components/checkbox/accessibility/mandatory_example_dark.webp" alt="Required / Mandatory state example" widthpx="270" heightpx="260" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/accessibility/mandatory_example_light.webp" darkurl="assets/img/components/checkbox/accessibility/mandatory_example_dark.webp" alt="Required / Mandatory state example" widthpx="270" heightpx="260" widthpct="100"></df-md-img>
 
 **Built in:**
 
@@ -76,7 +76,7 @@ The Checkbox Group component provides the grouping structure using `role="group"
 
 ### Checkbox group with label
 
-<df-md-img containmode url="/assets/img/components/checkbox/accessibility/group_example_light.webp" darkurl="/assets/img/components/checkbox/accessibility/group_example_dark.webp" alt="Checkbox group with fieldset and legend example" widthpx="288" heightpx="440" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/accessibility/group_example_light.webp" darkurl="assets/img/components/checkbox/accessibility/group_example_dark.webp" alt="Checkbox group with fieldset and legend example" widthpx="288" heightpx="440" widthpct="100"></df-md-img>
 
 **Built in:**
 
@@ -88,7 +88,7 @@ Place a `<df-label>` as a sibling within `<df-form-field>` to provide the group'
 
 ### Select all pattern with indentation
 
-<df-md-img containmode url="/assets/img/components/checkbox/accessibility/group_select_all_example_light.webp" darkurl="/assets/img/components/checkbox/accessibility/group_select_all_example_dark.webp" alt="Select all pattern with indentation example" widthpx="338" heightpx="500" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/accessibility/group_select_all_example_light.webp" darkurl="assets/img/components/checkbox/accessibility/group_select_all_example_dark.webp" alt="Select all pattern with indentation example" widthpx="338" heightpx="500" widthpct="100"></df-md-img>
 
 **Built in:**
 
@@ -124,7 +124,7 @@ For indeterminate checkboxes, define the resolution behavior when Space is press
 
 ### Focus indicators
 
-<df-md-img containmode url="/assets/img/components/checkbox/accessibility/keyboard_focus_example_light.webp" darkurl="/assets/img/components/checkbox/accessibility/keyboard_focus_example_dark.webp" alt="Focus indicators example" widthpx="254" heightpx="300" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/accessibility/keyboard_focus_example_light.webp" darkurl="assets/img/components/checkbox/accessibility/keyboard_focus_example_dark.webp" alt="Focus indicators example" widthpx="254" heightpx="300" widthpct="100"></df-md-img>
 
 **Built in:**
 

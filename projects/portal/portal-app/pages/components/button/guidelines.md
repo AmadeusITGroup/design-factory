@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img url="/assets/img/components/button/guidelines/anatomy_light.webp" darkurl="/assets/img/components/button/guidelines/anatomy_dark.webp" alt="Button anatomy" widthpx="845" heightpx="320" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/button/guidelines/anatomy_light.webp" darkurl="assets/img/components/button/guidelines/anatomy_dark.webp" alt="Button anatomy" widthpx="845" heightpx="320" widthpct="100"></df-md-img>
 
 A button is built from consistent structural elements to keep interaction predictable and scannable:
 
@@ -20,7 +20,7 @@ A button is built from consistent structural elements to keep interaction predic
 
 Solid buttons are the most emphatic and represent the main action on a view. Use them for primary calls-to-action representing the single most important thing a user can do on a given screen.
 
-<df-md-img url="/assets/img/components/button/guidelines/solid_light.webp" darkurl="/assets/img/components/button/guidelines/solid_dark.webp" alt="Solid button variant" widthpx="845" heightpx="68" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/button/guidelines/solid_light.webp" darkurl="assets/img/components/button/guidelines/solid_dark.webp" alt="Solid button variant" widthpx="845" heightpx="68" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -41,7 +41,7 @@ Solid buttons are the most emphatic and represent the main action on a view. Use
 
 Use outline for secondary elements as it creates visual hierarchy with the solid button. Their quieter contrast, lighter weight, and reduced scale help the primary action stand out without effort.
 
-<df-md-img url="/assets/img/components/button/guidelines/outline_light.webp" darkurl="/assets/img/components/button/guidelines/outline_dark.webp" alt="Outline button variant" widthpx="845" heightpx="68" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/button/guidelines/outline_light.webp" darkurl="assets/img/components/button/guidelines/outline_dark.webp" alt="Outline button variant" widthpx="845" heightpx="68" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -62,7 +62,7 @@ Use outline for secondary elements as it creates visual hierarchy with the solid
 
 Tertiary buttons (text appearance) are the least emphatic and are used only for truly low-stakes or supplemental actions, like removing a filter or category.
 
-<df-md-img url="/assets/img/components/button/guidelines/text_light.webp" darkurl="/assets/img/components/button/guidelines/text_dark.webp" alt="Text button variant" widthpx="845" heightpx="68" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/button/guidelines/text_light.webp" darkurl="assets/img/components/button/guidelines/text_dark.webp" alt="Text button variant" widthpx="845" heightpx="68" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -86,7 +86,7 @@ Tertiary buttons (text appearance) are the least emphatic and are used only for 
 
 Icon-only buttons use one icon with no visible label.
 
-<df-md-img url="/assets/img/components/button/guidelines/icon_only_light.webp" darkurl="/assets/img/components/button/guidelines/icon_only_dark.webp" alt="Icon-only button variant" widthpx="845" heightpx="164" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/button/guidelines/icon_only_light.webp" darkurl="assets/img/components/button/guidelines/icon_only_dark.webp" alt="Icon-only button variant" widthpx="845" heightpx="164" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -107,7 +107,7 @@ Icon-only buttons use one icon with no visible label.
 
 Mirror is a configuration that adapts the button's colors to maintain adequate contrast on dark or high-contrast backgrounds.
 
-<df-md-img url="/assets/img/components/button/guidelines/mirror_light.webp" darkurl="/assets/img/components/button/guidelines/mirror_dark.webp" alt="Mirror button variant" widthpx="845" heightpx="68" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/button/guidelines/mirror_light.webp" darkurl="assets/img/components/button/guidelines/mirror_dark.webp" alt="Mirror button variant" widthpx="845" heightpx="68" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -128,7 +128,7 @@ Mirror is a configuration that adapts the button's colors to maintain adequate c
 
 Used when the button's action is temporarily unavailable. The button appears greyed out and is not interactive. Always provide context to the user explaining why the action is unavailable (e.g. through helper text or inline message).
 
-<df-md-img url="/assets/img/components/button/guidelines/disabled_light.webp" darkurl="/assets/img/components/button/guidelines/disabled_dark.webp" alt="Disabled button state" widthpx="845" heightpx="68" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/button/guidelines/disabled_light.webp" darkurl="assets/img/components/button/guidelines/disabled_dark.webp" alt="Disabled button state" widthpx="845" heightpx="68" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -149,7 +149,7 @@ Used when the button's action is temporarily unavailable. The button appears gre
 
 Buttons are available in multiple sizes (small, medium, large), but medium is the default and recommended size for most desktop and web use cases. When choosing a size, users should use the same size consistently across related elements within the same view or section.
 
-<df-md-img url="/assets/img/components/button/guidelines/sizes_light.webp" darkurl="/assets/img/components/button/guidelines/sizes_dark.webp" alt="Button sizes" widthpx="845" heightpx="80" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/button/guidelines/sizes_light.webp" darkurl="assets/img/components/button/guidelines/sizes_dark.webp" alt="Button sizes" widthpx="845" heightpx="80" widthpct="100"></df-md-img>
 
 # Responsive behaviour
 

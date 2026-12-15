@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="/assets/img/components/toggle/overview/generalusage_light.webp" darkurl="/assets/img/components/toggle/overview/generalusage_dark.webp" alt="Toggle general usage" widthpx="538" heightpx="240" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/toggle/overview/generalusage_light.webp" darkurl="assets/img/components/toggle/overview/generalusage_dark.webp" alt="Toggle general usage" widthpx="538" heightpx="240" widthpct="100"></df-md-img>
 
 A **Toggle** is a control used to turn a **single binary option on or off**. It represents a setting that takes effect **immediately** when the user interacts with it.
 

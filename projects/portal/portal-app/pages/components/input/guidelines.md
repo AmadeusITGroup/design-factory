@@ -10,7 +10,7 @@ The input area is a configurable slot that can hold any of the sub-components li
 
 </df-md-alert>
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/anatomy_light.webp" darkurl="/assets/img/components/input/guidelines/anatomy_dark.webp" alt="Input anatomy" widthpx="922" heightpx="360" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/anatomy_light.webp" darkurl="assets/img/components/input/guidelines/anatomy_dark.webp" alt="Input anatomy" widthpx="922" heightpx="360" widthpct="100"></df-md-img>
 
 - **Left icon (1)** is an optional visual cue on the left side of the input. It indicates the field's purpose (e.g. a search icon, a calendar icon). Can be shown or hidden as needed.
 - **Placeholder / Content (2)** is the text entry area. It shows placeholder text when empty (greyed, italic) and the user's input when filled. The placeholder should hint at the expected format or value.
@@ -22,43 +22,43 @@ The Input supports seven configurations that control internal layout and behavio
 
 ### Default
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/config_default_light.webp" darkurl="/assets/img/components/input/guidelines/config_default_dark.webp" alt="Input default configuration" widthpx="528" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/config_default_light.webp" darkurl="assets/img/components/input/guidelines/config_default_dark.webp" alt="Input default configuration" widthpx="528" heightpx="200" widthpct="100"></df-md-img>
 
 Single-line entry for plain text values.
 
 ### Filled
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/config_filled_light.webp" darkurl="/assets/img/components/input/guidelines/config_filled_dark.webp" alt="Input filled configuration" widthpx="528" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/config_filled_light.webp" darkurl="assets/img/components/input/guidelines/config_filled_dark.webp" alt="Input filled configuration" widthpx="528" heightpx="200" widthpct="100"></df-md-img>
 
 Single-line entry that starts from pre-filled content.
 
 ### Password
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/config_password_light.webp" darkurl="/assets/img/components/input/guidelines/config_password_dark.webp" alt="Input password configuration" widthpx="528" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/config_password_light.webp" darkurl="assets/img/components/input/guidelines/config_password_dark.webp" alt="Input password configuration" widthpx="528" heightpx="200" widthpct="100"></df-md-img>
 
 Masked characters with a visibility toggle for sensitive content.
 
 ### Badges
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/config_badges_light.webp" darkurl="/assets/img/components/input/guidelines/config_badges_dark.webp" alt="Input badges configuration" widthpx="706" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/config_badges_light.webp" darkurl="assets/img/components/input/guidelines/config_badges_dark.webp" alt="Input badges configuration" widthpx="706" heightpx="200" widthpct="100"></df-md-img>
 
 Tokenized multi-value entry where each value is represented as a badge.
 
 ### Addon
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/config_addon_light.webp" darkurl="/assets/img/components/input/guidelines/config_addon_dark.webp" alt="Input addon configuration" widthpx="1424" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/config_addon_light.webp" darkurl="assets/img/components/input/guidelines/config_addon_dark.webp" alt="Input addon configuration" widthpx="1424" heightpx="200" widthpct="100"></df-md-img>
 
 Prefix or suffix label attached to the field, such as currency or unit.
 
 ### Dropdown
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/config_dropdown_light.webp" darkurl="/assets/img/components/input/guidelines/config_dropdown_dark.webp" alt="Input dropdown configuration" widthpx="1424" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/config_dropdown_light.webp" darkurl="assets/img/components/input/guidelines/config_dropdown_dark.webp" alt="Input dropdown configuration" widthpx="1424" heightpx="200" widthpct="100"></df-md-img>
 
 Selectable value trigger used when the list is small and local.
 
 ### Multiline
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/config_multiline_light.webp" darkurl="/assets/img/components/input/guidelines/config_multiline_dark.webp" alt="Input multiline configuration" widthpx="798" heightpx="512" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/config_multiline_light.webp" darkurl="assets/img/components/input/guidelines/config_multiline_dark.webp" alt="Input multiline configuration" widthpx="798" heightpx="512" widthpct="100"></df-md-img>
 
 Multi-line text area for longer content such as comments, descriptions, or messages.
 
@@ -83,15 +83,15 @@ Multi-line text area for longer content such as comments, descriptions, or messa
 
 ### Medium (default)
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/size_medium_light.webp" darkurl="/assets/img/components/input/guidelines/size_medium_dark.webp" alt="Input medium size" widthpx="728" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/size_medium_light.webp" darkurl="assets/img/components/input/guidelines/size_medium_dark.webp" alt="Input medium size" widthpx="728" heightpx="200" widthpct="100"></df-md-img>
 
 ### Small
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/size_small_light.webp" darkurl="/assets/img/components/input/guidelines/size_small_dark.webp" alt="Input small size" widthpx="728" heightpx="188" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/size_small_light.webp" darkurl="assets/img/components/input/guidelines/size_small_dark.webp" alt="Input small size" widthpx="728" heightpx="188" widthpct="100"></df-md-img>
 
 ### Large
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/size_large_light.webp" darkurl="/assets/img/components/input/guidelines/size_large_dark.webp" alt="Input large size" widthpx="728" heightpx="224" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/size_large_light.webp" darkurl="assets/img/components/input/guidelines/size_large_dark.webp" alt="Input large size" widthpx="728" heightpx="224" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -117,25 +117,25 @@ The Input component has four states that communicate its current interactivity l
 
 The resting state of the Form Field, ready for user interaction. The input area displays placeholder text when empty. Interactive elements remain accessible.
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/state_default_light.webp" darkurl="/assets/img/components/input/guidelines/state_default_dark.webp" alt="Input default state" widthpx="728" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/state_default_light.webp" darkurl="assets/img/components/input/guidelines/state_default_dark.webp" alt="Input default state" widthpx="728" heightpx="200" widthpct="100"></df-md-img>
 
 ### Error
 
 Activated when validation fails. The border becomes red and the error message replaces help text with an actionable description.
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/state_error_light.webp" darkurl="/assets/img/components/input/guidelines/state_error_dark.webp" alt="Input error state" widthpx="728" heightpx="252" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/state_error_light.webp" darkurl="assets/img/components/input/guidelines/state_error_dark.webp" alt="Input error state" widthpx="728" heightpx="252" widthpct="100"></df-md-img>
 
 ### Disabled
 
 Non-interactive and visually dimmed. The user cannot focus, click, or type.
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/state_disabled_light.webp" darkurl="/assets/img/components/input/guidelines/state_disabled_dark.webp" alt="Input disabled state" widthpx="728" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/state_disabled_light.webp" darkurl="assets/img/components/input/guidelines/state_disabled_dark.webp" alt="Input disabled state" widthpx="728" heightpx="200" widthpct="100"></df-md-img>
 
 ### Readonly
 
 Displays value without allowing edits. Still focusable and selectable for copy actions.
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/state_readonly_light.webp" darkurl="/assets/img/components/input/guidelines/state_readonly_dark.webp" alt="Input readonly state" widthpx="728" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/state_readonly_light.webp" darkurl="assets/img/components/input/guidelines/state_readonly_dark.webp" alt="Input readonly state" widthpx="728" heightpx="200" widthpct="100"></df-md-img>
 
 # Parent component
 

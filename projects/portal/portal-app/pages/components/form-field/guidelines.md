@@ -6,7 +6,7 @@ order: 1
 
 <df-md-alert type="info" title="The Form Field is a composed component that includes other sub-components.">The input area is a configurable slot that can hold any of the sub-components (e.g. Input, Select, Checkbox, Radio Buttons, or MultiLine). Each sub-component is documented separately, with its own variants, states, and usage notes.</df-md-alert>
 
-<df-md-img containmode url="/assets/img/components/form-field/guidelines/anatomy_light.webp" darkurl="/assets/img/components/form-field/guidelines/anatomy_dark.webp" alt="Form field anatomy" widthpx="878" heightpx="574" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/form-field/guidelines/anatomy_light.webp" darkurl="assets/img/components/form-field/guidelines/anatomy_dark.webp" alt="Form field anatomy" widthpx="878" heightpx="574" widthpct="100"></df-md-img>
 
 - **Label**: identifies the purpose of the field. It is visible by default and should remain so for accessibility. It can be hidden in some contexts where the field purpose is obvious (e.g. search bar). Mandatory indicators can be added where needed.
 - **Input area**: container that hosts the active control (text input, select, checkbox group, radio button group, or multiline).
@@ -24,11 +24,11 @@ The Form Field supports two orientations that control how the label and input ar
 
 ### Vertical
 
-<df-md-img containmode url="/assets/img/components/form-field/guidelines/vertical_light.webp" darkurl="/assets/img/components/form-field/guidelines/vertical_dark.webp" alt="Vertical label placement" widthpx="528" heightpx="264" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/form-field/guidelines/vertical_light.webp" darkurl="assets/img/components/form-field/guidelines/vertical_dark.webp" alt="Vertical label placement" widthpx="528" heightpx="264" widthpct="100"></df-md-img>
 
 ### Horizontal
 
-<df-md-img containmode url="/assets/img/components/form-field/guidelines/horizontal_light.webp" darkurl="/assets/img/components/form-field/guidelines/horizontal_dark.webp" alt="Horizontal label placement" widthpx="608" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/form-field/guidelines/horizontal_light.webp" darkurl="assets/img/components/form-field/guidelines/horizontal_dark.webp" alt="Horizontal label placement" widthpx="608" heightpx="200" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -51,15 +51,15 @@ The Form Field supports two orientations that control how the label and input ar
 
 ### Medium (default)
 
-<df-md-img containmode url="/assets/img/components/form-field/guidelines/size_medium_light.webp" darkurl="/assets/img/components/form-field/guidelines/size_medium_dark.webp" alt="Medium size" widthpx="528" heightpx="264" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/form-field/guidelines/size_medium_light.webp" darkurl="assets/img/components/form-field/guidelines/size_medium_dark.webp" alt="Medium size" widthpx="528" heightpx="264" widthpct="100"></df-md-img>
 
 ### Small
 
-<df-md-img containmode url="/assets/img/components/form-field/guidelines/size_small_light.webp" darkurl="/assets/img/components/form-field/guidelines/size_small_dark.webp" alt="Small size" widthpx="528" heightpx="246" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/form-field/guidelines/size_small_light.webp" darkurl="assets/img/components/form-field/guidelines/size_small_dark.webp" alt="Small size" widthpx="528" heightpx="246" widthpct="100"></df-md-img>
 
 ### Large
 
-<df-md-img containmode url="/assets/img/components/form-field/guidelines/size_large_light.webp" darkurl="/assets/img/components/form-field/guidelines/size_large_dark.webp" alt="Large size" widthpx="528" heightpx="288" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/form-field/guidelines/size_large_light.webp" darkurl="assets/img/components/form-field/guidelines/size_large_dark.webp" alt="Large size" widthpx="528" heightpx="288" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -83,13 +83,13 @@ The Form Field states are visual cues that communicate validity and provide clea
 
 The neutral state of the Form Field, ready for user interaction. This state uses default text / placeholder text and validation is only triggered after user interaction.
 
-<df-md-img containmode url="/assets/img/components/form-field/guidelines/state_default_light.webp" darkurl="/assets/img/components/form-field/guidelines/state_default_dark.webp" alt="Default state" widthpx="528" heightpx="264" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/form-field/guidelines/state_default_light.webp" darkurl="assets/img/components/form-field/guidelines/state_default_dark.webp" alt="Default state" widthpx="528" heightpx="264" widthpct="100"></df-md-img>
 
 ### Error
 
 Activated when validation fails on the field value. The input border turns red to draw attention, and the error message appears to help users correct the issue.
 
-<df-md-img containmode url="/assets/img/components/form-field/guidelines/state_error_light.webp" darkurl="/assets/img/components/form-field/guidelines/state_error_dark.webp" alt="Error state" widthpx="528" heightpx="316" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/form-field/guidelines/state_error_light.webp" darkurl="assets/img/components/form-field/guidelines/state_error_dark.webp" alt="Error state" widthpx="528" heightpx="316" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -171,19 +171,19 @@ The following **shared elements** are **reusable building blocks** used across a
 
 ### Label
 
-<df-md-img containmode url="/assets/img/components/form-field/guidelines/shared_label_light_selected.webp" darkurl="/assets/img/components/form-field/guidelines/shared_label_dark_selected.webp" alt="Shared label element" widthpx="528" heightpx="368" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/form-field/guidelines/shared_label_light_selected.webp" darkurl="assets/img/components/form-field/guidelines/shared_label_dark_selected.webp" alt="Shared label element" widthpx="528" heightpx="368" widthpct="100"></df-md-img>
 
 Displays the **field name** above or beside the input. Supports a **mandatory indicator** (asterisk) and an optional **info icon**. The label is **visible by default** and should remain so for **accessibility**. Hide it only when the field's purpose is unambiguous from context (e.g. a standalone search bar).
 
 ### Error
 
-<df-md-img containmode url="/assets/img/components/form-field/guidelines/shared_error_light_selected.webp" darkurl="/assets/img/components/form-field/guidelines/shared_error_dark_selected.webp" alt="Shared error element" widthpx="528" heightpx="368" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/form-field/guidelines/shared_error_light_selected.webp" darkurl="assets/img/components/form-field/guidelines/shared_error_dark_selected.webp" alt="Shared error element" widthpx="528" heightpx="368" widthpct="100"></df-md-img>
 
 Displays a **validation error message** below the field when the **input value is invalid**. Styled in **red** for immediate visibility with an **error icon** for accessibility.
 
 ### Help text
 
-<df-md-img containmode url="/assets/img/components/form-field/guidelines/shared_helptext_light_selected.webp" darkurl="/assets/img/components/form-field/guidelines/shared_helptext_dark_selected.webp" alt="Shared help text element" widthpx="528" heightpx="368" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/form-field/guidelines/shared_helptext_light_selected.webp" darkurl="assets/img/components/form-field/guidelines/shared_helptext_dark_selected.webp" alt="Shared help text element" widthpx="528" heightpx="368" widthpct="100"></df-md-img>
 
 Provides **supplementary guidance** below the field. Use it for **formatting hints, character limits, or contextual instructions**.
 

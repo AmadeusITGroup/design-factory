@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img containmode url="/assets/img/components/slider/guidelines/anatomy_1_light.webp" darkurl="/assets/img/components/slider/guidelines/anatomy_1_dark.webp" alt="Slider anatomy part 1" widthpx="1454" heightpx="512" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/slider/guidelines/anatomy_1_light.webp" darkurl="assets/img/components/slider/guidelines/anatomy_1_dark.webp" alt="Slider anatomy part 1" widthpx="1454" heightpx="512" widthpct="100"></df-md-img>
 
 - **Label (1)**: Provides context for what the value represents.
 - **Track (2)**: The horizontal or vertical bar along which the handle moves. The filled portion indicates the selected range.
@@ -12,7 +12,7 @@ order: 1
 - **Handle (4)**: The draggable element users interact with to set a value. In the Range configuration, two handles define the lower and upper bounds.
 - **Min/Max values (5)**: Numeric labels at each end of the track that define the selectable range.
 
-<df-md-img containmode url="/assets/img/components/slider/guidelines/anatomy_2_light.webp" darkurl="/assets/img/components/slider/guidelines/anatomy_2_dark.webp" alt="Slider anatomy part 2" widthpx="1282" heightpx="684" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/slider/guidelines/anatomy_2_light.webp" darkurl="assets/img/components/slider/guidelines/anatomy_2_dark.webp" alt="Slider anatomy part 2" widthpx="1282" heightpx="684" widthpct="100"></df-md-img>
 
 - **Tick (6)**: Optional. Small visual markers along the track that indicate specific values or intervals, helping users select precise increments.
 - **Input field (7)**: Optional. Allows users to type a precise value instead of dragging the handle.
@@ -24,13 +24,13 @@ order: 1
 
 The Basic Slider is the default configuration for selecting a single value within a defined range. It is used when users need to set one precise point on a continuous scale.
 
-<df-md-img containmode url="/assets/img/components/slider/guidelines/basic_light.webp" darkurl="/assets/img/components/slider/guidelines/basic_dark.webp" alt="Basic slider" widthpx="928" heightpx="256" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/slider/guidelines/basic_light.webp" darkurl="assets/img/components/slider/guidelines/basic_dark.webp" alt="Basic slider" widthpx="928" heightpx="256" widthpct="100"></df-md-img>
 
 ## Range
 
 The Range Slider uses two handles to let users define a lower and upper bound within a scale. It is used when users need to narrow down results or set a value window, such as filtering by price range or selecting a time span.
 
-<df-md-img containmode url="/assets/img/components/slider/guidelines/range_light.webp" darkurl="/assets/img/components/slider/guidelines/range_dark.webp" alt="Range slider" widthpx="928" heightpx="256" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/slider/guidelines/range_light.webp" darkurl="assets/img/components/slider/guidelines/range_dark.webp" alt="Range slider" widthpx="928" heightpx="256" widthpct="100"></df-md-img>
 
 ## With ticks
 
@@ -46,7 +46,7 @@ Consider adding labels to key tick positions for additional clarity.
 
 </df-md-alert>
 
-<df-md-img containmode url="/assets/img/components/slider/guidelines/with_ticks_light.webp" darkurl="/assets/img/components/slider/guidelines/with_ticks_dark.webp" alt="Slider with ticks" widthpx="928" heightpx="256" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/slider/guidelines/with_ticks_light.webp" darkurl="assets/img/components/slider/guidelines/with_ticks_dark.webp" alt="Slider with ticks" widthpx="928" heightpx="256" widthpct="100"></df-md-img>
 
 # Specific use cases
 
@@ -54,7 +54,7 @@ Consider adding labels to key tick positions for additional clarity.
 
 This configuration pairs the slider with icon-only buttons at each end of the track, allowing users to make fine incremental adjustments by clicking without dragging the handle.
 
-<df-md-img containmode url="/assets/img/components/slider/guidelines/with_icons_light.webp" darkurl="/assets/img/components/slider/guidelines/with_icons_dark.webp" alt="Slider with buttons" widthpx="928" heightpx="248" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/slider/guidelines/with_icons_light.webp" darkurl="assets/img/components/slider/guidelines/with_icons_dark.webp" alt="Slider with buttons" widthpx="928" heightpx="248" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -75,7 +75,7 @@ This configuration pairs the slider with icon-only buttons at each end of the tr
 
 The input field option adds a numeric text field next to the slider, allowing users to type a precise value directly. The slider handle and input field stay synchronised.
 
-<df-md-img containmode url="/assets/img/components/slider/guidelines/with_input_light.webp" darkurl="/assets/img/components/slider/guidelines/with_input_dark.webp" alt="Slider with input field" widthpx="1204" heightpx="448" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/slider/guidelines/with_input_light.webp" darkurl="assets/img/components/slider/guidelines/with_input_dark.webp" alt="Slider with input field" widthpx="1204" heightpx="448" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -94,7 +94,7 @@ The input field option adds a numeric text field next to the slider, allowing us
 
 ## Default
 
-<df-md-img containmode url="/assets/img/components/slider/guidelines/default_light.webp" darkurl="/assets/img/components/slider/guidelines/default_dark.webp" alt="Default slider state" widthpx="928" heightpx="256" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/slider/guidelines/default_light.webp" darkurl="assets/img/components/slider/guidelines/default_dark.webp" alt="Default slider state" widthpx="928" heightpx="256" widthpct="100"></df-md-img>
 
 ## When to use Disabled?
 
@@ -106,10 +106,10 @@ Disable a slider only when a clear reason exists. Always provide context, explai
 
 </df-md-alert>
 
-<df-md-img containmode url="/assets/img/components/slider/guidelines/disabled_light.webp" darkurl="/assets/img/components/slider/guidelines/disabled_dark.webp" alt="Disabled slider state" widthpx="928" heightpx="256" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/slider/guidelines/disabled_light.webp" darkurl="assets/img/components/slider/guidelines/disabled_dark.webp" alt="Disabled slider state" widthpx="928" heightpx="256" widthpct="100"></df-md-img>
 
 # Orientation
 
 The Slider supports both **horizontal** and **vertical** orientations. Horizontal is the default and most commonly used layout. Vertical orientation is available for specialised use cases.
 
-<df-md-img containmode url="/assets/img/components/slider/guidelines/orientation_light.webp" darkurl="/assets/img/components/slider/guidelines/orientation_dark.webp" alt="Slider orientation" widthpx="1086" heightpx="744" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/slider/guidelines/orientation_light.webp" darkurl="assets/img/components/slider/guidelines/orientation_dark.webp" alt="Slider orientation" widthpx="1086" heightpx="744" widthpct="100"></df-md-img>

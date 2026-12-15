@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="/assets/img/components/slider/overview/general_usage_light.webp" darkurl="/assets/img/components/slider/overview/general_usage_dark.webp" alt="Slider general usage" widthpx="946" heightpx="632" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/slider/overview/general_usage_light.webp" darkurl="assets/img/components/slider/overview/general_usage_dark.webp" alt="Slider general usage" widthpx="946" heightpx="632" widthpct="100"></df-md-img>
 
 The Slider component is **used for value selection**. It lets users pick a specific value or define a range within a scale by dragging a handle along a track. Unlike a text input, which requires typing, a Slider provides a visual, interactive way to explore and set values quickly.
 

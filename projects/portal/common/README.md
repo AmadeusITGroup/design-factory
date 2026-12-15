@@ -354,7 +354,7 @@ The `df-md-caption` component can be used to add captions or descriptions with a
 Example:
 
 ```markdown
-![My Image](/assets/img/image.webp)
+![My Image](assets/img/image.webp)
 <df-md-caption>Image caption goes here</df-md-caption>
 ```
 

@@ -57,7 +57,7 @@
 </df-md-donts>
 </df-md-col-2>
 
-<df-demo-alert-deprecated-page-wrapped url="/demos/alert-page" height="400"></df-demo-alert-deprecated-page-wrapped>
+<df-demo-alert-deprecated-page-wrapped url="demos/alert-page" height="400"></df-demo-alert-deprecated-page-wrapped>
 
 <df-md-col-2>
 <df-md-dos>

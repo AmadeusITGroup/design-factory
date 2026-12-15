@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="/assets/img/components/progressindicator/overview/general_usage_light.webp" darkurl="/assets/img/components/progressindicator/overview/general_usage_dark.webp" alt="General usage" widthpx="882" heightpx="458" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/progressindicator/overview/general_usage_light.webp" darkurl="assets/img/components/progressindicator/overview/general_usage_dark.webp" alt="General usage" widthpx="882" heightpx="458" widthpct="100"></df-md-img>
 
 Use a Progress indicator when **an action takes time to complete** and the user needs feedback that **the system is still working.**
 

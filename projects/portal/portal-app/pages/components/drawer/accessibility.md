@@ -12,7 +12,7 @@ The drawer must not block standard keyboard behavior unless the specific variant
 
 The Drawer should open with a clear and easy-to-use trigger, such as a [button](/components/button). This trigger must be keyboard accessible, so users can reach it with **Tab** and activate it with **Enter or Space**. It should have a label that explains what will happen when it is used, like "Open filters" or "Show details." When the drawer opens, the trigger should update its state using something like aria-expanded, so screen readers know the drawer is now open.
 
-<df-md-img url="/assets/img/components/drawer/accessibility/trigger_light.webp" darkurl="/assets/img/components/drawer/accessibility/trigger_dark.webp" alt="Trigger interaction with keyboard" widthpx="1157" heightpx="380" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/drawer/accessibility/trigger_light.webp" darkurl="assets/img/components/drawer/accessibility/trigger_dark.webp" alt="Trigger interaction with keyboard" widthpx="1157" heightpx="380" widthpct="100"></df-md-img>
 <df-md-caption>Opening the Drawer with Enter or Space on the trigger button</df-md-caption>
 
 ## First focus

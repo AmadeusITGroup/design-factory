@@ -27,7 +27,7 @@ encapsulation: ViewEncapsulation.None,
     }`
 ```
 
-<df-demo-drawer-overlay-basic-wrapped layout="compact" url="/demos/drawer-overlay-basic" height="500" />
+<df-demo-drawer-overlay-basic-wrapped layout="compact" url="demos/drawer-overlay-basic" height="500" />
 
 # Inline configuration
 
@@ -41,4 +41,4 @@ Inline drawers are part of the document flow, so you need to handle the position
 </div>
 ```
 
-<df-demo-drawer-inline-basic-wrapped layout="compact" url="/demos/drawer-inline-basic" height="500" />
+<df-demo-drawer-inline-basic-wrapped layout="compact" url="demos/drawer-inline-basic" height="500" />

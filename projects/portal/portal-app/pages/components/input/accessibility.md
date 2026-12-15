@@ -20,7 +20,7 @@ The Input component has four states: Default, Error, Disabled, and Readonly. Eac
 
 ### Default and filled states
 
-<df-md-img containmode url="/assets/img/components/input/accessibility/states_example_light.webp" darkurl="/assets/img/components/input/accessibility/states_example_dark.webp" alt="Default and filled states example" widthpx="528" heightpx="296" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/accessibility/states_example_light.webp" darkurl="assets/img/components/input/accessibility/states_example_dark.webp" alt="Default and filled states example" widthpx="528" heightpx="296" widthpct="100"></df-md-img>
 
 **Built-in:** Visual distinction between empty and filled states.
 
@@ -28,7 +28,7 @@ The Input component has four states: Default, Error, Disabled, and Readonly. Eac
 
 ### Disabled state
 
-<df-md-img containmode url="/assets/img/components/input/accessibility/disabled_state_example_light.webp" darkurl="/assets/img/components/input/accessibility/disabled_state_example_dark.webp" alt="Disabled state example" widthpx="528" heightpx="296" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/accessibility/disabled_state_example_light.webp" darkurl="assets/img/components/input/accessibility/disabled_state_example_dark.webp" alt="Disabled state example" widthpx="528" heightpx="296" widthpct="100"></df-md-img>
 
 **Built-in:** Dimmed visual appearance for the disabled state.
 
@@ -36,7 +36,7 @@ The Input component has four states: Default, Error, Disabled, and Readonly. Eac
 
 ### Error state
 
-<df-md-img containmode url="/assets/img/components/input/accessibility/error_state_example_light.webp" darkurl="/assets/img/components/input/accessibility/error_state_example_dark.webp" alt="Error state example" widthpx="528" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/accessibility/error_state_example_light.webp" darkurl="assets/img/components/input/accessibility/error_state_example_dark.webp" alt="Error state example" widthpx="528" heightpx="200" widthpct="100"></df-md-img>
 
 **Built-in:** Red border and error message slot in Form Field.
 
@@ -50,7 +50,7 @@ The Input component has four states: Default, Error, Disabled, and Readonly. Eac
 
 ### Prefilled value pattern
 
-<df-md-img containmode url="/assets/img/components/input/accessibility/prefilled_value_light.webp" darkurl="/assets/img/components/input/accessibility/prefilled_value_dark.webp" alt="Prefilled value pattern example" widthpx="528" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/accessibility/prefilled_value_light.webp" darkurl="assets/img/components/input/accessibility/prefilled_value_dark.webp" alt="Prefilled value pattern example" widthpx="528" heightpx="200" widthpct="100"></df-md-img>
 
 **Built-in:** The Filled configuration displays the value visually.
 
@@ -76,7 +76,7 @@ The Input component has four states: Default, Error, Disabled, and Readonly. Eac
 
 ### Focus indicators
 
-<df-md-img containmode url="/assets/img/components/input/accessibility/keyboard_focus_example_light.webp" darkurl="/assets/img/components/input/accessibility/keyboard_focus_example_dark.webp" alt="Focus indicators example" widthpx="528" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/accessibility/keyboard_focus_example_light.webp" darkurl="assets/img/components/input/accessibility/keyboard_focus_example_dark.webp" alt="Focus indicators example" widthpx="528" heightpx="200" widthpct="100"></df-md-img>
 
 **Built-in:** 2px focus ring on Tab navigation, meets WCAG 2.4.7
 

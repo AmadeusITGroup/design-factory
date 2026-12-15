@@ -27,8 +27,8 @@ Take a look at the Design Factory’s pattern collection to see what’s ready f
 </div>
 <div class="mx-6 mx-lg-0" aria-hidden="true">
     <picture>
-    <source media="(min-width: 992px)" srcset="/assets/img/patterns/overview/header-lg.webp" />
-    <img class="overview-header" src="/assets/img/patterns/overview/header.webp" alt="Patterns Overview header" />
+    <source media="(min-width: 992px)" srcset="assets/img/patterns/overview/header-lg.webp" />
+    <img class="overview-header" src="assets/img/patterns/overview/header.webp" alt="Patterns Overview header" />
     </picture>
 </div>
 </div>

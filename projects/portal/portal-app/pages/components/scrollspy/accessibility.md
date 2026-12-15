@@ -8,7 +8,7 @@ order: 4
 
 All Scrollspy rows must be reachable by keyboard. The **Tab key** moves focus through the rows in natural document order. Each focusable row must display a visible focus indicator that meets WCAG 2.2 AA contrast requirements. Focus must not be trapped or unexpectedly lost after activation.
 
-<df-md-img containmode url="/assets/img/components/scrollspy/accessibility/keyboard_light.webp" darkurl="/assets/img/components/scrollspy/accessibility/keyboard_dark.webp" alt="Keyboard focus in the Scrollspy" widthpx="528" heightpx="616" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/scrollspy/accessibility/keyboard_light.webp" darkurl="assets/img/components/scrollspy/accessibility/keyboard_dark.webp" alt="Keyboard focus in the Scrollspy" widthpx="528" heightpx="616" widthpct="100"></df-md-img>
 
 ## Keyboard activation
 

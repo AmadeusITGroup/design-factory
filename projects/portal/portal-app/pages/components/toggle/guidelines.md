@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img containmode url="/assets/img/components/toggle/guidelines/anatomy_light.webp" darkurl="/assets/img/components/toggle/guidelines/anatomy_dark.webp" alt="Toggle anatomy" widthpx="1422" heightpx="502" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/toggle/guidelines/anatomy_light.webp" darkurl="assets/img/components/toggle/guidelines/anatomy_dark.webp" alt="Toggle anatomy" widthpx="1422" heightpx="502" widthpct="100"></df-md-img>
 
 - **Control (1):** Is the interactive element that changes between on and off states.
 - **State label (2):** Is the text placed after the control element, indicating the current state (e.g. "On", "Off").
@@ -16,7 +16,7 @@ The description label explains what is being modified, while the state label com
 
 The Toggle has a single functional variant: **on / off**.
 
-<df-md-img containmode url="/assets/img/components/toggle/guidelines/variants_light.webp" darkurl="/assets/img/components/toggle/guidelines/variants_dark.webp" alt="Toggle main variant" widthpx="800" heightpx="416" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/toggle/guidelines/variants_light.webp" darkurl="assets/img/components/toggle/guidelines/variants_dark.webp" alt="Toggle main variant" widthpx="800" heightpx="416" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>

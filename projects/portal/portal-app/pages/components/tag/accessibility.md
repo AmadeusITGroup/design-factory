@@ -23,12 +23,12 @@ Always provide an `aria-label` that names the Tag value and describes the availa
 
 **Tab** moves focus forward to the next focusable element. Each Tag is a single focusable element.
 
-<df-md-img containmode url="/assets/img/components/tag/tab_light_2x.webp" darkurl="/assets/img/components/tag/tab_dark_2x.webp" alt="Tab moves focus from the first tag to the second tag" widthpx="580" heightpx="368" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tag/tab_light_2x.webp" darkurl="assets/img/components/tag/tab_dark_2x.webp" alt="Tab moves focus from the first tag to the second tag" widthpx="580" heightpx="368" widthpct="100"></df-md-img>
 
 **Shift+Tab** moves focus in reverse.
 
-<df-md-img containmode url="/assets/img/components/tag/shift_tab_light_2x.webp" darkurl="/assets/img/components/tag/shift_tab_dark_2x.webp" alt="Shift+Tab moves focus from the second tag to the first tag" widthpx="580" heightpx="368" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tag/shift_tab_light_2x.webp" darkurl="assets/img/components/tag/shift_tab_dark_2x.webp" alt="Shift+Tab moves focus from the second tag to the first tag" widthpx="580" heightpx="368" widthpct="100"></df-md-img>
 
 **Delete/Backspace** requests the removal of a closable Tag, with the same effect as clicking its close button.
 
-<df-md-img containmode url="/assets/img/components/tag/delete_light_2x.webp" darkurl="/assets/img/components/tag/delete_dark_2x.webp" alt="Delete requests the removal of the focused tag" widthpx="608" heightpx="368" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tag/delete_light_2x.webp" darkurl="assets/img/components/tag/delete_dark_2x.webp" alt="Delete requests the removal of the focused tag" widthpx="608" heightpx="368" widthpct="100"></df-md-img>

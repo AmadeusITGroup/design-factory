@@ -19,7 +19,7 @@ Instead of a single, monolithic system trying to serve all purposes, the Amadeus
 vision. This ensures consistency, collaboration, and scalability, without sacrificing flexibility.  
 Together, these layers form a cohesive whole:
 
-<df-md-img url="/assets/img/all-about/ade/amadeus_design_ecosystem.webp" darkurl="/assets/img/all-about/ade/amadeus_design_ecosystem.webp" heightpx="637" widthpx="1276" alt="Amadeus Design Ecosystem layer approach"></df-md-img>
+<df-md-img url="assets/img/all-about/ade/amadeus_design_ecosystem.webp" darkurl="assets/img/all-about/ade/amadeus_design_ecosystem.webp" heightpx="637" widthpx="1276" alt="Amadeus Design Ecosystem layer approach"></df-md-img>
 
 <df-md-caption>Schema of the Amadeus Design Ecosystem layers.</df-md-caption>
 
@@ -72,14 +72,14 @@ principles.
 
 <div class="row row-cols-1 row-cols-xl-2 g-6">
 
-<df-md-card variant="basic-card-img-large" aspectratio="313/119" image="/assets/img/all-about/ade/area_trd.webp" title="Travel Distribution area">
+<df-md-card variant="basic-card-img-large" aspectratio="313/119" image="assets/img/all-about/ade/area_trd.webp" title="Travel Distribution area">
 The Travel Distribution Area provides shared user experience foundations for products built on the travel distribution area. Built on top of the Design Factory, it offers reusable Angular components, patterns, and guidelines that help teams accelerate delivery,  reduce duplicated effort, and ensure consistency across all Travel distribution products.
 
 [Access to the Travel Distribution portal](https://design-factory.amadeus.net/area-trd/)
 
 </df-md-card>
 
-<df-md-card variant="basic-card-img-large" aspectratio="313/119" image="/assets/img/all-about/ade/area_nevio.webp" title="Nevio area" badge="Coming soon">
+<df-md-card variant="basic-card-img-large" aspectratio="313/119" image="assets/img/all-about/ade/area_nevio.webp" title="Nevio area" badge="Coming soon">
 The Nevio & Creation Platform Area provides shared user experience foundations for products built on the Nevio ecosystem and Creation Platform. Built on top of the Design Factory, it offers reusable Angular components, patterns, and guidelines that help teams accelerate delivery,  reduce duplicated effort, and ensure consistency across Nevio and Creation Platform products.
 </df-md-card>
 
@@ -100,15 +100,15 @@ external environments while preserving consistency, usability, and brand alignme
 
 <div class="row row-cols-1 row-cols-xl-2 g-6">
 
-<df-md-card variant="basic-card-img-large" aspectratio="313/119" image="/assets/img/all-about/ade/df_for_sn.webp" title="DF for ServiceNow" badge="Coming soon">
+<df-md-card variant="basic-card-img-large" aspectratio="313/119" image="assets/img/all-about/ade/df_for_sn.webp" title="DF for ServiceNow" badge="Coming soon">
 DF for ServiceNow extends the Design Factory principles into the Service Now ecosystem, enabling teams to build Service Now-based products with a consistent, scalable, and reusable user experience. The initiative provides a shared Figma library of Salesforce components, patterns, guidelines, and governance aligned with Amadeus branding and Design Factory standards.
 </df-md-card>
 
-<df-md-card variant="basic-card-img-large" aspectratio="313/119" image="/assets/img/all-about/ade/df_for_pbi.webp" title="DF for Power BI" badge="Coming soon">
+<df-md-card variant="basic-card-img-large" aspectratio="313/119" image="assets/img/all-about/ade/df_for_pbi.webp" title="DF for Power BI" badge="Coming soon">
 DF for Power BI extends the Design Factory principles to Power BI, enabling teams to create consistent and scalable data visualization experiences across Amadeus products. The initiative provides a shared Figma library, along with Power BI-specific components, patterns, guidelines, and governance aligned with Amadeus branding and Design Factory standards.
 </df-md-card>
 
-<df-md-card variant="basic-card-img-large" aspectratio="313/119" image="/assets/img/all-about/ade/df_for_sf.webp" title="DF for Salesforce" badge="Coming soon">
+<df-md-card variant="basic-card-img-large" aspectratio="313/119" image="assets/img/all-about/ade/df_for_sf.webp" title="DF for Salesforce" badge="Coming soon">
 DF for Salesforce extends the Design Factory principles into the Salesforce ecosystem, enabling teams to build Salesforce-based products with a consistent, scalable, and reusable user experience. The initiative provides a shared Figma library of Salesforce components, patterns, guidelines, and governance aligned with Amadeus branding and Design Factory standards.
 </df-md-card>
 

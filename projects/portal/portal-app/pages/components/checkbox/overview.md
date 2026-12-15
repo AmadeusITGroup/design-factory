@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="/assets/img/components/checkbox/overview/general_usage_light.webp" darkurl="/assets/img/components/checkbox/overview/general_usage_dark.webp" alt="Checkbox general usage" widthpx="718" heightpx="400" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/overview/general_usage_light.webp" darkurl="assets/img/components/checkbox/overview/general_usage_dark.webp" alt="Checkbox general usage" widthpx="718" heightpx="400" widthpct="100"></df-md-img>
 
 Use the **Checkbox** when users need to select one or more options from a visible list of choices. It works well inside **forms** and replaces a text input when the field requires **binary** or **multi-selection** input.
 
