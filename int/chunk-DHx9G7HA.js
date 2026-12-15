@@ -1,0 +1,56 @@
+import{t as o}from"./chunk-BB1sYLur.js";import{r as h,t as _}from"./chunk-BbLZUlEj.js";import{t as c}from"./chunk-ku50nXHr.js";import{t as r}from"./chunk-D8AHBVe_.js";import{$a as Sv,$s as wN,Ho as bd,Ma as Nv,Vi as $s,Vs as sM,fs as ib,ri as h$1}from"./main-QVZUXMDL.js";var l=class s{constructor(){this.f1=`Anatomy`;this.f2=`Progress indicator configurations`;this.f3=`Content/UX writing guidelines`;this.f4=``;this.f5=`/assets/img/components/progressindicator/guidelines/anatomy_progress_bar_light.webp`;this.f6=`/assets/img/components/progressindicator/guidelines/anatomy_progress_bar_dark.webp`;this.f7=`Progress bar anatomy`;this.f8=`938`;this.f9=`370`;this.f10=`100`;this.f11=`/assets/img/components/progressindicator/guidelines/anatomy_loader_light.webp`;this.f12=`/assets/img/components/progressindicator/guidelines/anatomy_loader_dark.webp`;this.f13=`Loader anatomy`;this.f14=`534`;this.f15=`328`;this.f16=`/assets/img/components/progressindicator/guidelines/anatomy_spinner_light.webp`;this.f17=`/assets/img/components/progressindicator/guidelines/anatomy_spinner_dark.webp`;this.f18=`Spinner anatomy`;this.f19=`386`;this.f20=`208`;this.f21=`/assets/img/components/progressindicator/guidelines/progress_bar_light.webp`;this.f22=`/assets/img/components/progressindicator/guidelines/progress_bar_dark.webp`;this.f23=`Progress bar`;this.f24=`526`;this.f25=`250`;this.f26=`/assets/img/components/progressindicator/guidelines/indeterminate_light.webp`;this.f27=`/assets/img/components/progressindicator/guidelines/indeterminate_dark.webp`;this.f28=`Indeterminate progress bar`;this.f29=`194`;this.f30=`/assets/img/components/progressindicator/guidelines/loader_light.webp`;this.f31=`/assets/img/components/progressindicator/guidelines/loader_dark.webp`;this.f32=`Loader`;this.f33=`880`;this.f34=`/assets/img/components/progressindicator/guidelines/in_a_button_light.webp`;this.f35=`/assets/img/components/progressindicator/guidelines/in_a_button_dark.webp`;this.f36=`Progress indicator in a button`;this.f37=`992`;this.f38=`224`;this.f39=`/assets/img/components/progressindicator/guidelines/loader_page_light.webp`;this.f40=`/assets/img/components/progressindicator/guidelines/loader_page_dark.webp`;this.f41=`Loader at page level`;this.f42=`1828`;this.f43=`1024`}static{this.ɵfac=function(d){return new(d||s)}}static{this.ɵcmp=sM({type:s,selectors:[[`md-route-components-progressindicator-guidelines`]],decls:224,vars:59,consts:[[3,`title`],[3,`containmode`,`url`,`darkurl`,`alt`,`widthpx`,`heightpx`,`widthpct`],[1,`mt-8`,`mb-6`],[1,`mb-5`]],template:function(d,i){d&1&&(Nv(0,`df-portal-common-title`,0)(1,`df-md-img`,1),$s(2,`ul`),wN(3,`
+`),$s(4,`li`)(5,`strong`),wN(6,`Title (1):`),bd(),wN(7,` A brief title of the purpose of the progress bar.`),bd(),wN(8,`
+`),$s(9,`li`)(10,`strong`),wN(11,`Description (2):`),bd(),wN(12,` Primarily used to provide additional information about the progress, such as data transferred, items processed, or time remaining. It can also display a short message that gives context about the ongoing operation.
+Examples: 2.4 MB of 48 MB, 24 of 36 files uploaded, 120 of 250 records processed, About 2 minutes remaining.`),bd(),wN(13,`
+`),$s(14,`li`)(15,`strong`),wN(16,`Bar (3):`),bd(),wN(17,` The progress indicator bar serves as a visual cue to show users how much of a task has been completed. It helps in tracking progress, providing a sense of accomplishment as users move closer to their goal.`),bd(),wN(18,`
+`),bd(),wN(19,`
+`),Nv(20,`df-md-img`,1),$s(21,`ul`),wN(22,`
+`),$s(23,`li`)(24,`strong`),wN(25,`Loader (1):`),bd(),wN(26,` Circle completed by the Amadeus logo. The loader is animated, providing the information that something is happening, loading.`),bd(),wN(27,`
+`),$s(28,`li`)(29,`strong`),wN(30,`Title (2):`),bd(),wN(31,` A brief title of the purpose of the loader.`),bd(),wN(32,`
+`),bd(),wN(33,`
+`),Nv(34,`df-md-img`,1),$s(35,`ul`),wN(36,`
+`),$s(37,`li`)(38,`strong`),wN(39,`Spinner (1):`),bd(),wN(40,` Circle that is animated to show the user there is a loading state.`),bd(),wN(41,`
+`),bd(),wN(42,`
+`),Nv(43,`df-portal-common-title`,0),$s(44,`h3`,2),wN(45,`Progress bar`),bd(),$s(46,`div`,3),wN(47,`Use a progress bar when the system can communicate `),$s(48,`strong`),wN(49,`meaningful progress toward completion`),bd(),wN(50,`.`),bd(),$s(51,`div`,3),wN(52,`When progress reaches 100%, keep the completed state visible briefly when useful before removing the indicator or displaying the resulting content. Avoid leaving a progress indicator at 100% while additional processing is still happening.`),bd(),Nv(53,`df-md-img`,1),$s(54,`df-md-col-2`),wN(55,`
+`),$s(56,`df-md-dos`)(57,`ul`),wN(58,`
+`),$s(59,`li`),wN(60,`Use progress to reflect the `),$s(61,`strong`),wN(62,`actual advancement`),bd(),wN(63,` of the operation when this information is available.`),bd(),wN(64,`
+`),$s(65,`li`)(66,`strong`),wN(67,`Keep the indicator visible`),bd(),wN(68,` while the operation is ongoing.`),bd(),wN(69,`
+`),$s(70,`li`),wN(71,`Add a short description when the surrounding context does not make the operation `),$s(72,`strong`),wN(73,`clear`),bd(),wN(74,`.`),bd(),wN(75,`
+`),$s(76,`li`),wN(77,`Use it when the progress is longer than `),$s(78,`strong`),wN(79,`4 seconds.`),bd()(),wN(80,`
+`),$s(81,`li`),wN(82,`Place the progress indicator `),$s(83,`strong`),wN(84,`close to the content or action it represents`),bd(),wN(85,`. When a progress bar applies to a section or group of content, position it `),$s(86,`strong`),wN(87,`above`),bd(),wN(88,` the related content whenever possible.`),bd(),wN(89,`
+`),bd(),wN(90,`
+`),bd(),wN(91,`
+`),$s(92,`df-md-donts`)(93,`ul`),wN(94,`
+`),$s(95,`li`),wN(96,`Don't show arbitrary progress that does not reflect the actual operation.`),bd(),wN(97,`
+`),$s(98,`li`),wN(99,`Don't use a progress bar simply as decoration for an `),$s(100,`strong`),wN(101,`indeterminate loading state,`),bd(),wN(102,` use indeterminate configuration instead.`),bd(),wN(103,`
+`),bd(),wN(104,`
+`),bd(),wN(105,`
+`),bd(),$s(106,`h3`,2),wN(107,`Indeterminate`),bd(),$s(108,`div`,3),wN(109,`When the system `),$s(110,`strong`),wN(111,`cannot determine the amount of progress remaining`),bd(),wN(112,`, communicate the operation as in progress rather than providing an artificial percentage.`),bd(),$s(113,`div`,3),wN(114,`You may combine the indicator with meaningful status information when necessary. `),$s(115,`strong`),wN(116,`The information should describe the ongoing operation`),bd(),wN(117,` without suggesting a level of completion the system does not know.`),bd(),Nv(118,`df-md-img`,1),$s(119,`h3`,2),wN(120,`Loader`),bd(),$s(121,`div`,3),wN(122,`Use the loader when an operation is in progress but a `),$s(123,`strong`),wN(124,`meaningful amount of completion cannot be provided.`),bd()(),$s(125,`div`,3),wN(126,`It\u2019s for short, indeterminate processes where the main information users need is that the system is still working.
+We can use `),$s(127,`strong`),wN(128,`it if the content behind is unsure unlike the skeleton component.`),bd()(),Nv(129,`df-md-img`,1),$s(130,`df-md-col-2`),wN(131,`
+`),$s(132,`df-md-dos`)(133,`ul`),wN(134,`
+`),$s(135,`li`),wN(136,`Use loader if process takes between `),$s(137,`strong`),wN(138,`1-4 seconds`),bd(),wN(139,` (a research study found that most users' tolerable wait time is `),$s(140,`strong`),wN(141,`4 seconds`),bd(),wN(142,`)`),bd(),wN(143,`
+`),bd(),wN(144,`
+`),bd(),wN(145,`
+`),$s(146,`df-md-donts`)(147,`ul`),wN(148,`
+`),$s(149,`li`),wN(150,`Don't use it to communicate measurable progress when a progress bar can `),$s(151,`strong`),wN(152,`provide more useful information.`),bd()(),wN(153,`
+`),$s(154,`li`)(155,`strong`),wN(156,`Don't display multiple indicators`),bd(),wN(157,` for the same operation.`),bd(),wN(158,`
+`),bd(),wN(159,`
+`),bd(),wN(160,`
+`),bd(),$s(161,`h3`,2),wN(162,`In a button`),bd(),$s(163,`div`,3),wN(164,`Use the progress indicator dedicated for the button when processing is `),$s(165,`strong`),wN(166,`directly related to the action triggered by that button`),bd(),wN(167,`.`),bd(),$s(168,`div`,3),wN(169,`The progress state provides immediate feedback that the action has been received and is being processed.`),bd(),Nv(170,`df-md-img`,1),$s(171,`df-md-col-2`),wN(172,`
+`),Nv(173,`df-md-dos`),wN(174,`
+`),$s(175,`df-md-donts`)(176,`ul`),wN(177,`
+`),$s(178,`li`),wN(179,`Don't add a separate Progress indicator when the processing `),$s(180,`strong`),wN(181,`only concerns the button action`),bd(),wN(182,`.`),bd(),wN(183,`
+`),$s(184,`li`)(185,`strong`),wN(186,`Don't remove the label`),bd(),wN(187,` and leave users with an unexplained spinner when an icon can be replaced by it.`),bd(),wN(188,`
+`),bd(),wN(189,`
+`),bd(),wN(190,`
+`),bd(),$s(191,`h3`,2),wN(192,`Loader at page level`),bd(),$s(193,`div`,3),wN(194,`Communicate that an application wide operation is in progress when the experience cannot yet be used safely. Use the loader at page level only when loading affects the whole experience, not a single button or section.`),bd(),$s(195,`div`,3)(196,`strong`),wN(197,`If the content behind is expected, always use the skeleton, if it’s not use the loader.`),bd()(),Nv(198,`df-md-img`,1),$s(199,`df-md-col-2`),wN(200,`
+`),$s(201,`df-md-dos`)(202,`ul`),wN(203,`
+`),$s(204,`li`),wN(205,`Communicate that an application-wide operation is in progress when the experience cannot yet be used safely.`),bd(),wN(206,`
+`),$s(207,`li`),wN(208,`Use the loader at page level only when loading affects the whole experience, not a single button or section and `),$s(209,`strong`),wN(210,`only if the content is not predictable.`),bd()(),wN(211,`
+`),bd(),wN(212,`
+`),bd(),wN(213,`
+`),$s(214,`df-md-donts`)(215,`ul`),wN(216,`
+`),$s(217,`li`),wN(218,`Don't use the Loader at page level for a single button action or an independently loading panel.`),bd(),wN(219,`
+`),bd(),wN(220,`
+`),bd(),wN(221,`
+`),bd(),Nv(222,`df-portal-common-title`,0)(223,`df-demo-alert-ux-guidelines`)),d&2&&(Sv(`title`,i.f1),ib(),Sv(`containmode`,i.f4)(`url`,i.f5)(`darkurl`,i.f6)(`alt`,i.f7)(`widthpx`,i.f8)(`heightpx`,i.f9)(`widthpct`,i.f10),ib(19),Sv(`containmode`,i.f4)(`url`,i.f11)(`darkurl`,i.f12)(`alt`,i.f13)(`widthpx`,i.f14)(`heightpx`,i.f15)(`widthpct`,i.f10),ib(14),Sv(`containmode`,i.f4)(`url`,i.f16)(`darkurl`,i.f17)(`alt`,i.f18)(`widthpx`,i.f19)(`heightpx`,i.f20)(`widthpct`,i.f10),ib(9),Sv(`title`,i.f2),ib(10),Sv(`containmode`,i.f4)(`url`,i.f21)(`darkurl`,i.f22)(`alt`,i.f23)(`widthpx`,i.f24)(`heightpx`,i.f25)(`widthpct`,i.f10),ib(65),Sv(`containmode`,i.f4)(`url`,i.f26)(`darkurl`,i.f27)(`alt`,i.f28)(`widthpx`,i.f24)(`heightpx`,i.f29)(`widthpct`,i.f10),ib(11),Sv(`containmode`,i.f4)(`url`,i.f30)(`darkurl`,i.f31)(`alt`,i.f32)(`widthpx`,i.f33)(`heightpx`,i.f15)(`widthpct`,i.f10),ib(41),Sv(`containmode`,i.f4)(`url`,i.f34)(`darkurl`,i.f35)(`alt`,i.f36)(`widthpx`,i.f37)(`heightpx`,i.f38)(`widthpct`,i.f10),ib(28),Sv(`containmode`,i.f4)(`url`,i.f39)(`darkurl`,i.f40)(`alt`,i.f41)(`widthpx`,i.f42)(`heightpx`,i.f43)(`widthpct`,i.f10),ib(24),Sv(`title`,i.f3))},dependencies:[r,h$1,c,_,h,o],encapsulation:2})}};export{l as default};

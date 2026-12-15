@@ -1,5 +1,0 @@
-import{t as h}from"./chunk-B16RrR7U.js";import{n as _}from"./chunk-Cb9lZhYu.js";import{$a as Sv,$s as wN,Ho as bd,Ma as Nv,Vi as $s,Vs as sM,fs as ib,hi as mr}from"./main-ICBTC4J6.js";var r=class a{constructor(){this.f1=`ng-select`;this.f2=`Select`;this.f3=`/components/select`;this.f4=`DF v23.0`}static{this.ɵfac=function(t){return new(t||a)}}static{this.ɵcmp=sM({type:a,selectors:[[`md-route-components-select-deprecated`]],decls:7,vars:4,consts:[[3,`source`,`component`,`url`,`deprecated`]],template:function(t,o){t&1&&($s(0,`df-md-layout-header`),wN(1,`
-`),Nv(2,`df-md-component-migration-alert`,0),wN(3,`
-`),bd(),wN(4,`
-`),Nv(5,`router-outlet`),wN(6,`
-`)),t&2&&(ib(2),Sv(`source`,o.f1)(`component`,o.f2)(`url`,o.f3)(`deprecated`,o.f4))},dependencies:[_,h,mr],encapsulation:2})}};export{r as default};
