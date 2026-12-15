@@ -1,0 +1,51 @@
+name: PR build
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+    branches: [main, release/**]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-build-${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Git repository
+        uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Set versions
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version.split(/[-+]/, 1)[0]")
+          node ./scripts/set-version.js "$VERSION-PR.$PR_NUMBER"
+      - name: Install dependencies
+        run: npm ci --no-audit --prefer-offline
+      - name: Build library
+        run: npm run build
+      - name: Build CSR preview
+        env:
+          GITHUB_EDIT_URL: https://github.com/${{ github.event.pull_request.head.repo.full_name }}/edit/${{ github.head_ref }}
+        run: |
+          GITHUB_EDIT_URL_DEFINE=$(node -p 'JSON.stringify(process.env.GITHUB_EDIT_URL)')
+          export GITHUB_EDIT_URL_DEFINE
+          # Wireit runs the build in a shell; expand the URL there as data.
+          npm run build:demo -- '--define=GITHUB_EDIT_URL="$GITHUB_EDIT_URL_DEFINE"'
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: pr-preview-${{ github.event.pull_request.number }}-${{ github.run_attempt }}
+          path: ./projects/portal/portal-app/dist/browser
+          if-no-files-found: error
+          retention-days: 5

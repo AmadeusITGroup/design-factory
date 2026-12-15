@@ -1,4 +1,4 @@
-name: PR
+name: PR checks
 on:
   pull_request:
     types:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  group: pr-checks-${{ github.workflow }}-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
@@ -64,9 +64,6 @@ jobs:
     name: Snapshot review
     needs: plan
     if: needs.plan.outputs.snapshotReview == 'true'
-    permissions:
-      contents: read
-      pull-requests: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Git repository
@@ -159,7 +156,6 @@ jobs:
     permissions:
       contents: read
       actions: read
-      pull-requests: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -282,24 +278,3 @@ jobs:
       - name: Type checks
         if: *installed
         run: npm run typecheck
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Git repository
-        uses: actions/checkout@v7
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-      - name: Set versions
-        env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          VERSION=$(node -p "require('./package.json').version.split(/[-+]/, 1)[0]")
-          node ./scripts/set-version.js "$VERSION-PR.$PR_NUMBER"
-      - name: Install dependencies
-        run: npm ci --no-audit --prefer-offline
-      - name: Build library
-        run: npm run build
-      - name: Build demo
-        run: npm run build:demo -- --define=\"GITHUB_EDIT_URL=\'https://github.com/${{ github.event.pull_request.head.repo.full_name }}/edit/${{ github.head_ref }}\'\"

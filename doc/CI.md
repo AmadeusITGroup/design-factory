@@ -2,8 +2,8 @@
 
 ## On a pull request
 
-The PR workflow runs `react-experimental` when files under `projects/react/` change. If the job runs on a
-`devin/react/` branch, its result is required by `e2e-tests`. [PR workflow](../.github/workflows/pr.yml)
+The PR checks workflow runs `react-experimental` when files under `projects/react/` change. If the job runs on a
+`devin/react/` branch, its result is required by `e2e-tests`. [PR checks workflow](../.github/workflows/pr-checks.yml)
 
 ## On merge to main
 

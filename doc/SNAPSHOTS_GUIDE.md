@@ -35,7 +35,7 @@ updateSnapshots: CI ? 'changed' : 'missing',
 
 ### How CI handles snapshot failures
 
-On every pull request, the `e2e-tests` job in `.github/workflows/pr.yml`:
+On every pull request, the `e2e-tests` job in `.github/workflows/pr-checks.yml`:
 
 1. Runs `npm run e2e:components` with `CI=1` (set automatically by GitHub Actions).
 2. If any file under `_snapshots/` or `_a11y/` changed, it creates a `screenshots.patch` binary diff and uploads it as a build artifact.
