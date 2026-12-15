@@ -4,6 +4,9 @@ import { GuidelinesComponent } from '@design-factory/df-portal-common/components
 @Component({
   selector: 'df-md-warning',
   imports: [GuidelinesComponent],
+  host: {
+    class: 'mb-5'
+  },
   template: `
     <df-portal-common-guidelines [type]="'warning'" [title]="title()" [image]="image()" [image-alt]="imageAlt()">
       <div class="h3"><span class="fa-solid fa-exclamation-triangle me-3"></span>Warning</div>

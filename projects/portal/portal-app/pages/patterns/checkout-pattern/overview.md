@@ -339,7 +339,7 @@ The payment button is the most important button of the checkout page; **it trigg
 </df-md-col-item>
 <df-md-col-item align="start">
 
-![Where to place the button alternative 1](assets/img/patterns/checkout/guidelines_button_placement_1.webp)
+![Where to place the button alternative 2](assets/img/patterns/checkout/guidelines_button_placement_2.webp)
 
 </df-md-col-item>
 </df-md-col-2>
