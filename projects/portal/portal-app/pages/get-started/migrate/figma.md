@@ -1,5 +1,5 @@
 ---
-title: 'Figma Designs'
+title: 'Figma designs'
 description: 'Migrate Figma Designs from one version to another using the Figma plugin, which enhance the Swap Library from Figma'
 editable: false
 ---

@@ -18,7 +18,7 @@ order: 1
 - **Clearance (3)**: Clear the whole select from the selected options.
 - **Option (4)**: Checkbox option that can be selected. Once selected the input is filled with this option.
 
-# Main variants: Do/Don’t
+# Main variants: Do/Don't
 
 ## Single select
 

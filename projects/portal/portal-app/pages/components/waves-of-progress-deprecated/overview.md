@@ -8,7 +8,7 @@ The **waves of progress** are a distinct Amadeus branding element. They inject o
 sense of fluid movement that gives form to the pulse of travel and progressive technology. The element's
 flexibility is perfect for a decorative usage, a banner and more.
 
-# How to add Waves of Progress
+# How to add Waves of progress
 
 In order to use the **waves of progress** directly into you app you need to add the wave of
 progress _directive_ and specify the _color_ to use.

@@ -12,7 +12,7 @@ order: 1
 
 The description label explains what is being modified, while the state label communicates its current value.
 
-# Main variants: Do's and Don'ts
+# Main variants: Do/Don't
 
 The Toggle has a single functional variant: **on / off**.
 

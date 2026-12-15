@@ -114,7 +114,7 @@ DF for Salesforce extends the Design Factory principles into the Salesforce ecos
 
 </div>
 
-# How to contribute ?
+# How to contribute?
 
 The Amadeus Design Ecosystem evolves collectively, with every contribution helping raise the overall quality and
 consistency.  

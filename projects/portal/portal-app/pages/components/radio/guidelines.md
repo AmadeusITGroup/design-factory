@@ -45,7 +45,7 @@ The **Radio Button** component supports two visual selection configurations.
 </df-md-donts>
 </df-md-col-2>
 
-# Radio Button Group
+# Radio button group
 
 A **Radio Button Group** wraps multiple **Radio Button** items into a single mutually exclusive control.
 

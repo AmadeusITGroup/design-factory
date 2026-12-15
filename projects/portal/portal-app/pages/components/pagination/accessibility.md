@@ -21,7 +21,7 @@ Focus reaches the Pagination during normal Tab navigation through the page. The 
 
 <df-md-img containmode url="/assets/img/components/pagination/accessibility/keyboard_first_focus_light.webp" darkurl="/assets/img/components/pagination/accessibility/keyboard_first_focus_dark.webp" alt="Pagination keyboard first focus" widthpx="840" heightpx="200" widthpct="100"></df-md-img>
 
-## Tab key
+## Tab
 
 - Tab moves focus to the next interactive element inside the Pagination (page links, Previous and Next buttons).
 - Shift+Tab moves focus to the previous interactive element.
@@ -30,7 +30,7 @@ Focus reaches the Pagination during normal Tab navigation through the page. The 
 
 <df-md-img containmode url="/assets/img/components/pagination/accessibility/keyboard_tab_light.webp" darkurl="/assets/img/components/pagination/accessibility/keyboard_tab_dark.webp" alt="Pagination keyboard tab behavior" widthpx="840" heightpx="550" widthpct="100"></df-md-img>
 
-## Enter / Space
+## Enter and Space
 
 - Enter or Space activates the focused page link or navigation button, navigating to the corresponding page.
 - The current page link should not be activatable since the user is already on that page.

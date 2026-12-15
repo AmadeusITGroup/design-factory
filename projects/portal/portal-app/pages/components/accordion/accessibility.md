@@ -34,7 +34,7 @@ When Accordions reveal or hide content, assistive technologies must be able to u
 
 The first focusable element inside the Accordion should always be the first header.
 
-## Tab key
+## Tab
 
 - Tab → moves to the next focusable header or action button.
 - Headers must be reachable regardless of expanded or collapsed state.
@@ -42,7 +42,7 @@ The first focusable element inside the Accordion should always be the first head
 
 <df-md-img url="assets/img/components/accordion/accessibility/tabKey_light.webp" darkurl="assets/img/components/accordion/accessibility/tabKey_dark.webp" alt="Accordion tab key navigation" widthpx="845" heightpx="613" widthpct="100"></df-md-img>
 
-## Enter / Space
+## Enter and Space
 
 - On a header: toggles expand/collapse.
 - In Radio mode: sets the selected item (closes the previously selected one).

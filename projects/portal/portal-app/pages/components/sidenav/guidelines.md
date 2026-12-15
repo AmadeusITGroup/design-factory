@@ -50,7 +50,7 @@ The following Do/Don't guidelines help ensure a consistent and efficient navigat
 </df-md-donts>
 </df-md-col-2>
 
-# Other variants: Do/Don't when to use which
+# Other variants: Do/Don't and when to use which
 
 <df-md-alert type="info">
 

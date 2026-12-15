@@ -43,7 +43,7 @@ Side Nav with a button:<br>→ Focus on the button
 </df-md-col-item>
 </df-md-col-3>
 
-## Tab key
+## Tab
 
 **Tabs** reach focusable elements.
 
@@ -93,7 +93,7 @@ Focus browse from level 1 to lower level. If the items are focusable, tabs will 
 After being focused on the last focusable element of the side navigation, the focus go to the next focusable element in the content of the page.
 </df-md-caption>
 
-## Enter and space keys
+## Enter and Space
 
 - If the item is expandable, it expands it.
 - If the item is collapsable, it collapses it.
@@ -120,7 +120,7 @@ The focus will go on next focusable element of the content.
 Use case: Enter or Space bar will visit the content of the item selected : Level 1 or lower level, here an example with level 2.
 The focus will go on next focusable element of the content.
 
-## Home and End keys
+## Home and End
 
 <df-md-img containmode url="/assets/img/components/sidenav/accessibility/home-key.webp" darkurl="/assets/img/components/sidenav/accessibility/home-key_dark.webp" alt="Home key" widthpx="1690" heightpx="996" widthpct="100"></df-md-img>
 <df-md-caption>

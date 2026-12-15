@@ -34,7 +34,7 @@ export class MyAppComponent {
 \
 <df-demo-icon-custom-svg />
 
-# Font Awesome Fonts
+# Font Awesome fonts
 
 The main Design Factory CSS bundle references Light, Solid, and Brands icon fonts from the Font Awesome 6 Pro
 distribution. When the licensed fonts are available, apply the Font Awesome style and icon classes directly to
@@ -47,7 +47,7 @@ The searchable catalogue below lists the available Font Awesome and Design Facto
 
 <df-demo-icon-deprecated-font />
 
-# Font Awesome Tree-Shaken Svg Icons
+# Font Awesome Tree-Shaken SVG icons
 
 <df-md-alert type="info">
 

@@ -141,7 +141,7 @@ Displays value without allowing edits. Still focusable and selectable for copy a
 
 Input is a sub-component that lives inside the Form Field component. It handles only the text entry area. The surrounding context is provided by the parent.
 
-### Form Field
+### Form field
 
 Input is always used inside a Form Field. The parent provides label, help text, error message, and mandatory indicator. See [Form Field](/components/form-field/overview) for composition details.
 

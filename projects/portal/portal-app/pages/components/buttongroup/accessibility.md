@@ -19,7 +19,7 @@ Every button group must have an accessible name via `aria-label` or `aria-labell
 
 Button groups must be fully operable using a keyboard alone. The navigation model depends on the configuration.
 
-## Tab / Shift+Tab — Moving inside groups
+## Tab and Shift+Tab
 
 <df-md-img url="/assets/img/components/buttongroup/accessibility/tab_shift_light.webp" darkurl="/assets/img/components/buttongroup/accessibility/tab_shift_dark.webp" alt="Tab and Shift+Tab navigation in button groups" widthpx="845" heightpx="276" widthpct="100"></df-md-img>
 
@@ -27,7 +27,9 @@ For all configurations except "Radio": each button is a separate tab stop. Tab m
 
 For "Radio" button group configurations: only the currently active button is accessible by Tab. Pressing Tab from the focused radio button in the group jumps to the next focusable element outside the group.
 
-## Arrow keys — Navigating within Radio groups and dropdown
+## Arrow keys
+
+Arrow keys move focus within Radio groups and dropdowns.
 
 ### Dropdown
 
@@ -37,7 +39,7 @@ For "Radio" button group configurations: only the currently active button is acc
 
 <df-md-img url="/assets/img/components/buttongroup/accessibility/arrow_keys_radio_group_light.webp" darkurl="/assets/img/components/buttongroup/accessibility/arrow_keys_radio_group_dark.webp" alt="Arrow keys navigation in radio button groups" widthpx="1690" heightpx="464" widthpct="100"></df-md-img>
 
-## Enter / Space - Triggering the action
+## Enter and Space
 
 <df-md-img url="/assets/img/components/buttongroup/accessibility/enter_space_light.webp" darkurl="/assets/img/components/buttongroup/accessibility/enter_space_dark.webp" alt="Enter and Space activation in button groups" widthpx="1690" heightpx="344" widthpct="100"></df-md-img>
 

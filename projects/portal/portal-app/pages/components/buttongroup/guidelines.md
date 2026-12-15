@@ -12,7 +12,7 @@ A button group is built from a set of button instances sharing a common containe
 2. Buttons **(2)**: Two or more button instances. In the Basic configuration the first button is solid (primary); subsequent buttons are outline (secondary).
 3. Dropdown **(3)**: Optional. Only in the With dropdown configuration — replaces the last button with a Dropdown to expose overflow actions.
 
-# Main variants: Do/Don’t
+# Main variants: Do/Don't
 
 ## Basic
 

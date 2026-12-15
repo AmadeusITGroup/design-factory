@@ -21,13 +21,13 @@ omitted, the input inherits the size of its input group or form field and otherw
 
 <df-demo-input-states-wrapped layout="compact"></df-demo-input-states-wrapped>
 
-# Form Field
+# Form field
 
 Combine the input with a label, hints, and validation messages using `df-form-field`. See the
 [Form Field developer documentation](/components/form-field/developer) for the recommended composition and validation
 examples.
 
-# Input Group
+# Input group
 
 Use `df-input-group` to combine one `dfInput` with text, icons, buttons, dropdowns, or a clear action. Use
 `dfAddonStart` or `dfAddonEnd` for addons outside the input container, and `df-addon-text` for separately bordered

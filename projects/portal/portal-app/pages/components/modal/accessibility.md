@@ -38,7 +38,7 @@ When the Modal opens, focus moves to the element explicitly defined as the initi
 
 <df-md-img url="/assets/img/components/modal/accessibility/firstfocus_light.webp" darkurl="/assets/img/components/modal/accessibility/firstfocus_dark.webp" alt="Modal first focus behavior" widthpx="845" heightpx="420" widthpct="100"></df-md-img>
 
-## Tab key
+## Tab
 
 - Tab → moves through focusable elements in their DOM order (close button, inputs, action buttons).
 - Shift+Tab → moves through focusable elements in reverse DOM order.
@@ -46,7 +46,7 @@ When the Modal opens, focus moves to the element explicitly defined as the initi
 
 <df-md-img url="/assets/img/components/modal/accessibility/tabkey_light.webp" darkurl="/assets/img/components/modal/accessibility/tabkey_dark.webp" alt="Modal tab key navigation" widthpx="845" heightpx="828" widthpct="100"></df-md-img>
 
-## Enter / Space/Escape
+## Enter, Space and Escape
 
 - Escape: dismisses the Modal and returns focus to the triggering element when Escape dismissal is enabled.
 - Enter or Space on action activates the action.

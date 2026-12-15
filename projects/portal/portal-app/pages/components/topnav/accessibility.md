@@ -45,7 +45,7 @@ Arrow keys are mainly relevant in screen-reader and menubar navigation contexts.
 
 Arrow keys should not trigger unexpected page scrolling while the user is navigating TopNav controls.
 
-## Enter and Space keys
+## Enter and Space
 
 - If the focused item is expandable, `Enter` and `Space` expand it.
 - If the focused item is collapsible, `Enter` and `Space` collapse it.
@@ -66,7 +66,7 @@ Arrow keys should not trigger unexpected page scrolling while the user is naviga
 <df-md-img url="/assets/img/components/topnav/accessibility/openpage_light.webp" darkurl="/assets/img/components/topnav/accessibility/openpage_dark.webp" alt="TopNav open page interaction" widthpx="1264" heightpx="547" widthpct="100"></df-md-img>
 <df-md-caption>Use case: Enter or Space activates the selected destination and focus moves to the next meaningful element in content.</df-md-caption>
 
-## Home and End keys
+## Home and End
 
 - `Home` moves focus to the first TopNav item in the current row.
 - `End` moves focus to the last TopNav item in the current row.

@@ -102,7 +102,7 @@ Bind the parent checkbox's `checked` and `indeterminate` inputs to the group's c
 
 The component supports full keyboard operation out of the box. You need to maintaining a logical tab order and not removing checkboxes from the focus sequence.
 
-### Tab / Shift+Tab - Moving focus
+### Tab and Shift+Tab
 
 **Built into the component:**
 
@@ -112,7 +112,7 @@ Each checkbox is focusable via Tab and Shift+Tab in document order.
 
 Maintain a logical tab order in your layout. Do not set `tabindex="-1"` on checkboxes unless they are genuinely hidden or inert. Within a checkbox group, ensure each checkbox remains individually tabbable.
 
-### Space - Toggling the checkbox
+### Space
 
 **Built into the component:**
 
