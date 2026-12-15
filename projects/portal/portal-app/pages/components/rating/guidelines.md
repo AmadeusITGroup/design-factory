@@ -11,7 +11,7 @@ The input area slot holds the Rating sub-component. The Rating is documented sep
 
 </df-md-alert>
 
-<df-md-img containmode url="/assets/img/components/rating/guidelines/anatomy_light.webp" darkurl="/assets/img/components/rating/guidelines/anatomy_dark.webp" alt="Rating anatomy" widthpx="416" heightpx="564" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/rating/guidelines/anatomy_light.webp" darkurl="assets/img/components/rating/guidelines/anatomy_dark.webp" alt="Rating anatomy" widthpx="416" heightpx="564" widthpct="100"></df-md-img>
 
 **Stars (1)** are the five star icons arranged horizontally. Each star can be either filled (indicating a selected rating point) or empty (outlined). Stars fill sequentially from left to right based on the current rating value. The filled stars use the primary action color, while empty stars use a neutral border color.
 
@@ -25,25 +25,25 @@ The Rating component supports the following configurations:
 
 No rating has been given. All five stars are displayed as empty outlines. This is the **default initial state**.
 
-<df-md-img containmode url="/assets/img/components/rating/guidelines/empty_light.webp" darkurl="/assets/img/components/rating/guidelines/empty_dark.webp" alt="Empty Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/rating/guidelines/empty_light.webp" darkurl="assets/img/components/rating/guidelines/empty_dark.webp" alt="Empty Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
 
 ## Partial rating (1-4)
 
 The user has selected some but not all stars. The **filled stars indicate the current score** while the remaining stars stay empty. Common values are 1/5, 2/5, 3/5, or 4/5.
 
-<df-md-img containmode url="/assets/img/components/rating/guidelines/partial_light.webp" darkurl="/assets/img/components/rating/guidelines/partial_dark.webp" alt="Partial Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/rating/guidelines/partial_light.webp" darkurl="assets/img/components/rating/guidelines/partial_dark.webp" alt="Partial Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
 
 ## Full (5)
 
 The user has given the maximum score. All five stars are filled with the primary action color, clearly communicating a **top-level evaluation**.
 
-<df-md-img containmode url="/assets/img/components/rating/guidelines/full_light.webp" darkurl="/assets/img/components/rating/guidelines/full_dark.webp" alt="Full Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/rating/guidelines/full_light.webp" darkurl="assets/img/components/rating/guidelines/full_dark.webp" alt="Full Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
 
 ## Numeric label
 
 The Rating component includes an **optional numeric label** that displays the current rating value (e.g. "3") to the left of the stars. The label is enabled by default for **clarity and accessibility**, but it can be turned off when the star visual alone is sufficient, for example in compact card layouts or inline review summaries.
 
-<df-md-img containmode url="/assets/img/components/rating/guidelines/numeric_label_light.webp" darkurl="/assets/img/components/rating/guidelines/numeric_label_dark.webp" alt="Rating with numeric label" widthpx="648" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/rating/guidelines/numeric_label_light.webp" darkurl="assets/img/components/rating/guidelines/numeric_label_dark.webp" alt="Rating with numeric label" widthpx="648" heightpx="176" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -66,7 +66,7 @@ The Rating component includes an **optional numeric label** that displays the cu
 
 The Rating component **operates in two modes** depending on the State variant: **interactive** (Default, Hovered, Error, Disabled) and **Readonly**. The mode determines whether the user can change the rating value.
 
-<df-md-img containmode url="/assets/img/components/rating/guidelines/readonly_light.webp" darkurl="/assets/img/components/rating/guidelines/readonly_dark.webp" alt="Readonly and interactive Rating" widthpx="656" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/rating/guidelines/readonly_light.webp" darkurl="assets/img/components/rating/guidelines/readonly_dark.webp" alt="Readonly and interactive Rating" widthpx="656" heightpx="176" widthpct="100"></df-md-img>
 
 ## Interactive mode
 
@@ -98,15 +98,15 @@ The **star outlines turn to Danger color** to draw attention, and the parent **F
 
 ## Medium
 
-<df-md-img containmode url="/assets/img/components/rating/guidelines/medium_light.webp" darkurl="/assets/img/components/rating/guidelines/medium_dark.webp" alt="Medium Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/rating/guidelines/medium_light.webp" darkurl="assets/img/components/rating/guidelines/medium_dark.webp" alt="Medium Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
 
 ## Small
 
-<df-md-img containmode url="/assets/img/components/rating/guidelines/small_light.webp" darkurl="/assets/img/components/rating/guidelines/small_dark.webp" alt="Small Rating" widthpx="336" heightpx="170" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/rating/guidelines/small_light.webp" darkurl="assets/img/components/rating/guidelines/small_dark.webp" alt="Small Rating" widthpx="336" heightpx="170" widthpct="100"></df-md-img>
 
 ## Large
 
-<df-md-img containmode url="/assets/img/components/rating/guidelines/large_light.webp" darkurl="/assets/img/components/rating/guidelines/large_dark.webp" alt="Large Rating" widthpx="384" heightpx="182" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/rating/guidelines/large_light.webp" darkurl="assets/img/components/rating/guidelines/large_dark.webp" alt="Large Rating" widthpx="384" heightpx="182" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -131,25 +131,25 @@ The **star outlines turn to Danger color** to draw attention, and the parent **F
 
 The resting state of the Rating, ready for user interaction. **Stars have Primary color outlines** and the numeric label (if visible) is fully readable. The **user can click** or tap any star to set the rating. This is the **initial state** for every Rating on page load.
 
-<df-md-img containmode url="/assets/img/components/rating/guidelines/default_light.webp" darkurl="/assets/img/components/rating/guidelines/default_dark.webp" alt="Default Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/rating/guidelines/default_light.webp" darkurl="assets/img/components/rating/guidelines/default_dark.webp" alt="Default Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
 
 ## Error
 
 Activated when **validation fails**, for example, when a required Rating is left at 0 on form submission. The star outlines **turn to Danger color** to draw attention, and the parent Form Field displays an error message. The **Rating remains interactive** so the user can correct the issue immediately.
 
-<df-md-img containmode url="/assets/img/components/rating/guidelines/error_light.webp" darkurl="/assets/img/components/rating/guidelines/error_dark.webp" alt="Error Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/rating/guidelines/error_light.webp" darkurl="assets/img/components/rating/guidelines/error_dark.webp" alt="Error Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
 
 ## Disabled
 
 The Rating is **non-interactive** and visually dimmed. The user cannot focus, click, or change the value. Used when the rating field is **temporarily unavailable** due to a condition, permission, or dependency on another field. Both empty and rated states can be disabled.
 
-<df-md-img containmode url="/assets/img/components/rating/guidelines/disabled_light.webp" darkurl="/assets/img/components/rating/guidelines/disabled_dark.webp" alt="Disabled Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/rating/guidelines/disabled_light.webp" darkurl="assets/img/components/rating/guidelines/disabled_dark.webp" alt="Disabled Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
 
 ## Hovered
 
 A visual preview state that appears when the user **hovers over a star**. Stars up to the hovered position fill with a highlight color, giving the user a **preview of what the rating would look like** before clicking. This state exists only in interactive mode.
 
-<df-md-img containmode url="/assets/img/components/rating/guidelines/hovered_light.webp" darkurl="/assets/img/components/rating/guidelines/hovered_dark.webp" alt="Hovered Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/rating/guidelines/hovered_light.webp" darkurl="assets/img/components/rating/guidelines/hovered_dark.webp" alt="Hovered Rating" widthpx="360" heightpx="176" widthpct="100"></df-md-img>
 
 # Parent element
 

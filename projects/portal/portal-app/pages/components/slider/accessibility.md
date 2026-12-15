@@ -16,19 +16,19 @@ order: 6
 
 **Right Arrow** or **Up Arrow** increase the value by one step.
 
-<df-md-img containmode url="/assets/img/components/slider/accessibility/arrow_right_up_light.webp" darkurl="/assets/img/components/slider/accessibility/arrow_right_up_dark.webp" alt="Right Arrow or Up Arrow increase the value" widthpx="2128" heightpx="600" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/slider/accessibility/arrow_right_up_light.webp" darkurl="assets/img/components/slider/accessibility/arrow_right_up_dark.webp" alt="Right Arrow or Up Arrow increase the value" widthpx="2128" heightpx="600" widthpct="100"></df-md-img>
 
 **Left Arrow** or **Down Arrow** decrease the value by one step.
 
-<df-md-img containmode url="/assets/img/components/slider/accessibility/arrow_left_down_light.webp" darkurl="/assets/img/components/slider/accessibility/arrow_left_down_dark.webp" alt="Left Arrow or Down Arrow decrease the value" widthpx="2128" heightpx="600" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/slider/accessibility/arrow_left_down_light.webp" darkurl="assets/img/components/slider/accessibility/arrow_left_down_dark.webp" alt="Left Arrow or Down Arrow decrease the value" widthpx="2128" heightpx="600" widthpct="100"></df-md-img>
 
 **Home** moves the Slider to the minimum allowed value. **End** moves the Slider to the maximum allowed value.
 
-<df-md-img containmode url="/assets/img/components/slider/accessibility/home_end_light.webp" darkurl="/assets/img/components/slider/accessibility/home_end_dark.webp" alt="Home and End move to minimum and maximum values" widthpx="2128" heightpx="936" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/slider/accessibility/home_end_light.webp" darkurl="assets/img/components/slider/accessibility/home_end_dark.webp" alt="Home and End move to minimum and maximum values" widthpx="2128" heightpx="936" widthpct="100"></df-md-img>
 
 **Page Up** increases the value by a larger increment, recommended as 10% of the Slider range. **Page Down** (optional) decreases the value by a larger increment, recommended as 10% of the Slider range.
 
-<df-md-img containmode url="/assets/img/components/slider/accessibility/page_up_down_light.webp" darkurl="/assets/img/components/slider/accessibility/page_up_down_dark.webp" alt="Page Up and Page Down increase and decrease by a larger increment" widthpx="2128" heightpx="936" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/slider/accessibility/page_up_down_light.webp" darkurl="assets/img/components/slider/accessibility/page_up_down_dark.webp" alt="Page Up and Page Down increase and decrease by a larger increment" widthpx="2128" heightpx="936" widthpct="100"></df-md-img>
 
 # Accessible label
 

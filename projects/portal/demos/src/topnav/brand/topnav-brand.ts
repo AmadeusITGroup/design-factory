@@ -15,7 +15,11 @@ import { DfAppContainer, DfTopNav, DfTopNavBrand, DfTopNavBrandLinkContent } fro
         >
           @if (showCustomLink()) {
             <ng-template dfTopNavBrandLinkContent>
-              <div aria-hidden="true" class="outpayced-logo"></div>
+              <div
+                aria-hidden="true"
+                class="outpayced-logo"
+                [style.mask-image]="'url(assets/img/components/topnav/demos/brand/outpayced-logo.svg)'"
+              ></div>
               <span>Checkout</span>
             </ng-template>
           }
@@ -42,7 +46,6 @@ import { DfAppContainer, DfTopNav, DfTopNavBrand, DfTopNavBrandLinkContent } fro
     .outpayced-logo {
       width: 97px;
       height: 30px;
-      mask-image: url('/assets/img/components/topnav/demos/brand/outpayced-logo.svg');
       background-color: currentColor;
     }
   `,

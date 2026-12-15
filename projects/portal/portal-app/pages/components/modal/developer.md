@@ -249,7 +249,7 @@ Modal becomes a bottom sheet and uses the available width, regardless of the wid
 
 <df-demo-modal-mobile-wrapped
 layout="compact"
-url="/demos/modal-mobile"
+url="demos/modal-mobile"
 height="640"
 viewportwidth="390"
 />

@@ -27,7 +27,7 @@ Focus does not move from tab to tab using the tab key; The arrow keys handle tab
 
 Space/Enter activates the focused tab and displays its associated content panel.
 
-<df-md-img containmode url="/assets/img/components/tabset/accessibility/enter_light.webp" darkurl="/assets/img/components/tabset/accessibility/enter_dark.webp" alt="Space and Enter activation in Tabset" widthpx="1300" heightpx="1084" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tabset/accessibility/enter_light.webp" darkurl="assets/img/components/tabset/accessibility/enter_dark.webp" alt="Space and Enter activation in Tabset" widthpx="1300" heightpx="1084" widthpct="100"></df-md-img>
 
 ## Arrow keys
 
@@ -36,18 +36,18 @@ Right Arrow moves focus to the next enabled tab in the tablist.
 
 Left and Right Arrow reverse direction in right-to-left layouts. Up and Down Arrow keep their normal browser scrolling behavior.
 
-<df-md-img containmode url="/assets/img/components/tabset/accessibility/arrow_previous_light.webp" darkurl="/assets/img/components/tabset/accessibility/arrow_previous_dark.webp" alt="Previous tab arrow key navigation in Tabset" widthpx="1300" heightpx="1084" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tabset/accessibility/arrow_previous_light.webp" darkurl="assets/img/components/tabset/accessibility/arrow_previous_dark.webp" alt="Previous tab arrow key navigation in Tabset" widthpx="1300" heightpx="1084" widthpct="100"></df-md-img>
 
-<df-md-img containmode url="/assets/img/components/tabset/accessibility/arrow_next_light.webp" darkurl="/assets/img/components/tabset/accessibility/arrow_next_dark.webp" alt="Next tab arrow key navigation in Tabset" widthpx="1300" heightpx="1084" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tabset/accessibility/arrow_next_light.webp" darkurl="assets/img/components/tabset/accessibility/arrow_next_dark.webp" alt="Next tab arrow key navigation in Tabset" widthpx="1300" heightpx="1084" widthpct="100"></df-md-img>
 
 ## Home and End
 
 Home moves focus to the first enabled tab.
 End moves focus to the last enabled tab.
 
-<df-md-img containmode url="/assets/img/components/tabset/accessibility/home_light.webp" darkurl="/assets/img/components/tabset/accessibility/home_dark.webp" alt="Home key navigation in Tabset" widthpx="1300" heightpx="1084" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tabset/accessibility/home_light.webp" darkurl="assets/img/components/tabset/accessibility/home_dark.webp" alt="Home key navigation in Tabset" widthpx="1300" heightpx="1084" widthpct="100"></df-md-img>
 
-<df-md-img containmode url="/assets/img/components/tabset/accessibility/end_light.webp" darkurl="/assets/img/components/tabset/accessibility/end_dark.webp" alt="End key navigation in Tabset" widthpx="1300" heightpx="1084" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tabset/accessibility/end_light.webp" darkurl="assets/img/components/tabset/accessibility/end_dark.webp" alt="End key navigation in Tabset" widthpx="1300" heightpx="1084" widthpct="100"></df-md-img>
 
 ## Delete
 
@@ -55,11 +55,11 @@ Delete requests closing the focused, enabled, closable tab. The application deci
 
 When a focused tab is removed, focus moves to the next enabled tab, or the previous one if none follows. If none remain, the application must move focus outside the tabset.
 
-<df-md-img containmode url="/assets/img/components/tabset/accessibility/delete_light.webp" darkurl="/assets/img/components/tabset/accessibility/delete_dark.webp" alt="Delete key closing a focused tab in Tabset" widthpx="1300" heightpx="1084" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tabset/accessibility/delete_light.webp" darkurl="assets/img/components/tabset/accessibility/delete_dark.webp" alt="Delete key closing a focused tab in Tabset" widthpx="1300" heightpx="1084" widthpct="100"></df-md-img>
 
 # Reading order
 
-<df-md-img containmode url="/assets/img/components/tabset/accessibility/reading_order_light.webp" darkurl="/assets/img/components/tabset/accessibility/reading_order_dark.webp" alt="Tabset reading order" widthpx="1576" heightpx="680" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tabset/accessibility/reading_order_light.webp" darkurl="assets/img/components/tabset/accessibility/reading_order_dark.webp" alt="Tabset reading order" widthpx="1576" heightpx="680" widthpct="100"></df-md-img>
 
 Screen readers encounter the Tabset elements in DOM order:
 

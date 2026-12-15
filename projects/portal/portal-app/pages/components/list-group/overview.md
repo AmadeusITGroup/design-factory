@@ -4,7 +4,7 @@ order: 0
 
 ## General usage
 
-<df-md-img containmode url="/assets/img/components/list-group/overview/generalusage_light.webp" darkurl="/assets/img/components/list-group/overview/generalusage_dark.webp" alt="List group general usage" widthpx="728" heightpx="462" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/list-group/overview/generalusage_light.webp" darkurl="assets/img/components/list-group/overview/generalusage_dark.webp" alt="List group general usage" widthpx="728" heightpx="462" widthpct="100"></df-md-img>
 
 List group organizes related content into a vertical, structured collection of rows. It provides a consistent way to present information, entities, and actions while supporting a variety of content types, including text, icons, avatars, badges, and metadata. Depending on the use case, list groups can serve either informational purposes or support user interaction, such as selection and item-level actions.
 

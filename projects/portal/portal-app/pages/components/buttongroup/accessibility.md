@@ -21,7 +21,7 @@ Button groups must be fully operable using a keyboard alone. The navigation mode
 
 ## Tab / Shift+Tab — Moving inside groups
 
-<df-md-img url="/assets/img/components/buttongroup/accessibility/tab_shift_light.webp" darkurl="/assets/img/components/buttongroup/accessibility/tab_shift_dark.webp" alt="Tab and Shift+Tab navigation in button groups" widthpx="845" heightpx="276" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/buttongroup/accessibility/tab_shift_light.webp" darkurl="assets/img/components/buttongroup/accessibility/tab_shift_dark.webp" alt="Tab and Shift+Tab navigation in button groups" widthpx="845" heightpx="276" widthpct="100"></df-md-img>
 
 For all configurations except "Radio": each button is a separate tab stop. Tab moves focus forward through the group; Shift+Tab moves it backward.
 
@@ -31,15 +31,15 @@ For "Radio" button group configurations: only the currently active button is acc
 
 ### Dropdown
 
-<df-md-img url="/assets/img/components/buttongroup/accessibility/arrow_keys_dropdown_light.webp" darkurl="/assets/img/components/buttongroup/accessibility/arrow_keys_dropdown_dark.webp" alt="Arrow keys navigation in dropdown button groups" widthpx="845" heightpx="373" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/buttongroup/accessibility/arrow_keys_dropdown_light.webp" darkurl="assets/img/components/buttongroup/accessibility/arrow_keys_dropdown_dark.webp" alt="Arrow keys navigation in dropdown button groups" widthpx="845" heightpx="373" widthpct="100"></df-md-img>
 
 ### Radio group
 
-<df-md-img url="/assets/img/components/buttongroup/accessibility/arrow_keys_radio_group_light.webp" darkurl="/assets/img/components/buttongroup/accessibility/arrow_keys_radio_group_dark.webp" alt="Arrow keys navigation in radio button groups" widthpx="1690" heightpx="464" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/buttongroup/accessibility/arrow_keys_radio_group_light.webp" darkurl="assets/img/components/buttongroup/accessibility/arrow_keys_radio_group_dark.webp" alt="Arrow keys navigation in radio button groups" widthpx="1690" heightpx="464" widthpct="100"></df-md-img>
 
 ## Enter / Space - Triggering the action
 
-<df-md-img url="/assets/img/components/buttongroup/accessibility/enter_space_light.webp" darkurl="/assets/img/components/buttongroup/accessibility/enter_space_dark.webp" alt="Enter and Space activation in button groups" widthpx="1690" heightpx="344" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/buttongroup/accessibility/enter_space_light.webp" darkurl="assets/img/components/buttongroup/accessibility/enter_space_dark.webp" alt="Enter and Space activation in button groups" widthpx="1690" heightpx="344" widthpct="100"></df-md-img>
 
 When a button is focused, `Enter` or `Space` activates it.
 

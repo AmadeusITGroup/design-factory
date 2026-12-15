@@ -20,9 +20,9 @@ SideNav has two main elements:
 
 Both of these elements can contain icon, although it is allowed only on the root level (not nested). When collapsed the presense of the icon impacts the display by showing only respecive icon and having a bigger width. Below you can observe examples with and without icons respectively.
 
-<df-demo-sidenav-basic-with-icon-wrapped title="Example with icon" url="/demos/sidenav-basic-with-icon" height="500" />
+<df-demo-sidenav-basic-with-icon-wrapped title="Example with icon" url="demos/sidenav-basic-with-icon" height="500" />
 
-<df-demo-sidenav-basic-no-icon-wrapped title="Example without icon" url="/demos/sidenav-basic-no-icon" height="500" />
+<df-demo-sidenav-basic-no-icon-wrapped title="Example without icon" url="demos/sidenav-basic-no-icon" height="500" />
 
 ## Link navigation modes
 

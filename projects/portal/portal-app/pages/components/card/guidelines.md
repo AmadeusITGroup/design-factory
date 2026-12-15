@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img containmode url="/assets/img/components/card/guidelines/anatomy_light.webp" darkurl="/assets/img/components/card/guidelines/anatomy_dark.webp" alt="Anatomy of the card" widthpx="1166" heightpx="1027" widthpct="100" />
+<df-md-img containmode url="assets/img/components/card/guidelines/anatomy_light.webp" darkurl="assets/img/components/card/guidelines/anatomy_dark.webp" alt="Anatomy of the card" widthpx="1166" heightpx="1027" widthpct="100" />
 
 - **Image (1):** Provides visual context and supports the Card's meaning.
 - **Header (2):** Introduces the Card and can contain a title, subtitle, badge, or status information that helps users understand the content at a glance. It can also contains Radio and Checkbox controls.
@@ -17,7 +17,7 @@ order: 1
 
 Use this variant when the primary goal is to present information in a structured and easy-to-scan format. It can be used to display content, summaries, or statuses.
 
-<df-md-img containmode url="/assets/img/components/card/guidelines/basic_light.webp" darkurl="/assets/img/components/card/guidelines/basic_dark.webp" alt="Basic Card variant" widthpx="910" heightpx="984" widthpct="100" />
+<df-md-img containmode url="assets/img/components/card/guidelines/basic_light.webp" darkurl="assets/img/components/card/guidelines/basic_dark.webp" alt="Basic Card variant" widthpx="910" heightpx="984" widthpct="100" />
 
 <df-md-col-2>
 <df-md-dos>
@@ -38,7 +38,7 @@ Use this variant when the primary goal is to present information in a structured
 
 Use this variant when users are expected to interact with a specific action rather than the entire Card.
 
-<df-md-img containmode url="/assets/img/components/card/guidelines/with_call_to_action_light.webp" darkurl="/assets/img/components/card/guidelines/with_call_to_action_dark.webp" alt="Card with call to action variant" widthpx="910" heightpx="888" widthpct="100" />
+<df-md-img containmode url="assets/img/components/card/guidelines/with_call_to_action_light.webp" darkurl="assets/img/components/card/guidelines/with_call_to_action_dark.webp" alt="Card with call to action variant" widthpx="910" heightpx="888" widthpct="100" />
 
 <df-md-col-2>
 <df-md-dos>
@@ -62,7 +62,7 @@ Use this variant when users are expected to interact with a specific action rath
 
 Use this variant when the entire Card acts as a navigation or action trigger.
 
-<df-md-img containmode url="/assets/img/components/card/guidelines/as_a_button_light.webp" darkurl="/assets/img/components/card/guidelines/as_a_button_dark.webp" alt="Card as a button variant" widthpx="910" heightpx="632" widthpct="100" />
+<df-md-img containmode url="assets/img/components/card/guidelines/as_a_button_light.webp" darkurl="assets/img/components/card/guidelines/as_a_button_dark.webp" alt="Card as a button variant" widthpx="910" heightpx="632" widthpct="100" />
 
 <df-md-col-2>
 <df-md-dos>
@@ -84,7 +84,7 @@ Use this variant when the entire Card acts as a navigation or action trigger.
 
 Use this variant when users need to select multiple options from a collection of Cards. The Card provides enough context to help users evaluate each option independently while supporting a clear multi-selection experience.
 
-<df-md-img containmode url="/assets/img/components/card/guidelines/as_a_checkbox_light.webp" darkurl="/assets/img/components/card/guidelines/as_a_checkbox_dark.webp" alt="Card as a checkbox variant" widthpx="910" heightpx="864" widthpct="100" />
+<df-md-img containmode url="assets/img/components/card/guidelines/as_a_checkbox_light.webp" darkurl="assets/img/components/card/guidelines/as_a_checkbox_dark.webp" alt="Card as a checkbox variant" widthpx="910" heightpx="864" widthpct="100" />
 
 <df-md-col-2>
 <df-md-dos>
@@ -113,7 +113,7 @@ The Checkbox control can be visually hidden while preserving the underlying chec
 
 Use this variant when the Card represents a choice within a mutually exclusive set of options. The Card provides additional context around each option, helping users compare alternatives while making a single selection. This pattern is particularly valuable when options contain more information than a traditional radio button can accommodate.
 
-<df-md-img containmode url="/assets/img/components/card/guidelines/as_a_radio_button_light.webp" darkurl="/assets/img/components/card/guidelines/as_a_radio_button_dark.webp" alt="Card as a radio button variant" widthpx="910" heightpx="864" widthpct="100" />
+<df-md-img containmode url="assets/img/components/card/guidelines/as_a_radio_button_light.webp" darkurl="assets/img/components/card/guidelines/as_a_radio_button_dark.webp" alt="Card as a radio button variant" widthpx="910" heightpx="864" widthpct="100" />
 
 <df-md-col-2>
 <df-md-dos>
@@ -141,7 +141,7 @@ The Radio control can be visually hidden while preserving the underlying checkbo
 
 Cards support different visual states to communicate availability, selection, and interaction. The states applied depend on the Card variant and its purpose.
 
-<df-md-img containmode url="/assets/img/components/card/guidelines/states_light.webp" darkurl="/assets/img/components/card/guidelines/states_dark.webp" alt="Card states" widthpx="910" heightpx="1460" widthpct="100" />
+<df-md-img containmode url="assets/img/components/card/guidelines/states_light.webp" darkurl="assets/img/components/card/guidelines/states_dark.webp" alt="Card states" widthpx="910" heightpx="1460" widthpct="100" />
 
 - **Default:** Shows an available option or action before interaction.
 - **Hovered:** Provides pointer feedback. In a call-to-action card, the Button or Link provides its own feedback.

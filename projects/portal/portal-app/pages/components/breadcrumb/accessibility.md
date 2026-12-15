@@ -8,7 +8,7 @@ order: 4
 
 All Breadcrumb items must be reachable by keyboard. The **Tab** key moves focus through the items in natural document order. Each focusable item must display a visible focus indicator that meets WCAG 2.2 AA contrast requirements. Focus must not be trapped or unexpectedly lost after activation.
 
-<df-md-img url="/assets/img/components/breadcrumb/accessibility/keyboard_light.webp" darkurl="/assets/img/components/breadcrumb/accessibility/keyboard_dark.webp" alt="Breadcrumb keyboard focus" widthpx="845" heightpx="84" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/breadcrumb/accessibility/keyboard_light.webp" darkurl="assets/img/components/breadcrumb/accessibility/keyboard_dark.webp" alt="Breadcrumb keyboard focus" widthpx="845" heightpx="84" widthpct="100"></df-md-img>
 
 ## Keyboard activation
 

@@ -10,7 +10,7 @@ The input area is a configurable slot that can hold any of the sub-components li
 
 # Anatomy
 
-<df-md-img containmode url="/assets/img/components/checkbox/guidelines/anatomy_light.webp" darkurl="/assets/img/components/checkbox/guidelines/anatomy_dark.webp" alt="Checkbox anatomy" widthpx="480" heightpx="384" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/guidelines/anatomy_light.webp" darkurl="assets/img/components/checkbox/guidelines/anatomy_dark.webp" alt="Checkbox anatomy" widthpx="480" heightpx="384" widthpct="100"></df-md-img>
 
 - **Checkbox box (1)** is the square selection indicator. It displays one of three visual states: empty (unchecked), a checkmark icon (checked), or a horizontal dash (**indeterminate**). The box has a visible border in default state and a filled background when checked or **indeterminate**.
 - **Label (2)** is the text displayed next to the checkbox box. It describes the option the user is selecting. The label is always visible and clickable, tapping or clicking the label toggles the checkbox state.
@@ -23,25 +23,25 @@ The Checkbox supports the following **configurations**:
 
 The **default state** when no selection has been made.
 
-<df-md-img containmode url="/assets/img/components/checkbox/guidelines/config_unchecked_light.webp" darkurl="/assets/img/components/checkbox/guidelines/config_unchecked_dark.webp" alt="Unchecked checkbox" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/guidelines/config_unchecked_light.webp" darkurl="assets/img/components/checkbox/guidelines/config_unchecked_dark.webp" alt="Unchecked checkbox" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
 
 ## Checked
 
 The **selected state**. The checkbox shows a checkmark icon.
 
-<df-md-img containmode url="/assets/img/components/checkbox/guidelines/config_checked_light.webp" darkurl="/assets/img/components/checkbox/guidelines/config_checked_dark.webp" alt="Checked checkbox" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/guidelines/config_checked_light.webp" darkurl="assets/img/components/checkbox/guidelines/config_checked_dark.webp" alt="Checked checkbox" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
 
 ## Indeterminate
 
 A **partial state** used in parent-child hierarchies when only some child items are selected.
 
-<df-md-img containmode url="/assets/img/components/checkbox/guidelines/config_indeterminate_light.webp" darkurl="/assets/img/components/checkbox/guidelines/config_indeterminate_dark.webp" alt="Indeterminate checkbox" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/guidelines/config_indeterminate_light.webp" darkurl="assets/img/components/checkbox/guidelines/config_indeterminate_dark.webp" alt="Indeterminate checkbox" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
 
 ## Self mandatory
 
 A **required checkbox state**. Requirement is visually communicated and validated by the **parent form field**.
 
-<df-md-img containmode url="/assets/img/components/checkbox/guidelines/config_mandatory_light.webp" darkurl="/assets/img/components/checkbox/guidelines/config_mandatory_dark.webp" alt="Mandatory checkbox" widthpx="270" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/guidelines/config_mandatory_light.webp" darkurl="assets/img/components/checkbox/guidelines/config_mandatory_dark.webp" alt="Mandatory checkbox" widthpx="270" heightpx="176" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -64,7 +64,7 @@ A **required checkbox state**. Requirement is visually communicated and validate
 
 A **Checkbox Group** is a container that wraps multiple Checkbox items into a cohesive **multi-selection control**. Unlike a **Radio Button Group**, a Checkbox Group allows the user to select any number of options, zero, one, or many, simultaneously.
 
-<df-md-img containmode url="/assets/img/components/checkbox/guidelines/config_group_proposer_light.webp" darkurl="/assets/img/components/checkbox/guidelines/config_group_proposer_dark.webp" alt="Checkbox group" widthpx="564" heightpx="400" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/guidelines/config_group_proposer_light.webp" darkurl="assets/img/components/checkbox/guidelines/config_group_proposer_dark.webp" alt="Checkbox group" widthpx="564" heightpx="400" widthpct="100"></df-md-img>
 
 ## How it works
 
@@ -89,15 +89,15 @@ When **validation fails**, for example, no option is selected in a required grou
 
 ## Medium (default)
 
-<df-md-img containmode url="/assets/img/components/checkbox/guidelines/size_medium_light.webp" darkurl="/assets/img/components/checkbox/guidelines/size_medium_dark.webp" alt="Checkbox medium size" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/guidelines/size_medium_light.webp" darkurl="assets/img/components/checkbox/guidelines/size_medium_dark.webp" alt="Checkbox medium size" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
 
 ## Small
 
-<df-md-img containmode url="/assets/img/components/checkbox/guidelines/size_small_light.webp" darkurl="/assets/img/components/checkbox/guidelines/size_small_dark.webp" alt="Checkbox small size" widthpx="240" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/guidelines/size_small_light.webp" darkurl="assets/img/components/checkbox/guidelines/size_small_dark.webp" alt="Checkbox small size" widthpx="240" heightpx="176" widthpct="100"></df-md-img>
 
 ## Large
 
-<df-md-img containmode url="/assets/img/components/checkbox/guidelines/size_large_light.webp" darkurl="/assets/img/components/checkbox/guidelines/size_large_dark.webp" alt="Checkbox large size" widthpx="267" heightpx="182" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/guidelines/size_large_light.webp" darkurl="assets/img/components/checkbox/guidelines/size_large_dark.webp" alt="Checkbox large size" widthpx="267" heightpx="182" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -121,25 +121,25 @@ When **validation fails**, for example, no option is selected in a required grou
 
 The resting state of the Checkbox, ready for user interaction. The checkbox box has a **neutral border** and the label text is fully readable. The user can click, tap, or use keyboard to toggle the selection. This is the initial state for every Checkbox on page load.
 
-<df-md-img containmode url="/assets/img/components/checkbox/guidelines/state_default_light.webp" darkurl="/assets/img/components/checkbox/guidelines/state_default_dark.webp" alt="Checkbox default state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/guidelines/state_default_light.webp" darkurl="assets/img/components/checkbox/guidelines/state_default_dark.webp" alt="Checkbox default state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
 
 ## Error
 
 Activated when **validation fails**, for example, when a required Checkbox is left unchecked on form submission. The checkbox border turns red to draw attention, and the parent Form Field displays an **error message**. The checkbox remains interactive so the user can correct the issue immediately.
 
-<df-md-img containmode url="/assets/img/components/checkbox/guidelines/state_error_light.webp" darkurl="/assets/img/components/checkbox/guidelines/state_error_dark.webp" alt="Checkbox error state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/guidelines/state_error_light.webp" darkurl="assets/img/components/checkbox/guidelines/state_error_dark.webp" alt="Checkbox error state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
 
 ## Disabled
 
 The checkbox is **non-interactive** and visually dimmed. The user cannot focus, click, or toggle it. Used when an option is temporarily unavailable due to a condition, permission, or dependency on another field. Both unchecked and checked checkboxes can be disabled.
 
-<df-md-img containmode url="/assets/img/components/checkbox/guidelines/state_disabled_light.webp" darkurl="/assets/img/components/checkbox/guidelines/state_disabled_dark.webp" alt="Checkbox disabled state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/guidelines/state_disabled_light.webp" darkurl="assets/img/components/checkbox/guidelines/state_disabled_dark.webp" alt="Checkbox disabled state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
 
 ## Focused
 
 The checkbox has **keyboard focus**, indicated by a visible **focus ring** around the checkbox box. The user can toggle the selection using the Space key. Focus states exist for both Default and Error modes, ensuring keyboard users always know which element is active.
 
-<df-md-img containmode url="/assets/img/components/checkbox/guidelines/state_focused_light.webp" darkurl="/assets/img/components/checkbox/guidelines/state_focused_dark.webp" alt="Checkbox focused state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/checkbox/guidelines/state_focused_light.webp" darkurl="assets/img/components/checkbox/guidelines/state_focused_dark.webp" alt="Checkbox focused state" widthpx="254" heightpx="176" widthpct="100"></df-md-img>
 
 # Parent element
 

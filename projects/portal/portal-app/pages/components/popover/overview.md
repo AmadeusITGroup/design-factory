@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="/assets/img/components/popover/overview/generalusage_light_2x.webp" darkurl="/assets/img/components/popover/overview/generalusage_dark_2x.webp" alt="A Popover displaying a list of airline options" widthpx="792" heightpx="618" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/popover/overview/generalusage_light_2x.webp" darkurl="assets/img/components/popover/overview/generalusage_dark_2x.webp" alt="A Popover displaying a list of airline options" widthpx="792" heightpx="618" widthpct="100"></df-md-img>
 
 **Popovers present supplementary information or actions** associated with an interface element. They are used to provide additional context, details, guidance, or supporting content while preserving the user's current context. Popovers appear on demand and remain visually connected to their trigger.
 

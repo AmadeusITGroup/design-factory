@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="/assets/img/components/card/overview/general_usage_light.webp" darkurl="/assets/img/components/card/overview/general_usage_dark.webp" alt="Card general usage" widthpx="1778" heightpx="984" widthpct="100" />
+<df-md-img containmode url="assets/img/components/card/overview/general_usage_light.webp" darkurl="assets/img/components/card/overview/general_usage_dark.webp" alt="Card general usage" widthpx="1778" heightpx="984" widthpct="100" />
 
 Cards help users quickly understand and compare content by presenting it in a **consistent structure with a clear hierarchy**. They are particularly useful for displaying collections of content or information that can be consumed independently from the rest of the page.
 

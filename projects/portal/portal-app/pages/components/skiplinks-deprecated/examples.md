@@ -1,4 +1,4 @@
-<df-demo-skiplinks-deprecated-basic-wrapped url="/demos/skiplinks-basic" height="300"></df-demo-skiplinks-deprecated-basic-wrapped>
+<df-demo-skiplinks-deprecated-basic-wrapped url="demos/skiplinks-basic" height="300"></df-demo-skiplinks-deprecated-basic-wrapped>
 
 <df-md-col-2>
 <df-md-dos>

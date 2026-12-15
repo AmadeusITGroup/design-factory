@@ -3,7 +3,7 @@ hidden: true
 order: 1000
 ---
 
-<df-demo-drawer-overlay-basic-wrapped url="/demos/drawer-overlay-basic" height="500" />
+<df-demo-drawer-overlay-basic-wrapped url="demos/drawer-overlay-basic" height="500" />
 
 <df-md-col-2>
 <df-md-dos>
@@ -20,4 +20,4 @@ order: 1000
 </df-md-donts>
 </df-md-col-2>
 
-<df-demo-drawer-inline-basic-wrapped url="/demos/drawer-inline-basic" height="500" />
+<df-demo-drawer-inline-basic-wrapped url="demos/drawer-inline-basic" height="500" />

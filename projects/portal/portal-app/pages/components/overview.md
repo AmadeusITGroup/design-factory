@@ -20,10 +20,10 @@ They represent re-useable interface elements, such as buttons, input fields or c
 </div>
 <div class="mx-6 mx-lg-0 component-overview-header-container" aria-hidden="true">
     <picture>
-        <source media="(min-width: 992px)" srcset="/assets/img/components/overview/header-lg.webp" />
+        <source media="(min-width: 992px)" srcset="assets/img/components/overview/header-lg.webp" />
         <img
             class="overview-header"
-            src="/assets/img/components/overview/header.webp"
+            src="assets/img/components/overview/header.webp"
             alt="Component Overview header"
         />
     </picture>

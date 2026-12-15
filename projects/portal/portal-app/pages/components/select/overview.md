@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="/assets/img/components/select/overview/general_usage_light.webp" darkurl="/assets/img/components/select/overview/general_usage_dark.webp" alt="Select general usage" widthpx="1444" heightpx="832" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/select/overview/general_usage_light.webp" darkurl="assets/img/components/select/overview/general_usage_dark.webp" alt="Select general usage" widthpx="1444" heightpx="832" widthpct="100"></df-md-img>
 
 Use **Select** when users need to choose one or more values from a predefined list. It works well inside forms when a visible list would take too much space, and replaces free-text entry when only known values are valid.
 

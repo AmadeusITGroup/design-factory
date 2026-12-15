@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img url="/assets/img/components/drawer/overview/generalusage_light.webp" darkurl="/assets/img/components/drawer/overview/generalusage_dark.webp" alt="Drawer component general usage" widthpx="1144" heightpx="840" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/drawer/overview/generalusage_light.webp" darkurl="assets/img/components/drawer/overview/generalusage_dark.webp" alt="Drawer component general usage" widthpx="1144" heightpx="840" widthpct="100"></df-md-img>
 
 The Drawer component is a sliding panel designed to present contextual or secondary content without disrupting the user's primary workflow. It appears from one edge of the screen and provides a space for tasks such as viewing details, filling in a form, adjusting settings, or applying filters.
 

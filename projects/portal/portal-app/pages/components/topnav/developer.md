@@ -14,7 +14,7 @@ The first part of a TopNav is the brand, which is used to display the product lo
 
 The default behavior is showing Amadeus as the brand company, but it can be customized by providing a custom template with the `dfTopNavBrandLinkContent` directive.
 
-<df-demo-topnav-brand-wrapped layout="compact" url="/demos/topnav-brand" height="250" />
+<df-demo-topnav-brand-wrapped layout="compact" url="demos/topnav-brand" height="250" />
 
 # Navigation
 
@@ -25,13 +25,13 @@ This behavior can be overriden by setting the `superheader` input of the topnav.
 
 This first example showcases a flat navigation i.e. only root links.
 
-<df-demo-topnav-navigation-flat-wrapped layout="compact" url="/demos/topnav-navigation-flat" height="270" />
+<df-demo-topnav-navigation-flat-wrapped layout="compact" url="demos/topnav-navigation-flat" height="270" />
 
 This second example showcases a tree navigation i.e. links with sub-links.
 
 You can set the input `mode` to `dropdown` in order to show dropdowns instead of a sidenav on desktop. Note that this is only supported for a navigation nesting level of two or less.
 
-<df-demo-topnav-navigation-tree-wrapped layout="compact" url="/demos/topnav-navigation-tree" height="270" />
+<df-demo-topnav-navigation-tree-wrapped layout="compact" url="demos/topnav-navigation-tree" height="270" />
 
 # Quick actions
 
@@ -50,10 +50,10 @@ You can also use:
 - `DfTopNavQuickAction` for full control over the quick action content.
 - `DfTopNavQuickActionThemePicker` to setup a light / dark mode picker
 
-<df-demo-topnav-quick-actions-wrapped layout="compact" url="/demos/topnav-quick-actions" height="270" />
+<df-demo-topnav-quick-actions-wrapped layout="compact" url="demos/topnav-quick-actions" height="270" />
 
 # Environment banner
 
 The environment banner is used to display the current environment of the application, such as "Test Environment" or "Production Environment".
 
-<df-demo-topnav-environment-banner-wrapped layout="compact" url="/demos/topnav-environment-banner" height="270" />
+<df-demo-topnav-environment-banner-wrapped layout="compact" url="demos/topnav-environment-banner" height="270" />

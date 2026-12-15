@@ -19,7 +19,7 @@ When the user activates a page link or navigation button, the page content updat
 
 Focus reaches the Pagination during normal Tab navigation through the page. The first focusable element (typically the Fisrt page button) receives focus in DOM order. When the active page is page 1, the first focus goes to that page as the first/previous page buttons become inactive.
 
-<df-md-img containmode url="/assets/img/components/pagination/accessibility/keyboard_first_focus_light.webp" darkurl="/assets/img/components/pagination/accessibility/keyboard_first_focus_dark.webp" alt="Pagination keyboard first focus" widthpx="840" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/pagination/accessibility/keyboard_first_focus_light.webp" darkurl="assets/img/components/pagination/accessibility/keyboard_first_focus_dark.webp" alt="Pagination keyboard first focus" widthpx="840" heightpx="200" widthpct="100"></df-md-img>
 
 ## Tab key
 
@@ -28,7 +28,7 @@ Focus reaches the Pagination during normal Tab navigation through the page. The 
 - Focus follows the natural DOM order: Previous button, page number links, Next button.
 - No focus trap is applied. The user can Tab out of the Pagination to continue navigating the page.
 
-<df-md-img containmode url="/assets/img/components/pagination/accessibility/keyboard_tab_light.webp" darkurl="/assets/img/components/pagination/accessibility/keyboard_tab_dark.webp" alt="Pagination keyboard tab behavior" widthpx="840" heightpx="550" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/pagination/accessibility/keyboard_tab_light.webp" darkurl="assets/img/components/pagination/accessibility/keyboard_tab_dark.webp" alt="Pagination keyboard tab behavior" widthpx="840" heightpx="550" widthpct="100"></df-md-img>
 
 ## Enter / Space
 
@@ -37,14 +37,14 @@ Focus reaches the Pagination during normal Tab navigation through the page. The 
 - When activation moves to the first or last page and disables the focused navigation control, focus moves to the
   current page control. In input variants, focus moves to the page input instead.
 
-<df-md-img containmode url="/assets/img/components/pagination/accessibility/keyboard_enter_space_light.webp" darkurl="/assets/img/components/pagination/accessibility/keyboard_enter_space_dark.webp" alt="Pagination keyboard enter and space behavior" widthpx="840" heightpx="558" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/pagination/accessibility/keyboard_enter_space_light.webp" darkurl="assets/img/components/pagination/accessibility/keyboard_enter_space_dark.webp" alt="Pagination keyboard enter and space behavior" widthpx="840" heightpx="558" widthpct="100"></df-md-img>
 
 # Reading order
 
 Screen readers encounter the Pagination in DOM order during page traversal. The reading order follows the visual layout:  
 First page button then Previous page button (1), Page number items including current page indicator (2), Next then Last page button
 
-<df-md-img containmode url="/assets/img/components/pagination/accessibility/reading_order_light.webp" darkurl="/assets/img/components/pagination/accessibility/reading_order_dark.webp" alt="Pagination reading order" widthpx="840" heightpx="354" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/pagination/accessibility/reading_order_light.webp" darkurl="assets/img/components/pagination/accessibility/reading_order_dark.webp" alt="Pagination reading order" widthpx="840" heightpx="354" widthpct="100"></df-md-img>
 
 # Regions or landmarks
 

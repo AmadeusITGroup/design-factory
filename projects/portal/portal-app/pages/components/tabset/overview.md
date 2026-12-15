@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="/assets/img/components/tabset/overview/general_usage_light.webp" darkurl="/assets/img/components/tabset/overview/general_usage_dark.webp" alt="Tabset general usage" widthpx="1300" heightpx="518" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tabset/overview/general_usage_light.webp" darkurl="assets/img/components/tabset/overview/general_usage_dark.webp" alt="Tabset general usage" widthpx="1300" heightpx="518" widthpct="100"></df-md-img>
 
 Use a Tabset when you need to:
 

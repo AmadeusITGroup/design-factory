@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img containmode url="/assets/img/components/popover/guidelines/anatomy_light_2x.webp" darkurl="/assets/img/components/popover/guidelines/anatomy_dark_2x.webp" alt="Popover anatomy showing the title, body text, and action link numbered one, two, and three" widthpx="1062" heightpx="398" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/popover/guidelines/anatomy_light_2x.webp" darkurl="assets/img/components/popover/guidelines/anatomy_dark_2x.webp" alt="Popover anatomy showing the title, body text, and action link numbered one, two, and three" widthpx="1062" heightpx="398" widthpct="100"></df-md-img>
 
 - **Title (1)**: A heading naming the subject. Optional.
 - **Body (2)**: Contextual explanatory text. Optional when other content provides the complete message.
@@ -16,7 +16,7 @@ order: 1
 
 Default type only shows contextual information related to the triggering element. Here the Popover serves as a lightweight preview or summary without requiring any follow-up action.
 
-<df-md-img containmode url="/assets/img/components/popover/guidelines/default_light_2x.webp" darkurl="/assets/img/components/popover/guidelines/default_dark_2x.webp" alt="A Popover with a title and body text and no action link" widthpx="808" heightpx="340" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/popover/guidelines/default_light_2x.webp" darkurl="assets/img/components/popover/guidelines/default_dark_2x.webp" alt="A Popover with a title and body text and no action link" widthpx="808" heightpx="340" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -36,7 +36,7 @@ Default type only shows contextual information related to the triggering element
 
 Allows users to go beyond the information displayed in the Popover. The action provides access to additional content or a more complete experience while keeping the Popover focused on a short summary.
 
-<df-md-img containmode url="/assets/img/components/popover/guidelines/withaction_light_2x.webp" darkurl="/assets/img/components/popover/guidelines/withaction_dark_2x.webp" alt="A Popover containing a title, body text, and an action link" widthpx="808" heightpx="396" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/popover/guidelines/withaction_light_2x.webp" darkurl="assets/img/components/popover/guidelines/withaction_dark_2x.webp" alt="A Popover containing a title, body text, and an action link" widthpx="808" heightpx="396" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -57,7 +57,7 @@ Allows users to go beyond the information displayed in the Popover. The action p
 
 While the default Popover covers the most common use cases, custom content can be used to display richer information such as media, metadata, contact details, statuses, or structured layouts while maintaining the same Popover behavior and interaction patterns.
 
-<df-md-img containmode url="/assets/img/components/popover/guidelines/custom_light_2x.webp" darkurl="/assets/img/components/popover/guidelines/custom_dark_2x.webp" alt="A custom Popover displaying a list of airline options and additional contextual text" widthpx="792" heightpx="618" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/popover/guidelines/custom_light_2x.webp" darkurl="assets/img/components/popover/guidelines/custom_dark_2x.webp" alt="A custom Popover displaying a list of airline options and additional contextual text" widthpx="792" heightpx="618" widthpct="100"></df-md-img>
 
 # Sizes
 

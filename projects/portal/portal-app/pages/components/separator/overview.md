@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img url="/assets/img/components/separator/overview/general_usage_light.webp" darkurl="/assets/img/components/separator/overview/general_usage_dark.webp" alt="Separator general usage" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/separator/overview/general_usage_light.webp" darkurl="assets/img/components/separator/overview/general_usage_dark.webp" alt="Separator general usage" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
 
 The Separator is a purely structural element that creates clear visual boundaries between unrelated content sections or UI groups. It requires no interaction and it simply helps users perceive organisation and grouping at a glance.
 

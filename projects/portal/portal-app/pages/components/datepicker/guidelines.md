@@ -6,14 +6,14 @@ order: 1
 
 A Datepicker brings **date entry and calendar selection** together. Its input can stand alone when closed; the calendar adds context when people need it.
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/anatomy_light.webp" darkurl="/assets/img/components/datepicker/guidelines/anatomy_dark.webp" alt="Datepicker anatomy" widthpx="938" heightpx="908" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/anatomy_light.webp" darkurl="assets/img/components/datepicker/guidelines/anatomy_dark.webp" alt="Datepicker anatomy" widthpx="938" heightpx="908" widthpct="100"></df-md-img>
 
 - **Label (1):** Names the date people are choosing. Keep it visible rather than relying on a placeholder.
 - **Input and calendar icon (2):** The input shows a value or the YYYY-MM-DD format placeholder. The icon identifies the calendar entry point.
 - **Navigation (3):** Previous and next controls move through the active period. In the double-selector layout, separate month and year buttons open the corresponding chooser; selecting a year leads to months, then back to dates.
 - **Calendar (4):** Weekday headings give dates their context. Day cells can show selection, a range, today and unavailable dates.
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/anatomy2_light.webp" darkurl="/assets/img/components/datepicker/guidelines/anatomy2_dark.webp" alt="Datepicker calendar anatomy" widthpx="1060" heightpx="974" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/anatomy2_light.webp" darkurl="assets/img/components/datepicker/guidelines/anatomy2_dark.webp" alt="Datepicker calendar anatomy" widthpx="1060" heightpx="974" widthpct="100"></df-md-img>
 
 - **Month and year selector entry (5):** Opens the month or year selector.
 - **Week day (6):** Displays the days of the week. The week can start on Monday or Sunday, depending on the configuration.
@@ -45,13 +45,13 @@ Use a Datepicker when **seeing the week or comparing nearby dates** helps people
 
 ## Single input
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/single_input_light.webp" darkurl="/assets/img/components/datepicker/guidelines/single_input_dark.webp" alt="Datepicker single input" widthpx="1204" heightpx="864" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/single_input_light.webp" darkurl="assets/img/components/datepicker/guidelines/single_input_dark.webp" alt="Datepicker single input" widthpx="1204" heightpx="864" widthpct="100"></df-md-img>
 
 For **one date**, such as a departure or an appointment. The Date field remains compact when closed; an opened calendar gives the day a place in the month.
 
 ## Range input
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/range_input_light.webp" darkurl="/assets/img/components/datepicker/guidelines/range_input_dark.webp" alt="Datepicker range input" widthpx="1232" heightpx="856" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/range_input_light.webp" darkurl="assets/img/components/datepicker/guidelines/range_input_dark.webp" alt="Datepicker range input" widthpx="1232" heightpx="856" widthpct="100"></df-md-img>
 
 For a **start and end date** that people may need to read or edit separately. Use the **From and To** variant to make the order clear.
 
@@ -63,7 +63,7 @@ For a **start and end date** that people may need to read or edit separately. Us
 
 ## Single range input
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/single_range_input_light.webp" darkurl="/assets/img/components/datepicker/guidelines/single_range_input_dark.webp" alt="Datepicker single range input" widthpx="1232" heightpx="856" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/single_range_input_light.webp" darkurl="assets/img/components/datepicker/guidelines/single_range_input_dark.webp" alt="Datepicker single range input" widthpx="1232" heightpx="856" widthpct="100"></df-md-img>
 
 For a period shown in **one compact control**. Keep both endpoints easy to distinguish and preserve the **From → To** reading order.
 
@@ -98,19 +98,19 @@ Choose Size on Datepicker, rather than scaling the illustration. Inputs, date ce
 
 ### Small
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/size_small_light.webp" darkurl="/assets/img/components/datepicker/guidelines/size_small_dark.webp" alt="Datepicker small size" widthpx="612" heightpx="762" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/size_small_light.webp" darkurl="assets/img/components/datepicker/guidelines/size_small_dark.webp" alt="Datepicker small size" widthpx="612" heightpx="762" widthpct="100"></df-md-img>
 
 Compact forms and dense layouts.
 
 ### Medium
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/size_medium_light.webp" darkurl="/assets/img/components/datepicker/guidelines/size_medium_dark.webp" alt="Datepicker medium size" widthpx="696" heightpx="864" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/size_medium_light.webp" darkurl="assets/img/components/datepicker/guidelines/size_medium_dark.webp" alt="Datepicker medium size" widthpx="696" heightpx="864" widthpct="100"></df-md-img>
 
 Standard form density and everyday date entry.
 
 ### Large
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/size_large_light.webp" darkurl="/assets/img/components/datepicker/guidelines/size_large_dark.webp" alt="Datepicker large size" widthpx="864" heightpx="1056" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/size_large_light.webp" darkurl="assets/img/components/datepicker/guidelines/size_large_dark.webp" alt="Datepicker large size" widthpx="864" heightpx="1056" widthpct="100"></df-md-img>
 
 More spacious fields and calendar controls.
 
@@ -118,13 +118,13 @@ More spacious fields and calendar controls.
 
 ### Selecting a date
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/select_date_light.webp" darkurl="/assets/img/components/datepicker/guidelines/select_date_dark.webp" alt="Datepicker selecting a date" widthpx="1664" heightpx="768" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/select_date_light.webp" darkurl="assets/img/components/datepicker/guidelines/select_date_dark.webp" alt="Datepicker selecting a date" widthpx="1664" heightpx="768" widthpct="100"></df-md-img>
 
 Select a date in the calendar to set the value. The selected date is highlighted briefly while closing the datepicker menu selection. The input is automatically updated with the corresponding date.
 
 ### Change month
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/change_month_light.webp" darkurl="/assets/img/components/datepicker/guidelines/change_month_dark.webp" alt="Datepicker change month" widthpx="1928" heightpx="808" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/change_month_light.webp" darkurl="assets/img/components/datepicker/guidelines/change_month_dark.webp" alt="Datepicker change month" widthpx="1928" heightpx="808" widthpct="100"></df-md-img>
 
 Select the month in the Date view to open the month selector. Choose a month to display its dates while keeping the currently selected year. Selecting a month only changes the calendar view, it does not select a date.
 
@@ -138,7 +138,7 @@ As future dates are not valid, they should not be displayed as the starting poin
 
 </df-md-alert>
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/change_year_light.webp" darkurl="/assets/img/components/datepicker/guidelines/change_year_dark.webp" alt="Datepicker change year" widthpx="1312" heightpx="1552" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/change_year_light.webp" darkurl="assets/img/components/datepicker/guidelines/change_year_dark.webp" alt="Datepicker change year" widthpx="1312" heightpx="1552" widthpct="100"></df-md-img>
 
 ## One, two or three visible months
 
@@ -146,15 +146,15 @@ Desktop compositions can show **one, two or three months** while **One month** s
 
 **Two months** help people compare nearby dates. Only use **three months** when the task needs the extra context.
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/visible_months_light.webp" darkurl="/assets/img/components/datepicker/guidelines/visible_months_dark.webp" alt="Datepicker one and two visible months" widthpx="1232" heightpx="712" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/visible_months_light.webp" darkurl="assets/img/components/datepicker/guidelines/visible_months_dark.webp" alt="Datepicker one and two visible months" widthpx="1232" heightpx="712" widthpct="100"></df-md-img>
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/visible_months_three_light.webp" darkurl="/assets/img/components/datepicker/guidelines/visible_months_three_dark.webp" alt="Datepicker three visible months" widthpx="1637" heightpx="666" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/visible_months_three_light.webp" darkurl="assets/img/components/datepicker/guidelines/visible_months_three_dark.webp" alt="Datepicker three visible months" widthpx="1637" heightpx="666" widthpct="100"></df-md-img>
 
 # Day states
 
 Use the day-cell states to distinguish available dates, selection and context.
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/day_states_light.webp" darkurl="/assets/img/components/datepicker/guidelines/day_states_dark.webp" alt="Datepicker day states" widthpx="1576" heightpx="328" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/day_states_light.webp" darkurl="assets/img/components/datepicker/guidelines/day_states_dark.webp" alt="Datepicker day states" widthpx="1576" heightpx="328" widthpct="100"></df-md-img>
 
 - **Default and hovered** shows an available date and its pointer-over treatment.
 - **Selected and range date** identifies a chosen date; range date provides the visual treatment for dates within a period.
@@ -174,7 +174,7 @@ A **selected date is not the same as today**, and a date outside the current mon
 
 **Error is more a design recommendation** as datepicker has **no error root state**. Use the **Form Field error** for an invalid value, with a specific message and a way to correct it. Define the actual validation rules in your product.
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/field_states_light.webp" darkurl="/assets/img/components/datepicker/guidelines/field_states_dark.webp" alt="Datepicker disabled and invalid fields" widthpx="1050" heightpx="316" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/field_states_light.webp" darkurl="assets/img/components/datepicker/guidelines/field_states_dark.webp" alt="Datepicker disabled and invalid fields" widthpx="1050" heightpx="316" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -196,7 +196,7 @@ Adapt the calendar to the space without losing context. On small screens, prefer
 
 **Show one readable month at a time.** The current mobile calendar composition uses separate month and year selectors, a selected-date summary and footer actions. Small, Medium and Large are available; choose a size that fits without compressing the calendar.
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/mobile_light.webp" darkurl="/assets/img/components/datepicker/guidelines/mobile_dark.webp" alt="Datepicker responsive behaviour" widthpx="475" heightpx="900" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/guidelines/mobile_light.webp" darkurl="assets/img/components/datepicker/guidelines/mobile_dark.webp" alt="Datepicker responsive behaviour" widthpx="475" heightpx="900" widthpct="100"></df-md-img>
 
 # Content/UX writing guidelines
 

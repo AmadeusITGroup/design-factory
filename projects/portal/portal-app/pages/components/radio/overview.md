@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="/assets/img/components/radio/overview/general_usage_light.webp" darkurl="/assets/img/components/radio/overview/general_usage_dark.webp" alt="Radio button general usage" widthpx="760" heightpx="400" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/overview/general_usage_light.webp" darkurl="assets/img/components/radio/overview/general_usage_dark.webp" alt="Radio button general usage" widthpx="760" heightpx="400" widthpct="100"></df-md-img>
 
 Use the **Radio Button** when users need to select one option from a visible list of choices. It works well inside forms and replaces a text input when the field requires single-selection input.
 

@@ -4,19 +4,19 @@ order: 1
 
 # Anatomy
 
-<df-md-img containmode url="/assets/img/components/progressindicator/guidelines/anatomy_progress_bar_light.webp" darkurl="/assets/img/components/progressindicator/guidelines/anatomy_progress_bar_dark.webp" alt="Progress bar anatomy" widthpx="938" heightpx="370" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/progressindicator/guidelines/anatomy_progress_bar_light.webp" darkurl="assets/img/components/progressindicator/guidelines/anatomy_progress_bar_dark.webp" alt="Progress bar anatomy" widthpx="938" heightpx="370" widthpct="100"></df-md-img>
 
 - **Title (1):** A brief title of the purpose of the progress bar.
 - **Description (2):** Primarily used to provide additional information about the progress, such as data transferred, items processed, or time remaining. It can also display a short message that gives context about the ongoing operation.
   Examples: 2.4 MB of 48 MB, 24 of 36 files uploaded, 120 of 250 records processed, About 2 minutes remaining.
 - **Bar (3):** The progress indicator bar serves as a visual cue to show users how much of a task has been completed. It helps in tracking progress, providing a sense of accomplishment as users move closer to their goal.
 
-<df-md-img containmode url="/assets/img/components/progressindicator/guidelines/anatomy_loader_light.webp" darkurl="/assets/img/components/progressindicator/guidelines/anatomy_loader_dark.webp" alt="Loader anatomy" widthpx="534" heightpx="328" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/progressindicator/guidelines/anatomy_loader_light.webp" darkurl="assets/img/components/progressindicator/guidelines/anatomy_loader_dark.webp" alt="Loader anatomy" widthpx="534" heightpx="328" widthpct="100"></df-md-img>
 
 - **Loader (1):** Circle completed by the Amadeus logo. The loader is animated, providing the information that something is happening, loading.
 - **Title (2):** A brief title of the purpose of the loader.
 
-<df-md-img containmode url="/assets/img/components/progressindicator/guidelines/anatomy_spinner_light.webp" darkurl="/assets/img/components/progressindicator/guidelines/anatomy_spinner_dark.webp" alt="Spinner anatomy" widthpx="386" heightpx="208" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/progressindicator/guidelines/anatomy_spinner_light.webp" darkurl="assets/img/components/progressindicator/guidelines/anatomy_spinner_dark.webp" alt="Spinner anatomy" widthpx="386" heightpx="208" widthpct="100"></df-md-img>
 
 - **Spinner (1):** Circle that is animated to show the user there is a loading state.
 
@@ -28,7 +28,7 @@ Use a progress bar when the system can communicate **meaningful progress toward 
 
 When progress reaches 100%, keep the completed state visible briefly when useful before removing the indicator or displaying the resulting content. Avoid leaving a progress indicator at 100% while additional processing is still happening.
 
-<df-md-img containmode url="/assets/img/components/progressindicator/guidelines/progress_bar_light.webp" darkurl="/assets/img/components/progressindicator/guidelines/progress_bar_dark.webp" alt="Progress bar" widthpx="526" heightpx="250" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/progressindicator/guidelines/progress_bar_light.webp" darkurl="assets/img/components/progressindicator/guidelines/progress_bar_dark.webp" alt="Progress bar" widthpx="526" heightpx="250" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -54,7 +54,7 @@ When the system **cannot determine the amount of progress remaining**, communica
 
 You may combine the indicator with meaningful status information when necessary. **The information should describe the ongoing operation** without suggesting a level of completion the system does not know.
 
-<df-md-img containmode url="/assets/img/components/progressindicator/guidelines/indeterminate_light.webp" darkurl="/assets/img/components/progressindicator/guidelines/indeterminate_dark.webp" alt="Indeterminate progress bar" widthpx="526" heightpx="194" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/progressindicator/guidelines/indeterminate_light.webp" darkurl="assets/img/components/progressindicator/guidelines/indeterminate_dark.webp" alt="Indeterminate progress bar" widthpx="526" heightpx="194" widthpct="100"></df-md-img>
 
 ## Loader
 
@@ -63,7 +63,7 @@ Use the loader when an operation is in progress but a **meaningful amount of com
 It’s for short, indeterminate processes where the main information users need is that the system is still working.
 We can use **it if the content behind is unsure unlike the skeleton component.**
 
-<df-md-img containmode url="/assets/img/components/progressindicator/guidelines/loader_light.webp" darkurl="/assets/img/components/progressindicator/guidelines/loader_dark.webp" alt="Loader" widthpx="880" heightpx="328" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/progressindicator/guidelines/loader_light.webp" darkurl="assets/img/components/progressindicator/guidelines/loader_dark.webp" alt="Loader" widthpx="880" heightpx="328" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -85,7 +85,7 @@ Use the progress indicator dedicated for the button when processing is **directl
 
 The progress state provides immediate feedback that the action has been received and is being processed.
 
-<df-md-img containmode url="/assets/img/components/progressindicator/guidelines/in_a_button_light.webp" darkurl="/assets/img/components/progressindicator/guidelines/in_a_button_dark.webp" alt="Progress indicator in a button" widthpx="992" heightpx="224" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/progressindicator/guidelines/in_a_button_light.webp" darkurl="assets/img/components/progressindicator/guidelines/in_a_button_dark.webp" alt="Progress indicator in a button" widthpx="992" heightpx="224" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -105,7 +105,7 @@ Communicate that an application wide operation is in progress when the experienc
 
 **If the content behind is expected, always use the skeleton, if it’s not use the loader.**
 
-<df-md-img containmode url="/assets/img/components/progressindicator/guidelines/loader_page_light.webp" darkurl="/assets/img/components/progressindicator/guidelines/loader_page_dark.webp" alt="Loader at page level" widthpx="1828" heightpx="1024" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/progressindicator/guidelines/loader_page_light.webp" darkurl="assets/img/components/progressindicator/guidelines/loader_page_dark.webp" alt="Loader at page level" widthpx="1828" heightpx="1024" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>

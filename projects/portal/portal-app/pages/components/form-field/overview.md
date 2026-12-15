@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="/assets/img/components/form-field/overview/general_usage_light.webp" darkurl="/assets/img/components/form-field/overview/general_usage_dark.webp" alt="Form field general usage" widthpx="1408" heightpx="404" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/form-field/overview/general_usage_light.webp" darkurl="assets/img/components/form-field/overview/general_usage_dark.webp" alt="Form field general usage" widthpx="1408" heightpx="404" widthpct="100"></df-md-img>
 
 Use the Form Field component whenever you need to collect user input. It wraps different input types (**text input**, **select**, **checkbox**, **radio button**, **multiline**) with a consistent **label**, optional **help text**, and **error feedback**.
 

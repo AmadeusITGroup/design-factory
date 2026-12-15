@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="/assets/img/components/rating/overview/rating_light.webp" darkurl="/assets/img/components/rating/overview/rating_dark.webp" alt="Rating component" widthpx="1016" heightpx="320" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/rating/overview/rating_light.webp" darkurl="assets/img/components/rating/overview/rating_dark.webp" alt="Rating component" widthpx="1016" heightpx="320" widthpct="100"></df-md-img>
 
 Use the **Rating** component when you need to collect a user's **subjective evaluation on a fixed scale**. It is ideal for feedback forms, review flows, and satisfaction surveys where a **quick visual input** is more effective than a numeric field.
 

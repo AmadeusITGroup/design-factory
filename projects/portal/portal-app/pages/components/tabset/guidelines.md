@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img containmode url="/assets/img/components/tabset/guidelines/anatomy_light.webp" darkurl="/assets/img/components/tabset/guidelines/anatomy_dark.webp" alt="Tabset anatomy" widthpx="1490" heightpx="784" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tabset/guidelines/anatomy_light.webp" darkurl="assets/img/components/tabset/guidelines/anatomy_dark.webp" alt="Tabset anatomy" widthpx="1490" heightpx="784" widthpct="100"></df-md-img>
 
 - **Tabset: Tab panel (1)**: An individual clickable tab possibly with an icon, text label and close button. Displays active, default, hover, and focus states.
 - **Tab icon (2)**: The icon inside a tab panel that provides a visual cue for the associated content panel. Optional.
@@ -21,7 +21,7 @@ The Tabset has 2 configurations depending on context and visual hierarchy.
 
 The Basic Tabset is the default configuration with a bottom border underline on the active tab. It is intended for top-level content navigation within a page.
 
-<df-md-img containmode url="/assets/img/components/tabset/guidelines/basic_light.webp" darkurl="/assets/img/components/tabset/guidelines/basic_dark.webp" alt="Basic Tabset configuration" widthpx="1300" heightpx="518" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tabset/guidelines/basic_light.webp" darkurl="assets/img/components/tabset/guidelines/basic_dark.webp" alt="Basic Tabset configuration" widthpx="1300" heightpx="518" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -42,7 +42,7 @@ The Basic Tabset is the default configuration with a bottom border underline on 
 
 The Within a card configuration adds a container border around the Tabset and its content area. Use it when the tab navigation belongs to a self-contained section within a page.
 
-<df-md-img containmode url="/assets/img/components/tabset/guidelines/within_a_card_light.webp" darkurl="/assets/img/components/tabset/guidelines/within_a_card_dark.webp" alt="Tabset within a card configuration" widthpx="1300" heightpx="522" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tabset/guidelines/within_a_card_light.webp" darkurl="assets/img/components/tabset/guidelines/within_a_card_dark.webp" alt="Tabset within a card configuration" widthpx="1300" heightpx="522" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>

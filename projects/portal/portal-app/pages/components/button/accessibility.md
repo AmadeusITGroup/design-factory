@@ -23,7 +23,7 @@ Always provide a clear explanation of why an action is disabled. Since disabled 
 
 Icon-only buttons have no visible text label. Screen readers rely entirely on an accessible name to announce the button's purpose. Without it, the button will be announced as unlabelled or by its icon character code - which is meaningless to users.
 
-<df-md-img url="/assets/img/components/button/accessibility/icon_only_light.webp" darkurl="/assets/img/components/button/accessibility/icon_only_dark.webp" alt="ARIA labels for icon-only buttons example" widthpx="845" heightpx="189" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/button/accessibility/icon_only_light.webp" darkurl="assets/img/components/button/accessibility/icon_only_dark.webp" alt="ARIA labels for icon-only buttons example" widthpx="845" heightpx="189" widthpct="100"></df-md-img>
 
 # Keyboard navigation
 
@@ -34,12 +34,12 @@ Buttons must be fully operable using a keyboard alone, without requiring a mouse
 <df-md-col-2>
 <df-md-col-item>
 
-<df-md-img url="/assets/img/components/button/accessibility/tab_light.webp" darkurl="/assets/img/components/button/accessibility/tab_dark.webp" alt="Tab key moving focus" widthpx="414" heightpx="316" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/button/accessibility/tab_light.webp" darkurl="assets/img/components/button/accessibility/tab_dark.webp" alt="Tab key moving focus" widthpx="414" heightpx="316" widthpct="100"></df-md-img>
 
 </df-md-col-item>
 <df-md-col-item>
 
-<df-md-img url="/assets/img/components/button/accessibility/shift_tab_light.webp" darkurl="/assets/img/components/button/accessibility/shift_tab_dark.webp" alt="Shift+Tab key moving focus" widthpx="414" heightpx="316" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/button/accessibility/shift_tab_light.webp" darkurl="assets/img/components/button/accessibility/shift_tab_dark.webp" alt="Shift+Tab key moving focus" widthpx="414" heightpx="316" widthpct="100"></df-md-img>
 
 </df-md-col-item>
 </df-md-col-2>
@@ -51,6 +51,6 @@ All buttons must be reachable by keyboard using the Tab key in a logical documen
 
 ## Enter / Space - Triggering the action
 
-<df-md-img url="/assets/img/components/button/accessibility/space_key_light.webp" darkurl="/assets/img/components/button/accessibility/space_key_dark.webp" alt="Space or Enter key activates the button" widthpx="845" heightpx="164" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/button/accessibility/space_key_light.webp" darkurl="assets/img/components/button/accessibility/space_key_dark.webp" alt="Space or Enter key activates the button" widthpx="845" heightpx="164" widthpct="100"></df-md-img>
 
 - **Space** or **Enter** - Activates the button

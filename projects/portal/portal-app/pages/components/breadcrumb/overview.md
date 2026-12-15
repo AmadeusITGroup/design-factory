@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img url="/assets/img/components/breadcrumb/overview/general_usage_light.webp" darkurl="/assets/img/components/breadcrumb/overview/general_usage_dark.webp" alt="Breadcrumb general usage" widthpx="845" heightpx="124" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/breadcrumb/overview/general_usage_light.webp" darkurl="assets/img/components/breadcrumb/overview/general_usage_dark.webp" alt="Breadcrumb general usage" widthpx="845" heightpx="124" widthpct="100"></df-md-img>
 
 The Breadcrumb component is used for secondary navigation. It shows where the user is within a site or app and gives them a trail of links to navigate back to previous pages. Unlike main navigation menus, which show the full site structure, a Breadcrumb focuses on the path the user has taken and helps them find their way back.
 

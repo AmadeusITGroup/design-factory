@@ -10,7 +10,7 @@ The former Badge component has been split into Badge and Tag. Informational (bad
 
 # General usage
 
-<df-md-img containmode url="/assets/img/components/tag/general_usage_light_2x.webp" darkurl="/assets/img/components/tag/general_usage_dark_2x.webp" alt="Outline and soft tags with labels, optional icons, and remove buttons" widthpx="648" heightpx="244" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/tag/general_usage_light_2x.webp" darkurl="assets/img/components/tag/general_usage_dark_2x.webp" alt="Outline and soft tags with labels, optional icons, and remove buttons" widthpx="648" heightpx="244" widthpct="100"></df-md-img>
 
 Tags **represent attributes, categories, or filters** associated with content or data. They help users organize information, discover related content, and understand active filters. Tags can be either actionable or closable, depending on whether users need to trigger an action or remove the tag.
 

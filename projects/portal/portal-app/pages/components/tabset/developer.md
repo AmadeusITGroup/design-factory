@@ -161,7 +161,7 @@ readonly canSelect: DfTabSetCanSelect = ({ next }) => {
 
 Confirmation UI belongs to the application. The demo uses a declarative `DfModal` whose outcome determines the guard result.
 
-<df-demo-tabset-can-select-wrapped layout="compact" url="/demos/tabset-can-select" height="360" />
+<df-demo-tabset-can-select-wrapped layout="compact" url="demos/tabset-can-select" height="360" />
 
 <df-md-alert type="warning" title="Programmatic selection bypasses the guard">
 
@@ -211,7 +211,7 @@ close(id: string): void {
 A close request expresses the user's intent to close a tab. The application decides whether to remove the tab, confirm
 first, or refuse. Removing the selected local tab selects the first enabled tab, unless the application selects another tab.
 
-<df-demo-tabset-closable-wrapped layout="compact" url="/demos/tabset-closable" height="360" />
+<df-demo-tabset-closable-wrapped layout="compact" url="demos/tabset-closable" height="360" />
 
 <df-md-alert type="warning" title="Focus after removing a tab">
 
@@ -273,7 +273,7 @@ The component creates a panel and primary router outlet below the strip. Provide
 }
 ```
 
-<df-demo-tabset-navigation-wrapped layout="compact" url="/demos/tabset-navigation" height="220" />
+<df-demo-tabset-navigation-wrapped layout="compact" url="demos/tabset-navigation" height="220" />
 
 The router owns selection. There is no `selected` model, automatic first-link selection or `canSelect` callback.
 When no tab matches, no tab is selected. A disabled link blocks user activation but can still represent the current
@@ -294,7 +294,7 @@ parent tab selected, and query parameters, matrix parameters and fragments do no
 All Angular `RouterLink` options remain available on the anchor. Here is a complex example with a nested tabset and route
 matching.
 
-<df-demo-tabset-navigation-matching-wrapped layout="compact" url="/demos/tabset-navigation-matching" height="340" />
+<df-demo-tabset-navigation-matching-wrapped layout="compact" url="demos/tabset-navigation-matching" height="340" />
 
 # Guarding Routed Navigation
 
@@ -313,7 +313,7 @@ const childRoutes: Routes = [
 The demo shows an editable routed component whose `canLeave()` returns a confirmation promise. Edit its draft, try
 Summary, and observe that the URL changes only when navigation succeeds.
 
-<df-demo-tabset-navigation-guard-wrapped layout="compact" url="/demos/tabset-navigation-guard" height="390" />
+<df-demo-tabset-navigation-guard-wrapped layout="compact" url="demos/tabset-navigation-guard" height="390" />
 
 # Routed Panel Placement
 
@@ -332,7 +332,7 @@ The panel's DOM ID is generated unless supplied through `id`.
 
 The demo places a banner between the tab strip and its routed content.
 
-<df-demo-tabset-navigation-panel-wrapped layout="compact" url="/demos/tabset-navigation-panel" height="240" />
+<df-demo-tabset-navigation-panel-wrapped layout="compact" url="demos/tabset-navigation-panel" height="240" />
 
 Routed tabs also support `closable` and `(closeRequested)`. Closing does not navigate or remove the link. When closing
 the current route, navigate to a suitable destination before removing its tab link.

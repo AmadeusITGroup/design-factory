@@ -36,7 +36,7 @@ The Modal uses native modal dialog behaviour. Interactive content behind it cann
 
 When the Modal opens, focus moves to the element explicitly defined as the initial focus target, when provided. Otherwise, it moves to the first focusable element inside the Modal — typically the close button or the first form field. Never leave focus on the triggering element while the Modal is open.
 
-<df-md-img url="/assets/img/components/modal/accessibility/firstfocus_light.webp" darkurl="/assets/img/components/modal/accessibility/firstfocus_dark.webp" alt="Modal first focus behavior" widthpx="845" heightpx="420" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/modal/accessibility/firstfocus_light.webp" darkurl="assets/img/components/modal/accessibility/firstfocus_dark.webp" alt="Modal first focus behavior" widthpx="845" heightpx="420" widthpct="100"></df-md-img>
 
 ## Tab key
 
@@ -44,18 +44,18 @@ When the Modal opens, focus moves to the element explicitly defined as the initi
 - Shift+Tab → moves through focusable elements in reverse DOM order.
 - Native modal dialog behaviour prevents focus from moving to interactive content on the page behind the Modal.
 
-<df-md-img url="/assets/img/components/modal/accessibility/tabkey_light.webp" darkurl="/assets/img/components/modal/accessibility/tabkey_dark.webp" alt="Modal tab key navigation" widthpx="845" heightpx="828" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/modal/accessibility/tabkey_light.webp" darkurl="assets/img/components/modal/accessibility/tabkey_dark.webp" alt="Modal tab key navigation" widthpx="845" heightpx="828" widthpct="100"></df-md-img>
 
 ## Enter / Space/Escape
 
 - Escape: dismisses the Modal and returns focus to the triggering element when Escape dismissal is enabled.
 - Enter or Space on action activates the action.
 
-<df-md-img url="/assets/img/components/modal/accessibility/escape_light.webp" darkurl="/assets/img/components/modal/accessibility/escape_dark.webp" alt="Modal escape enter and space" widthpx="845" heightpx="828" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/modal/accessibility/escape_light.webp" darkurl="assets/img/components/modal/accessibility/escape_dark.webp" alt="Modal escape enter and space" widthpx="845" heightpx="828" widthpct="100"></df-md-img>
 
 # Reading order
 
-<df-md-img url="/assets/img/components/modal/accessibility/readingorder_light.webp" darkurl="/assets/img/components/modal/accessibility/readingorder_dark.webp" alt="Modal screen reader order" widthpx="845" heightpx="468" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/modal/accessibility/readingorder_light.webp" darkurl="assets/img/components/modal/accessibility/readingorder_dark.webp" alt="Modal screen reader order" widthpx="845" heightpx="468" widthpct="100"></df-md-img>
 &nbsp;
 
 Screen readers should read the Modal as: [Dialog role], [Modal title], [accessible description if present]
