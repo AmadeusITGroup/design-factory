@@ -7,6 +7,7 @@ import { A2uiRendererService, A2UI_RENDERER_CONFIG, SurfaceComponent, type Bound
 import { DfAccordionItem } from '@design-factory/angular/accordion';
 import { provideDfA2UI } from '../../provide-df-a2ui';
 import { DfAccordionComponent } from './df-accordion.component';
+import { AccordionApi } from './df-accordion.api';
 
 const TESTBED_INIT_SYMBOL = Symbol.for('@angular/cli/testbed-setup');
 beforeAll(() => {
@@ -192,5 +193,78 @@ describe('DfAccordionComponent', () => {
       expect(actionHandler).not.toHaveBeenCalled();
       open.mockRestore();
     });
+  });
+
+  describe('Header action on a real surface', () => {
+    const CATALOG_ID = 'https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/catalog.json';
+
+    function render(actionHandler = vi.fn()) {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({ providers: [provideDfA2UI({ actionHandler })] });
+      TestBed.inject(A2uiRendererService).processMessages([
+        { version: '1.0', createSurface: { surfaceId: 'acc', catalogId: CATALOG_ID } },
+        {
+          version: '1.0',
+          updateComponents: {
+            surfaceId: 'acc',
+            components: [
+              {
+                component: 'Accordion',
+                id: 'root',
+                items: [
+                  {
+                    id: 'plain',
+                    title: 'Plain',
+                    child: 'body'
+                  },
+                  {
+                    id: 'with_action',
+                    title: 'With action',
+                    child: 'body',
+                    headerAction: { label: 'Edit', action: { event: { name: 'editSection' } } }
+                  }
+                ]
+              },
+              { component: 'Divider', id: 'body' }
+            ]
+          }
+        }
+      ] as never);
+      const fixture = TestBed.createComponent(SurfaceComponent);
+      fixture.componentRef.setInput('surfaceId', 'acc');
+      return { fixture, actionHandler };
+    }
+
+    it('renders the interactive DF item only for an item with a header action', async () => {
+      const { fixture } = render();
+      await fixture.whenStable();
+      const root = fixture.nativeElement as HTMLElement;
+
+      expect(root.querySelectorAll('df-accordion-item').length).toBe(1);
+      expect(root.querySelectorAll('df-accordion-item-interactive').length).toBe(1);
+      const button = root.querySelector('df-accordion-item-interactive .df-accordion-interactive-content button');
+      expect(button?.textContent?.trim()).toBe('Edit');
+    });
+
+    it('fires the header action with the item id and does not toggle the item', async () => {
+      const { fixture, actionHandler } = render();
+      await fixture.whenStable();
+      const root = fixture.nativeElement as HTMLElement;
+
+      (
+        root.querySelector('df-accordion-item-interactive .df-accordion-interactive-content button') as HTMLElement
+      ).click();
+      await vi.waitFor(() => expect(actionHandler).toHaveBeenCalledTimes(1));
+      expect(actionHandler.mock.calls[0][0]).toMatchObject({ name: 'editSection', context: { itemId: 'with_action' } });
+      expect(
+        root.querySelector('df-accordion-item-interactive .df-accordion-toggle')?.getAttribute('aria-expanded')
+      ).toBe('false');
+    });
+  });
+
+  it('keeps items without headerAction valid and rejects a header action without a label', () => {
+    expect(
+      AccordionApi.schema.safeParse({ items: [{ title: 'A', child: 'x', headerAction: { action: {} } }] }).success
+    ).toBe(false);
   });
 });

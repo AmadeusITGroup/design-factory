@@ -1,9 +1,10 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { getTestBed, TestBed } from '@angular/core/testing';
 import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
 import { signal } from '@angular/core';
 import { By } from '@angular/platform-browser';
-import { A2uiRendererService, A2UI_RENDERER_CONFIG, type BoundProperty } from '@a2ui/angular';
+import { A2uiRendererService, A2UI_RENDERER_CONFIG, SurfaceComponent, type BoundProperty } from '@a2ui/angular';
+import { provideDfA2UI } from '../../provide-df-a2ui';
 import { DfAlertComponent } from './df-alert.component';
 import { AlertApi } from './df-alert.api';
 
@@ -13,6 +14,8 @@ beforeAll(() => {
     getTestBed().initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
   }
 });
+
+const CATALOG_ID = 'https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/catalog.json';
 
 function boundProperty<T>(value: T, onUpdate: (v: T) => void = () => {}): BoundProperty<T> {
   return { value: signal(value), raw: value, onUpdate };
@@ -51,7 +54,8 @@ describe('DfAlertComponent', () => {
     fixture.componentRef.setInput('props', { title: boundProperty('Review required') });
     await fixture.whenStable();
 
-    expect(fixture.componentInstance.type()).toBe('warning');
+    // The renderer leaves the type unset, so DF's own default (warning) applies.
+    expect(fixture.componentInstance.type()).toBeUndefined();
     expect(fixture.debugElement.query(By.css('.df-alert-close-button'))).toBeNull();
     // warning/danger map to the assertive live-region role="alert"; the warning class is on the same node.
     const alert = fixture.debugElement.query(By.css('df-alert .df-alert-warning'));
@@ -59,11 +63,69 @@ describe('DfAlertComponent', () => {
     expect(alert.nativeElement.getAttribute('role')).toBe('alert');
   });
 
-  it('does not advertise dismissible or a close action in the schema', () => {
-    const result = AlertApi.schema.safeParse({ title: 'Closable alert', dismissible: true });
-    expect(result.success).toBe(false);
-    expect(AlertApi.schema.safeParse({ title: 'Alert', action: { event: { name: 'alertClosed' } } }).success).toBe(
-      false
-    );
+  function render(props: Record<string, BoundProperty<boolean> | BoundProperty<string>>) {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [A2uiRendererService, { provide: A2UI_RENDERER_CONFIG, useValue: { catalogs: [] } }]
+    });
+    const fixture = TestBed.createComponent(DfAlertComponent);
+    fixture.componentRef.setInput('surfaceId', 'surf1');
+    fixture.componentRef.setInput('componentId', 'alert1');
+    fixture.componentRef.setInput('props', { title: boundProperty('Review required'), ...props });
+    return fixture;
+  }
+
+  it('shows the close button only when dismissible is set', async () => {
+    const fixture = render({ dismissible: boundProperty(true), type: boundProperty('info') });
+    await fixture.whenStable();
+    expect(fixture.debugElement.query(By.css('.df-alert-close-button'))).toBeTruthy();
+  });
+
+  it('never makes a danger alert dismissible', async () => {
+    const fixture = render({ dismissible: boundProperty(true), type: boundProperty('danger') });
+    await fixture.whenStable();
+    expect(fixture.debugElement.query(By.css('.df-alert-close-button'))).toBeNull();
+  });
+
+  it('fires the action when the alert is dismissed', async () => {
+    const actionHandler = vi.fn();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideDfA2UI({ actionHandler })] });
+    TestBed.inject(A2uiRendererService).processMessages([
+      { version: '1.0', createSurface: { surfaceId: 'al', catalogId: CATALOG_ID } },
+      {
+        version: '1.0',
+        updateComponents: {
+          surfaceId: 'al',
+          components: [
+            {
+              component: 'Alert',
+              id: 'root',
+              title: 'Saved',
+              type: 'info',
+              dismissible: true,
+              action: { event: { name: 'alertClosed' } }
+            }
+          ]
+        }
+      }
+    ] as never);
+    const fixture = TestBed.createComponent(SurfaceComponent);
+    fixture.componentRef.setInput('surfaceId', 'al');
+    await fixture.whenStable();
+
+    (fixture.nativeElement.querySelector('.df-alert-close-button') as HTMLElement).click();
+    await vi.waitFor(() => expect(actionHandler).toHaveBeenCalledTimes(1));
+    expect(actionHandler.mock.calls[0][0]).toMatchObject({ name: 'alertClosed' });
+  });
+
+  it('accepts dismissible and an action in the schema', () => {
+    expect(
+      AlertApi.schema.safeParse({
+        title: 'Closable alert',
+        dismissible: true,
+        action: { event: { name: 'alertClosed' } }
+      }).success
+    ).toBe(true);
   });
 });

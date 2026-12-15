@@ -8,14 +8,20 @@ import {
   type BoundProperty,
   type Child
 } from '@a2ui/angular';
-import { ComponentContext } from '@a2ui/web_core';
+import { ComponentContext, DataContext } from '@a2ui/web_core';
+import type { Action } from '@a2ui/web_core/v1_0';
 import {
   DfCard,
   DfCardActions,
   DfCardBody,
+  DfCardButton,
   DfCardCaption,
+  DfCardCheckbox,
+  DfCardCheckboxGroup,
   DfCardHeader,
   DfCardMedia,
+  DfCardRadio,
+  DfCardRadioGroup,
   DfCardSubtitle
 } from '@design-factory/angular/card';
 import { DfCardApi } from './df-card.api';
@@ -56,6 +62,12 @@ const OBJECT_FIT: Record<string, string> = {
  * lands on the `df-card` element (the universal host is `display: contents`), so the card
  * participates in weighted Row / Column layouts.
  *
+ * Variants: `variant` `button` renders `button[dfCardButton]` (the whole card fires `action`),
+ * `checkbox` renders `df-card-checkbox` (two-way `checked`) and `radio` renders `df-card-radio`
+ * (`value` is this card's option, `selectedValue` the shared data model path). DF guidelines forbid
+ * interactive content inside a selectable or clickable card, so these variants render the media,
+ * header and body only and ignore `actions`.
+ *
  * The DF component carries the card's visual styling and DF tokens, so no
  * component-level token bridge is required.
  */
@@ -71,9 +83,14 @@ const OBJECT_FIT: Record<string, string> = {
     DfCard,
     DfCardActions,
     DfCardBody,
+    DfCardButton,
     DfCardCaption,
+    DfCardCheckbox,
+    DfCardCheckboxGroup,
     DfCardHeader,
     DfCardMedia,
+    DfCardRadio,
+    DfCardRadioGroup,
     DfCardSubtitle
   ],
   styles: `
@@ -94,38 +111,151 @@ const OBJECT_FIT: Record<string, string> = {
     }
   `,
   template: `
-    <df-card a2uiAccessibilityTarget [attr.role]="role()" [style.flex]="weight()">
-      @if (mediaImage(); as img) {
-        <img dfCardMedia [src]="img.url" [alt]="img.alt" [style.object-fit]="img.objectFit" />
-      } @else if (media(); as key) {
-        <div dfCardMedia>
-          <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
-        </div>
-      }
-      @if (title()) {
-        <df-card-header>
-          {{ title() }}
-          @if (subtitle()) {
-            <df-card-subtitle>{{ subtitle() }}</df-card-subtitle>
+    @switch (variant()) {
+      @case ('button') {
+        <button
+          dfCardButton
+          type="button"
+          a2uiAccessibilityTarget
+          [style.flex]="weight()"
+          [disabled]="disabled()"
+          (click)="handleClick()"
+        >
+          @if (mediaImage(); as img) {
+            <img dfCardMedia [src]="img.url" [alt]="img.alt" [style.object-fit]="img.objectFit" />
+          } @else if (media(); as key) {
+            <div dfCardMedia>
+              <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
+            </div>
           }
-        </df-card-header>
+          @if (title()) {
+            <df-card-header>
+              {{ title() }}
+              @if (subtitle()) {
+                <df-card-subtitle>{{ subtitle() }}</df-card-subtitle>
+              }
+            </df-card-header>
+          }
+          <df-card-body>
+            @if (child(); as key) {
+              <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
+            }
+            @if (caption(); as key) {
+              <df-card-caption>
+                <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
+              </df-card-caption>
+            }
+          </df-card-body>
+        </button>
       }
-      <df-card-body>
-        @if (child(); as key) {
-          <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
-        }
-        @if (caption(); as key) {
-          <df-card-caption>
-            <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
-          </df-card-caption>
-        }
-      </df-card-body>
-      @if (actions(); as key) {
-        <df-card-actions>
-          <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
-        </df-card-actions>
+      @case ('checkbox') {
+        <df-card-checkbox-group [style.flex]="weight()" [hideCheckboxButton]="hideIndicator()">
+          <df-card-checkbox
+            [checked]="checked()"
+            [disabled]="disabled()"
+            [aria-label]="accessibleLabel()"
+            (checkedChange)="handleCheckedChange($event)"
+          >
+            @if (mediaImage(); as img) {
+              <img dfCardMedia [src]="img.url" [alt]="img.alt" [style.object-fit]="img.objectFit" />
+            } @else if (media(); as key) {
+              <div dfCardMedia>
+                <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
+              </div>
+            }
+            @if (title()) {
+              <df-card-header>
+                {{ title() }}
+                @if (subtitle()) {
+                  <df-card-subtitle>{{ subtitle() }}</df-card-subtitle>
+                }
+              </df-card-header>
+            }
+            <df-card-body>
+              @if (child(); as key) {
+                <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
+              }
+              @if (caption(); as key) {
+                <df-card-caption>
+                  <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
+                </df-card-caption>
+              }
+            </df-card-body>
+          </df-card-checkbox>
+        </df-card-checkbox-group>
       }
-    </df-card>
+      @case ('radio') {
+        <df-card-radio-group
+          [style.flex]="weight()"
+          [name]="radioName()"
+          [hideRadioButton]="hideIndicator()"
+          [value]="selectedValue()"
+          (valueChange)="handleSelectedValueChange($event)"
+        >
+          <df-card-radio [value]="value()" [disabled]="disabled()" [aria-label]="accessibleLabel()">
+            @if (mediaImage(); as img) {
+              <img dfCardMedia [src]="img.url" [alt]="img.alt" [style.object-fit]="img.objectFit" />
+            } @else if (media(); as key) {
+              <div dfCardMedia>
+                <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
+              </div>
+            }
+            @if (title()) {
+              <df-card-header>
+                {{ title() }}
+                @if (subtitle()) {
+                  <df-card-subtitle>{{ subtitle() }}</df-card-subtitle>
+                }
+              </df-card-header>
+            }
+            <df-card-body>
+              @if (child(); as key) {
+                <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
+              }
+              @if (caption(); as key) {
+                <df-card-caption>
+                  <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
+                </df-card-caption>
+              }
+            </df-card-body>
+          </df-card-radio>
+        </df-card-radio-group>
+      }
+      @default {
+        <df-card a2uiAccessibilityTarget [attr.role]="role()" [style.flex]="weight()">
+          @if (mediaImage(); as img) {
+            <img dfCardMedia [src]="img.url" [alt]="img.alt" [style.object-fit]="img.objectFit" />
+          } @else if (media(); as key) {
+            <div dfCardMedia>
+              <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
+            </div>
+          }
+          @if (title()) {
+            <df-card-header>
+              {{ title() }}
+              @if (subtitle()) {
+                <df-card-subtitle>{{ subtitle() }}</df-card-subtitle>
+              }
+            </df-card-header>
+          }
+          <df-card-body>
+            @if (child(); as key) {
+              <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
+            }
+            @if (caption(); as key) {
+              <df-card-caption>
+                <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
+              </df-card-caption>
+            }
+          </df-card-body>
+          @if (actions(); as key) {
+            <df-card-actions>
+              <a2ui-v09-component-host [componentKey]="key" [surfaceId]="surfaceId()" />
+            </df-card-actions>
+          }
+        </df-card>
+      }
+    }
   `
 })
 export class DfCardComponent extends CatalogComponent<typeof DfCardApi> {
@@ -143,6 +273,22 @@ export class DfCardComponent extends CatalogComponent<typeof DfCardApi> {
   readonly child = computed(() => this.slot('child'));
   readonly caption = computed(() => this.slot('caption'));
   readonly actions = computed(() => this.slot('actions'));
+  readonly variant = computed(() => (this.props()['variant']?.value() as string | undefined) ?? 'default');
+  readonly disabled = computed(() => (this.props()['disabled']?.value() as boolean | undefined) ?? false);
+  readonly hideIndicator = computed(() => (this.props()['hideIndicator']?.value() as boolean | undefined) ?? false);
+  readonly checked = computed(() => (this.props()['checked']?.value() as boolean | undefined) ?? false);
+  readonly value = computed(() => (this.props()['value']?.value() as string | undefined) ?? this.componentId());
+  readonly selectedValue = computed(() => this.props()['selectedValue']?.value() as string | undefined);
+  /** Cards bound to the same data model path share one native radio name, so arrow keys move between them. */
+  readonly radioName = computed(() => {
+    const raw = this.props()['selectedValue']?.raw as { path?: string; '@path'?: string } | undefined;
+    return `df-a2ui-${this.surfaceId()}-${raw?.['@path'] ?? raw?.path ?? this.componentId()}`;
+  });
+  /** The selectable variants name their native input through the DF API, not through the card host. */
+  readonly accessibleLabel = computed(() => {
+    const a11y = this.props()['@accessibility']?.value() as { label?: unknown } | undefined;
+    return typeof a11y?.label === 'string' ? a11y.label : null;
+  });
   readonly role = computed(() => namedGroupRole(this.props()));
   readonly weight = computed(() => (this.props()['weight']?.value() as number | undefined) ?? null);
 
@@ -203,5 +349,25 @@ export class DfCardComponent extends CatalogComponent<typeof DfCardApi> {
         updated?.unsubscribe();
       });
     });
+  }
+
+  handleClick(): void {
+    // The binder resolves `action` to an async closure; the declared action object is on `raw`.
+    const action = this.props()['action']?.raw as Action | undefined;
+    const surface = this.rendererService.surfaceGroup?.getSurface(this.surfaceId());
+    if (action && surface) {
+      const dataContext = new DataContext(surface, this.dataContextPath());
+      void surface.dispatchAction(dataContext.resolveAction(action), this.componentId());
+    }
+  }
+
+  handleCheckedChange(checked: boolean): void {
+    this.props()['checked']?.onUpdate(checked);
+  }
+
+  handleSelectedValueChange(value: string | undefined): void {
+    if (value !== undefined) {
+      this.props()['selectedValue']?.onUpdate(value);
+    }
   }
 }

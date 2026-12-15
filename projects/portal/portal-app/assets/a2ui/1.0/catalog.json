@@ -385,7 +385,45 @@
         },
         "actions": {
           "$ref": "#/$defs/Child",
-          "description": "Optional component id rendered in the card actions area below the body. Use for links or buttons that act on the card's content."
+          "description": "Optional component id rendered in the card actions area below the body. Use for links or buttons that act on the card's content. Ignored for the button, checkbox and radio variants, which must not contain interactive content."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "default",
+            "button",
+            "checkbox",
+            "radio"
+          ],
+          "default": "default",
+          "description": "Card variant. Use default for content, optionally with actions. Use button when the whole card triggers one action. Use checkbox for independent multiple selection and radio for a single choice among sibling cards."
+        },
+        "action": {
+          "$ref": "#/$defs/Action",
+          "description": "Action dispatched when a button variant card is pressed. Only used with variant button."
+        },
+        "checked": {
+          "$ref": "#/$defs/DynamicBoolean",
+          "default": false,
+          "description": "Whether a checkbox variant card is selected. Bind it to a data model path to read the user's choice."
+        },
+        "value": {
+          "type": "string",
+          "description": "This card's option value for the radio variant. Use a distinct value on each sibling card."
+        },
+        "selectedValue": {
+          "$ref": "#/$defs/DynamicString",
+          "description": "Selected option of a radio variant card group. Bind every sibling card to the same data model path so selecting one updates it."
+        },
+        "disabled": {
+          "$ref": "#/$defs/DynamicBoolean",
+          "default": false,
+          "description": "Whether the button, checkbox or radio variant card is unavailable. Explain why in nearby content when it is not obvious."
+        },
+        "hideIndicator": {
+          "type": "boolean",
+          "default": false,
+          "description": "Hides the checkbox or radio indicator of a selectable card. Selection is still shown by the card state. A card without a title never shows an indicator."
         },
         "weight": {
           "$ref": "#/$defs/Weight"
@@ -865,6 +903,25 @@
               "number": {
                 "type": "string",
                 "description": "Optional visible number shown when addon is number. Use for ordered steps or ranked items."
+              },
+              "headerAction": {
+                "type": "object",
+                "description": "Optional button shown in the item header, for a secondary action related to the panel such as editing or opening a link. When set, only the arrow and this button are interactive: clicking the header does not toggle the panel.",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "description": "Required button label. Use a short verb phrase."
+                  },
+                  "action": {
+                    "$ref": "#/$defs/Action",
+                    "description": "Required action dispatched when the button is pressed. The event context includes itemId."
+                  }
+                },
+                "required": [
+                  "label",
+                  "action"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
@@ -992,6 +1049,15 @@
           "$ref": "#/$defs/DynamicBoolean",
           "default": false,
           "description": "Initial state for expandable details. Use true only when the details are immediately important."
+        },
+        "dismissible": {
+          "$ref": "#/$defs/DynamicBoolean",
+          "default": false,
+          "description": "Whether the user can close the alert with a close button. Use it for optional or informational messages. It is ignored for type danger: an error alert stays until the problem is resolved."
+        },
+        "action": {
+          "$ref": "#/$defs/Action",
+          "description": "Action dispatched when the user dismisses the alert. Use it to remember that the message was read. Only meaningful with dismissible."
         },
         "weight": {
           "$ref": "#/$defs/Weight"
