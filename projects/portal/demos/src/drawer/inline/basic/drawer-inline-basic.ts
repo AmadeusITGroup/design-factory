@@ -5,7 +5,8 @@ import {
   DfDrawer,
   DfDrawerFooterTemplate,
   DfDrawerHeaderTemplate,
-  DfDrawerPosition
+  DfDrawerPosition,
+  DfDrawerTitle
 } from '@design-factory/angular/drawer';
 import { DfSelect } from '@design-factory/angular/select';
 import { FormField, form } from '@angular/forms/signals';
@@ -17,6 +18,7 @@ import { FormField, form } from '@angular/forms/signals';
     DfDrawer,
     DfDrawerHeaderTemplate,
     DfDrawerFooterTemplate,
+    DfDrawerTitle,
     FormField,
     DfButton,
     DfIconButton,

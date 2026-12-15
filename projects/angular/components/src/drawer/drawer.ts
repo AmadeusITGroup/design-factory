@@ -4,6 +4,7 @@ import type { NavManagerItemConfig } from '@design-factory/core/services/navMana
 import { createNavManager } from '@design-factory/core/services/navManager';
 import { CollapseConfig, createCollapseTransition } from '@design-factory/core/services/transitions/collapse';
 import { fadeTransition } from '@design-factory/core/services/transitions/simpleClassTransition';
+import { generateId } from '@design-factory/core/utils/id';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   booleanAttribute,
@@ -11,6 +12,7 @@ import {
   computed,
   contentChild,
   Directive,
+  effect,
   input,
   model,
   output,
@@ -75,6 +77,23 @@ export class DfDrawerBodyTemplate {}
   selector: 'ng-template[dfDrawerFooter]'
 })
 export class DfDrawerFooterTemplate {}
+
+/**
+ * Marks the visible element that labels the drawer.
+ * Its id is used as the drawer `aria-labelledby` unless that input is set.
+ */
+@Directive({
+  selector: '[dfDrawerTitle]',
+  host: { '[id]': 'id()' }
+})
+export class DfDrawerTitle {
+  /**
+   * The id applied to the title element.
+   *
+   * @defaultValue `'dfId-[number]'`
+   */
+  readonly id = input(generateId());
+}
 
 /**
  * Enables users to show contextual content via a sliding panel from any screen edge.
@@ -167,6 +186,7 @@ export class DfDrawer extends AgnosWidgetDirective<DrawerWidget> {
   private readonly headerTemplate = contentChild(DfDrawerHeaderTemplate, { read: TemplateRef });
   private readonly bodyTemplate = contentChild(DfDrawerBodyTemplate, { read: TemplateRef });
   private readonly footerTemplate = contentChild(DfDrawerFooterTemplate, { read: TemplateRef });
+  private readonly title = contentChild(DfDrawerTitle, { descendants: true });
   private readonly hasSectionTemplates = computed(
     () => !!this.headerTemplate() || !!this.bodyTemplate() || !!this.footerTemplate()
   );
@@ -261,6 +281,21 @@ export class DfDrawer extends AgnosWidgetDirective<DrawerWidget> {
    * @defaultValue `'inline-start'`
    */
   readonly position = input<DfDrawerPosition>('inline-start');
+
+  /**
+   * IDs of elements labelling the drawer.
+   *
+   * Takes precedence over the `dfDrawerTitle` element. An overlay drawer is a modal dialog and must have an
+   * accessible name: use `dfDrawerTitle` on its visible heading or set this input.
+   */
+  // eslint-disable-next-line @angular-eslint/no-input-rename -- Exposes the native ARIA attribute name.
+  readonly ariaLabelledBy = input<string>(undefined, { alias: 'aria-labelledby' });
+
+  /**
+   * IDs of elements describing the drawer.
+   */
+  // eslint-disable-next-line @angular-eslint/no-input-rename -- Exposes the native ARIA attribute name.
+  readonly ariaDescribedBy = input<string>(undefined, { alias: 'aria-describedby' });
 
   /**
    * Event to be triggered when the visible property changes.
@@ -362,6 +397,12 @@ export class DfDrawer extends AgnosWidgetDirective<DrawerWidget> {
       }
     });
     super(widget);
+    effect(() =>
+      this._agnosWidget.patch({
+        ariaLabelledBy: this.ariaLabelledBy() ?? this.title()?.id() ?? '',
+        ariaDescribedBy: this.ariaDescribedBy() ?? ''
+      })
+    );
   }
 
   /**
