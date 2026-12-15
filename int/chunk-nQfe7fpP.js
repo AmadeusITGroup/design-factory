@@ -1,0 +1,1 @@
+import{$s as wN,Fo as _d,Ta as Md,Vs as sM}from"./main-WZZTA22C.js";var n=class t{static{this.ɵfac=function(e){return new(e||t)}}static{this.ɵcmp=sM({type:t,selectors:[[`md-route-components-collapse-accessibility`]],decls:2,vars:0,consts:[[1,`mb-5`]],template:function(e,c){e&1&&(_d(0,`div`,0),wN(1,`TODO`),Md())},encapsulation:2})}};export{n as default};
