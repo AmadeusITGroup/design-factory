@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { createDrawer } from './drawer';
-import type { DrawerProps } from './drawer';
+import type { DrawerPosition, DrawerProps } from './drawer';
 import { assign } from '../../utils/internal/assign';
 import { createEscapeStackEntry } from '../../services/escapeStack';
 import { userEvent } from 'vitest/browser';
@@ -572,14 +572,278 @@ describe(`Drawer`, () => {
     expect(drawerSize()).toBeNull();
     await userEvent.keyboard('{ArrowRight}');
     expect(drawerSize()).toBe(10);
-    await userEvent.keyboard('{ArrowUp}');
+    await userEvent.keyboard('{ArrowRight}');
     expect(drawerSize()).toBe(20);
     await userEvent.keyboard('{ArrowLeft}');
     expect(drawerSize()).toBe(10);
-    await userEvent.keyboard('{ArrowDown}');
+    await userEvent.keyboard('{ArrowLeft}');
     expect(drawerSize()).toBe(0);
     directive?.destroy?.();
     splitterDirective?.destroy?.();
+  });
+
+  // The arrow keys move the splitter in their own direction, so the key that grows the drawer depends on
+  // the side the splitter is on (WAI-ARIA window splitter pattern)
+  test.each`
+    position          | dir      | growKey         | shrinkKey       | crossAxisKeys
+    ${'inline-start'} | ${'ltr'} | ${'ArrowRight'} | ${'ArrowLeft'}  | ${['ArrowUp', 'ArrowDown']}
+    ${'inline-end'}   | ${'ltr'} | ${'ArrowLeft'}  | ${'ArrowRight'} | ${['ArrowUp', 'ArrowDown']}
+    ${'inline-start'} | ${'rtl'} | ${'ArrowLeft'}  | ${'ArrowRight'} | ${['ArrowUp', 'ArrowDown']}
+    ${'inline-end'}   | ${'rtl'} | ${'ArrowRight'} | ${'ArrowLeft'}  | ${['ArrowUp', 'ArrowDown']}
+    ${'block-start'}  | ${'ltr'} | ${'ArrowDown'}  | ${'ArrowUp'}    | ${['ArrowLeft', 'ArrowRight']}
+    ${'block-end'}    | ${'ltr'} | ${'ArrowUp'}    | ${'ArrowDown'}  | ${['ArrowLeft', 'ArrowRight']}
+    ${'block-start'}  | ${'rtl'} | ${'ArrowDown'}  | ${'ArrowUp'}    | ${['ArrowLeft', 'ArrowRight']}
+    ${'block-end'}    | ${'rtl'} | ${'ArrowUp'}    | ${'ArrowDown'}  | ${['ArrowLeft', 'ArrowRight']}
+  `(
+    'should resize a $position drawer in $dir with $growKey / $shrinkKey only',
+    ({
+      position,
+      dir,
+      growKey,
+      shrinkKey,
+      crossAxisKeys
+    }: {
+      position: DrawerPosition;
+      dir: 'ltr' | 'rtl';
+      growKey: string;
+      shrinkKey: string;
+      crossAxisKeys: string[];
+    }) => {
+      testArea.innerHTML = `
+				<div dir="${dir}">
+					<div id="drawerElement">
+						<div id="drawerSplitter" tabindex="0"></div>
+					</div>
+				</div>
+			`;
+      const drawerElement = document.getElementById('drawerElement')!;
+      const splitterElement = document.getElementById('drawerSplitter')!;
+      const onResizingChange = vi.fn();
+      const drawer = createDrawer({ props: { position, transition: noopTransition, onResizingChange } });
+      const drawerSize = drawer.stores.size$;
+      const directive = drawer.directives.drawerDirective(drawerElement);
+      const splitterDirective = drawer.directives.splitterDirective(splitterElement);
+      const press = (key: string) => {
+        const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+        splitterElement.dispatchEvent(event);
+        splitterElement.dispatchEvent(new KeyboardEvent('keyup', { key, bubbles: true }));
+        return event.defaultPrevented;
+      };
+      try {
+        expect(press(growKey)).toBe(true);
+        expect(press(growKey)).toBe(true);
+        expect(drawerSize()).toBe(20);
+        expect(press(shrinkKey)).toBe(true);
+        expect(drawerSize()).toBe(10);
+        expect(onResizingChange.mock.calls).toEqual([[true], [false], [true], [false], [true], [false]]);
+
+        for (const key of crossAxisKeys) {
+          expect(press(key)).toBe(false);
+        }
+        expect(drawerSize()).toBe(10);
+        expect(onResizingChange).toHaveBeenCalledTimes(6);
+      } finally {
+        directive?.destroy?.();
+        splitterDirective?.destroy?.();
+      }
+    }
+  );
+
+  describe('holding an arrow key on the splitter', () => {
+    function setup() {
+      testArea.innerHTML = `
+				<div id="drawerElement" style="max-width: 25px">
+					<div id="drawerSplitter" tabindex="0"></div>
+				</div>
+			`;
+      const drawerElement = document.getElementById('drawerElement')!;
+      const splitterElement = document.getElementById('drawerSplitter')!;
+      const onResizingChange = vi.fn();
+      const drawer = createDrawer({ props: { transition: noopTransition, onResizingChange } });
+      const directive = drawer.directives.drawerDirective(drawerElement);
+      const splitterDirective = drawer.directives.splitterDirective(splitterElement);
+      const keyEvent = (type: 'keydown' | 'keyup', key: string, repeat = false) =>
+        splitterElement.dispatchEvent(new KeyboardEvent(type, { key, repeat, bubbles: true, cancelable: true }));
+      const hold = (key: string, times: number) => {
+        for (let i = 0; i < times; i++) {
+          keyEvent('keydown', key, i > 0);
+        }
+      };
+      return {
+        drawerElement,
+        splitterElement,
+        onResizingChange,
+        drawerSize: drawer.stores.size$,
+        keyEvent,
+        hold,
+        destroy: () => {
+          directive?.destroy?.();
+          splitterDirective?.destroy?.();
+        }
+      };
+    }
+
+    test('should report a single resizing session until the key is released', () => {
+      const { onResizingChange, drawerSize, keyEvent, hold, destroy } = setup();
+      try {
+        hold('ArrowRight', 2);
+        expect(drawerSize()).toBe(20);
+        expect(onResizingChange.mock.calls).toEqual([[true]]);
+
+        // switching to the opposite key while resizing keeps the same session
+        hold('ArrowLeft', 1);
+        expect(drawerSize()).toBe(10);
+        keyEvent('keyup', 'ArrowRight');
+        expect(onResizingChange.mock.calls).toEqual([[true]]);
+
+        keyEvent('keyup', 'ArrowLeft');
+        expect(onResizingChange.mock.calls).toEqual([[true], [false]]);
+      } finally {
+        destroy();
+      }
+    });
+
+    test('should end the resizing session when the splitter loses focus', () => {
+      const { splitterElement, onResizingChange, hold, destroy } = setup();
+      try {
+        hold('ArrowRight', 3);
+        splitterElement.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+        expect(onResizingChange.mock.calls).toEqual([[true], [false]]);
+      } finally {
+        destroy();
+      }
+    });
+
+    test('should keep a single resizing session and a stable size while held at a limit', () => {
+      const { onResizingChange, drawerSize, keyEvent, hold, destroy } = setup();
+      try {
+        hold('ArrowRight', 3);
+        // the third step requests 30px but max-width clamps it to 25px
+        expect(drawerSize()).toBe(25);
+
+        // further auto-repeats are clamped too and do not report anything new
+        keyEvent('keydown', 'ArrowRight', true);
+        keyEvent('keydown', 'ArrowRight', true);
+        expect(drawerSize()).toBe(25);
+        expect(onResizingChange.mock.calls).toEqual([[true]]);
+
+        keyEvent('keyup', 'ArrowRight');
+        expect(onResizingChange.mock.calls).toEqual([[true], [false]]);
+
+        // the opposite direction still works
+        hold('ArrowLeft', 1);
+        expect(drawerSize()).toBe(15);
+
+        // and so does the lower limit
+        hold('ArrowLeft', 4);
+        expect(drawerSize()).toBe(0);
+        keyEvent('keyup', 'ArrowLeft');
+        expect(onResizingChange.mock.calls).toEqual([[true], [false], [true], [false]]);
+      } finally {
+        destroy();
+      }
+    });
+
+    test('should keep resizing while held when the limit grows during the resize', async () => {
+      const { drawerElement, onResizingChange, drawerSize, keyEvent, destroy } = setup();
+      // like a minimized sidenav, whose max-content size grows asynchronously when it leaves
+      // its minimized layout on resize start
+      onResizingChange.mockImplementation((isResizing: boolean) => {
+        if (isResizing) {
+          queueMicrotask(() => (drawerElement.style.maxWidth = '100px'));
+        }
+      });
+      drawerElement.style.maxWidth = '5px';
+      try {
+        keyEvent('keydown', 'ArrowRight');
+        // the first step is clamped by the initial limit
+        expect(drawerSize()).toBe(5);
+
+        await Promise.resolve();
+        keyEvent('keydown', 'ArrowRight', true);
+        keyEvent('keydown', 'ArrowRight', true);
+        expect(drawerSize()).toBe(25);
+        keyEvent('keyup', 'ArrowRight');
+        expect(onResizingChange.mock.calls).toEqual([[true], [false]]);
+      } finally {
+        destroy();
+      }
+    });
+
+    test('should not start a resize when pressing towards a limit already reached', () => {
+      const { drawerElement, onResizingChange, drawerSize, keyEvent, hold, destroy } = setup();
+      try {
+        hold('ArrowRight', 3);
+        keyEvent('keyup', 'ArrowRight');
+        expect(drawerSize()).toBe(25);
+        onResizingChange.mockClear();
+
+        // at the upper limit: a new press towards it is not a resize
+        const styleObserver = new MutationObserver(() => {});
+        styleObserver.observe(drawerElement, { attributeFilter: ['style'] });
+        hold('ArrowRight', 5);
+        // the limit is probed once per press (set then restore the style), not on every auto-repeat
+        expect(styleObserver.takeRecords()).toHaveLength(2);
+        styleObserver.disconnect();
+        keyEvent('keyup', 'ArrowRight');
+        expect(onResizingChange).not.toHaveBeenCalled();
+        expect(drawerSize()).toBe(25);
+        expect(drawerElement.style.width).toBe('30px');
+
+        hold('ArrowLeft', 3);
+        keyEvent('keyup', 'ArrowLeft');
+        expect(drawerSize()).toBe(0);
+        onResizingChange.mockClear();
+
+        // at the lower limit: a new press towards it is not a resize either
+        hold('ArrowLeft', 3);
+        keyEvent('keyup', 'ArrowLeft');
+        expect(onResizingChange).not.toHaveBeenCalled();
+        expect(drawerSize()).toBe(0);
+      } finally {
+        destroy();
+      }
+    });
+  });
+
+  test('should not start a pointer resize when dragging towards a limit already reached', () => {
+    const { drawer, mouseDown, mouseMove, mouseUp, state, destroy } = prepareTest('50px');
+    const onResizingChange = vi.fn();
+    drawer.patch({ onResizingChange });
+    try {
+      mouseDown(100, 0);
+      mouseMove(20, 0);
+      mouseUp(20, 0);
+      expect(state().width).toBe(50);
+      expect(onResizingChange.mock.calls).toEqual([[true], [false]]);
+      onResizingChange.mockClear();
+
+      // dragging inwards from the minimum size is not a resize
+      const drawerElement = document.getElementById('drawerElement')!;
+      const styleObserver = new MutationObserver(() => {});
+      styleObserver.observe(drawerElement, { attributeFilter: ['style'] });
+      mouseDown(100, 0);
+      // a sub-pixel move does not probe the limits
+      mouseMove(99.8, 0);
+      expect(styleObserver.takeRecords()).toHaveLength(0);
+      mouseMove(90, 0);
+      mouseMove(80, 0);
+      mouseMove(70, 0);
+      // the shrinking direction is probed once (set then restore the style) for the whole drag
+      expect(styleObserver.takeRecords()).toHaveLength(2);
+      styleObserver.disconnect();
+      expect(onResizingChange).not.toHaveBeenCalled();
+      expect(state().width).toBe(50);
+
+      // the resize starts as soon as the drag can change the size
+      mouseMove(110, 0);
+      expect(onResizingChange.mock.calls).toEqual([[true]]);
+      expect(state().width).toBe(60);
+      mouseUp(110, 0);
+      expect(onResizingChange.mock.calls).toEqual([[true], [false]]);
+    } finally {
+      destroy();
+    }
   });
 
   test(`should hide backdrop when specified`, async () => {

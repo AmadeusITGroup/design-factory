@@ -386,6 +386,37 @@ const configValidator: ConfigValidator<DrawerProps> = {
 };
 
 /**
+ * Focuses the element and shows or hides its focus ring (:focus-visible).
+ *
+ * focus() does not change the ring of the element that already has the focus,
+ * so the element is blurred first when its ring has to change.
+ *
+ * @param element - the element to focus
+ * @param focusVisible - whether the focus ring is shown
+ */
+const focusWithRing = (element: HTMLElement, focusVisible: boolean) => {
+  if (element === document.activeElement && element.matches(':focus-visible') !== focusVisible) {
+    element.blur();
+  }
+  element.focus({ focusVisible });
+};
+
+/** Keyboard resize step, in pixels */
+const KEYBOARD_RESIZE_STEP = 10;
+
+/** Splitter movement per key, in screen coordinates (same sign as clientX) */
+const horizontalKeyDeltas: Partial<Record<string, number>> = {
+  ArrowLeft: -KEYBOARD_RESIZE_STEP,
+  ArrowRight: KEYBOARD_RESIZE_STEP
+};
+
+/** Splitter movement per key, in screen coordinates (same sign as clientY) */
+const verticalKeyDeltas: Partial<Record<string, number>> = {
+  ArrowUp: -KEYBOARD_RESIZE_STEP,
+  ArrowDown: KEYBOARD_RESIZE_STEP
+};
+
+/**
  * Create a Drawer widget with given config props
  * @param config - an optional Drawer config
  * @returns a DrawerWidget
@@ -552,8 +583,38 @@ export const createDrawer: WidgetFactory<DrawerWidget> = createWidgetFactory(
       return elementSize;
     }
 
+    /**
+     * Checks, without updating any state, whether applying the given size would change the rendered size of the drawer.
+     *
+     * It is used before starting a resize, so that a resize towards a limit the drawer has already reached
+     * (0 or its min/max size) does not trigger `onResizingChange` (e.g. a minimized sidenav would leave its minimized state).
+     *
+     * @param size - The desired size in pixels for the drawer.
+     *
+     * @returns `true` if the rendered size of the drawer would change.
+     */
+    function canResizeTo(size: number) {
+      const drawerElement = drawerElement$()!;
+      const isVertical = isVertical$();
+      const dimension = isVertical ? 'height' : 'width';
+      const offsetDimension = isVertical ? 'offsetHeight' : 'offsetWidth';
+      const currentSize = Math.round(drawerElement[offsetDimension]);
+      const currentStyle = drawerElement.style[dimension];
+      drawerElement.style[dimension] = `${Math.round(Math.max(0, size))}px`;
+      const newSize = Math.round(drawerElement[offsetDimension]);
+      drawerElement.style[dimension] = currentStyle;
+      return newSize !== currentSize;
+    }
+
     const splitterDirective = mergeDirectives(
       createPointerdownPositionDirective((event) => {
+        // The pointerdown default action (focus) is prevented to avoid text selection while dragging, so the splitter
+        // trigger is focused here, wherever the splitter is clicked: it can then be resized with the keyboard right away.
+        // The focus ring is only shown for a keyboard resize.
+        const trigger = (event.currentTarget as HTMLElement).querySelector('button');
+        if (trigger) {
+          focusWithRing(trigger, false);
+        }
         const drawerElement = drawerElement$()!;
         const isVertical = isVertical$();
         const documentDirection = getTextDirection(drawerElement) === 'ltr' ? 1 : -1;
@@ -564,14 +625,29 @@ export const createDrawer: WidgetFactory<DrawerWidget> = createWidgetFactory(
         const startPos = event[clientXorY];
         const direction = direction$();
         let isResizing = false;
+        let canGrow: boolean | undefined;
+        let canShrink: boolean | undefined;
 
         return {
           onMove(event) {
+            const requestedSize = startSize + directionFactor * direction * (event[clientXorY] - startPos);
             if (!isResizing) {
+              // sizes are applied in whole pixels: a move of less than a pixel says nothing about the limits
+              if (Math.round(requestedSize) === startSize) {
+                return;
+              }
+              // dragging towards a limit the drawer has already reached is not a resize
+              const canResize =
+                requestedSize > startSize
+                  ? (canGrow ??= canResizeTo(requestedSize))
+                  : (canShrink ??= canResizeTo(requestedSize));
+              if (!canResize) {
+                return;
+              }
               isResizing = true;
               onResizingChange$()(true);
             }
-            setSize(startSize + directionFactor * direction * (event[clientXorY] - startPos));
+            setSize(requestedSize);
           },
           onEnd() {
             drawerElement.style[isVertical ? 'height' : 'width'] = '';
@@ -582,30 +658,66 @@ export const createDrawer: WidgetFactory<DrawerWidget> = createWidgetFactory(
           }
         };
       }),
-      createAttributesDirective(() => ({
-        events: {
-          keydown: (e: KeyboardEvent) => {
-            const { key } = e;
-            const size = size$() || drawerElement$()?.[isVertical$() ? 'offsetHeight' : 'offsetWidth'];
-            if (size != null) {
-              switch (key) {
-                case 'ArrowLeft':
-                case 'ArrowDown':
-                  onResizingChange$()(true);
-                  setSize(size - 10);
-                  onResizingChange$()(false);
-                  break;
-                case 'ArrowRight':
-                case 'ArrowUp':
-                  onResizingChange$()(true);
-                  setSize(size + 10);
-                  onResizingChange$()(false);
-                  break;
-              }
-            }
+      createAttributesDirective(() => {
+        // A keyboard resize lasts from the first arrow keydown until that key is released (or focus leaves),
+        // so holding a key (auto-repeat) reports a single resizing session
+        let resizeKey: string | undefined;
+        // Key whose press could not change the size: its auto-repeats are ignored until it is released
+        let blockedKey: string | undefined;
+        const endKeyboardResize = () => {
+          blockedKey = undefined;
+          if (resizeKey) {
+            resizeKey = undefined;
+            onResizingChange$()(false);
           }
-        }
-      }))
+        };
+        return {
+          events: {
+            keydown: (e: KeyboardEvent) => {
+              const drawerElement = drawerElement$();
+              const isVertical = isVertical$();
+              // Arrow keys move the splitter in the arrow direction, along the drawer axis only (WAI-ARIA window splitter pattern)
+              const delta = isVertical ? verticalKeyDeltas[e.key] : horizontalKeyDeltas[e.key];
+              if (!drawerElement || delta == null) {
+                return;
+              }
+              e.preventDefault();
+              // A keyboard resize shows the focus ring on the trigger, even when it was focused by a click
+              // (before the resize starts: changing the ring blurs the trigger, which ends a keyboard resize)
+              if (e.target instanceof HTMLButtonElement) {
+                focusWithRing(e.target, true);
+              }
+              if (e.key === blockedKey) {
+                return;
+              }
+              const size = size$() || drawerElement[isVertical ? 'offsetHeight' : 'offsetWidth'];
+              // same factors as the pointer resize: text direction only flips the inline axis
+              const directionFactor = isVertical || getTextDirection(drawerElement) === 'ltr' ? 1 : -1;
+              const requestedSize = size + directionFactor * direction$() * delta;
+              if (resizeKey !== e.key) {
+                if (!resizeKey) {
+                  if (!canResizeTo(requestedSize)) {
+                    blockedKey = e.key;
+                    return;
+                  }
+                  onResizingChange$()(true);
+                }
+                resizeKey = e.key;
+              }
+              setSize(requestedSize);
+            },
+            keyup: (e: KeyboardEvent) => {
+              if (e.key === blockedKey) {
+                blockedKey = undefined;
+              }
+              if (e.key === resizeKey) {
+                endKeyboardResize();
+              }
+            },
+            focusout: endKeyboardResize
+          }
+        };
+      })
     );
 
     const visible$ = transition.stores.visible$;
