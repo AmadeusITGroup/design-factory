@@ -16,6 +16,7 @@
     "./button": "./src/button/index.ts",
     "./buttongroup": "./src/buttongroup/index.ts",
     "./card": "./src/card/index.ts",
+    "./carousel": "./src/carousel/index.ts",
     "./checkbox": "./src/checkbox/index.ts",
     "./drawer": "./src/drawer/index.ts",
     "./dropdown": "./src/dropdown/index.ts",
@@ -70,6 +71,7 @@
   },
   "devDependencies": {
     "@design-factory/components-styles": "0.0.0-SNAPSHOT",
+    "embla-carousel-autoplay": "^8.5.2",
     "esbuild": "^0.28.1"
   },
   "peerDependencies": {
@@ -82,6 +84,7 @@
     "@amadeus-it-group/tansu": "^2.0.0",
     "@floating-ui/dom": "^1.6.12",
     "embla-carousel": "^8.5.2",
+    "embla-carousel-autoplay": "^8.5.2",
     "esm-env": "^1.2.1",
     "rxjs": "^7.4.0"
   },
@@ -96,6 +99,9 @@
       "optional": true
     },
     "embla-carousel": {
+      "optional": true
+    },
+    "embla-carousel-autoplay": {
       "optional": true
     }
   },
