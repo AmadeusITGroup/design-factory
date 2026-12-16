@@ -4,6 +4,7 @@ import { A2UI_SPEC_VERSION, DF_A2UI_CATALOG_ID } from './catalog-constants';
 import { AccordionApi } from './components/df-accordion.api';
 import { AlertApi } from './components/df-alert.api';
 import { DfCardApi } from './components/df-card.api';
+import { ToggleApi } from './components/df-toggle.api';
 import { DF_REF_KEY } from './components/df-shared-schemas';
 
 // Single source of truth for the DF extension components of the catalog JSON. Imported by
@@ -13,7 +14,8 @@ import { DF_REF_KEY } from './components/df-shared-schemas';
 export const DF_CATALOG_EXTENSION_APIS: readonly { name: string; schema: unknown }[] = [
   AccordionApi,
   AlertApi,
-  DfCardApi
+  DfCardApi,
+  ToggleApi
 ];
 
 // The A2UI 1.0 spec folder name is `v1_0`.
@@ -97,7 +99,7 @@ export const buildSourceCatalog = (apis: readonly { name: string; schema: unknow
   protocolVersion: A2UI_SPEC_VERSION,
   title: 'Design Factory A2UI Catalog',
   description:
-    'The A2UI Basic Catalog with Design Factory renderers, plus the Design Factory only Accordion and Alert components.',
+    'The A2UI Basic Catalog with Design Factory renderers, plus the Design Factory only Accordion, Alert and Toggle components.',
   components: {
     allOf: [
       { $ref: `${SPEC_URL}/catalogs/basic/catalog.json#/components` },
