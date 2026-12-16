@@ -919,6 +919,118 @@ describe('Popover', () => {
     destroy();
   });
 
+  describe('anchor and position target', () => {
+    test('restores the previous anchor attributes when an open popover switches anchors', () => {
+      const popover = createPopover({ props: { animated: false } });
+      const first = document.createElement('button');
+      const second = document.createElement('button');
+      first.setAttribute('aria-haspopup', 'menu');
+      const initial = popover.directives.anchorDirective(first);
+      void popover.api.open();
+      expect(first.getAttribute('aria-expanded')).toBe('true');
+      initial?.destroy?.();
+      const next = popover.directives.anchorDirective(second);
+      expect(first.getAttribute('aria-haspopup')).toBe('menu');
+      expect(first.hasAttribute('aria-expanded')).toBe(false);
+      expect(first.hasAttribute('aria-controls')).toBe(false);
+      expect(second.getAttribute('aria-expanded')).toBe('true');
+      expect(second.getAttribute('aria-controls')).toBe(popover.state$().id);
+      next?.destroy?.();
+    });
+
+    function initAnchorTest(props?: Partial<PopoverProps>) {
+      const popover = createPopover({ props: { animated: false, placement: ['bottom-start'], ...props } });
+      const anchor = document.createElement('button');
+      const target = document.createElement('input');
+      const windowElement = document.createElement('div');
+      windowElement.style.width = '50px';
+      windowElement.style.height = '50px';
+      target.style.cssText = 'position: absolute; left: 300px; top: 200px; width: 100px; height: 20px;';
+      anchor.style.cssText = 'position: absolute; left: 10px; top: 10px; width: 20px; height: 20px;';
+      document.body.append(anchor, target, windowElement);
+      const instances = [popover.directives.anchorDirective(anchor), popover.directives.windowDirective(windowElement)];
+      return {
+        popover,
+        anchor,
+        target,
+        windowElement,
+        attachTarget() {
+          instances.push(popover.directives.positionTargetDirective(target));
+          return instances.at(-1);
+        },
+        destroy() {
+          instances.forEach((instance) => instance?.destroy?.());
+          anchor.remove();
+          target.remove();
+          windowElement.remove();
+        }
+      };
+    }
+
+    const waitForPosition = async () => {
+      await waitForNextFrame();
+      await waitForMacrotask();
+    };
+
+    test('Escape restores focus to the anchor', () => {
+      const { popover, anchor, windowElement, destroy } = initAnchorTest();
+      const button = windowElement.appendChild(document.createElement('button'));
+
+      try {
+        void popover.api.open();
+        button.focus();
+        button.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+
+        expect(popover.state$().opened).toBe(false);
+        expect(document.activeElement).toBe(anchor);
+      } finally {
+        destroy();
+      }
+    });
+
+    test('positions against the anchor, then against the position target while it is attached', async () => {
+      const { popover, anchor, target, windowElement, attachTarget, destroy } = initAnchorTest();
+
+      try {
+        const expectBelow = (reference: HTMLElement) => {
+          const rect = reference.getBoundingClientRect();
+          expect(parseFloat(windowElement.style.left)).toBe(rect.left);
+          expect(parseFloat(windowElement.style.top)).toBeGreaterThanOrEqual(rect.bottom);
+          expect(parseFloat(windowElement.style.top)).toBeLessThan(rect.bottom + 10);
+        };
+        void popover.api.open();
+        await waitForPosition();
+        expectBelow(anchor);
+
+        const targetInstance = attachTarget();
+        await waitForPosition();
+        expectBelow(target);
+
+        targetInstance?.destroy?.();
+        await waitForPosition();
+        expectBelow(anchor);
+      } finally {
+        destroy();
+      }
+    });
+
+    test('a click inside the position target does not close the popover', () => {
+      const { popover, anchor, target, attachTarget, destroy } = initAnchorTest();
+      attachTarget();
+
+      try {
+        anchor.click();
+        target.click();
+        expect(popover.state$().opened).toBe(true);
+
+        document.body.click();
+        expect(popover.state$().opened).toBe(false);
+      } finally {
+        destroy();
+      }
+    });
+  });
+
   test('closes nested dropdowns before their containing popover on Escape', () => {
     const { popover, referenceElement, windowElement, destroy } = initTest({ props: { animated: false } });
     const dropdownAnchor = windowElement.appendChild(document.createElement('button'));

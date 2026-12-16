@@ -152,6 +152,13 @@ export class DfPopover extends AgnosWidgetDirective<PopoverWidget> {
   readonly animated = input(true, { transform: booleanAttribute });
 
   /**
+   * Element used to position the popover instead of its anchor. Clicks inside it do not close the popover.
+   * @defaultValue `undefined`
+   * @since 23.0
+   */
+  readonly positionTarget = input<HTMLElement>();
+
+  /**
    * Whether the popover is open.
    * @defaultValue `false`
    */
@@ -192,6 +199,7 @@ export class DfPopover extends AgnosWidgetDirective<PopoverWidget> {
     this.headerId$ = headerId$;
 
     useDirectiveForElement(this.anchorElement, this.directives.anchorDirective);
+    useDirectiveForElement(this.positionTarget, this.directives.positionTargetDirective);
 
     const applicationRef = inject(ApplicationRef);
     const document = inject(DOCUMENT);
