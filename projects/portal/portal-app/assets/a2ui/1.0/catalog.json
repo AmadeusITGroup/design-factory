@@ -524,6 +524,7 @@
     },
     "TextField": {
       "type": "object",
+      "description": "Design Factory override of the upstream A2UI TextField. Use it for free text, numbers or secrets the user types. It keeps the upstream schema and adds one optional Design Factory prop, helpText. A required check (@checks calling required) shows the mandatory indicator on the label.",
       "allOf": [
         {
           "$ref": "#/$defs/Checkable"
@@ -545,6 +546,10 @@
             "placeholder": {
               "$ref": "#/$defs/DynamicString",
               "description": "The placeholder text for the input field."
+            },
+            "helpText": {
+              "$ref": "#/$defs/DynamicString",
+              "description": "Design Factory extension. Supporting text shown under the field, such as the expected format or a length limit. Keep it short; do not repeat the label."
             },
             "variant": {
               "type": "string",
@@ -571,6 +576,7 @@
     },
     "CheckBox": {
       "type": "object",
+      "description": "Design Factory override of the upstream A2UI CheckBox. Use it for a single on/off choice such as accepting terms, toggling a setting, or opting in. It keeps the upstream schema and adds two optional Design Factory props, disabled and indeterminate, that the df-checkbox component supports. Do not use it for choosing among several options; use ChoicePicker for that.",
       "allOf": [
         {
           "$ref": "#/$defs/Checkable"
@@ -589,6 +595,16 @@
               "$ref": "#/$defs/DynamicBoolean",
               "description": "The current state of the checkbox (true for checked, false for unchecked)."
             },
+            "disabled": {
+              "$ref": "#/$defs/DynamicBoolean",
+              "default": false,
+              "description": "Design Factory extension. Whether the checkbox cannot be toggled by the user. Bind it to surface data when availability depends on other state; omit it for a normally interactive checkbox."
+            },
+            "indeterminate": {
+              "$ref": "#/$defs/DynamicBoolean",
+              "default": false,
+              "description": "Design Factory extension. Whether the checkbox shows the mixed (partial) state, typically for a parent whose children are partly selected. Independent of value; omit it for a plain checked or unchecked checkbox."
+            },
             "weight": {
               "$ref": "#/$defs/Weight"
             }
@@ -603,7 +619,7 @@
     },
     "ChoicePicker": {
       "type": "object",
-      "description": "A component that allows selecting one or more options from a list.",
+      "description": "Design Factory override of the upstream A2UI ChoicePicker. Use it to select one option (mutuallyExclusive) or several options (multipleSelection) from a short, known list. It keeps the upstream schema and adds optional Design Factory disabled support, both at the group level and per option, matching the df-radio and df-checkbox components it renders through. Do not use it for a single on/off choice; use CheckBox for that.",
       "allOf": [
         {
           "$ref": "#/$defs/Checkable"
@@ -620,12 +636,12 @@
             },
             "variant": {
               "type": "string",
-              "description": "A hint for how the choice picker should be displayed and behave.",
               "enum": [
                 "multipleSelection",
                 "mutuallyExclusive"
               ],
-              "default": "mutuallyExclusive"
+              "default": "mutuallyExclusive",
+              "description": "A hint for how the choice picker should be displayed and behave."
             },
             "options": {
               "type": "array",
@@ -634,12 +650,17 @@
                 "type": "object",
                 "properties": {
                   "label": {
-                    "description": "The text to display for this option.",
-                    "$ref": "#/$defs/DynamicString"
+                    "$ref": "#/$defs/DynamicString",
+                    "description": "The text to display for this option."
                   },
                   "value": {
                     "type": "string",
                     "description": "The stable value associated with this option."
+                  },
+                  "disabled": {
+                    "$ref": "#/$defs/DynamicBoolean",
+                    "default": false,
+                    "description": "Design Factory extension. Whether this individual option cannot be selected by the user. Use it to disable a single choice while leaving the rest of the group interactive."
                   }
                 },
                 "required": [
@@ -655,17 +676,22 @@
             },
             "displayStyle": {
               "type": "string",
-              "description": "The display style of the component.",
               "enum": [
                 "checkbox",
                 "chips"
               ],
-              "default": "checkbox"
+              "default": "checkbox",
+              "description": "The display style of the component."
             },
             "filterable": {
               "type": "boolean",
-              "description": "If true, displays a search input to filter the options.",
-              "default": false
+              "default": false,
+              "description": "If true, displays a search input to filter the options."
+            },
+            "disabled": {
+              "$ref": "#/$defs/DynamicBoolean",
+              "default": false,
+              "description": "Design Factory extension. Whether the whole option group cannot be interacted with by the user. Bind it to surface data when the entire choice should be unavailable; omit it for a normally interactive group."
             },
             "weight": {
               "$ref": "#/$defs/Weight"
@@ -681,6 +707,7 @@
     },
     "Slider": {
       "type": "object",
+      "description": "Design Factory override of the upstream A2UI Slider. Use it to pick a number within a range, such as volume, price or a rating threshold. It keeps the upstream schema and adds three optional Design Factory props: valueText, disabled and readonly. Do not use it for choosing among a few named options; use ChoicePicker for that.",
       "allOf": [
         {
           "$ref": "#/$defs/Checkable"
@@ -712,6 +739,20 @@
               "type": "integer",
               "minimum": 1,
               "description": "The number of discrete divisions in the slider range. If specified, the slider will snap to discrete values."
+            },
+            "valueText": {
+              "$ref": "#/$defs/DynamicString",
+              "description": "Design Factory extension. Text that screen readers announce for the current value, where {value} stands for the number, for example \"{value}%\" or \"{value} EUR\". Omit it when the bare number is clear enough."
+            },
+            "disabled": {
+              "$ref": "#/$defs/DynamicBoolean",
+              "default": false,
+              "description": "Design Factory extension. Whether the slider cannot be moved by the user. Use it only with a clear reason, and bind it to surface data when availability depends on other state."
+            },
+            "readonly": {
+              "$ref": "#/$defs/DynamicBoolean",
+              "default": false,
+              "description": "Design Factory extension. Whether the slider shows its value and stays focusable but cannot be changed by the user."
             },
             "weight": {
               "$ref": "#/$defs/Weight"

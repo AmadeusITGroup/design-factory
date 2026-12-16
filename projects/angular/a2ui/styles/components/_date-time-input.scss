@@ -1,0 +1,13 @@
+// A2UI DateTimeInput component token map.
+//
+// Maps the --a2ui-datetimeinput-* variables to Design Factory tokens, layered under
+// .df-a2ui-theme so they compose with the shared token bridge.
+.df-a2ui-theme {
+  --a2ui-datetimeinput-background: var(--df-color-inert-neutral-main-background);
+  --a2ui-datetimeinput-color: var(--df-color-inert-neutral-main-foreground);
+  --a2ui-datetimeinput-border: 1px solid var(--df-color-inert-neutral-main-border);
+  --a2ui-datetimeinput-border-radius: var(--df-borderRadius-main-medium);
+  --a2ui-datetimeinput-padding: var(--df-spacing-2);
+  --a2ui-datetimeinput-label-font-size: var(--df-typo-sizing-small);
+  --a2ui-datetimeinput-label-font-weight: var(--df-typo-weight-regular);
+}
