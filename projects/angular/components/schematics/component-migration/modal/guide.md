@@ -49,6 +49,7 @@ New modals use standalone exports from `@design-factory/angular/modal`:
 
 ```ts
 import {
+  DfModal,
   DfModalActions,
   DfModalBody,
   DfModalClose,
@@ -342,11 +343,22 @@ dismissal or adding separate outcome promises.
 
 ### `modal.lifecycle`
 
-`shown` has no direct service API replacement. For legacy `hidden` subscriptions, use the non-rejecting `ref.hidden`
-promise to wait for the exit transition, native dialog closure and cleanup. It is a promise rather than an Observable,
-so review subscription and operator usage manually. Do not substitute `outcome` for `hidden`: the outcome resolves
-before the visual exit transition finishes. Await both when a result-dependent action needs to move focus outside the
-modal.
+Legacy `NgbModalRef.shown` emits only when the enter transition finishes. Replace a simple
+`ref.shown.subscribe(() => this.onShown())` with a check of the new promise's result.
+
+```ts
+if (await ref.shown) {
+  this.onShown();
+}
+```
+
+The promise resolves to `false` if the modal closes or is destroyed before it finishes opening. Keep any unrelated
+work that should run immediately outside the awaited callback. For a declarative modal, use
+`<df-modal (shown)="onShown()">` to handle each completed opening.
+
+For legacy `hidden` subscriptions, use the non-rejecting `ref.hidden` promise to wait for the exit transition, native
+dialog closure and cleanup. Review subscriptions and operators manually. The outcome resolves before the visual exit
+transition finishes. Await both when a result-dependent action needs to move focus outside the modal.
 
 ### `modal.update`
 

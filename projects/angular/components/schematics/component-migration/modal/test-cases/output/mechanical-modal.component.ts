@@ -57,7 +57,7 @@ export class MechanicalModalComponent {
     ref.closed.subscribe((value) => this.saved(value));
     // TODO(df-migration modal.outcome): Replace this closed/dismissed stream with the single outcome promise and branch on outcome.status.
     ref.dismissed.subscribe((reason) => this.dismissed(reason));
-    // TODO(df-migration modal.lifecycle): This modal-reference lifecycle stream has no direct service API replacement. Move UI lifecycle work into modal content.
+    // TODO(df-migration modal.lifecycle): Use the shown promise and run the callback only if it resolves to true. Review subscriptions and operators manually.
     ref.shown.subscribe(() => this.shown());
     // TODO(df-migration modal.lifecycle): Use the modal reference hidden promise for visual completion. Review subscriptions and operators manually.
     ref.hidden.subscribe(() => this.finished());
