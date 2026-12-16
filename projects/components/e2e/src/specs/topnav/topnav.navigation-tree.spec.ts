@@ -25,27 +25,28 @@ function getHeight(media: 'xs' | 'md' | 'lg' | 'xl', manyLinks = false, dropdown
 
 test(`navigation tree @non-legacy`, async ({ page, snapshot, setView, TopnavPO }) => {
   const topnavPO = TopnavPO.get();
+  const snapshotRoute = '/topnav/navigation-tree?disableInitialDesktopAutoScroll=true';
 
   for (const rtl of [false, true] as const) {
     for (const media of ['xs', 'md', 'lg', 'xl'] as const) {
       await setView({ rtl, media, height: getHeight(media) });
-      await page.goto('/topnav/navigation-tree');
+      await page.goto(snapshotRoute);
       await snapshot.expect();
       if (media !== 'xl') {
         await setView({ height: getHeight(media, true) });
-        await page.goto('/topnav/navigation-tree?manyLinks=true');
+        await page.goto(`${snapshotRoute}&manyLinks=true`);
         await snapshot.expect({ suffix: 'many-links' });
       }
       if (media === 'xl') {
         await setView({ height: getHeight(media, false, true) });
-        await page.goto('/topnav/navigation-tree?dropdown=true');
+        await page.goto(`${snapshotRoute}&dropdown=true`);
         await topnavPO.dropdowns.first().click();
         await snapshot.expect({ suffix: 'dropdown' });
         await topnavPO.dropdowns.first().click();
       }
       if (media === 'lg') {
         await setView({ height: getHeight(media, true, true) });
-        await page.goto('/topnav/navigation-tree?manyLinks=true&dropdown=true');
+        await page.goto(`${snapshotRoute}&manyLinks=true&dropdown=true`);
         await topnavPO.dropdowns.first().click();
         await snapshot.expect({ suffix: 'many-links-dropdown' });
         await topnavPO.dropdowns.first().click();
@@ -54,10 +55,10 @@ test(`navigation tree @non-legacy`, async ({ page, snapshot, setView, TopnavPO }
   }
 
   await setView({ rtl: false, theme: 'dark', media: 'lg', height: getHeight('lg') });
-  await page.goto('/topnav/navigation-tree');
+  await page.goto(snapshotRoute);
   await snapshot.expect();
   await setView({ media: 'lg', height: getHeight('lg', true) });
-  await page.goto('/topnav/navigation-tree?manyLinks=true');
+  await page.goto(`${snapshotRoute}&manyLinks=true`);
   await snapshot.expect({ suffix: 'many-links' });
 });
 
