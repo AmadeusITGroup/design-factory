@@ -4,12 +4,18 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 export function planCi(paths) {
+  // Portal Markdown is rendered, so only ignore repository documentation.
+  const inputs = paths.filter((path) => !path.startsWith('doc/') && !/^[^/]+\.md$/i.test(path));
   return {
     // Review only official component and portal baseline PNGs.
     snapshotReview: paths.some(
       (path) => /^projects\/(components|portal)\/e2e\/src\/specs\/_snapshots\//.test(path) && /\.png$/i.test(path)
     ),
-    reactChecks: paths.some((path) => path.startsWith('projects/react/'))
+    reactChecks: paths.some((path) => path.startsWith('projects/react/')),
+    componentE2E: inputs.some(
+      (path) => !path.startsWith('projects/portal/') && !path.startsWith('projects/angular/a2ui/')
+    ),
+    portalE2E: inputs.length > 0
   };
 }
 
@@ -23,9 +29,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const plan = planCi((tracked + untracked).split('\0').filter(Boolean));
   console.log(JSON.stringify(plan, null, 2));
   if (process.env.GITHUB_OUTPUT) {
-    appendFileSync(
-      process.env.GITHUB_OUTPUT,
-      `snapshotReview=${plan.snapshotReview}\nreactChecks=${plan.reactChecks}\n`
-    );
+    const outputs = Object.entries(plan).map(([name, value]) => `${name}=${value}`);
+    appendFileSync(process.env.GITHUB_OUTPUT, outputs.join('\n') + '\n');
   }
 }
