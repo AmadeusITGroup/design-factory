@@ -39,7 +39,7 @@ Adds a border around the List group container, creating stronger visual separati
 
 Removes the outer border for a lighter appearance that integrates more seamlessly with the surrounding layout while preserving the list structure.
 
-<df-md-img containmode url="/assets/img/components/list-group/guidelines/withoutborder_light.webp" darkurl="/assets/img/components/list-group/guidelines/withoutborder_dark.webp" alt="List group without border variant" widthpx="664" heightpx="458" widthpct="100"></df-md-img>
+<df-md-img containmode url="/assets/img/components/list-group/guidelines/withoutborder_light.webp" darkurl="/assets/img/components/list-group/guidelines/withoutborder_dark.webp" alt="List group without border variant" widthpx="664" heightpx="456" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
