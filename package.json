@@ -54,6 +54,7 @@
     "e2e:snapshot-report": "node scripts/generate-snapshot-report.js",
     "postinstall": "husky",
     "font-awesome-extract": "node --import tsx scripts/font-awesome-extract.ts",
+    "check:exports": "npm run check:exports -w projects/portal/common -w projects/portal/demos",
     "format:check": "prettier . --check --cache .",
     "format:fix": "prettier . --write --cache .",
     "test:ai-docs": "wireit"

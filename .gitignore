@@ -12,8 +12,8 @@ projects/portal/portal-app/api-docs.ts
 *.gen
 generated
 projects/design-factory/out-tsc
-projects/portal/common/tags
-projects/portal/demos/tags
+projects/portal/common/components.json
+projects/portal/demos/components.json
 .angular/
 .react-router/
 projects/react/components/src/icon/component-icons.gen.tsx
