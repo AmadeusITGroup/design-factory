@@ -33,3 +33,7 @@ This package ships the upstream A2UI 1.0 Basic Catalog rendered with Design Fact
 # Containers
 
 <df-demo-a2ui-component-category category="containers"></df-demo-a2ui-component-category>
+
+# Media
+
+<df-demo-a2ui-component-category category="media"></df-demo-a2ui-component-category>

@@ -15,6 +15,10 @@
     "./token-bridge": "./styles/token-bridge.scss",
     "./catalog": "./catalog/design-factory.standalone.catalog.json",
     "./catalog/source": "./catalog/design-factory.catalog.json",
+    "./components/audio-player": "./styles/components/_audio-player.scss",
+    "./components/image": "./styles/components/_image.scss",
+    "./components/text": "./styles/components/_text.scss",
+    "./components/video": "./styles/components/_video.scss",
     ".": "./index.ts"
   },
   "scripts": {

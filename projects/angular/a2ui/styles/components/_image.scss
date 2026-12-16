@@ -1,0 +1,13 @@
+// A2UI Image component token map.
+//
+// Maps the --a2ui-image-* variables to Design Factory tokens, layered under .df-a2ui-theme so
+// they compose with the shared token bridge. Shared variables are already covered by
+// token-bridge.scss and are not mapped again here.
+.df-a2ui-theme {
+  --a2ui-image-border-radius: var(--df-borderRadius-main-large);
+  --a2ui-image-icon-size: var(--df-typo-sizing-2xlarge);
+  --a2ui-image-avatar-size: var(--df-spacing-10);
+  --a2ui-image-small-feature-size: 100px;
+  --a2ui-image-large-feature-size: 400px;
+  --a2ui-image-header-size: 200px;
+}

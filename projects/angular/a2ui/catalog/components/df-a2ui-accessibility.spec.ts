@@ -43,7 +43,8 @@ describe('DF renderers: @accessibility and weight on the DF element', () => {
     ['Card', 'df-card', 'group', { component: 'Card', child: 'body' }],
     ['Alert', 'df-alert', 'group', { component: 'Alert', title: 'Title' }],
     ['Accordion', 'df-accordion', 'group', { component: 'Accordion', items: [{ id: 'i', title: 'T', child: 'body' }] }],
-    ['Divider', 'df-separator', 'separator', { component: 'Divider' }]
+    ['Divider', 'df-separator', 'separator', { component: 'Divider' }],
+    ['Icon', 'df-icon', 'img', { component: 'Icon', name: 'home' }]
   ] as const;
 
   it.each(cases)(
