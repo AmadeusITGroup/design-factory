@@ -300,7 +300,7 @@ Animation for expanding a row in the SideNav
 
 If a label is too long, it shows an ellipsis. Hovering displays a tooltip with the full name, aligned to the row and positioned on its right.
 
-<df-md-img containmode url="/assets/img/components/sidenav/guidelines/long-names.webp" darkurl="/assets/img/components/sidenav/guidelines/long-names_dark.webp" alt="Long name hover" widthpx="1200" heightpx="460" widthpct="100"></df-md-img>
+<df-md-img containmode url="/assets/img/components/sidenav/guidelines/long-names.webp" darkurl="/assets/img/components/sidenav/guidelines/long-names_dark.webp" alt="Long name hover" widthpx="1136" heightpx="590" widthpct="100"></df-md-img>
 <df-md-caption>
 Example of a tooltip for very long names
 </df-md-caption>

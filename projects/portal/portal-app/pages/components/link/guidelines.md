@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img url="/assets/img/components/link/guidelines/anatomy_light.webp" darkurl="/assets/img/components/link/guidelines/anatomy_dark.webp" alt="Link anatomy" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/link/guidelines/anatomy_light.webp" darkurl="/assets/img/components/link/guidelines/anatomy_dark.webp" alt="Link anatomy" widthpx="476" heightpx="233" widthpct="100"></df-md-img>
 
 Icon left **(1)**: Optional. Adds semantic context and improves recognisability when the link's purpose benefits from a visual cue.
 Label **(2)**: The clickable text that describes the link destination. It must be specific and meaningful when read out of context.
