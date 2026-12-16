@@ -54,6 +54,13 @@ export type ModalOutcome<TResult> =
 /** A typed handle to one opening of a modal. */
 export interface ModalRef<TResult = void> {
   /**
+   * Resolves to true when the enter transition finishes, or false if this opening ends first.
+   * Never rejects.
+   * @since 23.0
+   */
+  readonly shown: Promise<boolean>;
+
+  /**
    * Resolves when this opening is logically closed or dismissed.
    *
    * Resolution does not wait for the visual exit transition to finish.
@@ -161,6 +168,13 @@ export interface ModalProps<TResult = unknown> {
   onDismissed: (reason: ModalDismissReason) => void;
 
   /**
+   * Called when the modal is fully shown, after its visual enter transition.
+   *
+   * @defaultValue `() => {}`
+   */
+  onShown: () => void;
+
+  /**
    * Called when the modal is fully hidden, after its visual exit transition and native dialog closure.
    *
    * @defaultValue `() => {}`
@@ -257,6 +271,7 @@ const defaultConfig: ModalProps = {
   disableUserDismissal: false,
   onClosed: noop,
   onDismissed: noop,
+  onShown: noop,
   onHidden: noop
 };
 
@@ -275,6 +290,7 @@ const configValidator: ConfigValidator<ModalProps> = {
   },
   onClosed: typeFunction,
   onDismissed: typeFunction,
+  onShown: typeFunction,
   onHidden: typeFunction
 };
 
@@ -293,6 +309,7 @@ const createModalWidget = <TResult = void>(config?: PropsConfig<ModalProps<TResu
       disableUserDismissal$,
       onClosed$,
       onDismissed$,
+      onShown$,
       onHidden$,
       ...stateProps
     },
@@ -310,16 +327,23 @@ const createModalWidget = <TResult = void>(config?: PropsConfig<ModalProps<TResu
     return typeof policy === 'function' ? policy(reason) : policy;
   };
   const showCloseButton$ = computed(() => !hideCloseButton$() && !isUserDismissalDisabled('close-button'));
-  let activeRef: { ref: ModalRef<TResult>; resolve: (outcome: ModalOutcome<TResult>) => void } | undefined;
+  let activeRef:
+    | {
+        ref: ModalRef<TResult>;
+        resolveShown: (shown: boolean) => void;
+        resolveOutcome: (outcome: ModalOutcome<TResult>) => void;
+      }
+    | undefined;
   let pendingHidden: ReturnType<typeof promiseWithResolve> | undefined;
 
   const complete = (outcome: ModalOutcome<TResult>) => {
     if (activeRef) {
-      const { ref, resolve } = activeRef;
+      const { ref, resolveShown, resolveOutcome } = activeRef;
       activeRef = undefined;
       removeModalRef(ref);
       open$.set(false);
-      resolve(outcome);
+      resolveShown(false);
+      resolveOutcome(outcome);
       if (outcome.status === 'closed') {
         onClosed$()(outcome.result);
       } else {
@@ -350,12 +374,17 @@ const createModalWidget = <TResult = void>(config?: PropsConfig<ModalProps<TResu
         return activeRef.ref;
       }
 
+      let resolveShown!: (shown: boolean) => void;
+      const shown = new Promise<boolean>((resolve) => {
+        resolveShown = resolve;
+      });
       let resolveOutcome!: (outcome: ModalOutcome<TResult>) => void;
       const outcome = new Promise<ModalOutcome<TResult>>((resolve) => {
         resolveOutcome = resolve;
       });
       pendingHidden ??= promiseWithResolve();
       const ref: ModalRef<TResult> = {
+        shown,
         outcome,
         hidden: pendingHidden.promise,
         close(result) {
@@ -369,7 +398,7 @@ const createModalWidget = <TResult = void>(config?: PropsConfig<ModalProps<TResu
           }
         }
       };
-      activeRef = { ref, resolve: resolveOutcome };
+      activeRef = { ref, resolveShown, resolveOutcome };
       addModalRef(ref);
 
       try {
@@ -414,6 +443,10 @@ const createModalWidget = <TResult = void>(config?: PropsConfig<ModalProps<TResu
             escapeStackEntry.enter();
           }
           return dialogClassTransition(element, direction, animated, signal, context);
+        },
+        onShown: () => {
+          activeRef?.resolveShown(true);
+          onShown$()();
         },
         onHidden: () => {
           // A cleanup callback can open a new cycle, which needs a fresh hidden promise.

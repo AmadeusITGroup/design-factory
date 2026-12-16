@@ -122,6 +122,7 @@ describe('DfModalService with template content', () => {
     const service = TestBed.inject(DfModalService);
     const result = { saved: true };
     const ref = service.open<ModalResult>(fixture.componentInstance.content(), { animated: false });
+    await expect(ref.shown).resolves.toBe(true);
     await fixture.whenStable();
 
     expect(getServiceModalHost()?.textContent).toContain('Template modal');
