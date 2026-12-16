@@ -38,3 +38,37 @@ test('skips React checks for paths outside the React workspace and an empty diff
     false
   );
 });
+
+test('skips both E2E suites for empty diffs and repository documentation', () => {
+  for (const paths of [[], ['README.md', 'doc/CI.md', 'doc/AI/diagram.svg']]) {
+    const plan = planCi(paths);
+    assert.equal(plan.componentE2E, false);
+    assert.equal(plan.portalE2E, false);
+  }
+});
+
+test('runs only portal E2E for portal and A2UI changes, including rendered Markdown', () => {
+  const page = 'projects/portal/portal-app/pages/foundations/typography.md';
+  const a2ui = 'projects/angular/a2ui/package.json';
+  for (const paths of [[page], [a2ui], ['README.md', page, a2ui]]) {
+    const plan = planCi(paths);
+    assert.equal(plan.componentE2E, false);
+    assert.equal(plan.portalE2E, true);
+  }
+});
+
+test('runs both E2E suites if any change falls outside portal, A2UI and repository documentation', () => {
+  for (const path of [
+    'projects/angular/components/src/button/button.ts',
+    'projects/design-factory/package.json',
+    'projects/styles/scss/core.scss',
+    'projects/portal-tools/index.ts',
+    'package-lock.json',
+    '.github/workflows/pr-checks.yml',
+    'new-workspace/index.ts'
+  ]) {
+    const plan = planCi(['projects/portal/demos/package.json', path]);
+    assert.equal(plan.componentE2E, true, path);
+    assert.equal(plan.portalE2E, true, path);
+  }
+});

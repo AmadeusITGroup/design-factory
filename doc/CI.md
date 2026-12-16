@@ -2,6 +2,11 @@
 
 ## On a pull request
 
+The [PR planner](../scripts/ci/ci-pr-plan.js) ignores root Markdown files and `doc/` when selecting E2E suites.
+If no changes remain, it skips component and portal E2E. Changes confined to `projects/portal/` and
+`projects/angular/a2ui/` run only the two portal shards, including for portal Markdown pages.
+All other changes run those shards plus three component shards covering Angular and Legacy together.
+
 The PR checks workflow runs `react-experimental` when files under `projects/react/` change. If the job runs on a
 `devin/react/` branch, its result is required by `e2e-tests`. [PR checks workflow](../.github/workflows/pr-checks.yml)
 

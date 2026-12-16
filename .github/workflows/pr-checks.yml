@@ -46,6 +46,8 @@ jobs:
     outputs:
       snapshotReview: ${{ steps.select.outputs.snapshotReview }}
       reactChecks: ${{ steps.select.outputs.reactChecks }}
+      componentE2E: ${{ steps.select.outputs.componentE2E }}
+      portalE2E: ${{ steps.select.outputs.portalE2E }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -90,24 +92,18 @@ jobs:
           path: snapshot-report/snapshot-report.html
           retention-days: 7
           archive: false
-  e2e-suite:
-    name: ${{ matrix.name }}
+  e2e-components:
+    name: e2e-components-${{ matrix.shard }}
+    needs: plan
+    if: needs.plan.outputs.componentE2E == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - name: e2e-components-1
-            command: npm run e2e:components -- --shard=1/3
-          - name: e2e-components-2
-            command: npm run e2e:components -- --shard=2/3
-          - name: e2e-components-3
-            command: npm run e2e:components -- --shard=3/3
-          - name: e2e-portal-1
-            command: npm run e2e:portal -- --shard=1/2
-          - name: e2e-portal-2
-            command: npm run e2e:portal -- --shard=2/2
-    steps:
+        shard: [1, 2, 3]
+    env:
+      SUITE: components
+    steps: &e2e-steps
       - uses: actions/checkout@v7
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -120,10 +116,12 @@ jobs:
       - name: Build tokens
         run: npm run build -w projects/tokens
       - name: Run suite
+        env:
+          SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
         run: |
           set -o pipefail
           mkdir -p e2e-results
-          ${{ matrix.command }} 2>&1 | tee e2e-results/e2e-tests.log
+          npm run "e2e:$SUITE" -- "--shard=$SHARD" 2>&1 | tee e2e-results/e2e-tests.log
       - name: Collect snapshot changes
         if: ${{ !cancelled() }}
         run: |
@@ -145,13 +143,28 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.name }}
+          name: e2e-${{ env.SUITE }}-${{ matrix.shard }}
           path: e2e-results
           if-no-files-found: error
           overwrite: true
           retention-days: 1
+  e2e-portal:
+    name: e2e-portal-${{ matrix.shard }}
+    needs: plan
+    if: needs.plan.outputs.portalE2E == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    env:
+      SUITE: portal
+    steps: *e2e-steps
   e2e-tests:
-    needs: [plan, e2e-suite, react-experimental]
+    needs: [plan, e2e-components, e2e-portal, react-experimental]
+    env:
+      COMPONENT_E2E: ${{ needs.plan.outputs.componentE2E }}
+      PORTAL_E2E: ${{ needs.plan.outputs.portalE2E }}
     if: ${{ always() }}
     permissions:
       contents: read
@@ -159,20 +172,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        if: &has-suites ${{ env.COMPONENT_E2E == 'true' || env.PORTAL_E2E == 'true' }}
       - name: Download suite results
+        if: *has-suites
         uses: actions/download-artifact@v8
         with:
           pattern: e2e-*
           path: e2e-artifacts
       - name: Combine snapshot patches
         id: snapshots
+        if: *has-suites
         run: |
-          patches=(e2e-artifacts/*/screenshots.patch)
-          if [ "${#patches[@]}" -ne 5 ]; then
-            echo "Expected snapshot results from all five E2E jobs."
-            exit 1
+          artifacts=()
+          if [[ "$COMPONENT_E2E" == true ]]; then
+            artifacts+=(e2e-components-{1,2,3})
           fi
-          for patch in "${patches[@]}"; do
+          if [[ "$PORTAL_E2E" == true ]]; then
+            artifacts+=(e2e-portal-{1,2})
+          fi
+          for artifact in "${artifacts[@]}"; do
+            patch="e2e-artifacts/$artifact/screenshots.patch"
+            if [ ! -f "$patch" ]; then
+              echo "Missing snapshot results from $artifact."
+              exit 1
+            fi
             if [ -s "$patch" ]; then
               git apply --3way --index "$patch"
             fi
@@ -194,7 +217,8 @@ jobs:
         if: ${{ always() }}
         env:
           PLAN_RESULT: ${{ needs.plan.result }}
-          SUITES_RESULT: ${{ needs.e2e-suite.result }}
+          COMPONENT_RESULT: ${{ needs.e2e-components.result }}
+          PORTAL_RESULT: ${{ needs.e2e-portal.result }}
           SNAPSHOTS_RESULT: ${{ steps.snapshots.outcome }}
           SNAPSHOTS_CHANGED: ${{ steps.snapshots.outputs.changed }}
           REACT_CHECKS: ${{ needs.plan.outputs.reactChecks }}
@@ -202,9 +226,16 @@ jobs:
           HEAD_REF: ${{ github.head_ref }}
         run: |
           test "$PLAN_RESULT" = success
-          test "$SUITES_RESULT" = success
-          test "$SNAPSHOTS_RESULT" = success
-          test "$SNAPSHOTS_CHANGED" != true
+          if [[ "$COMPONENT_E2E" == true ]]; then
+            test "$COMPONENT_RESULT" = success
+          fi
+          if [[ "$PORTAL_E2E" == true ]]; then
+            test "$PORTAL_RESULT" = success
+          fi
+          if [[ "$COMPONENT_E2E" == true || "$PORTAL_E2E" == true ]]; then
+            test "$SNAPSHOTS_RESULT" = success
+            test "$SNAPSHOTS_CHANGED" != true
+          fi
           if [[ "$REACT_CHECKS" == true && "$HEAD_REF" == devin/react/* ]]; then
             test "$REACT_RESULT" = success
           fi
