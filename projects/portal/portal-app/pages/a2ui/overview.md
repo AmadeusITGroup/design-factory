@@ -19,7 +19,7 @@ This gives agent-driven UI the same look, feel, accessibility, and dark mode sup
 
 This implementation targets the [A2UI 1.0](https://a2ui.org) specification.
 
-Design Factory also publishes the versioned catalog `https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/catalog.json` for DF proprietary extensions. Backend services can read the [catalog JSON](/a2ui/catalog-json) to validate these extension schemas. The current extensions are the `Accordion` and `Alert` components, and optional `title`, `subtitle`, `media`, `caption` and `actions` props on `Card`.
+Design Factory also publishes the versioned catalog `https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/catalog.json` for DF proprietary extensions. Backend services can read the [catalog JSON](/a2ui/catalog-json) to validate these extension schemas. The extensions are the Design Factory only components listed in the [catalog overview](/a2ui/catalog), and optional `title`, `subtitle`, `media`, `caption` and `actions` props on `Card`.
 
 For detailed information about the protocol, component catalog, and rendering model, refer to the [official A2UI specification](https://a2ui.org).
 

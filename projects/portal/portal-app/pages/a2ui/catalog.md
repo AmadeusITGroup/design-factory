@@ -18,9 +18,13 @@ Each component page has a badge that describes how Design Factory supports the A
 
 <df-md-alert type="tip" title="Design Factory catalog">
 
-This package ships the upstream A2UI 1.0 Basic Catalog rendered with Design Factory styling, plus the Card and Divider overrides and the Design Factory extension components documented below. Design Factory extensions are available only when the surface uses `catalogId: "https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/catalog.json"`. They are documented in the [catalog JSON](/a2ui/catalog-json) used by backend services.
+This package ships the upstream A2UI 1.0 Basic Catalog rendered with Design Factory styling, plus the Design Factory overrides and extension components documented below. Design Factory extensions are available only when the surface uses `catalogId: "https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/catalog.json"`. They are documented in the [catalog JSON](/a2ui/catalog-json) used by backend services.
 
 </df-md-alert>
+
+# Actions and controls
+
+<df-demo-a2ui-component-category category="actions"></df-demo-a2ui-component-category>
 
 # Info and feedback
 

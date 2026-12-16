@@ -20,7 +20,7 @@ describe('Design Factory A2UI catalog JSON', () => {
   // properties and the required list sit directly in the definition.
   type SchemaProp = { const?: string; $ref?: string; type?: string };
   interface Discriminator {
-    properties: { component: SchemaProp; title: SchemaProp; subtitle: SchemaProp; items: SchemaProp };
+    properties: Record<'component' | 'title' | 'subtitle' | 'items' | 'value', SchemaProp>;
     required: string[];
   }
   const discriminator = (name: string): Discriminator => {
@@ -55,6 +55,20 @@ describe('Design Factory A2UI catalog JSON', () => {
       'https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString'
     );
     expect(card.required).toEqual(['component', 'child']);
+  });
+
+  it('declares the DF proprietary Toggle extension', () => {
+    const toggleSchema = discriminator('Toggle');
+
+    expect(toggleSchema.properties.component.const).toBe('Toggle');
+    expect(toggleSchema.properties.value.$ref).toBe(
+      'https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicBoolean'
+    );
+    expect(Object.keys(toggleSchema.properties)).toEqual(
+      expect.arrayContaining(['label', 'onLabel', 'offLabel', 'weight'])
+    );
+    // Like TextField, Toggle requires its label: the guidelines show a visible label for every toggle.
+    expect(toggleSchema.required).toEqual(['component', 'label']);
   });
 
   it('matches runtime extension component names', () => {
