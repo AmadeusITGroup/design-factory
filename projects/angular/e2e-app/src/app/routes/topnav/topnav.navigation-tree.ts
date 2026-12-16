@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { booleanAttribute, Component, input } from '@angular/core';
 import {
   DfAppContainer,
   DfTopNav,
@@ -11,7 +11,7 @@ import {
 @Component({
   selector: 'df-demo-topnav-navigation-tree',
   template: `
-    <df-app-container>
+    <df-app-container [disableInitialDesktopAutoScroll]="disableInitialDesktopAutoScroll()">
       <df-topnav [mode]="dropdown() ? 'dropdown' : 'sidenav'">
         <df-topnav-brand product="Design Factory" />
         <df-topnav-navigation>
@@ -54,4 +54,5 @@ import {
 export class DfDemoTopNavNavigationTree {
   readonly manyLinks = input(false);
   readonly dropdown = input(false);
+  readonly disableInitialDesktopAutoScroll = input(false, { transform: booleanAttribute });
 }
