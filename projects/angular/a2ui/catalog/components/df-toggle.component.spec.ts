@@ -103,16 +103,6 @@ describe('DfToggleComponent', () => {
       expect(input.getAttribute('aria-label')).toBe('Toggle email notifications');
       expect(input.hasAttribute('aria-labelledby')).toBe(false);
     });
-
-    it('falls back to a generic accessible name and warns when neither label nor @accessibility.label is set', async () => {
-      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-      const fixture = await renderToggle({ value: boundProperty(false) });
-
-      const input = fixture.nativeElement.querySelector('input[role="switch"]') as HTMLInputElement;
-      expect(input.getAttribute('aria-label')).toBe('Toggle');
-      expect(warn).toHaveBeenCalled();
-      warn.mockRestore();
-    });
   });
 
   describe('clickable area', () => {
@@ -195,7 +185,10 @@ describe('DfToggleComponent', () => {
         { version: '1.0', createSurface: { surfaceId: 's', catalogId: CATALOG_ID } },
         {
           version: '1.0',
-          updateComponents: { surfaceId: 's', components: [{ component: 'Toggle', id: 'root', value: false, action }] }
+          updateComponents: {
+            surfaceId: 's',
+            components: [{ component: 'Toggle', id: 'root', value: false, label: 'Notifications', action }]
+          }
         }
       ] as never);
       const fixture = TestBed.createComponent(SurfaceComponent);

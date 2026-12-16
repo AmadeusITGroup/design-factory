@@ -67,7 +67,8 @@ describe('Design Factory A2UI catalog JSON', () => {
     expect(Object.keys(toggleSchema.properties)).toEqual(
       expect.arrayContaining(['label', 'onLabel', 'offLabel', 'weight'])
     );
-    expect(toggleSchema.required).toEqual(['component']);
+    // Like TextField, Toggle requires its label: the guidelines show a visible label for every toggle.
+    expect(toggleSchema.required).toEqual(['component', 'label']);
   });
 
   it('matches runtime extension component names', () => {

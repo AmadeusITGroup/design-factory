@@ -1,4 +1,4 @@
-import { Component, computed, inject, isDevMode } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { A2uiRendererService, AccessibilityTargetDirective, CatalogComponent } from '@a2ui/angular';
 import { DataContext } from '@a2ui/web_core';
 import type { Action } from '@a2ui/web_core/v1_0';
@@ -8,8 +8,6 @@ import { ToggleApi } from './df-toggle.api';
 
 let nextDescriptionId = 0;
 
-// `label` is optional in the catalog, so a localizable fallback keeps the switch named.
-const FALLBACK_ARIA_LABEL = $localize`:@@df.a2ui.toggle.label:Toggle`;
 // The Toggle guidelines always show the current state after the switch.
 const DEFAULT_ON_LABEL = $localize`:@@df.a2ui.toggle.on:On`;
 const DEFAULT_OFF_LABEL = $localize`:@@df.a2ui.toggle.off:Off`;
@@ -77,23 +75,8 @@ export class DfToggleComponent extends CatalogComponent<typeof ToggleApi> {
   // so the description label is only associated when no `@accessibility.label` is set.
   readonly labelAssociated = computed(() => !!this.label() && !this.accessibilityLabel());
   // df-toggle forwards `aria-label` to its inner switch and clears it on the host. The name order is the
-  // `@accessibility` label, else the associated description label (no `aria-label`), else a generic fallback
-  // so the switch is never nameless (and a dev-mode warning asks the payload for a real name).
-  readonly ariaLabel = computed(() => {
-    const name = this.accessibilityLabel();
-    if (name) {
-      return name;
-    }
-    if (this.label()) {
-      return null;
-    }
-    if (isDevMode()) {
-      console.warn(
-        `A2UI Toggle "${this.componentId()}" has no \`label\` or \`@accessibility.label\`: using "${FALLBACK_ARIA_LABEL}" as its accessible name.`
-      );
-    }
-    return FALLBACK_ARIA_LABEL;
-  });
+  // `@accessibility` label, else the associated description label (no `aria-label`).
+  readonly ariaLabel = computed(() => this.accessibilityLabel() ?? null);
 
   // The a2uiAccessibilityTarget lands on the non-focusable df-toggle host, so screen readers never reach
   // `aria-description` there. df-toggle has no description input: link the text through its `aria-describedby`.

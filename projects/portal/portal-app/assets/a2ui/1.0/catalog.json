@@ -1016,7 +1016,7 @@
         },
         "label": {
           "$ref": "#/$defs/DynamicString",
-          "description": "Optional description label shown above the switch, naming the setting (for example 'Notifications'). It also names the switch unless an accessibility label is set."
+          "description": "Required description label shown above the switch, naming the setting (for example 'Notifications'). It also names the switch unless an accessibility label is set."
         },
         "onLabel": {
           "$ref": "#/$defs/DynamicString",
@@ -1040,7 +1040,8 @@
         }
       },
       "required": [
-        "component"
+        "component",
+        "label"
       ]
     }
   },

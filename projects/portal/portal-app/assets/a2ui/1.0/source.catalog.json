@@ -248,7 +248,7 @@
             },
             "label": {
               "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString",
-              "description": "Optional description label shown above the switch, naming the setting (for example 'Notifications'). It also names the switch unless an accessibility label is set."
+              "description": "Required description label shown above the switch, naming the setting (for example 'Notifications'). It also names the switch unless an accessibility label is set."
             },
             "onLabel": {
               "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString",
@@ -272,7 +272,8 @@
             }
           },
           "required": [
-            "component"
+            "component",
+            "label"
           ]
         }
       }

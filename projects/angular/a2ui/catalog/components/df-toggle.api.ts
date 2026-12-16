@@ -11,7 +11,7 @@ const ActionSchema = common.ActionSchema as unknown as z.ZodTypeAny;
 const ToggleSchema = z
   .object({
     value: DynamicBooleanSchema.default(false),
-    label: DynamicStringSchema.optional(),
+    label: DynamicStringSchema,
     onLabel: DynamicStringSchema.optional(),
     offLabel: DynamicStringSchema.optional(),
     disabled: DynamicBooleanSchema.default(false).optional(),
