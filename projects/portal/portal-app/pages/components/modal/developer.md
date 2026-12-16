@@ -130,6 +130,9 @@ if (outcome.status === 'closed') {
 }
 ```
 
+Use `if (await ref.shown)` for work that needs the Modal to be fully visible. The promise resolves to `true` after
+the opening animation finishes or `false` if the Modal closes or is destroyed before then.
+
 `outcome` provides the result before the Modal finishes closing. When you also need to wait until the Modal is fully
 hidden, for example before focusing a specific element, await the reference's `hidden` promise. It resolves after the
 exit transition and native dialog closure; for service-created Modals, the dialog element has also been removed from
@@ -150,10 +153,10 @@ this.nextAction().nativeElement.focus();
 
 <df-demo-modal-outcome-wrapped layout="compact" />
 
-For a declarative Modal, listen to the outputs:
+For a declarative Modal, `shown` and `hidden` fire after their respective transitions finish.
 
 ```angular-html
-<df-modal (closed)="onClosed($event)" (dismissed)="onDismissed($event)">
+<df-modal (shown)="onShown()" (closed)="onClosed($event)" (dismissed)="onDismissed($event)" (hidden)="onHidden()">
   <ng-template>...</ng-template>
 </df-modal>
 ```

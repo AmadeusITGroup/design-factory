@@ -269,17 +269,21 @@ describe('Modal', () => {
     );
 
     test('should synchronize the native dialog with modal state', async () => {
+      const onShown = vi.fn();
       const onHidden = vi.fn();
-      const modal = createModal({ props: { animated: false, onHidden } });
+      const modal = createModal({ props: { animated: false, onShown, onHidden } });
       const dialog = document.body.appendChild(document.createElement('dialog'));
       const directive = modal.directives.dialogDirective(dialog);
       await Promise.resolve();
+      expect(onShown).not.toHaveBeenCalled();
       expect(onHidden).not.toHaveBeenCalled();
 
       const ref = modal.api.open();
 
       expect(dialog.open).toBe(true);
       expect(dialog.classList.contains('df-modal-show')).toBe(true);
+      await expect(ref.shown).resolves.toBe(true);
+      expect(onShown).toHaveBeenCalledOnce();
 
       modal.api.close();
 
@@ -290,12 +294,29 @@ describe('Modal', () => {
       expect(onHidden).toHaveBeenCalledOnce();
 
       const reopened = modal.api.open();
+      expect(reopened.shown).not.toBe(ref.shown);
+      await expect(reopened.shown).resolves.toBe(true);
       expect(reopened.hidden).not.toBe(ref.hidden);
       await new Promise<void>((resolve) => dialog.addEventListener('close', () => resolve(), { once: true }));
       expect(dialog.open).toBe(true);
       reopened.dismiss();
       await reopened.hidden;
 
+      directive?.destroy?.();
+      dialog.remove();
+    });
+
+    test.each(['close', 'dismiss'] as const)('should resolve shown to false on early %s', async (action) => {
+      const onShown = vi.fn();
+      const modal = createModal({ props: { animated: false, onShown } });
+      const dialog = document.body.appendChild(document.createElement('dialog'));
+      const directive = modal.directives.dialogDirective(dialog);
+      const ref = modal.api.open();
+      ref[action](undefined);
+
+      await expect(ref.shown).resolves.toBe(false);
+      await ref.hidden;
+      expect(onShown).not.toHaveBeenCalled();
       directive?.destroy?.();
       dialog.remove();
     });
@@ -353,6 +374,8 @@ describe('Modal', () => {
       await Promise.resolve();
 
       expect(second.outcome).not.toBe(first.outcome);
+      expect(second.shown).not.toBe(first.shown);
+      await expect(second.shown).resolves.toBe(true);
       expect(second.hidden).toBe(first.hidden);
       expect(modal.api.open()).toBe(second);
       expect(dialog.open).toBe(true);
@@ -414,6 +437,7 @@ describe('Modal', () => {
 
       directive?.destroy?.();
 
+      await expect(ref.shown).resolves.toBe(false);
       await expect(ref.outcome).resolves.toEqual({ status: 'dismissed', reason: 'programmatic' });
       await expect(ref.hidden).resolves.toBeUndefined();
       expect(modal.stores.open$()).toBe(false);

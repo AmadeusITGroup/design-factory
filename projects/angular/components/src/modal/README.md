@@ -18,6 +18,7 @@
   [hideCloseButton]="false"
   (closed)="onClosed($event)"
   (dismissed)="onDismissed($event)"
+  (shown)="onShown()"
   (hidden)="onHidden()"
 >
   <ng-template>
@@ -110,6 +111,7 @@ disableUserDismissal: DfModalDisableUserDismissal; // default: false
 // outputs
 closed: any;
 dismissed: DfModalDismissReason;
+shown: void;
 hidden: void;
 
 // programmatic API
@@ -182,7 +184,7 @@ export class SaveModal {
 `injectDfModalApi()` returns an API that belongs to the modal instance and remains stable across openings. It exposes
 `isOpen()`, `close()` and `dismiss()`, but no outcome. The owner opens a declarative modal through `DfModal`; service
 callers receive a `DfModalRef<TResult>` from `DfModalService.open()`. Inject `DfModalRef<TResult>` into service-created
-component content when it needs the outcome or `hidden` promise for its specific opening.
+component content when it needs the `shown`, `outcome` or `hidden` promise for its specific opening.
 
 ### Service with an `ng-template`
 
@@ -346,6 +348,7 @@ interface DfModalApi {
 function injectDfModalApi(): DfModalApi;
 
 interface DfModalRef<TResult = void> {
+  readonly shown: Promise<boolean>;
   readonly outcome: Promise<DfModalOutcome<TResult>>;
   readonly hidden: Promise<void>;
   close(result: TResult): void;
@@ -402,6 +405,8 @@ const modalConfig = injectDfModalConfig();
 - `DfModalService.dismissAll()` programmatically dismisses every logically open modal in reverse opening order.
 - `closed` and `dismissed` are mutually exclusive terminal events. Calling `open()` while the same modal is already
   open returns its active reference.
+- The component's `shown` output fires after the enter transition. `ref.shown` resolves to `true` at that point,
+  or `false` if the modal closes or is destroyed before the transition finishes.
 - The component's `hidden` output fires after the exit transition, native dialog closure and content cleanup.
   `ref.hidden` resolves after this cleanup, including DOM removal for service-created modals.
 - Await `ref.outcome` for the result and `ref.hidden` before moving focus outside the modal.
@@ -444,10 +449,8 @@ const modalConfig = injectDfModalConfig();
 - A modal opening has one non-rejecting `outcome`. Successful completion produces `{ status: 'closed', result }`;
   dismissal produces `{ status: 'dismissed', reason }`. The promise remains pending until either terminal action is
   accepted.
-- Each reference also exposes a non-rejecting `hidden` promise for visual completion. Core owns both promises so
-  declarative and service openings share the same contract. `outcome` settles without waiting for the exit transition;
-  `hidden` waits for native dialog closure and synchronous cleanup. Reopening during the exit transition reuses the
-  pending `hidden` promise.
+- Core owns the lifecycle promises for both declarative and service openings. Each opening gets a new `shown`
+  promise. Reopening during the exit transition reuses the pending `hidden` promise.
 - `close(result)` and `dismiss(reason)` are deliberately separate. `close` represents successful completion and is not
   guarded by `disableUserDismissal`; `dismiss` represents cancellation. User-originated reasons apply the policy,
   while the default `programmatic` reason bypasses it.
