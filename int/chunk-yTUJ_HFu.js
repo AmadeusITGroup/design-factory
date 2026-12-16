@@ -1,0 +1,1 @@
+import{$s as wN,Fo as _d,Ta as Md,Vs as sM}from"./main-EINKCQUO.js";var t=class n{static{this.ɵfac=function(e){return new(e||n)}}static{this.ɵcmp=sM({type:n,selectors:[[`md-route-components-autocomplete-accessibility`]],decls:2,vars:0,consts:[[1,`mb-5`]],template:function(e,p){e&1&&(_d(0,`div`,0),wN(1,`TODO`),Md())},encapsulation:2})}};export{t as default};

@@ -1,0 +1,1 @@
+import{t as d}from"./chunk-BatLCgE4.js";import"./main-EINKCQUO.js";export{d as NgbdFontsList};
