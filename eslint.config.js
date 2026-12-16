@@ -51,6 +51,7 @@ export default defineConfig(
             'projects/styles/scripts/build-css.js',
             'projects/components/styles/scripts/build-validation-css.js',
             'projects/angular/components/scripts/generate-icons.js',
+            'projects/angular/components/scripts/test-package.spec.js',
             'projects/angular/a2ui/scripts/generate-standalone-catalog.mjs'
           ]
         },

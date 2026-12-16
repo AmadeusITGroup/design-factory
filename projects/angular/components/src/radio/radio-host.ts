@@ -4,6 +4,7 @@ import {
   contentChildren,
   Directive,
   ElementRef,
+  forwardRef,
   inject,
   input,
   model,
@@ -73,7 +74,12 @@ export class ɵDfRadioGroupHost<TValue = unknown>
    * `df-radio` items are not always direct children (e.g. legacy markup migrated automatically
    * may leave wrapper elements in between).
    */
-  private readonly radioElements = contentChildren(ɵDfRadioHost, { descendants: true });
+  private readonly radioElements = contentChildren<ɵDfRadioHost<TValue>>(
+    forwardRef(() => ɵDfRadioHost),
+    {
+      descendants: true
+    }
+  );
 
   /**
    * Moves focus to the selected item, or to the first enabled item if none is selected. Does

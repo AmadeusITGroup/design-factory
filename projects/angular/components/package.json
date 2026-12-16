@@ -57,6 +57,7 @@
     "generate-ai-docs": "wireit",
     "generate-icons": "wireit",
     "test": "wireit",
+    "test:package": "wireit",
     "test:schematics": "node --import tsx --test \"schematics/**/*.spec.ts\"",
     "typecheck:schematics": "tsc -p tsconfig.schematics.spec.json",
     "test:schematics:watch": "node --import tsx --test --watch \"schematics/**/*.spec.ts\""
@@ -139,6 +140,12 @@
     },
     "test": {
       "command": "ng test df-angular --coverage"
+    },
+    "test:package": {
+      "command": "node --test scripts/test-package.spec.js",
+      "dependencies": [
+        "build"
+      ]
     }
   }
 }
