@@ -1,0 +1,12 @@
+<div dfListGroup role="group" aria-label="Agents">
+  @for (agent of agents; track agent.id) {
+    <button
+      dfListGroupItem
+      [active]="agent.id === selectedId()"
+      [disabled]="agent.disabled"
+      (click)="selectedId.set(agent.id)"
+    >
+      {{ agent.name }}
+    </button>
+  }
+</div>

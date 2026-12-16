@@ -2288,6 +2288,46 @@
     "componentName": "Skeleton"
   },
   {
+    "tag": "df-demo-list-basic",
+    "importName": "DfDemoListBasic",
+    "importFile": "./list-group/basic/list-basic",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-list-basic",
+    "title": "Static list",
+    "componentName": "List group"
+  },
+  {
+    "tag": "df-demo-list-borderless",
+    "importName": "DfDemoListBorderless",
+    "importFile": "./list-group/borderless/list-borderless",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-list-borderless",
+    "title": "Borderless",
+    "componentName": "List group"
+  },
+  {
+    "tag": "df-demo-list-button",
+    "importName": "DfDemoListButton",
+    "importFile": "./list-group/button/list-button",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-list-button",
+    "title": "Button items",
+    "componentName": "List group"
+  },
+  {
+    "tag": "df-demo-list-structured",
+    "importName": "DfDemoListStructured",
+    "importFile": "./list-group/structured/list-structured",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-list-structured",
+    "title": "Structured items",
+    "componentName": "List group"
+  },
+  {
+    "tag": "df-demo-list-actions",
+    "importName": "DfDemoListActions",
+    "importFile": "./list-group/actions/list-actions",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-list-actions",
+    "title": "Rows with actions",
+    "componentName": "List group"
+  },
+  {
     "tag": "df-demo-placeholder-deprecated-animation",
     "importName": "DfdPlaceholderDeprecatedAnimation",
     "importFile": "./placeholder-deprecated/animation/placeholder-animation",

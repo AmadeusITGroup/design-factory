@@ -1,0 +1,14 @@
+<div dfListGroup role="group" aria-label="Endpoints">
+  @for (endpoint of endpoints; track endpoint.id) {
+    <button dfListGroupItem [active]="endpoint.id === selectedId()" (click)="selectedId.set(endpoint.id)">
+      <df-icon class="fa-light fa-plug" />
+      <df-list-group-item-content>
+        <df-list-group-item-title>{{ endpoint.name }}</df-list-group-item-title>
+        <df-list-group-item-description>{{ endpoint.path }}</df-list-group-item-description>
+      </df-list-group-item-content>
+      <df-list-group-item-trailing>
+        <df-badge type="info">{{ endpoint.method }}</df-badge>
+      </df-list-group-item-trailing>
+    </button>
+  }
+</div>

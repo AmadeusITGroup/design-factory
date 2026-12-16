@@ -1,0 +1,10 @@
+<df-card class="list-borderless-card">
+  <df-card-header>
+    <h3>Payment</h3>
+  </df-card-header>
+  <ul dfListGroup borderless aria-label="Payment details">
+    @for (detail of details; track detail.id) {
+      <li dfListGroupItem>{{ detail.label }}</li>
+    }
+  </ul>
+</df-card>
