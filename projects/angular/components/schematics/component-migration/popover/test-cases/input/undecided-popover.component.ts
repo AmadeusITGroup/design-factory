@@ -10,7 +10,7 @@ class UndecidedPopoverBase {
   imports: [NgbPopoverModule],
   template: `
     <ng-template #templateContent><strong>Template branch</strong></ng-template>
-    <button [ngbPopover]="mixedContent" triggers="hover focus">Hover string or template</button>
+    <button [ngbPopover]="mixedContent" triggers="hover focus" [openDelay]="0" closeDelay="150">Hover string or template</button>
     <button [ngbPopover]="mixedContent" triggers="hover" container="body">Hover undecided with container</button>
     <button [ngbPopover]="mixedContent" triggers="hover" [disablePopover]="disabled">Disabled hover string or template</button>
     <button [ngbPopover]="mixedContent">Click string or template</button>

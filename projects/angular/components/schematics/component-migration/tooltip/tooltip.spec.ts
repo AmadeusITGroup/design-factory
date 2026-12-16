@@ -23,7 +23,7 @@ describe('migrate-tooltip schematic', () => {
   it('counts tooltip usages without reporting other component migrations', async () => {
     await runner.runSchematic('migrate-tooltip', { project: 'app', scan: true }, context.tree);
 
-    assert.ok(context.logs.includes('tooltip: 50 usages'));
+    assert.ok(context.logs.includes('tooltip: 51 usages'));
     assert.ok(!context.logs.some((message) => message.startsWith('alert:')));
     assert.ok(!context.logs.some((message) => message.startsWith('button:')));
   });
@@ -101,7 +101,7 @@ describe('migrate-tooltip schematic', () => {
     expectTestCaseOutputFile(context.tree, __dirname, 'config-tooltip.ts');
   });
 
-  it('removes openDelay and closeDelay and emits a human TODO', async () => {
+  it('preserves static, bound, zero and single-sided delays on migrated tooltips', async () => {
     await runner.runSchematic('migrate-tooltip', { project: 'app' }, context.tree);
 
     expectTestCaseOutputFile(context.tree, __dirname, 'open-close-delay-tooltip.component.ts');

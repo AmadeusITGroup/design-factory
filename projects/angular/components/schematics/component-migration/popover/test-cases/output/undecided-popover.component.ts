@@ -22,6 +22,8 @@ class UndecidedPopoverBase {
       [dfPopover]="popover"
       [dfPopoverDisabled]="!popoverContent || typeof popoverContent !== 'object'"
       [dfTooltip]="typeof popoverContent === 'object' ? null : popoverContent"
+      [dfTooltipOpenDelay]="0"
+      dfTooltipCloseDelay="150"
     >Hover string or template</button>
     <df-popover #popover>
       <ng-template>

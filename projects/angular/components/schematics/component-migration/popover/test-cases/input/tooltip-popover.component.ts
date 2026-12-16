@@ -55,7 +55,7 @@ export class TranslatePipe {
       Bound true disable tooltip
     </button>
     <button ngbPopover="Localized help" triggers="hover" i18n-ngbPopover="@@localizedHelp">Localized</button>
-    <button ngbPopover="Delayed help" triggers="hover" openDelay="100">Delayed</button>
+    <button ngbPopover="Delayed help" triggers="hover" openDelay="100" [closeDelay]="disabled ? 0 : 50">Delayed</button>
   `
 })
 export class TooltipPopoverComponent {

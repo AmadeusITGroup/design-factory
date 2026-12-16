@@ -96,8 +96,7 @@ export class TranslatePipe {
     <!-- TODO(df-migration popover.review): This popover was migrated to a tooltip automatically. Verify behavior and visual appearance. It now also opens on keyboard focus and long press. -->
     <button dfTooltip="Localized help" i18n-dfTooltip="@@localizedHelp">Localized</button>
     <!-- TODO(df-migration popover.review): This popover was migrated to a tooltip automatically. Verify behavior and visual appearance. It now also opens on keyboard focus and long press. -->
-    <!-- TODO(df-migration popover.open-close-delay): [human] openDelay / closeDelay are not supported by DfPopover or DfTooltip and were removed. -->
-    <button dfTooltip="Delayed help">Delayed</button>
+    <button dfTooltip="Delayed help" dfTooltipOpenDelay="100" [dfTooltipCloseDelay]="disabled ? 0 : 50">Delayed</button>
   `
 })
 export class TooltipPopoverComponent {
