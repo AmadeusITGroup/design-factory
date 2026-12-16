@@ -87,17 +87,12 @@ The progress state provides immediate feedback that the action has been received
 
 <df-md-img containmode url="assets/img/components/progressindicator/guidelines/in_a_button_light.webp" darkurl="assets/img/components/progressindicator/guidelines/in_a_button_dark.webp" alt="Progress indicator in a button" widthpx="992" heightpx="224" widthpct="100"></df-md-img>
 
-<df-md-col-2>
-<df-md-dos>
-
-</df-md-dos>
 <df-md-donts>
 
 - Don't add a separate Progress indicator when the processing **only concerns the button action**.
 - **Don't remove the label** and leave users with an unexplained spinner when an icon can be replaced by it.
 
 </df-md-donts>
-</df-md-col-2>
 
 ## Loader at page level
 
