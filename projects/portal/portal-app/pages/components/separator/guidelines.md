@@ -14,13 +14,13 @@ order: 1
 
 A horizontal separator is used to divide content stacked vertically, creating clear distinctions between sections or groups.
 
-<df-md-img url="/assets/img/components/separator/guidelines/horizontal_light.webp" darkurl="/assets/img/components/separator/guidelines/horizontal_dark.webp" alt="Horizontal separator" widthpx="845" heightpx="208" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/separator/guidelines/horizontal_light.webp" darkurl="/assets/img/components/separator/guidelines/horizontal_dark.webp" alt="Horizontal separator" widthpx="845" heightpx="204" widthpct="100"></df-md-img>
 
 ## Vertical
 
 A vertical separator is used to divide content arranged horizontally, helping distinguish adjacent elements while maintaining a compact layout.
 
-<df-md-img url="/assets/img/components/separator/guidelines/vertical_light.webp" darkurl="/assets/img/components/separator/guidelines/vertical_dark.webp" alt="Vertical separator" widthpx="845" heightpx="212" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/separator/guidelines/vertical_light.webp" darkurl="/assets/img/components/separator/guidelines/vertical_dark.webp" alt="Vertical separator" widthpx="845" heightpx="208" widthpct="100"></df-md-img>
 
 # Responsive behaviour
 

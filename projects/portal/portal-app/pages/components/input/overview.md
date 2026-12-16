@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="/assets/img/components/input/overview/general_usage_light.webp" darkurl="/assets/img/components/input/overview/general_usage_dark.webp" alt="Input general usage" widthpx="610" heightpx="488" widthpct="100"></df-md-img>
+<df-md-img containmode url="/assets/img/components/input/overview/general_usage_light.webp" darkurl="/assets/img/components/input/overview/general_usage_dark.webp" alt="Input general usage" widthpx="738" heightpx="488" widthpct="100"></df-md-img>
 
 Use the Input component for any single-line text entry within a Form Field. It is the default sub-component and the most commonly used configuration.
 

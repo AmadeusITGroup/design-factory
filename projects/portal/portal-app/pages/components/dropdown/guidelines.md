@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img url="assets/img/components/dropdown/guidelines/anatomy_light.webp" darkurl="assets/img/components/dropdown/guidelines/anatomy_dark.webp" alt="Anatomy of the Dropdown component" widthpx="845" heightpx="256" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/dropdown/guidelines/anatomy_light.webp" darkurl="assets/img/components/dropdown/guidelines/anatomy_dark.webp" alt="Anatomy of the Dropdown component" widthpx="568" heightpx="229" widthpct="100"></df-md-img>
 
 **Basic variant:**
 
@@ -23,7 +23,7 @@ order: 1
 
 The Basic Dropdown is used when all actions have similar importance and none needs to be shown as a primary action.
 
-<df-md-img url="assets/img/components/dropdown/guidelines/basic_light.webp" darkurl="assets/img/components/dropdown/guidelines/basic_dark.webp" alt="Basic Dropdown variant" widthpx="845" heightpx="144" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/dropdown/guidelines/basic_light.webp" darkurl="assets/img/components/dropdown/guidelines/basic_dark.webp" alt="Basic Dropdown variant" widthpx="450" heightpx="100" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -43,7 +43,7 @@ The Basic Dropdown is used when all actions have similar importance and none nee
 
 The Split Dropdown is used when one action is clearly primary and should remain directly accessible, while secondary actions are placed in the dropdown.
 
-<df-md-img url="assets/img/components/dropdown/guidelines/split_light.webp" darkurl="assets/img/components/dropdown/guidelines/split_dark.webp" alt="Split Dropdown variant" widthpx="845" heightpx="144" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/dropdown/guidelines/split_light.webp" darkurl="assets/img/components/dropdown/guidelines/split_dark.webp" alt="Split Dropdown variant" widthpx="483" heightpx="100" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -64,7 +64,7 @@ The Split Dropdown is used when one action is clearly primary and should remain 
 
 The Dropdown with left icon enhances the trigger's recognisability by pairing the label with a meaningful icon. This visual cue helps users identify the nature of the contained actions more quickly.
 
-<df-md-img url="assets/img/components/dropdown/guidelines/left_icon_light.webp" darkurl="assets/img/components/dropdown/guidelines/left_icon_dark.webp" alt="Dropdown with left icon variant" widthpx="1690" heightpx="288" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/dropdown/guidelines/left_icon_light.webp" darkurl="assets/img/components/dropdown/guidelines/left_icon_dark.webp" alt="Dropdown with left icon variant" widthpx="1004" heightpx="200" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -85,7 +85,7 @@ The Dropdown with left icon enhances the trigger's recognisability by pairing th
 
 The Icon‑only Dropdown is a compact standalone Dropdown, used in interfaces where space is limited or where adding a label would be redundant. It exposes secondary actions while keeping layouts clean and lightweight.
 
-<df-md-img url="assets/img/components/dropdown/guidelines/icon_only_light.webp" darkurl="assets/img/components/dropdown/guidelines/icon_only_dark.webp" alt="Icon-only Dropdown variant" widthpx="845" heightpx="196" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/dropdown/guidelines/icon_only_light.webp" darkurl="assets/img/components/dropdown/guidelines/icon_only_dark.webp" alt="Icon-only Dropdown variant" widthpx="336" heightpx="128" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -108,7 +108,7 @@ The Icon‑only Dropdown is a compact standalone Dropdown, used in interfaces wh
 
 The dropdown menu should behave in a way that feels immediate. The interactions should remain simple: opening the menu reveals a short list of contextual actions, selecting an item performs the action and closes the menu, and clicking outside dismisses it. The dropdown menu can be anchored to the trigger, either on the left or on the right.
 
-<df-md-img url="assets/img/components/dropdown/guidelines/dropdown_menu_light.webp" darkurl="assets/img/components/dropdown/guidelines/dropdown_menu_dark.webp" alt="Dropdown menu basic and with divider" widthpx="845" heightpx="386" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/dropdown/guidelines/dropdown_menu_light.webp" darkurl="assets/img/components/dropdown/guidelines/dropdown_menu_dark.webp" alt="Dropdown menu basic and with divider" widthpx="664" heightpx="338" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -129,7 +129,7 @@ The dropdown menu should behave in a way that feels immediate. The interactions 
 
 Use an external link to navigate users outside the current product or application, typically to documentation, support platforms, or external tools.
 
-<df-md-img url="assets/img/components/dropdown/guidelines/external_link_light.webp" darkurl="assets/img/components/dropdown/guidelines/external_link_dark.webp" alt="Dropdown menu with external link" widthpx="845" heightpx="295" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/dropdown/guidelines/external_link_light.webp" darkurl="assets/img/components/dropdown/guidelines/external_link_dark.webp" alt="Dropdown menu with external link" widthpx="226" heightpx="212" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -151,15 +151,15 @@ In case of doubt we recommend using the medium size which is the standard size f
 
 ## Small
 
-<df-md-img url="assets/img/components/dropdown/guidelines/small_light.webp" darkurl="assets/img/components/dropdown/guidelines/small_dark.webp" alt="Small Dropdown size" widthpx="845" heightpx="244" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/dropdown/guidelines/small_light.webp" darkurl="assets/img/components/dropdown/guidelines/small_dark.webp" alt="Small Dropdown size" widthpx="488" heightpx="141" widthpct="100"></df-md-img>
 
 ## Medium
 
-<df-md-img url="assets/img/components/dropdown/guidelines/medium_light.webp" darkurl="assets/img/components/dropdown/guidelines/medium_dark.webp" alt="Medium Dropdown size" widthpx="845" heightpx="244" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/dropdown/guidelines/medium_light.webp" darkurl="assets/img/components/dropdown/guidelines/medium_dark.webp" alt="Medium Dropdown size" widthpx="488" heightpx="163" widthpct="100"></df-md-img>
 
 ## Large
 
-<df-md-img url="assets/img/components/dropdown/guidelines/large_light.webp" darkurl="assets/img/components/dropdown/guidelines/large_dark.webp" alt="Large Dropdown size" widthpx="845" heightpx="244" widthpct="100"></df-md-img>
+<df-md-img url="assets/img/components/dropdown/guidelines/large_light.webp" darkurl="assets/img/components/dropdown/guidelines/large_dark.webp" alt="Large Dropdown size" widthpx="488" heightpx="202" widthpct="100"></df-md-img>
 
 # Interactions
 

@@ -34,4 +34,4 @@ Once the stars component is focused, you may use **Arrow Right** to **increase**
 
 Once the stars component is focused, you may use **Home** or **Page Up** to set the value to **0** (minimum value), and **End** or **Page Down** to set the value to **5** (maximum value).
 
-<df-md-img containmode url="/assets/img/components/rating/accessibility/change_value_max_min_light.webp" darkurl="/assets/img/components/rating/accessibility/change_value_max_min_dark.webp" alt="Rating maximum and minimum keyboard values" widthpx="1224" heightpx="468" widthpct="100"></df-md-img>
+<df-md-img containmode url="/assets/img/components/rating/accessibility/change_value_max_min_light.webp" darkurl="/assets/img/components/rating/accessibility/change_value_max_min_dark.webp" alt="Rating maximum and minimum keyboard values" widthpx="1504" heightpx="468" widthpct="100"></df-md-img>

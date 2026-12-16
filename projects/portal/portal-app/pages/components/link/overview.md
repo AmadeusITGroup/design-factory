@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img url="/assets/img/components/link/overview/general_usage_light.webp" darkurl="/assets/img/components/link/overview/general_usage_dark.webp" alt="Link general usage" widthpx="845" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/link/overview/general_usage_light.webp" darkurl="/assets/img/components/link/overview/general_usage_dark.webp" alt="Link general usage" widthpx="354" heightpx="200" widthpct="100"></df-md-img>
 
 The Link component is used for navigation. It takes users from one place to another, either within the product, to a section of the same page, or to an external resource. Unlike a Button, which triggers an action or submits data, a Link always represents a navigation intent.
 

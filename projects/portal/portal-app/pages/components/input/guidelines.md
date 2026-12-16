@@ -40,7 +40,7 @@ Masked characters with a visibility toggle for sensitive content.
 
 ### Badges
 
-<df-md-img containmode url="/assets/img/components/input/guidelines/config_badges_light.webp" darkurl="/assets/img/components/input/guidelines/config_badges_dark.webp" alt="Input badges configuration" widthpx="706" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="/assets/img/components/input/guidelines/config_badges_light.webp" darkurl="/assets/img/components/input/guidelines/config_badges_dark.webp" alt="Input badges configuration" widthpx="778" heightpx="200" widthpct="100"></df-md-img>
 
 Tokenized multi-value entry where each value is represented as a badge.
 

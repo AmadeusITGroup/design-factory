@@ -29,7 +29,7 @@ DOM (Document Object Model) is the internal structure of the web page that the b
 
 ## First focus
 
-<df-md-img containmode url="/assets/img/components/alert/accessibility/focus_alert_light.webp" darkurl="/assets/img/components/alert/accessibility/focus_alert_dark.webp" alt="Focus on alert" widthpx="1690" heightpx="396" widthpct="100"></df-md-img>
+<df-md-img containmode url="/assets/img/components/alert/accessibility/focus_alert_light.webp" darkurl="/assets/img/components/alert/accessibility/focus_alert_dark.webp" alt="Focus on alert" widthpx="966" heightpx="396" widthpct="100"></df-md-img>
 
 The first focusable element should be "See more" when available, or the "Close" button if present. It should have an accessible name (`aria-label="Dismiss"` or "Close alert") and be operable with Enter and Space.
 

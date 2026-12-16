@@ -196,7 +196,7 @@ Adapt the calendar to the space without losing context. On small screens, prefer
 
 **Show one readable month at a time.** The current mobile calendar composition uses separate month and year selectors, a selected-date summary and footer actions. Small, Medium and Large are available; choose a size that fits without compressing the calendar.
 
-<df-md-img containmode url="/assets/img/components/datepicker/guidelines/mobile_light.webp" darkurl="/assets/img/components/datepicker/guidelines/mobile_dark.webp" alt="Datepicker responsive behaviour" widthpx="475" heightpx="900" widthpct="100"></df-md-img>
+<df-md-img containmode url="/assets/img/components/datepicker/guidelines/mobile_light.webp" darkurl="/assets/img/components/datepicker/guidelines/mobile_dark.webp" alt="Datepicker responsive behaviour" widthpx="950" heightpx="1800" widthpct="100"></df-md-img>
 
 # Content/UX writing guidelines
 
