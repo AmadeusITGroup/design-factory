@@ -1002,6 +1002,78 @@
         "title"
       ]
     },
+    "Tag": {
+      "type": "object",
+      "description": "Use Tag to label content with a short keyword or category, such as a topic, a selected filter, or an attribute. Choose it for compact labels that read as metadata. Do not use it for status feedback (use Badge), for actions (use Button), or for dismissible messages (use Alert). A tag always has an interaction, so never use it as a static label (use Badge). It is closable by default: closing it dispatches the optional action and hides the tag. In actionable mode it is a clickable tag that dispatches the action. Text over 30 characters is truncated with a tooltip.",
+      "properties": {
+        "component": {
+          "const": "Tag"
+        },
+        "text": {
+          "$ref": "#/$defs/DynamicString",
+          "description": "Required tag label. It is also used as the accessible name."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "success",
+            "info",
+            "warning",
+            "danger",
+            "neutral",
+            "tip",
+            "chromatic1",
+            "chromatic2",
+            "white"
+          ],
+          "default": "info",
+          "description": "Semantic color. Use neutral or info for plain labels and the other variants to convey categorical meaning."
+        },
+        "appearance": {
+          "type": "string",
+          "enum": [
+            "soft",
+            "outline"
+          ],
+          "default": "soft",
+          "description": "Visual style. Use soft for a filled tonal tag and outline for a bordered tag."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg"
+          ],
+          "default": "md",
+          "description": "Visual size. Use md by default and lg when the tag is prominent."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "closable",
+            "actionable"
+          ],
+          "default": "closable",
+          "description": "Interaction of the tag, never both. Use closable for a removable tag with a close control, and actionable for a clickable tag, such as a filter, that needs an action."
+        },
+        "disabled": {
+          "$ref": "#/$defs/DynamicBoolean",
+          "default": false,
+          "description": "Whether the tag is shown as disabled. Use for an unavailable category or filter."
+        },
+        "action": {
+          "$ref": "#/$defs/Action",
+          "description": "Action dispatched when a closable tag is closed with its close control or the Delete or Backspace key (the event context includes closed, and the tag hides itself afterwards, with or without an action), or when an actionable tag is clicked. Required for an actionable tag."
+        },
+        "weight": {
+          "$ref": "#/$defs/Weight"
+        }
+      },
+      "required": [
+        "component",
+        "text"
+      ]
+    },
     "Toggle": {
       "type": "object",
       "description": "Use Toggle for an immediate on/off setting that takes effect at once, such as enabling notifications, dark mode, or a feature flag. Choose it when the choice is binary and applies instantly. Do not use it for choices that need a submit step (use a checkbox), for mutually exclusive options (use radios), or for actions (use Button).",
@@ -2021,6 +2093,9 @@
         },
         {
           "$ref": "#/components/Alert"
+        },
+        {
+          "$ref": "#/components/Tag"
         },
         {
           "$ref": "#/components/Toggle"

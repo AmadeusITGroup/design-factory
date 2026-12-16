@@ -18,9 +18,12 @@ describe('Design Factory A2UI catalog JSON', () => {
 
   // Each DF extension is declared like a 1.0 basic component: the discriminator, the
   // properties and the required list sit directly in the definition.
-  type SchemaProp = { const?: string; $ref?: string; type?: string };
+  type SchemaProp = { const?: string; $ref?: string; type?: string; enum?: string[] };
   interface Discriminator {
-    properties: Record<'component' | 'title' | 'subtitle' | 'items' | 'value', SchemaProp>;
+    properties: Record<
+      'component' | 'title' | 'subtitle' | 'items' | 'text' | 'appearance' | 'size' | 'value',
+      SchemaProp
+    >;
     required: string[];
   }
   const discriminator = (name: string): Discriminator => {
@@ -55,6 +58,18 @@ describe('Design Factory A2UI catalog JSON', () => {
       'https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString'
     );
     expect(card.required).toEqual(['component', 'child']);
+  });
+
+  it('declares the DF proprietary Tag extension', () => {
+    const tagSchema = discriminator('Tag');
+
+    expect(tagSchema.properties.component.const).toBe('Tag');
+    expect(tagSchema.properties.text.$ref).toBe(
+      'https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString'
+    );
+    expect(tagSchema.properties.appearance.enum).toEqual(['soft', 'outline']);
+    expect(tagSchema.properties.size.enum).toEqual(['md', 'lg']);
+    expect(tagSchema.required).toEqual(['component', 'text']);
   });
 
   it('declares the DF proprietary Toggle extension', () => {

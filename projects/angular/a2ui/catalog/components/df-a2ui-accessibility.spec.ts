@@ -70,6 +70,35 @@ describe('DF renderers: @accessibility and weight on the DF element', () => {
     expect(element.hasAttribute('aria-label')).toBe(false);
   });
 
+  it('Tag: the @accessibility label or else the text names the df-tag, followed by the removal hint', async () => {
+    const tag = { component: 'Tag', text: 'Business' };
+
+    const labelled = (await render(tag)).querySelector('df-tag') as HTMLElement;
+    expect(labelled.getAttribute('role')).toBe('group');
+    expect(labelled.getAttribute('aria-label')).toBe('Custom label. Press Delete to remove');
+    expect(labelled.style.flex).toBe('');
+    expect((labelled.parentElement as HTMLElement).style.flex).toContain('2');
+
+    const unlabelled = (await render(tag, {})).querySelector('df-tag') as HTMLElement;
+    expect(unlabelled.getAttribute('aria-label')).toBe('Business. Press Delete to remove');
+  });
+
+  it('Tag: the @accessibility description lands on the df-tag', async () => {
+    const tag = (
+      await render({ component: 'Tag', text: 'Business' }, { description: 'Custom description' })
+    ).querySelector('df-tag') as HTMLElement;
+
+    expect(tag.getAttribute('aria-description')).toBe('Custom description');
+  });
+
+  it('Tag: exposes a close control, the removal shortcuts and a tab stop', async () => {
+    const tag = (await render({ component: 'Tag', text: 'Business' })).querySelector('df-tag') as HTMLElement;
+
+    expect(tag.querySelector('.df-tag-close')).not.toBeNull();
+    expect(tag.getAttribute('tabindex')).toBe('0');
+    expect(tag.getAttribute('aria-keyshortcuts')).toBe('Delete Backspace');
+  });
+
   it('Toggle: the @accessibility description describes the switch input', async () => {
     const toggle = { component: 'Toggle', value: false, label: 'Notifications' };
 
