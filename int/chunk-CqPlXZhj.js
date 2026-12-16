@@ -1,0 +1,1 @@
+import{Rs as qS,Vs as sM,uc as zS}from"./main-OTSKUBYY.js";var m=[`*`];var c=class e{static{this.ɵfac=function(o){return new(o||e)}}static{this.ɵcmp=sM({type:e,selectors:[[`df-md-col-2`]],hostAttrs:[1,`row`,`row-cols-1`,`row-cols-sm-2`,`align-items-start`],ngContentSelectors:m,decls:1,vars:0,template:function(o,r){o&1&&(qS(),zS(0))},encapsulation:2})}};export{c as t};
