@@ -1,0 +1,1 @@
+import{t as d}from"./chunk-CShs-0WO.js";import"./main-D3HUKU6M.js";export{d as NgbdFontsInline};

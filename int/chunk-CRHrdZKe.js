@@ -1,1 +1,0 @@
-import{t as d}from"./chunk-BcfhWIfn.js";import"./main-3VXLESVR.js";export{d as NgbdFontsInline};
