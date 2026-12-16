@@ -53,7 +53,7 @@ interface InternalResult {
   nonString: boolean;
 }
 
-type TemplateLocal = { kind: 'template' } | { kind: 'undecided' } | { kind: 'let'; value: AST };
+type TemplateLocal = { kind: 'template' } | { kind: 'element' } | { kind: 'undecided' } | { kind: 'let'; value: AST };
 interface ScopedTemplateLocal {
   local: TemplateLocal;
   scope: TemplateScopeSpan;
@@ -93,7 +93,7 @@ function getTemplateLocals(parsed: ParsedTemplate, position: number): Map<string
       for (const reference of node.references) {
         addLocal(
           reference.name,
-          { kind: 'undecided' },
+          { kind: reference.value ? 'undecided' : 'element' },
           getEnclosingTemplateViewScope(node, parsed.boundaries, parsed.template.length)
         );
       }
@@ -412,7 +412,7 @@ function classifyAst(
     if (local?.kind === 'template') {
       return { kind: 'template', nullable: false, nonString: false };
     }
-    if (local?.kind === 'undecided') {
+    if (local?.kind === 'undecided' || local?.kind === 'element') {
       return { kind: 'undecided', nullable: true, nonString: false };
     }
     if (local?.kind === 'let') {
@@ -516,6 +516,34 @@ export function classifyTemplateExpression(
 
 export function classifyStaticTemplateContent(value: string): TemplateExpressionType {
   return { kind: 'text', nullable: value.length === 0, nonString: false };
+}
+
+export function isHTMLElementExpression(
+  expression: AST | ASTWithSource,
+  template: ParsedTemplate,
+  context: ComponentMigrationTemplateContext | undefined
+): boolean {
+  const ast = unwrapAst(expression);
+  const locals = getTemplateLocals(template, expression.sourceSpan.start);
+  if (
+    ast instanceof PropertyRead &&
+    ast.receiver instanceof ImplicitReceiver &&
+    !(ast.receiver instanceof ThisReceiver) &&
+    locals.get(ast.name)?.kind === 'element'
+  ) {
+    return true;
+  }
+
+  const checker = context?.typeChecker;
+  const element = checker?.resolveName('HTMLElement', undefined, ts.SymbolFlags.Type, false);
+  if (!checker || !element || !context.components.length) {
+    return false;
+  }
+  const elementType = checker.getDeclaredTypeOfSymbol(element);
+  return context.components.every((component) => {
+    const type = getExpressionType(ast, component, checker, locals);
+    return !!type && !(type.flags & ts.TypeFlags.Any) && checker.isTypeAssignableTo(type, elementType);
+  });
 }
 
 export function isUnknownTemplateExpression(

@@ -57,7 +57,8 @@ export class TranslatePipe {
     <!-- TODO(df-migration popover.review): This popover was migrated to a tooltip automatically. Verify behavior and visual appearance. It now also opens on keyboard focus and long press. -->
     <button [dfTooltip]="message">Bound hover trigger</button>
     <!-- TODO(df-migration popover.review): This popover was migrated to a tooltip automatically. Verify behavior and visual appearance. It now also opens on keyboard focus and long press. -->
-    <!-- TODO(df-migration popover.positioning): Legacy popperOptions / positionTarget custom positioning was removed. -->
+    <!-- TODO(df-migration popover.positioning): Legacy popperOptions was removed. Review custom positioning. -->
+    <!-- TODO(df-migration popover.position-target): [human] Legacy positionTarget was removed. DfPopover requires an HTMLElement reference and DfTooltip does not support a separate target. -->
     <button dfTooltip="Custom positioning tooltip">Custom positioning tooltip</button>
     <!-- TODO(df-migration popover.review): This popover was migrated to a tooltip automatically. Verify behavior and visual appearance. It now also opens on keyboard focus and long press. -->
     <!-- TODO(df-migration popover.dynamic-placement): Dynamic placement was migrated. Verify that it returns a supported placement. -->

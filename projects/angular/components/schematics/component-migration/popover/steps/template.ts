@@ -42,6 +42,7 @@ import { getRawSourceText } from '../../shared/legacy-item-attributes';
 import {
   classifyStaticTemplateContent,
   classifyTemplateExpression,
+  isHTMLElementExpression,
   isUnknownTemplateExpression,
   TemplateExpressionType,
   unwrapAst
@@ -144,7 +145,13 @@ const TODO_MESSAGES: Record<string, MigrationTodo> = {
   },
   'popover.positioning': {
     code: 'popover.positioning',
-    message: 'Legacy popperOptions / positionTarget custom positioning was removed.'
+    message: 'Legacy popperOptions was removed. Review custom positioning.'
+  },
+  'popover.position-target': {
+    code: 'popover.position-target',
+    marker: 'human',
+    message:
+      'Legacy positionTarget was removed. DfPopover requires an HTMLElement reference and DfTooltip does not support a separate target.'
   },
   'popover.template-outlet': {
     code: 'popover.template-outlet',
@@ -1170,7 +1177,7 @@ function editTooltip(
   for (const name of ['popperOptions', 'positionTarget']) {
     const attribute = getAttribute(element, name);
     if (attribute) {
-      todos.add('popover.positioning');
+      todos.add(name === 'positionTarget' ? 'popover.position-target' : 'popover.positioning');
       edits.push(removeTemplateAttribute(attribute));
     }
   }
@@ -1256,6 +1263,17 @@ function editPopover(
     }
   }
 
+  const positionTarget = getAttribute(element, 'positionTarget');
+  if (positionTarget) {
+    // ng-bootstrap also accepted CSS selectors. DF needs an element reference.
+    if (isBoundTemplateAttribute(positionTarget) && isHTMLElementExpression(positionTarget.value, parsed, context)) {
+      generatedPopoverAttributes.push(getRawSourceText(element, positionTarget));
+    } else {
+      todos.add('popover.position-target');
+    }
+    edits.push(removeTemplateAttribute(positionTarget));
+  }
+
   const container = getAttribute(element, 'container');
   if (container) {
     const containerValue = getStaticAttributeValue(container);
@@ -1319,7 +1337,7 @@ function editPopover(
     edits.push(removeTemplateAttribute(autoClose));
   }
   removeDelayAttributes(element, edits, todos);
-  for (const name of ['popoverContext', 'popperOptions', 'positionTarget']) {
+  for (const name of ['popoverContext', 'popperOptions']) {
     const attribute = getAttribute(element, name);
     if (attribute) {
       todos.add(name === 'popoverContext' ? 'popover.context' : 'popover.positioning');

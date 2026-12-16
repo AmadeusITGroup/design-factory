@@ -8,6 +8,7 @@ import { NgbPopoverModule } from '@ng-bootstrap/ng-bootstrap/popover';
   selector: 'app-options-popover',
   imports: [NgbPopoverModule, DfPopover, DfPopoverAnchor, DfPopoverBody, DfTooltip],
   template: `
+    <input #target>
     <!-- TODO(df-migration popover.review): This popover was migrated automatically. Verify behavior and visual appearance. -->
     <button [dfPopover]="popover1">Body container</button>
     <df-popover #popover1 container="body">
@@ -77,11 +78,11 @@ import { NgbPopoverModule } from '@ng-bootstrap/ng-bootstrap/popover';
       </ng-template>
     </df-popover>
     <!-- TODO(df-migration popover.review): This popover was migrated automatically. Verify behavior and visual appearance. -->
-    <!-- TODO(df-migration popover.positioning): Legacy popperOptions / positionTarget custom positioning was removed. -->
+    <!-- TODO(df-migration popover.positioning): Legacy popperOptions was removed. Review custom positioning. -->
     <button [dfPopover]="popover10">
       Custom positioning
     </button>
-    <df-popover #popover10>
+    <df-popover #popover10 [positionTarget]="target">
       <ng-template>
         <df-popover-body>Positioning</df-popover-body>
       </ng-template>
@@ -322,7 +323,6 @@ import { NgbPopoverModule } from '@ng-bootstrap/ng-bootstrap/popover';
 export class OptionsPopoverComponent {
   count: number = 3;
   positionOptions = {};
-  target = document.body;
   context = {};
   placement = 'top';
   triggers = 'click';
