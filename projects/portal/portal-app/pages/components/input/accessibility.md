@@ -68,7 +68,7 @@ The Input component has four states: Default, Error, Disabled, and Readonly. Eac
 
 **Your responsibility:** Maintain a logical tab order on the page. Do not use `tabindex` values greater than `0`. If you dynamically show or hide fields, ensure focus is managed so the user is not lost.
 
-### Text editing - Interacting within the input
+### Text editing - interacting within the input
 
 **Built-in:** Standard text editing (arrow keys, Home/End, Ctrl+A, and Ctrl+C/V/X) is natively supported. For password inputs, the visibility toggle is keyboard-accessible via Tab and activated with Enter or Space. Readonly inputs remain focusable for text selection and copying.
 

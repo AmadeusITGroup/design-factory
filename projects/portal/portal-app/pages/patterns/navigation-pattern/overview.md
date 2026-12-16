@@ -2,7 +2,7 @@
 order: -1
 ---
 
-# Top Navigation
+# Top navigation
 
 The top navigation is a [topnav](/components/topnav/overview) positioned horizontally at the top of the page. It doesn't take up much space and occupies a dominant position on the page. It works well, especially when there are not too many navigation elements. Top navigation typically presents primary navigation options and may use dropdown menus for sub-level navigation items.
 
@@ -109,7 +109,7 @@ Note that we only use the hamburger solution **on mobile devices and tablets**. 
 
 ---
 
-# Navigation Elements
+# Navigation elements
 
 ## 1. Search feature
 
@@ -164,7 +164,7 @@ The skip to content gives screen reader users quick access to the main content, 
 
 ---
 
-# Good Practices
+# Good practices
 
 ## 1. Sticky menu
 

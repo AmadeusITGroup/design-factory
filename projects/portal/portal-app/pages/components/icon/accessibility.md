@@ -14,7 +14,7 @@ Icons placed on coloured surfaces, illustrations, or complex backgrounds should 
 
 **Your responsibility:** **Do not rely on icons or icon colour alone to communicate meaning**. When an icon represents an action, status, or important piece of information, provide an additional cue such as a text label, supporting content, or a distinct visual treatment. Users should be able to understand the meaning regardless of colour perception.
 
-# Clarity and Recognition
+# Clarity and recognition
 
 ## Use recognisable icons
 

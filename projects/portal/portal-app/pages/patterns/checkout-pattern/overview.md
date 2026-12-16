@@ -227,7 +227,7 @@ The horizontal panel, **positioned at the top of the screen**, is ideal for disp
 </df-md-donts>
 </df-md-col-2>
 
-# Payment Methods
+# Payment methods
 
 ## Overview
 

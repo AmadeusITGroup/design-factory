@@ -25,7 +25,7 @@ Together, these layers form a cohesive whole:
 
 [Find out more about the rationale and ownership of this ecosystem](https://amadeus.atlassian.net/wiki/x/1-eAow)
 
-# Amadeus Brand Guidelines
+# Amadeus Brand guidelines
 
 Brand guidelines define the Amadeus visual identity and design language that every experience must align with, across products, marketing, events, and all other touchpoints.
 As the foundation of the design ecosystem, these guidelines set the baseline that all other layers build upon. They ensure that, whatever the context, Amadeus experiences are consistent, recognizable, and clearly identifiable.
@@ -39,7 +39,7 @@ The guidelines explain the key elements of the brand identity, and how to use th
 </div>
 </div>
 
-# Design Factory Core
+# Design Factory core
 
 At the heart of the ecosystem, the Core Design System brings together shared foundations, components, and patterns
 used across all Amadeus solutions. By reusing these standardized elements, teams accelerate development and ensure
@@ -92,7 +92,7 @@ designs. These extensions leverage Core and Area systems, align with brand guide
 
 <df-md-alert type="info"> Currently, no Product Design Systems are planned. Stay tuned for updates!</df-md-alert>
 
-# Design Factory Extensions
+# Design Factory extensions
 
 Extensions (DF for …) adapt the Amadeus Design Factory to specific platforms, technologies, or ecosystems beyond
 the core stack. They translate shared design foundations, components, and patterns into formats compatible with

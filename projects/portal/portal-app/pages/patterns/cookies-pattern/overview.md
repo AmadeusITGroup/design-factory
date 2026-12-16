@@ -200,7 +200,7 @@ Use clear and descriptive labels for all interactive elements within the cookies
 
 ---
 
-# Related Components
+# Related components
 
 <div class="mt-0 row row-cols-1 row-cols-md-2 row-cols-xl-3 g-6">
 <df-md-card link="/components/accordion"></df-md-card>

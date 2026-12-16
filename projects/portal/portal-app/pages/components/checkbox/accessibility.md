@@ -58,7 +58,7 @@ Visual error styling (red border). When used inside `<df-form-field>`, `aria-inv
 
 Place `<df-error>` elements inside the parent `<df-form-field>`. The component sets `aria-invalid="true"` when the control is touched and invalid, and links visible error messages through `aria-describedby` automatically → SR reads: "Label, checkbox, invalid, error message"
 
-### Required / Mandatory state
+### Required / mandatory state
 
 <df-md-img containmode url="/assets/img/components/checkbox/accessibility/mandatory_example_light.webp" darkurl="/assets/img/components/checkbox/accessibility/mandatory_example_dark.webp" alt="Required / Mandatory state example" widthpx="270" heightpx="260" widthpct="100"></df-md-img>
 

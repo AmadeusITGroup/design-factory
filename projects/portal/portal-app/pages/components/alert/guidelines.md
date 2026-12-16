@@ -97,7 +97,7 @@ Use a dismiss button when:
 
 Try to not make Error Alerts dismissible unless the error is fully resolved.
 
-## See more / See less option
+## See more / see less option
 
 When clicking on "See more" the Alert expand to show the rest of the content. When clicking on "See less" the Alert shows only the chosen title.
 

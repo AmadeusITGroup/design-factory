@@ -15,7 +15,7 @@ order: 4
 - Arrange cards so keyboard users can move through them in a predictable order. Let the built-in button, radio or checkbox receive focus and handle keyboard input; do not make the surrounding card container separately focusable.
 - When a card opens a dialog or another temporary interface, manage focus on opening and restore it appropriately on closing.
 
-# Structure and Semantics
+# Structure and semantics
 
 **Built-in:**
 
@@ -27,7 +27,7 @@ order: 4
 - Use meaningful headings and labels to help users understand the Card's purpose.
 - Keep related content grouped together within the same Card.
 
-# Selection Controls (Radio & Checkbox Variants)
+# Selection controls (Radio & Checkbox variants)
 
 **Built-in:**
 
@@ -42,7 +42,7 @@ order: 4
 - Give each selection group a meaningful label. The group label does not replace individual option labels.
 - Use the caption for supporting information that helps users distinguish options.
 
-# Images and Alternative Content
+# Images and alternative content
 
 **Your responsibility:**
 

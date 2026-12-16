@@ -58,7 +58,7 @@ to explain disabled state - they are unreachable for screen readers and keyboard
 
 **What you need to do:** wrap the group in `<df-form-field>`, bind the group to the form control, and provide a `<df-error>` message.
 
-### Required / Mandatory state
+### Required / mandatory state
 
 <df-md-img containmode url="/assets/img/components/radio/accessibility/mandatory-light.webp" darkurl="/assets/img/components/radio/accessibility/mandatory-dark.webp" alt="Required / Mandatory state example" widthpx="238" heightpx="260" widthpct="100"></df-md-img>
 

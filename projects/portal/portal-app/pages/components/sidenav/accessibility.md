@@ -67,7 +67,7 @@ After bieng focused on the last focusable element of the side navigation, the fo
 
 ## Arrow keys
 
-### Only with Screen Reader
+### Only with screen reader
 
 **Arrow key** reach focusable elements.
 
