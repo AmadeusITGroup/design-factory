@@ -5,6 +5,13 @@ order: 2
 # Basic Usage
 
 Add the `dfTooltip` directive to a focusable element and pass the tooltip content as its value.
+Use `dfTooltipOpenDelay` for hover and keyboard focus and `dfTooltipCloseDelay` for pointer exit.
+Both default to 200 ms. Escape and focus loss skip the closing delay.
+For a group of tooltips, `provideDfTooltipConfig({ openDelay: 200, closeDelay: 0 })` skips brief hovers
+and starts hiding as soon as the pointer leaves.
+
+With the default closing delay, moving the pointer onto the tooltip keeps it open so users can select its text.
+A zero closing delay can make the text difficult to select.
 
 <df-demo-tooltip-basic-wrapped layout="compact"></df-demo-tooltip-basic-wrapped>
 

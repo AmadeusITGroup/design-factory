@@ -11,7 +11,10 @@ import type { OverflowTooltipProps } from '@design-factory/core/components/toolt
  *
  * @since 22.0
  */
-export type DfTooltipConfig = Pick<TooltipProps & OverflowTooltipProps, 'animated' | 'iconAriaLabel'>;
+export type DfTooltipConfig = Pick<
+  TooltipProps & OverflowTooltipProps,
+  'animated' | 'openDelay' | 'closeDelay' | 'iconAriaLabel'
+>;
 
 /**
  * Tooltip config key in the global DF component config.

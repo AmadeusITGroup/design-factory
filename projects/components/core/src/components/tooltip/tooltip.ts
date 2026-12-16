@@ -27,7 +27,7 @@ import { createEdgeState } from '../../utils/edgeState';
 import { generateId } from '../../utils/id';
 import { stateStores, writablesForProps } from '../../utils/stores';
 import { createWidgetFactory } from '../../utils/widget';
-import { createTypeEnum, typeBoolean, typeStringOrNull } from '../../utils/writables';
+import { createTypeEnum, typeBoolean, typeNumberInRangeFactory, typeStringOrNull } from '../../utils/writables';
 
 /**
  * Valid placement values for the tooltip. See {@link PlacementWithShortcuts}.
@@ -77,7 +77,15 @@ export interface TooltipCommonPropsAndState {
   placement: Placement[];
 }
 
-export interface TooltipState extends TooltipCommonPropsAndState {
+export interface TooltipProps extends TooltipCommonPropsAndState {
+  /** Delay in milliseconds before opening on hover or keyboard focus. */
+  openDelay: number;
+
+  /** Delay in milliseconds before closing on pointer exit. */
+  closeDelay: number;
+}
+
+export interface TooltipState extends TooltipProps {
   /**
    * Whether the tooltip is currently visible.
    */
@@ -88,8 +96,6 @@ export interface TooltipState extends TooltipCommonPropsAndState {
    */
   hidden: boolean;
 }
-
-export interface TooltipProps extends TooltipCommonPropsAndState {}
 
 export interface TooltipDirectives {
   /**
@@ -107,6 +113,8 @@ export type TooltipWidget = Widget<TooltipProps, TooltipState, Record<string, ne
 const defaultTooltipConfig: TooltipProps = {
   animated: true,
   content: '',
+  openDelay: 200,
+  closeDelay: 200,
   disabled: false,
   placement: defaultPlacement,
   size: 'md'
@@ -115,16 +123,12 @@ const defaultTooltipConfig: TooltipProps = {
 const tooltipConfigValidator: ConfigValidator<TooltipProps> = {
   animated: typeBoolean,
   content: typeStringOrNull,
+  openDelay: typeNumberInRangeFactory(0, +Infinity),
+  closeDelay: typeNumberInRangeFactory(0, +Infinity),
   disabled: typeBoolean,
   placement: tooltipPlacementValidator,
   size: createTypeEnum<TooltipSize>(['sm', 'md', 'lg'])
 };
-
-/**
- * Delay in milliseconds for debouncing the visibility of the tooltip when the mouse enters or leaves the reference element
- * or when the reference element gains focus.
- */
-const DEBOUNCE_DELAY = 200;
 
 /**
  * Create a TooltipWidget with given config props
@@ -160,9 +164,13 @@ export const createTooltip: WidgetFactory<TooltipWidget> = createWidgetFactory(
       },
       false
     );
-    const debouncedHasVisibleFocus$ = debounceSignal(hasVisibleFocus$, (value) => (value ? DEBOUNCE_DELAY : -1));
+    // debounceSignal uses a negative delay for synchronous updates.
+    const openDelay = () => stateProps.openDelay$() || -1;
+    const debouncedHasVisibleFocus$ = debounceSignal(hasVisibleFocus$, (focused) => (focused ? openDelay() : -1));
     const { directive: hasMouseInsideDirective, hasMouseInside$ } = createHasMouseInside();
-    const debouncedHasMouseInside$ = debounceSignal(hasMouseInside$, DEBOUNCE_DELAY);
+    const debouncedHasMouseInside$ = debounceSignal(hasMouseInside$, (inside) =>
+      inside ? openDelay() : stateProps.closeDelay$() || -1
+    );
     const visible$ = createEdgeState(
       {
         mouseInside: debouncedHasMouseInside$,

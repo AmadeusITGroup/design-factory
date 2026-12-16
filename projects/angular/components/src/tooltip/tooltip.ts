@@ -11,6 +11,7 @@ import {
   inject,
   Injector,
   input,
+  numberAttribute,
   untracked,
   ViewEncapsulation
 } from '@angular/core';
@@ -106,6 +107,20 @@ export class DfTooltip extends AgnosWidgetDirective<TooltipWidget> {
    * @defaultValue `false`
    */
   readonly disabled = input(false, { alias: 'dfTooltipDisabled', transform: booleanAttribute });
+
+  /**
+   * Delay in milliseconds before showing on hover or keyboard focus.
+   * @defaultValue `200`
+   * @since 23.0
+   */
+  readonly openDelay = input(200, { alias: 'dfTooltipOpenDelay', transform: numberAttribute });
+
+  /**
+   * Delay in milliseconds before hiding on pointer exit. Escape and focus loss skip this delay.
+   * @defaultValue `200`
+   * @since 23.0
+   */
+  readonly closeDelay = input(200, { alias: 'dfTooltipCloseDelay', transform: numberAttribute });
 
   /**
    * Whether showing or hiding the tooltip should be animated.
