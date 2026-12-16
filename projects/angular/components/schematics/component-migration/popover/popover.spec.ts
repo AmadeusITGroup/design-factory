@@ -25,6 +25,7 @@ const POPOVER_TODO_CODES = [
   'popover.open-close-delay',
   'popover.context',
   'popover.positioning',
+  'popover.position-target',
   'popover.template-outlet',
   'popover.programmatic-api',
   'popover.open-context',
@@ -67,7 +68,12 @@ describe('migrate-popover schematic', () => {
     assert.equal(popoverMigration.countLegacyTemplateUsages('<span i18n-ngbPopover></span><b ngbPopover="x"></b>'), 2);
     await runner.runSchematic('migrate-popover', { project: 'app', scan: true }, context.tree);
 
-    assert.ok(context.logs.includes('popover: 164 usages'), context.logs.join('\n'));
+    assert.ok(context.logs.includes('popover: 170 usages'), context.logs.join('\n'));
+  });
+
+  it('moves element targets onto the popover and flags CSS selectors for review', async () => {
+    await runner.runSchematic('migrate-popover', { project: 'app' }, context.tree);
+    expectTestCaseOutputFile(context.tree, __dirname, 'position-target-popover.component.ts');
   });
 
   it('migrates text-only and hover tooltip cases', async () => {

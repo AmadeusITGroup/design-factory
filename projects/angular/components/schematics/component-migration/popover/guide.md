@@ -71,8 +71,14 @@ Keep or remove this TODO based on review. If no behavior issue is found, remove 
 - `popover.auto-close` **[human]**: verify legacy inside/outside click closing behavior manually.
 - `popover.open-close-delay` **[human]**: `openDelay` and `closeDelay` have no direct replacement in `DfPopover` or
   `DfTooltip`.
-- `popover.positioning`: `popperOptions` and `positionTarget` are supported by neither `dfPopover` nor `dfTooltip`;
-  recreate only if the layout requires it.
+- Element bindings such as `[positionTarget]="field"` move from the trigger to `<df-popover>`. The trigger keeps focus
+  and ARIA attributes. DF also treats clicks inside the position target as inside the popover. Choose a narrow
+  target such as the field itself. Using `document.body` prevents clicks elsewhere on the page from closing it.
+- `popover.position-target` **[human]** flags a removed CSS selector, an unverified expression or a target on content
+  migrated to `dfTooltip`.
+  For a popover, replace a selector such as `positionTarget="#field"` with a template reference on the element
+  (`<div #field>`) and bind `[positionTarget]="field"` on `<df-popover>`. Tooltips position against their host.
+- `popover.positioning` flags removed `popperOptions`. Check whether the layout still needs custom positioning.
 
 ## Imports, APIs, configuration, and styles
 

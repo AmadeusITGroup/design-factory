@@ -5,6 +5,7 @@ import { NgbPopoverModule } from '@ng-bootstrap/ng-bootstrap/popover';
   selector: 'app-options-popover',
   imports: [NgbPopoverModule],
   template: `
+    <input #target>
     <button ngbPopover="Body container" container="body">Body container</button>
     <button ngbPopover="Unsupported container" container="inline">Other container</button>
     <button ngbPopover="Outside close" autoClose="outside">Outside</button>
@@ -61,7 +62,6 @@ import { NgbPopoverModule } from '@ng-bootstrap/ng-bootstrap/popover';
 export class OptionsPopoverComponent {
   count: number = 3;
   positionOptions = {};
-  target = document.body;
   context = {};
   placement = 'top';
   triggers = 'click';
