@@ -1,0 +1,5 @@
+import{t as h}from"./chunk-C-2kZpxg.js";import{n as _}from"./chunk-KrDT2vZw.js";import{$a as Sv,$s as wN,Ho as bd,Ma as Nv,Vi as $s,Vs as sM,fs as ib,hi as mr}from"./main-MGELUJF5.js";var r=class a{constructor(){this.f1=`Progress indicator`;this.f2=`/components/progressindicator`;this.f3=`DF v23.0`;this.f4=`legacy`}static{this.ɵfac=function(t){return new(t||a)}}static{this.ɵcmp=sM({type:a,selectors:[[`md-route-components-progressindicator-deprecated`]],decls:7,vars:4,consts:[[3,`component`,`url`,`deprecated`,`source`]],template:function(t,o){t&1&&($s(0,`df-md-layout-header`),wN(1,`
+`),Nv(2,`df-md-component-migration-alert`,0),wN(3,`
+`),bd(),wN(4,`
+`),Nv(5,`router-outlet`),wN(6,`
+`)),t&2&&(ib(2),Sv(`component`,o.f1)(`url`,o.f2)(`deprecated`,o.f3)(`source`,o.f4))},dependencies:[_,h,mr],encapsulation:2})}};export{r as default};

@@ -1,0 +1,24 @@
+import{t as V}from"./chunk-N7BXFbs-.js";import"./chunk-D4BzZOR3.js";import"./chunk-CXGDwGxt.js";import{r as h,t as _}from"./chunk-DKvG3wK9.js";import{t as c}from"./chunk-CS-D1fMw.js";import{t as r}from"./chunk-BOx_ioIp.js";import"./chunk-bhyCsxza.js";import{$a as Sv,$s as wN,Ho as bd,Ma as Nv,Vi as $s,Vs as sM,fs as ib,ri as h$1}from"./main-MGELUJF5.js";var d=class m{constructor(){this.f1=`General usage`;this.f2=`Related components and patterns: when to use which?`;this.f3=``;this.f4=`assets/img/components/popover/overview/generalusage_light_2x.webp`;this.f5=`assets/img/components/popover/overview/generalusage_dark_2x.webp`;this.f6=`A Popover displaying a list of airline options`;this.f7=`792`;this.f8=`618`;this.f9=`100`;this.f10=`/components/tooltip/overview`;this.f11=`/components/dropdown/overview`;this.f12=`/components/modal/overview`}static{this.ɵfac=function(a){return new(a||m)}}static{this.ɵcmp=sM({type:m,selectors:[[`md-route-components-popover-overview`]],decls:115,vars:12,consts:[[3,`title`],[3,`containmode`,`url`,`darkurl`,`alt`,`widthpx`,`heightpx`,`widthpct`],[1,`mb-5`],[1,`row`,`row-cols-1`,`row-cols-sm-2`,`row-cols-xxl-3`,`g-6`,`mb-6`],[3,`link`]],template:function(a,i){a&1&&(Nv(0,`df-portal-common-title`,0)(1,`df-md-img`,1),$s(2,`div`,2)(3,`strong`),wN(4,`Popovers present supplementary information or actions`),bd(),wN(5,` associated with an interface element. They are used to provide additional context, details, guidance, or supporting content while preserving the user's current context. Popovers appear on demand and remain visually connected to their trigger.`),bd(),$s(6,`df-md-col-2`),wN(7,`
+`),$s(8,`df-md-dos`)(9,`ul`),wN(10,`
+`),$s(11,`li`),wN(12,`Use a Popover for `),$s(13,`strong`),wN(14,`focused contextual information`),bd(),wN(15,`. Keep it anchored to the element it explains.`),bd(),wN(16,`
+`),$s(17,`li`)(18,`strong`),wN(19,`Reveal supplementary details on demand`),bd(),wN(20,` without disrupting the user's current task or navigation flow.`),bd(),wN(21,`
+`),$s(22,`li`)(23,`strong`),wN(24,`Provide additional context, guidance, or clarification`),bd(),wN(25,` when the information is relevant to a specific interface element.`),bd(),wN(26,`
+`),$s(27,`li`)(28,`strong`),wN(29,`Keep content concise`),bd(),wN(30,` and leave detailed instructions, extensive content, or complex workflows in the page.`),bd(),wN(31,`
+`),$s(32,`li`)(33,`strong`),wN(34,`Maintain a clear relationship between the trigger and the content`),bd(),wN(35,` so users understand why the Popover appears.`),bd(),wN(36,`
+`),bd(),wN(37,`
+`),bd(),wN(38,`
+`),$s(39,`df-md-donts`)(40,`ul`),wN(41,`
+`),$s(42,`li`),wN(43,`Don't use a Popover for a `),$s(44,`strong`),wN(45,`blocking decision`),bd(),wN(46,` (use Modal instead).`),bd(),wN(47,`
+`),$s(48,`li`),wN(49,`Don't `),$s(50,`strong`),wN(51,`hide essential information`),bd(),wN(52,` in a Popover.`),bd(),wN(53,`
+`),$s(54,`li`),wN(55,`Don't use a Popover for a `),$s(56,`strong`),wN(57,`menu of related actions`),bd(),wN(58,`.`),bd(),wN(59,`
+`),$s(60,`li`),wN(61,`Don't `),$s(62,`strong`),wN(63,`nest a popover inside another popover`),bd(),wN(64,`.`),bd(),wN(65,`
+`),bd(),wN(66,`
+`),bd(),wN(67,`
+`),bd(),Nv(68,`df-portal-common-title`,0),$s(69,`div`,2),wN(70,`A `),$s(71,`strong`),wN(72,`Popover`),bd(),wN(73,` reveals contextual detail beside its trigger while keeping the surrounding page available.
+Unlike `),$s(74,`strong`),wN(75,`Tooltip`),bd(),wN(76,`, which provides a `),$s(77,`strong`),wN(78,`short, non-interactive hint`),bd(),wN(79,`, a `),$s(80,`strong`),wN(81,`Popover`),bd(),wN(82,` accommodates a longer explanation of a specific item.
+Like `),$s(83,`strong`),wN(84,`Popover`),bd(),wN(85,`, `),$s(86,`strong`),wN(87,`Dropdown`),bd(),wN(88,` is a container that shows its content upon trigger and appears on top of the page without needing a backdrop. But on the other hand, it exposes a `),$s(89,`strong`),wN(90,`menu of related actions`),bd(),wN(91,` rather than explanatory content.
+`),$s(92,`strong`),wN(93,`Modal`),bd(),wN(94,` provides a `),$s(95,`strong`),wN(96,`blocking dialog`),bd(),wN(97,` for a focused task or decision, whereas a `),$s(98,`strong`),wN(99,`Popover`),bd(),wN(100,` keeps information tied to the current context.`),bd(),$s(101,`div`,3),wN(102,`
+`),$s(103,`df-md-card`,4)(104,`div`,2),wN(105,`Brief, non-interactive help revealed from a related control.`),bd()(),wN(106,`
+`),$s(107,`df-md-card`,4)(108,`div`,2),wN(109,`A triggered menu for choosing among related actions.`),bd()(),wN(110,`
+`),$s(111,`df-md-card`,4)(112,`div`,2),wN(113,`A blocking dialog for a focused task or decision.`),bd()(),wN(114,`
+`),bd()),a&2&&(Sv(`title`,i.f1),ib(),Sv(`containmode`,i.f3)(`url`,i.f4)(`darkurl`,i.f5)(`alt`,i.f6)(`widthpx`,i.f7)(`heightpx`,i.f8)(`widthpct`,i.f9),ib(67),Sv(`title`,i.f2),ib(35),Sv(`link`,i.f10),ib(4),Sv(`link`,i.f11),ib(4),Sv(`link`,i.f12))},dependencies:[r,h$1,c,_,h,V],encapsulation:2})}};export{d as default};
