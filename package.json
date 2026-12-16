@@ -84,6 +84,7 @@
     },
     "test:ci:libraries": {
       "dependencies": [
+        "./projects/angular/components:test:package",
         "./projects/angular/components:test:schematics",
         "./projects/angular/components:test",
         "./projects/design-factory:test",

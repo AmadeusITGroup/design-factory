@@ -8,6 +8,7 @@ import {
   DestroyRef,
   effect,
   ElementRef,
+  forwardRef,
   inject,
   input,
   linkedSignal,
@@ -164,7 +165,7 @@ export class DfTabSet {
 
   private readonly config = toAngularSignal(injectWidgetConfig<DfTabSetConfig>(TABSET_CONFIG_KEY));
   protected readonly animationEnabled = computed(() => this.animated() ?? this.config()?.animated ?? true);
-  private readonly projectedTabs = contentChildren(DfTab);
+  private readonly projectedTabs = contentChildren<DfTab>(forwardRef(() => DfTab));
   // Angular queries can expose projected @for children before their required inputs are assigned (NG0950).
   // Follow the Angular team's workaround: each child marks itself initialized in ngOnInit, and the query
   // is filtered before reading its inputs. This also handles children added later.

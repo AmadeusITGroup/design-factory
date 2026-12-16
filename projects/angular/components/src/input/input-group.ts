@@ -1,4 +1,4 @@
-import { Component, contentChild, Directive, inject, input, ViewEncapsulation } from '@angular/core';
+import { Component, contentChild, Directive, forwardRef, inject, input, ViewEncapsulation } from '@angular/core';
 import { ɵDfInputHost } from './input';
 import { DfFormField } from '@design-factory/angular/form-field';
 import { DfIconButton } from '@design-factory/angular/button';
@@ -114,7 +114,7 @@ export class DfInputClear {
   `
 })
 export class DfInputGroup {
-  private readonly dfInputHost = contentChild.required(ɵDfInputHost);
+  private readonly dfInputHost = contentChild.required<ɵDfInputHost>(forwardRef(() => ɵDfInputHost));
 
   private readonly formField = inject(DfFormField, { optional: true });
 

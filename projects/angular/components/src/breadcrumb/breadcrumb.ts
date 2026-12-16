@@ -1,4 +1,4 @@
-import { Component, computed, contentChildren, inject, input, ViewEncapsulation } from '@angular/core';
+import { Component, computed, contentChildren, forwardRef, inject, input, ViewEncapsulation } from '@angular/core';
 import { trackWindow } from '@design-factory/angular/breakpoints';
 import { DfIcon, ɵchevronRight, ɵarrowLeft } from '@design-factory/angular/icon';
 import { generateId } from '@design-factory/core/utils/id';
@@ -27,7 +27,7 @@ export class DfBreadcrumb {
   /** Accessible name for the navigation landmark (`aria-label`). */
   readonly ariaLabel = input.required<string>({ alias: 'aria-label' });
 
-  private readonly items = contentChildren(DfBreadcrumbItem);
+  private readonly items = contentChildren<DfBreadcrumbItem>(forwardRef(() => DfBreadcrumbItem));
 }
 
 /**

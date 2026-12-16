@@ -1,4 +1,12 @@
-import { Component, computed, contentChild, contentChildren, input, ViewEncapsulation } from '@angular/core';
+import {
+  Component,
+  computed,
+  contentChild,
+  contentChildren,
+  forwardRef,
+  input,
+  ViewEncapsulation
+} from '@angular/core';
 import { DfFormFieldControl } from './form-field-control';
 import { DfLabel } from './label';
 import { DfError } from './error';
@@ -57,7 +65,7 @@ export class DfFormField {
   private readonly sizeApplied = computed(() => this.size() ?? 'md');
 
   private readonly label = contentChild(DfLabel);
-  private readonly fieldControl = contentChild.required(DfFormFieldControl);
+  private readonly fieldControl = contentChild.required<DfFormFieldControl>(forwardRef(() => DfFormFieldControl));
 
   private readonly errors = contentChildren(DfError);
   private readonly hints = contentChildren(DfHint);

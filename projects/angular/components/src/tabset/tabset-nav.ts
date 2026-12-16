@@ -1,5 +1,5 @@
 import { useDfTabSetStyles } from './tabset-styles';
-import { Component, computed, contentChildren, effect, input, Signal, viewChild } from '@angular/core';
+import { Component, computed, contentChildren, effect, forwardRef, input, Signal, viewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { DfTabSetNavPanel } from './tabset-nav-panel';
 import { DfTabLink } from './tab-link';
@@ -54,7 +54,7 @@ export class DfTabSetNav {
   // eslint-disable-next-line @angular-eslint/no-input-rename -- Exposes the native ARIA attribute name.
   readonly ariaLabelledBy = input<string>(undefined, { alias: 'aria-labelledby' });
 
-  private readonly links = contentChildren(DfTabLink);
+  private readonly links = contentChildren<DfTabLink>(forwardRef(() => DfTabLink));
   /** @internal */
   readonly selectedTab: Signal<DfTabLink | undefined> = computed(() => this.links().find((link) => link.active()));
   private readonly internalPanel = viewChild(DfTabSetNavPanel);
