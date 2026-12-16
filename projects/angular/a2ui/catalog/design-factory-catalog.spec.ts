@@ -20,7 +20,10 @@ describe('Design Factory A2UI catalog JSON', () => {
   // properties and the required list sit directly in the definition.
   type SchemaProp = { const?: string; $ref?: string; type?: string };
   interface Discriminator {
-    properties: Record<'component' | 'title' | 'subtitle' | 'items' | 'value', SchemaProp>;
+    properties: Record<
+      'component' | 'title' | 'subtitle' | 'items' | 'value' | 'max' | 'label' | 'description',
+      SchemaProp
+    >;
     required: string[];
   }
   const discriminator = (name: string): Discriminator => {
@@ -55,6 +58,28 @@ describe('Design Factory A2UI catalog JSON', () => {
       'https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString'
     );
     expect(card.required).toEqual(['component', 'child']);
+  });
+
+  it('declares the DF proprietary Rating extension', () => {
+    const rating = (designFactoryCatalog.components.allOf[1] as unknown as Record<string, { allOf: unknown[] }>)[
+      'Rating'
+    ];
+    // Like the basic inputs, Rating mixes in Checkable and keeps its own props in the second entry.
+    expect(rating.allOf[0]).toEqual({ $ref: 'https://a2ui.org/specification/v1_0/common_types.json#/$defs/Checkable' });
+    const ratingSchema = rating.allOf[1] as Discriminator;
+
+    expect(ratingSchema.properties.component.const).toBe('Rating');
+    expect(ratingSchema.properties.value.$ref).toBe(
+      'https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicNumber'
+    );
+    expect(ratingSchema.properties.max.type).toBe('integer');
+    expect(ratingSchema.properties.label.$ref).toBe(
+      'https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString'
+    );
+    expect(ratingSchema.properties.description.$ref).toBe(
+      'https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString'
+    );
+    expect(ratingSchema.required).toEqual(['component', 'value']);
   });
 
   it('declares the DF proprietary Toggle extension', () => {

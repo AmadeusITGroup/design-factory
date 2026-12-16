@@ -70,6 +70,20 @@ describe('DF renderers: @accessibility and weight on the DF element', () => {
     expect(element.hasAttribute('aria-label')).toBe(false);
   });
 
+  it('Rating: the @accessibility label names the slider df-rating, and its wrapper carries the flex', async () => {
+    const rating = { component: 'Rating', value: 3 };
+
+    const labelled = (await render(rating)).querySelector('df-rating') as HTMLElement;
+    expect(labelled.getAttribute('role')).toBe('slider');
+    expect(labelled.getAttribute('aria-label')).toBe('Custom label');
+    expect(labelled.style.flex).toBe('');
+    expect((labelled.closest('div') as HTMLElement).style.flex).toContain('2');
+
+    // Without a label, df-rating keeps its default name.
+    const unlabelled = (await render(rating, {})).querySelector('df-rating') as HTMLElement;
+    expect(unlabelled.getAttribute('aria-label')).toBe('Rating');
+  });
+
   it('Toggle: the @accessibility description describes the switch input', async () => {
     const toggle = { component: 'Toggle', value: false, label: 'Notifications' };
 

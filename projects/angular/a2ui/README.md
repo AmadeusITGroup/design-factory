@@ -36,6 +36,7 @@ The catalog renders the components below with Design Factory components. An over
 | `Alert` | DF-only extension | `df-alert` |
 | `Card` | DF renderer overriding the basic component | `df-card` |
 | `Divider` | DF renderer overriding the basic component | `df-separator` |
+| `Rating` | DF-only extension | `df-rating` |
 | `Toggle` | DF-only extension | `df-toggle` |
 
 The default catalog export is standalone and is the recommended backend validation input. The source catalog export keeps JSON Schema `$ref` entries to compose the upstream A2UI Basic Catalog and shared common types. This follows the A2UI recommendation: author modularly with `$ref`, but use a linked standalone catalog for production validation.
