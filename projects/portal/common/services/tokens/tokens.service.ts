@@ -123,6 +123,20 @@ export class TokensService {
     }
   }
 
+  getTokenValueForTheme(path: string, theme: 'light' | 'dark'): TokenValueType {
+    const tokenJson = theme === 'dark' ? tokensDark : tokensLight;
+    let token: TokenValueType;
+    try {
+      token = this.traversePath(tokenJson, path) as TokenValueType;
+    } catch {
+      return { $value: '', $type: '' };
+    }
+    if (!token?.$value) return { $value: '', $type: '' };
+    return token.$value.startsWith('{')
+      ? this.getTokenValueForTheme(this.convertValueToPath(token.$value), theme)
+      : token;
+  }
+
   /**
    * Get all tokens from a tier grouped by a specific depth. The depth indicates which key to use from the path.
    * If tha path is `color/primary/background`, the depth 0 will group by the first key, in this case `color`.

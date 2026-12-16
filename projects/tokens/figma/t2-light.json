@@ -3223,6 +3223,30 @@
             "40": {
               "$type": "color",
               "$value": "{df.theme.chromatic1.40}"
+            },
+            "50": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.50}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.60}"
+            },
+            "70": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.70}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.80}"
+            },
+            "90": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.90}"
+            },
+            "100": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.100}"
             }
           },
           "warning": {
@@ -3295,6 +3319,32 @@
               "$value": "{df.theme.tip.60}"
             }
           },
+          "alt": {
+            "primary": {
+              "$type": "color",
+              "$value": "{df.theme.primary.80}"
+            },
+            "secondary": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.40}"
+            },
+            "crimson": {
+              "$type": "color",
+              "$value": "{df.theme.danger.70}"
+            },
+            "sky": {
+              "$type": "color",
+              "$value": "{df.theme.primary.30}"
+            },
+            "fuchsia": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic2.70}"
+            },
+            "tip": {
+              "$type": "color",
+              "$value": "{df.theme.tip.30}"
+            }
+          },
           "neutral": {
             "10": {
               "$type": "color",
@@ -3309,36 +3359,58 @@
               "$value": "{df.theme.neutral.60}"
             }
           },
-          "comparative": {
-            "sky": {
-              "main": {
-                "$type": "color",
-                "$value": "{df.theme.primary.70}"
-              },
-              "alt": {
-                "$type": "color",
-                "$value": "{df.theme.primary.30}"
-              }
+          "forest": {
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.success.80}"
+            }
+          },
+          "pumpkin": {
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.warning.30}"
             },
-            "fuchsia": {
-              "main": {
-                "$type": "color",
-                "$value": "{df.theme.chromatic2.70}"
-              },
-              "alt": {
-                "$type": "color",
-                "$value": "{df.theme.chromatic2.40}"
-              }
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.warning.60}"
+            }
+          },
+          "canary": {
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.60}"
+            }
+          },
+          "crimson": {
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.danger.80}"
+            }
+          },
+          "sky": {
+            "90": {
+              "$type": "color",
+              "$value": "{df.theme.primary.90}"
+            }
+          },
+          "teal": {
+            "50": {
+              "$type": "color",
+              "$value": "{df.theme.teal.50}"
             },
-            "violet": {
-              "main": {
-                "$type": "color",
-                "$value": "{df.theme.tip.60}"
-              },
-              "alt": {
-                "$type": "color",
-                "$value": "{df.theme.tip.30}"
-              }
+            "70": {
+              "$type": "color",
+              "$value": "{df.theme.teal.70}"
+            }
+          },
+          "lavender": {
+            "40": {
+              "$type": "color",
+              "$value": "{df.theme.lavender.40}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.lavender.60}"
             }
           }
         },
@@ -3379,6 +3451,10 @@
             "90": {
               "$type": "color",
               "$value": "{df.theme.primary.90}"
+            },
+            "100": {
+              "$type": "color",
+              "$value": "{df.theme.primary.100}"
             }
           },
           "alt": {
@@ -3435,6 +3511,34 @@
             "30": {
               "$type": "color",
               "$value": "{df.theme.chromatic1.30}"
+            },
+            "40": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.40}"
+            },
+            "50": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.50}"
+            },
+            "60": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.60}"
+            },
+            "70": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.70}"
+            },
+            "80": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.80}"
+            },
+            "90": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.90}"
+            },
+            "100": {
+              "$type": "color",
+              "$value": "{df.theme.chromatic1.100}"
             }
           },
           "positive": {
@@ -3473,9 +3577,29 @@
             "90": {
               "$type": "color",
               "$value": "{df.theme.success.90}"
+            },
+            "100": {
+              "$type": "color",
+              "$value": "{df.theme.success.100}"
             }
           },
           "negative": {
+            "10": {
+              "$type": "color",
+              "$value": "{df.theme.danger.10}"
+            },
+            "20": {
+              "$type": "color",
+              "$value": "{df.theme.danger.20}"
+            },
+            "30": {
+              "$type": "color",
+              "$value": "{df.theme.danger.30}"
+            },
+            "40": {
+              "$type": "color",
+              "$value": "{df.theme.danger.40}"
+            },
             "50": {
               "$type": "color",
               "$value": "{df.theme.danger.50}"
@@ -3491,6 +3615,14 @@
             "80": {
               "$type": "color",
               "$value": "{df.theme.danger.80}"
+            },
+            "90": {
+              "$type": "color",
+              "$value": "{df.theme.danger.90}"
+            },
+            "100": {
+              "$type": "color",
+              "$value": "{df.theme.danger.100}"
             }
           },
           "muted": {
@@ -3529,6 +3661,14 @@
             "80": {
               "$type": "color",
               "$value": "{df.theme.neutral.80}"
+            },
+            "90": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.90}"
+            },
+            "100": {
+              "$type": "color",
+              "$value": "{df.theme.neutral.100}"
             }
           },
           "warning": {

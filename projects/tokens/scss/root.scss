@@ -171,6 +171,17 @@
   --df-spacing-10: #{$df-spacing-10};
   --df-spacing-11: #{$df-spacing-11};
   --df-spacing-12: #{$df-spacing-12};
+  --df-theme-teal-20: #{$df-theme-teal-20};
+  --df-theme-teal-30: #{$df-theme-teal-30};
+  --df-theme-teal-40: #{$df-theme-teal-40};
+  --df-theme-teal-50: #{$df-theme-teal-50};
+  --df-theme-teal-60: #{$df-theme-teal-60};
+  --df-theme-teal-70: #{$df-theme-teal-70};
+  --df-theme-lavender-20: #{$df-theme-lavender-20};
+  --df-theme-lavender-30: #{$df-theme-lavender-30};
+  --df-theme-lavender-40: #{$df-theme-lavender-40};
+  --df-theme-lavender-50: #{$df-theme-lavender-50};
+  --df-theme-lavender-60: #{$df-theme-lavender-60};
   --df-color-neutral-main-default-background: #{$df-color-neutral-main-default-background};
   --df-color-neutral-main-default-foreground: #{$df-color-neutral-main-default-foreground};
   --df-color-neutral-main-default-border: #{$df-color-neutral-main-default-border};
@@ -820,6 +831,12 @@
   --df-color-dataVisualization-diverging-neutral-20: #{$df-color-dataVisualization-diverging-neutral-20};
   --df-color-dataVisualization-diverging-neutral-30: #{$df-color-dataVisualization-diverging-neutral-30};
   --df-color-dataVisualization-diverging-neutral-40: #{$df-color-dataVisualization-diverging-neutral-40};
+  --df-color-dataVisualization-diverging-neutral-50: #{$df-color-dataVisualization-diverging-neutral-50};
+  --df-color-dataVisualization-diverging-neutral-60: #{$df-color-dataVisualization-diverging-neutral-60};
+  --df-color-dataVisualization-diverging-neutral-70: #{$df-color-dataVisualization-diverging-neutral-70};
+  --df-color-dataVisualization-diverging-neutral-80: #{$df-color-dataVisualization-diverging-neutral-80};
+  --df-color-dataVisualization-diverging-neutral-90: #{$df-color-dataVisualization-diverging-neutral-90};
+  --df-color-dataVisualization-diverging-neutral-100: #{$df-color-dataVisualization-diverging-neutral-100};
   --df-color-dataVisualization-diverging-warning-10: #{$df-color-dataVisualization-diverging-warning-10};
   --df-color-dataVisualization-diverging-warning-20: #{$df-color-dataVisualization-diverging-warning-20};
   --df-color-dataVisualization-diverging-warning-30: #{$df-color-dataVisualization-diverging-warning-30};
@@ -836,15 +853,21 @@
   --df-color-dataVisualization-categorical-default-sky: #{$df-color-dataVisualization-categorical-default-sky};
   --df-color-dataVisualization-categorical-default-fuchsia: #{$df-color-dataVisualization-categorical-default-fuchsia};
   --df-color-dataVisualization-categorical-default-tip: #{$df-color-dataVisualization-categorical-default-tip};
+  --df-color-dataVisualization-categorical-alt-primary: #{$df-color-dataVisualization-categorical-alt-primary};
+  --df-color-dataVisualization-categorical-alt-secondary: #{$df-color-dataVisualization-categorical-alt-secondary};
+  --df-color-dataVisualization-categorical-alt-crimson: #{$df-color-dataVisualization-categorical-alt-crimson};
+  --df-color-dataVisualization-categorical-alt-sky: #{$df-color-dataVisualization-categorical-alt-sky};
+  --df-color-dataVisualization-categorical-alt-fuchsia: #{$df-color-dataVisualization-categorical-alt-fuchsia};
+  --df-color-dataVisualization-categorical-alt-tip: #{$df-color-dataVisualization-categorical-alt-tip};
   --df-color-dataVisualization-categorical-neutral-10: #{$df-color-dataVisualization-categorical-neutral-10};
   --df-color-dataVisualization-categorical-neutral-30: #{$df-color-dataVisualization-categorical-neutral-30};
   --df-color-dataVisualization-categorical-neutral-60: #{$df-color-dataVisualization-categorical-neutral-60};
-  --df-color-dataVisualization-categorical-comparative-sky-main: #{$df-color-dataVisualization-categorical-comparative-sky-main};
-  --df-color-dataVisualization-categorical-comparative-sky-alt: #{$df-color-dataVisualization-categorical-comparative-sky-alt};
-  --df-color-dataVisualization-categorical-comparative-fuchsia-main: #{$df-color-dataVisualization-categorical-comparative-fuchsia-main};
-  --df-color-dataVisualization-categorical-comparative-fuchsia-alt: #{$df-color-dataVisualization-categorical-comparative-fuchsia-alt};
-  --df-color-dataVisualization-categorical-comparative-violet-main: #{$df-color-dataVisualization-categorical-comparative-violet-main};
-  --df-color-dataVisualization-categorical-comparative-violet-alt: #{$df-color-dataVisualization-categorical-comparative-violet-alt};
+  --df-color-dataVisualization-categorical-forest-80: #{$df-color-dataVisualization-categorical-forest-80};
+  --df-color-dataVisualization-categorical-pumpkin-30: #{$df-color-dataVisualization-categorical-pumpkin-30};
+  --df-color-dataVisualization-categorical-pumpkin-60: #{$df-color-dataVisualization-categorical-pumpkin-60};
+  --df-color-dataVisualization-categorical-canary-60: #{$df-color-dataVisualization-categorical-canary-60};
+  --df-color-dataVisualization-categorical-crimson-80: #{$df-color-dataVisualization-categorical-crimson-80};
+  --df-color-dataVisualization-categorical-sky-90: #{$df-color-dataVisualization-categorical-sky-90};
   --df-color-dataVisualization-sequential-main-10: #{$df-color-dataVisualization-sequential-main-10};
   --df-color-dataVisualization-sequential-main-20: #{$df-color-dataVisualization-sequential-main-20};
   --df-color-dataVisualization-sequential-main-30: #{$df-color-dataVisualization-sequential-main-30};
@@ -854,6 +877,7 @@
   --df-color-dataVisualization-sequential-main-70: #{$df-color-dataVisualization-sequential-main-70};
   --df-color-dataVisualization-sequential-main-80: #{$df-color-dataVisualization-sequential-main-80};
   --df-color-dataVisualization-sequential-main-90: #{$df-color-dataVisualization-sequential-main-90};
+  --df-color-dataVisualization-sequential-main-100: #{$df-color-dataVisualization-sequential-main-100};
   --df-color-dataVisualization-sequential-alt-10: #{$df-color-dataVisualization-sequential-alt-10};
   --df-color-dataVisualization-sequential-alt-20: #{$df-color-dataVisualization-sequential-alt-20};
   --df-color-dataVisualization-sequential-alt-30: #{$df-color-dataVisualization-sequential-alt-30};
@@ -867,6 +891,13 @@
   --df-color-dataVisualization-sequential-neutral-10: #{$df-color-dataVisualization-sequential-neutral-10};
   --df-color-dataVisualization-sequential-neutral-20: #{$df-color-dataVisualization-sequential-neutral-20};
   --df-color-dataVisualization-sequential-neutral-30: #{$df-color-dataVisualization-sequential-neutral-30};
+  --df-color-dataVisualization-sequential-neutral-40: #{$df-color-dataVisualization-sequential-neutral-40};
+  --df-color-dataVisualization-sequential-neutral-50: #{$df-color-dataVisualization-sequential-neutral-50};
+  --df-color-dataVisualization-sequential-neutral-60: #{$df-color-dataVisualization-sequential-neutral-60};
+  --df-color-dataVisualization-sequential-neutral-70: #{$df-color-dataVisualization-sequential-neutral-70};
+  --df-color-dataVisualization-sequential-neutral-80: #{$df-color-dataVisualization-sequential-neutral-80};
+  --df-color-dataVisualization-sequential-neutral-90: #{$df-color-dataVisualization-sequential-neutral-90};
+  --df-color-dataVisualization-sequential-neutral-100: #{$df-color-dataVisualization-sequential-neutral-100};
   --df-color-dataVisualization-sequential-positive-10: #{$df-color-dataVisualization-sequential-positive-10};
   --df-color-dataVisualization-sequential-positive-20: #{$df-color-dataVisualization-sequential-positive-20};
   --df-color-dataVisualization-sequential-positive-30: #{$df-color-dataVisualization-sequential-positive-30};
@@ -876,10 +907,17 @@
   --df-color-dataVisualization-sequential-positive-70: #{$df-color-dataVisualization-sequential-positive-70};
   --df-color-dataVisualization-sequential-positive-80: #{$df-color-dataVisualization-sequential-positive-80};
   --df-color-dataVisualization-sequential-positive-90: #{$df-color-dataVisualization-sequential-positive-90};
+  --df-color-dataVisualization-sequential-positive-100: #{$df-color-dataVisualization-sequential-positive-100};
+  --df-color-dataVisualization-sequential-negative-10: #{$df-color-dataVisualization-sequential-negative-10};
+  --df-color-dataVisualization-sequential-negative-20: #{$df-color-dataVisualization-sequential-negative-20};
+  --df-color-dataVisualization-sequential-negative-30: #{$df-color-dataVisualization-sequential-negative-30};
+  --df-color-dataVisualization-sequential-negative-40: #{$df-color-dataVisualization-sequential-negative-40};
   --df-color-dataVisualization-sequential-negative-50: #{$df-color-dataVisualization-sequential-negative-50};
   --df-color-dataVisualization-sequential-negative-60: #{$df-color-dataVisualization-sequential-negative-60};
   --df-color-dataVisualization-sequential-negative-70: #{$df-color-dataVisualization-sequential-negative-70};
   --df-color-dataVisualization-sequential-negative-80: #{$df-color-dataVisualization-sequential-negative-80};
+  --df-color-dataVisualization-sequential-negative-90: #{$df-color-dataVisualization-sequential-negative-90};
+  --df-color-dataVisualization-sequential-negative-100: #{$df-color-dataVisualization-sequential-negative-100};
   --df-color-dataVisualization-sequential-muted-0: #{$df-color-dataVisualization-sequential-muted-0};
   --df-color-dataVisualization-sequential-muted-10: #{$df-color-dataVisualization-sequential-muted-10};
   --df-color-dataVisualization-sequential-muted-20: #{$df-color-dataVisualization-sequential-muted-20};
@@ -889,6 +927,8 @@
   --df-color-dataVisualization-sequential-muted-60: #{$df-color-dataVisualization-sequential-muted-60};
   --df-color-dataVisualization-sequential-muted-70: #{$df-color-dataVisualization-sequential-muted-70};
   --df-color-dataVisualization-sequential-muted-80: #{$df-color-dataVisualization-sequential-muted-80};
+  --df-color-dataVisualization-sequential-muted-90: #{$df-color-dataVisualization-sequential-muted-90};
+  --df-color-dataVisualization-sequential-muted-100: #{$df-color-dataVisualization-sequential-muted-100};
   --df-color-dataVisualization-sequential-warning-10: #{$df-color-dataVisualization-sequential-warning-10};
   --df-color-dataVisualization-sequential-warning-20: #{$df-color-dataVisualization-sequential-warning-20};
   --df-color-dataVisualization-sequential-warning-30: #{$df-color-dataVisualization-sequential-warning-30};
@@ -900,6 +940,10 @@
   --df-color-dataVisualization-sequential-warning-90: #{$df-color-dataVisualization-sequential-warning-90};
   --df-color-dataVisualization-sequential-warning-100: #{$df-color-dataVisualization-sequential-warning-100};
   --df-color-tooltip-background: #{$df-color-tooltip-background};
+  --df-color-dataVisualization-categorical-teal-50: #{$df-color-dataVisualization-categorical-teal-50};
+  --df-color-dataVisualization-categorical-teal-70: #{$df-color-dataVisualization-categorical-teal-70};
+  --df-color-dataVisualization-categorical-lavender-40: #{$df-color-dataVisualization-categorical-lavender-40};
+  --df-color-dataVisualization-categorical-lavender-60: #{$df-color-dataVisualization-categorical-lavender-60};
   // Tier 3 Scoped tokens 
   .btn,
   .df-btn,

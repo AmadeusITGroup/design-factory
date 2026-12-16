@@ -147,6 +147,18 @@ describe('TokensService', () => {
     });
   });
 
+  describe('getTokenValueForTheme', () => {
+    it('resolves tier 2 references against an explicit theme', () => {
+      expect(service.getTokenValueForTheme('df/color/dataVisualization/categorical/default/sky', 'light').$value).toBe(
+        '#104ea4'
+      );
+      expect(service.getTokenValueForTheme('df/color/dataVisualization/categorical/default/sky', 'dark').$value).toBe(
+        '#61a2ff'
+      );
+      expect(service.getTokenValueForTheme('missing/path', 'light')).toEqual({ $value: '', $type: '' });
+    });
+  });
+
   describe('getTokensGroupedByDepth', () => {
     it('should group tier 2 tokens by depth', () => {
       const result = service.getTokensGroupedByDepth(2, 'color', 1)();
