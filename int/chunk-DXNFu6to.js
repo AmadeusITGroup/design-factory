@@ -1,0 +1,1 @@
+import{t as d}from"./chunk-BjcC0dLa.js";import"./main-DZ5NSPC2.js";export{d as NgbdFontsList};

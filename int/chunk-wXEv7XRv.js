@@ -1,0 +1,5 @@
+import{t as h}from"./chunk-pmoA9kSo.js";import{n as _}from"./chunk-DLfRMetJ.js";import{$a as Sv,$s as wN,Ho as bd,Ma as Nv,Vi as $s,Vs as sM,fs as ib,hi as mr}from"./main-DZ5NSPC2.js";var r=class a{constructor(){this.f1=`Toggle`;this.f2=`/components/toggle`;this.f3=`DF v22.1`;this.f4=`CSS class-based`;this.f5=`migrate-toggle`}static{this.ɵfac=function(o){return new(o||a)}}static{this.ɵcmp=sM({type:a,selectors:[[`md-route-components-toggle-deprecated`]],decls:7,vars:5,consts:[[3,`component`,`url`,`deprecated`,`source`,`schematic`]],template:function(o,e){o&1&&($s(0,`df-md-layout-header`),wN(1,`
+`),Nv(2,`df-md-component-migration-alert`,0),wN(3,`
+`),bd(),wN(4,`
+`),Nv(5,`router-outlet`),wN(6,`
+`)),o&2&&(ib(2),Sv(`component`,e.f1)(`url`,e.f2)(`deprecated`,e.f3)(`source`,e.f4)(`schematic`,e.f5))},dependencies:[_,h,mr],encapsulation:2})}};export{r as default};
