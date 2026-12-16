@@ -1,0 +1,5 @@
+- link "Next":
+    - /url: '#'
+- group:
+    - button "Cancel"
+    - button "Confirm"

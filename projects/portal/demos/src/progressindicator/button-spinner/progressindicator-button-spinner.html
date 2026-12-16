@@ -1,0 +1,26 @@
+<div class="d-flex flex-wrap gap-3">
+  <button dfButton (click)="save()">
+    Save changes
+    @if (saving()) {
+      <df-button-spinner replaceLabel />
+    }
+  </button>
+
+  <button dfButton appearance="outline" (click)="save()">
+    @if (saving()) {
+      <df-button-spinner />
+    } @else {
+      <df-icon class="fa-light fa-floppy-disk" />
+    }
+    Save
+  </button>
+
+  <button
+    dfIconButton
+    appearance="text"
+    class="fa-light fa-floppy-disk"
+    aria-label="Save"
+    [dfIconButtonLoading]="saving()"
+    (click)="save()"
+  ></button>
+</div>
