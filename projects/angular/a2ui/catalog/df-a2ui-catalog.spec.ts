@@ -6,6 +6,9 @@ import { DfA2uiCatalog, createDfA2uiCatalog, DF_COMPONENT_OVERRIDES, DF_EXTRA_CO
 import { DF_A2UI_CATALOG_ID } from './catalog-constants';
 import { DfDividerComponent } from './components/df-divider.component';
 import { DfCardComponent } from './components/df-card.component';
+import { DfButtonComponent } from './components/df-button.component';
+import { DfModalComponent } from './components/df-modal.component';
+import { DfTabsComponent } from './components/df-tabs.component';
 import { DfAccordionComponent } from './components/df-accordion.component';
 import { DfAlertComponent } from './components/df-alert.component';
 import { DfToggleComponent } from './components/df-toggle.component';
@@ -22,6 +25,50 @@ describe('DfA2uiCatalog', () => {
   it('registers the Card DF component override with its renderer', () => {
     expect(DF_COMPONENT_OVERRIDES['card']?.component).toBe(DfCardComponent);
     expect(createDfA2uiCatalog().components.get('Card')?.component).toBe(DfCardComponent);
+  });
+
+  it('registers navigation DF component overrides with their renderers', () => {
+    // Assert the real renderer, not just presence: removing `component: Df<X>Component`
+    // from the override must fail this test (camelCase override key, PascalCase catalog key).
+    expect(DF_COMPONENT_OVERRIDES['button']?.component).toBe(DfButtonComponent);
+    expect(DF_COMPONENT_OVERRIDES['modal']?.component).toBe(DfModalComponent);
+    expect(DF_COMPONENT_OVERRIDES['tabs']?.component).toBe(DfTabsComponent);
+
+    const catalog = createDfA2uiCatalog();
+    expect(catalog.components.get('Button')?.component).toBe(DfButtonComponent);
+    expect(catalog.components.get('Modal')?.component).toBe(DfModalComponent);
+    expect(catalog.components.get('Tabs')?.component).toBe(DfTabsComponent);
+  });
+
+  it('extends the Button, Modal and Tabs schemas with the DF props', () => {
+    const catalog = createDfA2uiCatalog();
+    const buttonSchema = catalog.components.get('Button')!.schema;
+    const modalSchema = catalog.components.get('Modal')!.schema;
+    const tabsSchema = catalog.components.get('Tabs')!.schema;
+
+    // Baseline still validates (backward compatible), except the Modal title, which is required.
+    expect(modalSchema.safeParse({ trigger: 't', content: 'c' }).success).toBe(false);
+    expect(modalSchema.safeParse({ trigger: 't', content: 'c', title: 'Hi' }).success).toBe(true);
+    expect(buttonSchema.safeParse({ child: 'c', action: { event: { name: 'go' } } }).success).toBe(true);
+    expect(buttonSchema.safeParse({ child: 'c', action: { event: { name: 'go' } }, status: 'danger' }).success).toBe(
+      true
+    );
+    expect(buttonSchema.safeParse({ child: 'c', action: { event: { name: 'go' } }, status: 'bogus' }).success).toBe(
+      false
+    );
+    expect(tabsSchema.safeParse({ tabs: [{ title: 'A', child: 'c' }] }).success).toBe(true);
+
+    // The DF-extended optional props are accepted.
+    expect(
+      modalSchema.safeParse({ trigger: 't', content: 'c', title: 'Hi', modalType: 'info', width: 'lg', actions: 'a' })
+        .success
+    ).toBe(true);
+    expect(
+      tabsSchema.safeParse({ tabs: [{ title: 'A', child: 'c' }], alignment: 'justified', appearance: 'card' }).success
+    ).toBe(true);
+
+    // Still strict: unknown props are rejected.
+    expect(modalSchema.safeParse({ trigger: 't', content: 'c', title: 'Hi', bogus: 1 }).success).toBe(false);
   });
 
   it('is a catalog containing the 18 basic components by default', () => {

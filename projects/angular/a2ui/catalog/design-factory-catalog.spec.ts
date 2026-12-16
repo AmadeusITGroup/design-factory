@@ -57,6 +57,41 @@ describe('Design Factory A2UI catalog JSON', () => {
     expect(card.required).toEqual(['component', 'child']);
   });
 
+  interface NavigationSchema {
+    properties: {
+      component: { const?: string };
+      title: { $ref?: string };
+      modalType: { enum?: string[] };
+      width: { enum?: string[] };
+      actions: { $ref?: string };
+      appearance: { enum?: string[] };
+      tabs: { type?: string };
+      alignment: { enum?: string[] };
+    };
+    required: string[];
+  }
+
+  it('declares the DF Modal extension props', () => {
+    const modal = discriminator('Modal') as unknown as NavigationSchema;
+    expect(modal.properties.component.const).toBe('Modal');
+    expect(modal.properties.title.$ref).toBe(
+      'https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString'
+    );
+    expect(modal.properties.modalType.enum).toEqual(['default', 'info', 'warning', 'error']);
+    expect(modal.properties.width.enum).toEqual(['sm', 'md', 'lg', 'xl']);
+    expect(modal.properties.actions.$ref).toBe('https://a2ui.org/specification/v1_0/common_types.json#/$defs/Child');
+    expect(modal.required).toEqual(['component', 'trigger', 'content', 'title']);
+  });
+
+  it('declares the DF Tabs extension props', () => {
+    const tabs = discriminator('Tabs') as unknown as NavigationSchema;
+    expect(tabs.properties.component.const).toBe('Tabs');
+    expect(tabs.properties.tabs.type).toBe('array');
+    expect(tabs.properties.alignment.enum).toEqual(['start', 'justified']);
+    expect(tabs.properties.appearance.enum).toEqual(['basic', 'card']);
+    expect(tabs.required).toEqual(['component', 'tabs']);
+  });
+
   it('declares the DF proprietary Toggle extension', () => {
     const toggleSchema = discriminator('Toggle');
 
