@@ -930,7 +930,7 @@ function editModalRefApis(
           message:
             node.name.text === 'hidden'
               ? 'Use the modal reference hidden promise for visual completion. Review subscriptions and operators manually.'
-              : 'This modal-reference lifecycle stream has no direct service API replacement. Move UI lifecycle work into modal content.'
+              : 'Use the shown promise and run the callback only if it resolves to true. Review subscriptions and operators manually.'
         },
         edits,
         todoKeys
