@@ -1,0 +1,5 @@
+import{t as h}from"./chunk-CNmCQRwX.js";import{n as _}from"./chunk-DRkti3if.js";import{Pa as Nv,Ui as $s,Us as sM,Wo as bd,_i as mr,ms as ib,tc as wN,to as Sv}from"./main-426UQGVG.js";var r=class a{constructor(){this.f1=`Rating`;this.f2=`/components/rating`;this.f3=`DF v22.1`;this.f4=`migrate-rating`}static{this.ɵfac=function(t){return new(t||a)}}static{this.ɵcmp=sM({type:a,selectors:[[`md-route-components-rating-deprecated`]],decls:7,vars:4,consts:[[3,`component`,`url`,`deprecated`,`schematic`]],template:function(t,n){t&1&&($s(0,`df-md-layout-header`),wN(1,`
+`),Nv(2,`df-md-component-migration-alert`,0),wN(3,`
+`),bd(),wN(4,`
+`),Nv(5,`router-outlet`),wN(6,`
+`)),t&2&&(ib(2),Sv(`component`,n.f1)(`url`,n.f2)(`deprecated`,n.f3)(`schematic`,n.f4))},dependencies:[_,h,mr],encapsulation:2})}};export{r as default};
