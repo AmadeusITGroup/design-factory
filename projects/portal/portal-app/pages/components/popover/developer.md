@@ -49,8 +49,8 @@ updated whenever the popover opens or closes, including after a click on the tri
 `open()`, `close()` or `toggle()` to open or close the popover from code. Set `[dfPopoverDisabled]="true"` on the
 trigger to prevent clicks from toggling it while keeping it as the popover anchor.
 
-Any click outside the trigger and the popover closes it during the capture phase on the document element, before the
-click reaches its target.
+A click outside the trigger, the popover and its optional position target closes the popover during the capture phase
+on the document element, before the click reaches its target.
 
 <df-demo-popover-programmatic-wrapped layout="compact"></df-demo-popover-programmatic-wrapped>
 
@@ -63,3 +63,8 @@ Inside an open modal, `container="body"` renders the popover in the modal dialog
 layer above the modal. As with the default container, the modal edges can clip it.
 
 <df-demo-popover-container-wrapped layout="compact"></df-demo-popover-container-wrapped>
+
+# Position target
+
+Set `[positionTarget]="field"` on `<df-popover>` to align it with an element such as `<input #field>`. The trigger
+still controls the popover and receives focus on close. Clicking the field keeps the popover open.

@@ -75,6 +75,21 @@ class PopoverStaticHeaderIdHostComponent {
   readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
 }
 
+@Component({
+  template: `
+    <input #target />
+    <button [dfPopover]="popover">Trigger</button>
+    <df-popover #popover [animated]="false" [positionTarget]="target">
+      <ng-template>Content</ng-template>
+    </df-popover>
+  `,
+  imports: [DfPopover, DfPopoverAnchor]
+})
+class PopoverPositionTargetHostComponent {
+  readonly popover = viewChild.required<DfPopover>('popover');
+  readonly target = viewChild.required<ElementRef<HTMLInputElement>>('target');
+}
+
 const destroyed = vi.fn();
 
 @Component({
@@ -323,6 +338,18 @@ describe('DfPopover', () => {
       }
     }
   );
+
+  it('keeps the popover open on clicks inside its position target', async () => {
+    const fixture = TestBed.createComponent(PopoverPositionTargetHostComponent);
+    await fixture.whenStable();
+    const { popover, target } = fixture.componentInstance;
+    await popover().open();
+    await fixture.whenStable();
+    target().nativeElement.click();
+    expect(popover().isOpen()).toBe(true);
+
+    fixture.destroy();
+  });
 
   it('renders its direct template, header/body components and accessible heading without an arrow', async () => {
     const fixture = TestBed.createComponent(PopoverHostComponent);

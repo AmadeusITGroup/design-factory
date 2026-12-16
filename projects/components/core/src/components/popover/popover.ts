@@ -1,4 +1,4 @@
-import { computed, readable, writable } from '@amadeus-it-group/tansu';
+import { computed, derived, readable, writable } from '@amadeus-it-group/tansu';
 import { createEscapeStackDirective } from '../../services/escapeStack';
 import {
   autoPlacements,
@@ -13,6 +13,7 @@ import type { ConfigValidator, Directive, PropsConfig, SSRHTMLElement, Widget, W
 import {
   browserDirective,
   createAttributesDirective,
+  createBrowserStoreDirective,
   directiveSubscribe,
   mergeDirectives
 } from '../../utils/directive';
@@ -125,7 +126,14 @@ export interface PopoverApi {
  * DOM directives provided by the popover widget.
  */
 export interface PopoverDirectives {
+  /**
+   * Anchor for ARIA attributes, focus restoration and positioning. Clicks toggle the popover.
+   */
   anchorDirective: Directive<void, SSRHTMLElement>;
+  /**
+   * Optional positioning reference. Clicks inside it do not close the popover.
+   */
+  positionTargetDirective: Directive<void, SSRHTMLElement>;
   windowDirective: Directive<void, SSRHTMLElement>;
   headingDirective: Directive<void, SSRHTMLElement>;
 }
@@ -207,11 +215,24 @@ export const createPopover: WidgetFactory<PopoverWidget> = createWidgetFactory(
     const id$ = idWithDefault(dirtyId$);
     const headingId$ = idWithDefault(dirtyHeadingId$);
 
-    let referenceElement: HTMLElement | undefined;
+    const { directive: anchorElementDirective, element$: anchorElement$ } = createBrowserStoreDirective();
+    const { directive: positionTargetElementDirective, element$: positionTargetElement$ } =
+      createBrowserStoreDirective();
     let windowElement: HTMLElement | undefined;
     const hasHeading$ = writable(false);
 
+    const positionReferenceSubscription$ = derived(
+      computed(() => positionTargetElement$() ?? anchorElement$()),
+      (element, set) => {
+        const instance = element ? positioning.directives.referenceDirective(element) : undefined;
+        set(undefined);
+        return () => instance?.destroy?.();
+      },
+      undefined
+    );
+
     const close = (animated?: boolean, restoreOnBody = false): Promise<void> => {
+      const referenceElement = anchorElement$();
       const activeElement = typeof document === 'undefined' ? null : document.activeElement;
       const focusWasInside = !!windowElement && !!activeElement && windowElement.contains(activeElement);
       const focusIsOnBody =
@@ -248,24 +269,13 @@ export const createPopover: WidgetFactory<PopoverWidget> = createWidgetFactory(
       }
     });
 
-    const referenceElementDirective = browserDirective((element: HTMLElement) => {
-      referenceElement = element;
-      return {
-        destroy() {
-          if (referenceElement === element) {
-            referenceElement = undefined;
-          }
-        }
-      };
-    });
-
     const windowElementDirective = browserDirective((element: HTMLElement) => {
       windowElement = element;
       const removeClickListener = addEvent(
         document.documentElement,
         'click',
         (event: MouseEvent) => {
-          if (visible$() && !isLogicallyInside(event, [referenceElement, windowElement])) {
+          if (visible$() && !isLogicallyInside(event, [anchorElement$(), positionTargetElement$(), windowElement])) {
             void close(undefined, true);
           }
         },
@@ -273,7 +283,7 @@ export const createPopover: WidgetFactory<PopoverWidget> = createWidgetFactory(
       );
       const removeTabOrderEvent = addAnchoredTabOrder({
         isActive: visible$,
-        anchor: () => referenceElement,
+        anchor: anchorElement$,
         content: () => windowElement,
         focusLast: () => {
           const last = windowElement && getTabbableElements(windowElement).at(-1);
@@ -311,7 +321,7 @@ export const createPopover: WidgetFactory<PopoverWidget> = createWidgetFactory(
       })
     );
 
-    const referenceEventsDirective = createAttributesDirective(() => ({
+    const anchorEventsDirective = createAttributesDirective(() => ({
       attributes: {
         'aria-haspopup': computed(() => (disabled$() ? undefined : 'dialog')),
         'aria-expanded': computed(() => (visible$() ? 'true' : disabled$() ? undefined : 'false')),
@@ -330,7 +340,6 @@ export const createPopover: WidgetFactory<PopoverWidget> = createWidgetFactory(
             keyboardEvent.key !== 'Tab' ||
             keyboardEvent.shiftKey ||
             !visible$() ||
-            !referenceElement ||
             !windowElement
           ) {
             return;
@@ -354,6 +363,7 @@ export const createPopover: WidgetFactory<PopoverWidget> = createWidgetFactory(
       events: {
         keydown: (event) => {
           const keyboardEvent = event;
+          const referenceElement = anchorElement$();
           if (keyboardEvent.defaultPrevented || keyboardEvent.key !== 'Tab' || !windowElement || !referenceElement) {
             return;
           }
@@ -374,6 +384,30 @@ export const createPopover: WidgetFactory<PopoverWidget> = createWidgetFactory(
         }
       }
     }));
+
+    const anchorDirective = mergeDirectives(
+      anchorElementDirective,
+      directiveSubscribe(positionReferenceSubscription$),
+      directiveSubscribe(singleOpenSubscription$),
+      // A shared popover can switch anchors while the old anchor remains in the DOM.
+      browserDirective((element) => {
+        const original = ['aria-haspopup', 'aria-expanded', 'aria-controls'].map(
+          (name) => [name, element.getAttribute(name)] as const
+        );
+        return {
+          destroy() {
+            for (const [name, value] of original) {
+              if (value === null) {
+                element.removeAttribute(name);
+              } else {
+                element.setAttribute(name, value);
+              }
+            }
+          }
+        };
+      }),
+      anchorEventsDirective
+    );
 
     return {
       ...stateStores<PopoverState>({
@@ -396,11 +430,10 @@ export const createPopover: WidgetFactory<PopoverWidget> = createWidgetFactory(
         toggle
       },
       directives: {
-        anchorDirective: mergeDirectives(
-          positioning.directives.referenceDirective,
-          referenceElementDirective,
-          directiveSubscribe(singleOpenSubscription$),
-          referenceEventsDirective
+        anchorDirective,
+        positionTargetDirective: mergeDirectives(
+          positionTargetElementDirective,
+          directiveSubscribe(positionReferenceSubscription$)
         ),
         windowDirective: mergeDirectives(
           positioning.directives.floatingDirective,

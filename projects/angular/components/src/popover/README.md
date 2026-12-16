@@ -71,6 +71,7 @@ id: string; // default: generated 'dfId-[number]'
 placement: DfPopoverPlacementArray; // default: 'auto'; array or space-separated string, first one that fits wins
 container: 'body' | null; // default: null (inline, like DfDropdown); 'body' resolves to the closest open dialog
 size: DfPopoverSize; // default: 'md'
+positionTarget: HTMLElement | undefined; // defaults to the trigger
 animated: boolean; // default: true
 opened: boolean; // default: false; model(), supports [(opened)]
 
@@ -109,8 +110,8 @@ this.popover().isOpen(); // boolean
   - Escape closes only the most recently opened overlay. For example, with a tooltip shown inside a popover, the first
     Escape closes the tooltip and the second one closes the popover. Escape in a popover inside a modal closes only the
     popover. This logic is shared with `DfTooltip`, `DfDropdown` and `DfModal`.
-  - A click outside the trigger and the popover closes it; a click inside never does. Overlays opened from inside the
-    popover (select, datepicker, dropdown) count as inside. A click on a disabled trigger does nothing.
+  - The trigger toggles the popover unless disabled. A click outside the trigger, popover and optional position
+    target closes the popover. Overlays opened from inside the popover (select, datepicker, dropdown) count as inside.
   - Content calls `pop.close()` after an action that should close the popover.
 - **Focus:** opening never moves focus. On close, focus returns to the trigger if it was inside the popover (checked
   before the content is destroyed), or if the closing interaction would leave it on `body` (for example an outside
@@ -161,7 +162,7 @@ DepScanner export):
   richer content.
 - **One popover open at a time, and no nested popovers.** Opening a popover closes the previously open one.
 - **Exactly one trigger per popover**: a `<df-popover>` is referenced by a single `[dfPopover]` element, which is
-  used for positioning, `aria-expanded` / `aria-controls` and focus return.
+  responsible for `aria-expanded` / `aria-controls` and focus return.
 - **Disabled state lives on the trigger directive** as `[dfPopoverDisabled]`. It only blocks the trigger (click,
   Enter, Space). `open()`, `toggle()` and `[(opened)]` still work.
   A disabled trigger has no `aria-haspopup`, and has `aria-expanded` / `aria-controls` only while the popover is open.
@@ -169,7 +170,8 @@ DepScanner export):
   outside click closes the popover, including one opened programmatically. This matches the legacy `DfPopoverConfig`
   default (`autoClose: 'outside'`), which ng-bootstrap also applies to manual popovers, and the most common explicit
   value (about 240 of the 374 usages that set it).
-- **The trigger serves as the positioning reference.**
+- **Positioning** defaults to the trigger. Bind `[positionTarget]="field"` on `<df-popover>` to align the popover
+  with a nearby element such as `<input #field>` while keeping the button as the trigger.
 - **No delay inputs**: there is no hover trigger to delay.
 - **`container` defaults to `null`**, like `DfDropdown`.
 - **Default placement is `'auto'`**.
@@ -248,7 +250,7 @@ what the team considered at the time of the review.
      close-event filtering.
    - DF: `DfModal` has `disableUserDismissal` (boolean or a predicate on the dismissal reason).
 
-8. **`positionTarget`:** Do not include this input in v1, despite about 5 usages today.
+8. **`positionTarget`** accepts an element reference. Legacy CSS selectors require migration to a template reference.
    - ng-bootstrap: `positionTarget`. NG-ZORRO: `nzPopoverOrigin`. PrimeNG: `target` argument of `show()` / `toggle()`.
      Angular CDK: the overlay origin.
    - Radix: a separate `Popover.Anchor` part. Nordhealth: `anchor` attribute.
