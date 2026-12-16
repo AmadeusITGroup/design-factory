@@ -43,7 +43,8 @@ describe('DF renderers: @accessibility and weight on the DF element', () => {
     ['Card', 'df-card', 'group', { component: 'Card', child: 'body' }],
     ['Alert', 'df-alert', 'group', { component: 'Alert', title: 'Title' }],
     ['Accordion', 'df-accordion', 'group', { component: 'Accordion', items: [{ id: 'i', title: 'T', child: 'body' }] }],
-    ['Divider', 'df-separator', 'separator', { component: 'Divider' }]
+    ['Divider', 'df-separator', 'separator', { component: 'Divider' }],
+    ['Badge', 'df-badge', 'group', { component: 'Badge', text: 'Confirmed' }]
   ] as const;
 
   it.each(cases)(
@@ -54,7 +55,8 @@ describe('DF renderers: @accessibility and weight on the DF element', () => {
 
       // Accessible name: aria-label on an element whose role allows naming.
       expect(dom.querySelector(`[role="${role}"][aria-label="Custom label"]`)).toBe(element);
-      expect(element.style.flex).toContain('2');
+      // The inline df-badge keeps its own size: its weight sits on a wrapper div.
+      expect((selector === 'df-badge' ? element.parentElement! : element).style.flex).toContain('2');
       // The display: contents universal wrapper must not be a labelled group.
       for (const wrapper of Array.from(dom.querySelectorAll('*')).filter((e) => e.localName.startsWith('a2ui-ng-'))) {
         expect(wrapper.hasAttribute('role')).toBe(false);

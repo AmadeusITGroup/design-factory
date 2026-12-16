@@ -157,6 +157,45 @@
           },
           "required": ["component", "title"]
         },
+        "Badge": {
+          "type": "object",
+          "description": "Use Badge to show a short, read-only status, count, or label attached to nearby content, such as New, Beta, a notification count, or a category marker. Choose it for a compact non-interactive indicator. Do not use it for actions, dismissible messages, or removable filters; use Button, Alert, or Tag instead.",
+          "properties": {
+            "component": {
+              "const": "Badge"
+            },
+            "text": {
+              "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString",
+              "description": "Required short label shown inside the badge. Keep it to a word or two."
+            },
+            "type": {
+              "type": "string",
+              "enum": ["success", "info", "warning", "danger", "neutral", "tip", "chromatic1", "chromatic2", "white"],
+              "default": "info",
+              "description": "Semantic color. Use success for positive status, danger for errors, warning for risks, info or neutral for neutral labels, and the chromatic variants for categorical colors. Use white only on dark or image backgrounds."
+            },
+            "appearance": {
+              "type": "string",
+              "enum": ["solid", "dot"],
+              "default": "solid",
+              "description": "Visual style. Use solid for a filled badge. Use dot only for dynamic states such as Active, Pending or Failed, never for categorization or metadata."
+            },
+            "iconClass": {
+              "type": "string",
+              "description": "Optional Font Awesome classes of a decorative leading icon, for example fa-light fa-minus-octagon. The text still carries the meaning."
+            },
+            "size": {
+              "type": "string",
+              "enum": ["sm", "md", "lg"],
+              "default": "md",
+              "description": "Visual size. Use md by default, sm in dense layouts, and lg when the badge is prominent."
+            },
+            "weight": {
+              "$ref": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json#/$defs/Weight"
+            }
+          },
+          "required": ["component", "text"]
+        },
         "Card": {
           "type": "object",
           "description": "Use Card to group related content into a single surface with its own heading and body, such as a summary, a detail panel, or an item in a collection. Choose it when the content reads as one self-contained unit. Do not use it for page level banners, inline alerts, or as a layout primitive; use Row, Column, or List for arrangement.",
