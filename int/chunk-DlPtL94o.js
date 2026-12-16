@@ -1,0 +1,1 @@
+import{t as a}from"./chunk-CjEtj-qz.js";import"./main-3VXLESVR.js";export{a as NgbdFontsBlockquote};

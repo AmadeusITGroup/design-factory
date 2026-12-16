@@ -1,0 +1,1 @@
+import{t as d}from"./chunk-Daw4mzbl.js";import"./main-3VXLESVR.js";export{d as NgbdFontsWeight};

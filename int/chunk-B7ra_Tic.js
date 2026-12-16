@@ -1,0 +1,1 @@
+import{t as i}from"./chunk-CiZ9NduE.js";import"./main-3VXLESVR.js";export{i as NgbdFontsWrap};

@@ -1,0 +1,1 @@
+import{t as o}from"./chunk-CP_yrqB9.js";import"./main-3VXLESVR.js";export{o as NgbdFontsStyles};

@@ -1,0 +1,1 @@
+import{t as d}from"./chunk-B4qysHDv.js";import"./main-3VXLESVR.js";export{d as NgbdFontsList};
