@@ -1,1 +1,0 @@
-import{t as d}from"./chunk-iKTDPElM.js";import"./main-W2XYAGNB.js";export{d as NgbdFontsList};

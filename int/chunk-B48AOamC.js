@@ -1,0 +1,7 @@
+import{n as _,t as P}from"./chunk-DPtRNN_G.js";import{Pa as Nv,Ui as $s,Us as sM,Wo as bd,_i as mr,ms as ib,tc as wN,to as Sv}from"./main-WDKYYAA2.js";var a=class r{constructor(){this.f1=`warning`;this.f2=`Legacy Skip to content is deprecated`;this.f3=``}static{this.ɵfac=function(t){return new(t||r)}}static{this.ɵcmp=sM({type:r,selectors:[[`md-route-components-skiplinks-deprecated`]],decls:8,vars:3,consts:[[3,`type`,`title`,`dismissible`]],template:function(t,n){t&1&&($s(0,`df-md-layout-header`),wN(1,`
+`),$s(2,`df-md-alert`,0),wN(3,`
+The legacy Skip to content component is deprecated as of DF v23.0.
+`),bd(),wN(4,`
+`),bd(),wN(5,`
+`),Nv(6,`router-outlet`),wN(7,`
+`)),t&2&&(ib(2),Sv(`type`,n.f1)(`title`,n.f2)(`dismissible`,n.f3))},dependencies:[_,P,mr],encapsulation:2})}};export{a as default};
