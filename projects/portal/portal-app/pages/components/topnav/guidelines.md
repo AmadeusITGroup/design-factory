@@ -20,7 +20,7 @@ Practical guidance:
 - Keep first level menu labels to one or two words when possible.
 - Use the quick action area only for actions that remain useful regardless of the page the user is on.
 
-<df-md-alert type="warning" title="Product naming and branding">
+<df-md-alert type="warning" title="Part of the Amadeus team?">
 
 In general, please use **"Amadeus (in Amadeus font) + Product name"**.
 The combination of **"Amadeus (woodmark) + website name"** is **reserved for corporate website** such as [Amadeus.com](https://amadeus.com), Amadeus Careers...
