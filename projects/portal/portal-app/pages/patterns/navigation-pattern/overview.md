@@ -101,7 +101,7 @@ This case illustrates **two levels of navigation**, the header as the primary le
 
 </df-md-col-item>
 
-<df-md-alert type="warning">
+<df-md-alert type="warning" title="Hamburger navigation on mobile and tablet">
 
 Note that we only use the hamburger solution **on mobile devices and tablets**. If one of your pages has an additional page tab navigation, hide the global navigation into SideNav.
 

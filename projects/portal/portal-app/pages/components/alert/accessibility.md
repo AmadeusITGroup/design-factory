@@ -19,7 +19,7 @@ When Alerts appear after a user action or via system feedback:
 - Avoid showing Alerts that are visually hidden and later revealed; screen readers may miss them.
 - Do not use timers or automatic removal for critical content. The timer should start once the user is done reading it.
 
-<df-md-alert type="info">
+<df-md-alert type="info" title="How screen readers announce alerts">
 
 DOM (Document Object Model) is the internal structure of the web page that the browser builds from HTML. When an element (like an Alert) is inserted into the DOM dynamically, assistive technologies such as screen readers detect it and announce it automatically. This is why Alerts triggered by user actions must be created and added programmatically at the moment they become relevant, not just shown/hidden.
 

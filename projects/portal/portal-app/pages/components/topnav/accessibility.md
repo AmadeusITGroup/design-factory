@@ -106,7 +106,7 @@ Expose TopNav as a navigation landmark so assistive technologies can locate it q
 
 For users who zoom up to 300%, apply responsive TopNav behavior and preserve keyboard operability.
 
-<df-md-alert type="warning">
+<df-md-alert type="warning" title="Move actions into overflow at high zoom">
 
 Do not rely on horizontal scrolling to keep TopNav usable at high zoom. Move lower-priority actions into overflow behavior before reducing hit targets.
 

@@ -20,7 +20,7 @@ Practical guidance:
 - Keep first level menu labels to one or two words when possible.
 - Use the quick action area only for actions that remain useful regardless of the page the user is on.
 
-<df-md-alert type="warning">
+<df-md-alert type="warning" title="Product naming and branding">
 
 In general, please use **"Amadeus (in Amadeus font) + Product name"**.
 The combination of **"Amadeus (woodmark) + website name"** is **reserved for corporate website** such as [Amadeus.com](https://amadeus.com), Amadeus Careers...
@@ -130,7 +130,7 @@ Use dropdowns only when grouped destinations are genuinely related and users can
 </df-md-donts>
 </df-md-col-2>
 
-<df-md-alert type="info">
+<df-md-alert type="info" title="Where each navigation level belongs">
 
 TopNav is the primary component of the Amadeus navigation pattern. Keep first level destinations in TopNav, use SideNav for deeper levels, and use Scrollspy for long in page sections.
 
@@ -194,7 +194,7 @@ TopNav is available in desktop and mobile configurations. Below 1200px first lev
 
 For narrow mobile displays, the opened navigation panel should take the full device width so labels remain readable and touch targets remain comfortable.
 
-<df-md-alert type="tip">
+<df-md-alert type="tip" title="Test responsive behavior with touch">
 
 Validate responsive behaviour with browser device emulation plus touch interaction testing. Window resizing alone does not reproduce full mobile interaction states.
 

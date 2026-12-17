@@ -100,7 +100,7 @@ Place Toasts consistently where they remain noticeable without covering the task
 
 By default, **Toast should adapt their width to their content**. This keeps notifications compact, readable, and proportional to the information being displayed. However, **when multiple Toasts are grouped within a Toast container (Toaster), the container should apply responsive width constraints** to preserve readability and visual consistency across devices.
 
-<df-md-alert type="info">
+<df-md-alert type="info" title="Responsive toast widths">
 
 Design Factory recommendation: Individual Toasts should adapt to their content. When displayed inside a Toaster, apply a maximum width of 25% of the viewport on desktop, 50% on tablet, and 100% on mobile to ensure a consistent and responsive experience.
 

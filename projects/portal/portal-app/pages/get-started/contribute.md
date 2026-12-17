@@ -6,7 +6,7 @@ noActions: true
 editable: false
 ---
 
-<df-md-alert type="info">
+<df-md-alert type="info" title="Why shared contributions matter">
 
 The [Amadeus Design Ecosystem (1ADE)](/all-about/ade) relies on shared
 contribution to the Design Factory Core and beyond to continuously elevate quality, consistency and scalability.
