@@ -51,7 +51,49 @@ class ButtonSpinnerRow {
 }
 
 @Component({
-  imports: [DfButton, DfButtonGroup, DfButtonSpinner, ButtonSpinnerRow],
+  selector: 'e2e-link-spinner-row',
+  imports: [DfButton, DfIconButton, DfIcon, DfButtonSpinner, DfIconButtonLoading],
+  host: { style: 'display: flex; flex-wrap: wrap; align-items: center; gap: 1rem' },
+  template: `
+    <a dfButton href="#" [size]="size()">
+      Save changes
+      @if (loading()) {
+        <df-button-spinner replaceLabel />
+      }
+    </a>
+    <a dfButton href="#" [size]="size()">
+      @if (loading()) {
+        <df-button-spinner />
+      } @else {
+        <df-icon class="fa-light fa-floppy-disk" />
+      }
+      Save
+    </a>
+    <a
+      dfIconButton
+      href="#"
+      class="fa-light fa-trash"
+      aria-label="Delete"
+      [size]="size()"
+      [dfIconButtonLoading]="loading()"
+    ></a>
+  `
+})
+class LinkSpinnerRow {
+  readonly loading = input.required<boolean>();
+  readonly size = input<DfButtonSize>('md');
+}
+
+@Component({
+  imports: [
+    DfButton,
+    DfIconButton,
+    DfButtonGroup,
+    DfButtonSpinner,
+    DfIconButtonLoading,
+    ButtonSpinnerRow,
+    LinkSpinnerRow
+  ],
   styleUrls: ['../button/button.demo.scss'],
   template: `
     <main style="padding: 0.5rem">
@@ -62,6 +104,11 @@ class ButtonSpinnerRow {
       <section id="button-spinner-sizes" style="display: grid; gap: 1rem; padding: 0.5rem">
         @for (size of sizes; track size) {
           <e2e-button-spinner-row [loading]="loading()" [size]="size" />
+        }
+      </section>
+      <section id="button-spinner-links" style="display: grid; gap: 1rem; padding: 0.5rem">
+        @for (size of sizes; track size) {
+          <e2e-link-spinner-row [loading]="loading()" [size]="size" />
         }
       </section>
       <section
@@ -84,6 +131,7 @@ class ButtonSpinnerRow {
             <df-button-spinner replaceLabel />
           }
         </a>
+        <a dfIconButton href="#" class="fa-light fa-trash" aria-label="Delete" [dfIconButtonLoading]="loading()"></a>
         <df-button-group>
           <button dfButton appearance="outline">Cancel</button>
           <button dfButton>

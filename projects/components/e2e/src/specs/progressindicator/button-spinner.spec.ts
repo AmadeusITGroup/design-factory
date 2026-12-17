@@ -12,7 +12,7 @@ test.describe('button spinner @non-legacy', () => {
         const theme = mirror ? (snapshotTheme === 'light' ? 'dark' : 'light') : snapshotTheme;
         await setView({ media: 'sm', theme });
         await page.goto(`/progressindicator/button?mirror=${mirror}`);
-        const sections = mirror ? ['appearances'] : ['sizes', 'appearances', 'misc'];
+        const sections = mirror ? ['appearances'] : ['sizes', 'links', 'appearances', 'misc'];
         for (const section of sections) {
           await snapshot.expect({ target: page.locator(`#button-spinner-${section}`), suffix: section, snapshotTheme });
         }
@@ -30,7 +30,9 @@ test.describe('button spinner @non-legacy', () => {
 
   test('keeps the button size when the label is replaced', async ({ page }) => {
     await page.goto('/progressindicator/button');
-    const buttons = page.getByRole('button', { name: 'Save changes' });
+    const buttons = page
+      .getByRole('button', { name: 'Save changes' })
+      .or(page.getByRole('link', { name: 'Save changes' }));
     const sizes = () =>
       buttons.evaluateAll((elements) =>
         elements.map((element) => {
@@ -39,7 +41,7 @@ test.describe('button spinner @non-legacy', () => {
         })
       );
     const loadingSizes = await sizes();
-    expect(loadingSizes).toHaveLength(6);
+    expect(loadingSizes).toHaveLength(9);
     await page.locator('#loading-toggle').uncheck();
     expect(await sizes()).toEqual(loadingSizes);
   });

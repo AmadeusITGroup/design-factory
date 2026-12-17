@@ -1,5 +1,7 @@
 - link "Next":
     - /url: '#'
+- link "Delete":
+    - /url: '#'
 - group:
     - button "Cancel"
     - button "Confirm"

@@ -4,7 +4,7 @@ order: 4
 
 # Button without icon
 
-The visible label is replaced with a spinner while the button is loading. The button’s width remains unchanged to prevent layout shifts. We keep the label available to assistive technologies, but hide it visually. We announce that the button is loading so screen reader users receive the same feedback.
+The visible label is replaced with a spinner while the button is loading. The button’s width remains unchanged to prevent layout shifts. We keep the label available to assistive technologies, but hide it visually. The spinner itself is decorative (`aria-hidden="true"`).
 
 <df-md-img containmode url="/assets/img/components/progressindicator/accessibility/button_without_icon_light.webp" darkurl="/assets/img/components/progressindicator/accessibility/button_without_icon_dark.webp" alt="Button without icon" widthpx="1032" heightpx="200" widthpct="100"></df-md-img>
 
@@ -27,9 +27,11 @@ For sensitive or long-running actions, you may change the label to a verb in pro
 
 # Activation and keyboard focus
 
-We ignore clicks and repeated activation while the button is loading. Also keeping the button focusable with the keyboard and preserve a visible focus indicator.
+**Built in:**
+The loading state does not disable the button: it remains in the Tab order, stays focusable with the keyboard, and preserves a visible focus indicator.
 
-A loading button remains in the Tab order, but cannot trigger the action again until processing is complete.
+**What you need to do:**
+Ignore clicks, navigation, and repeated activation in your application while the button is loading so the action cannot be triggered again until processing is complete.
 
 # Loader at page level
 

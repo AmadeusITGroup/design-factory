@@ -47,7 +47,7 @@ imports: [DfButton, DfIconButton, DfIcon, DfButtonSpinner, DfIconButtonLoading];
 ## ADR
 
 - `DfButton` and `DfIconButton` are unchanged: the application inserts the spinner in a `dfButton` with `@if`.
-- `df-button-spinner` is a 3/4 arc in `currentColor`, sized `1em`: 14/16/18px for sm/md/lg buttons, like a button icon.
+- `df-button-spinner` is a 234° arc in `currentColor`, sized `1em`: 14/16/18px for sm/md/lg buttons, like a button icon.
 - `replaceLabel` keeps the rest of the content in the layout and the accessibility tree but hides it, so the button keeps
   its size and accessible name.
 - `dfIconButton` does not project content: with `dfIconButtonLoading`, its host icon is hidden and the same arc is drawn
