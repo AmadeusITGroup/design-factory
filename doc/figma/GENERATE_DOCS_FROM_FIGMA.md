@@ -92,6 +92,15 @@ The workflow runs in five steps:
 4. **Write the markdown** — creates the portal MD file with exported WebP images and custom tags (`<df-md-dos>`, `<df-md-donts>`, `<df-md-alert>`, etc.)
 5. **Update Figma** — pushes all enhancements back to the Figma file text nodes so it stays in sync as the single source of truth
 
+When writing portal Markdown, give long or multi-paragraph `<df-md-alert>` blocks a concise `title` that tells readers what the alert is about. Short, single-sentence callouts can stay untitled.
+
+```html
+<df-md-alert type="info" title="Where each navigation level belongs">
+  Keep first-level destinations in TopNav and use SideNav for deeper levels. Use Scrollspy when readers need to jump
+  between sections on a long page.
+</df-md-alert>
+```
+
 ## Output
 
 For a component named `dropdown`, the skill produces:

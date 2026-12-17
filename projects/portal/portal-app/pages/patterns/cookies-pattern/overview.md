@@ -84,7 +84,7 @@ The Cookie preferences layer allows users to explore detailed descriptions of va
 5. **Toggles** are linked to each type of cookies to enable users to activate or deactivate them.
 6. The **save preferences** button saves the user's choices and closes the modal.
 
-<df-md-alert type="tip">
+<df-md-alert type="tip" title="Explain each cookie type">
 
 The names of the cookie types may seem confusing. As demonstrated in the example above, you can offer a brief definition that explains the purpose of each cookie type within the accordion.
 

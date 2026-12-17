@@ -125,7 +125,7 @@ Maintain the same configuration logic regardless of orientation.
 
 ## Spaced
 
-<df-md-alert type="info">
+<df-md-alert type="info" title="Button group composition">
 
 This is **not** a standalone Design Factory component. It is a composition pattern that teams create by placing standard Button components side by side with consistent spacing.
 

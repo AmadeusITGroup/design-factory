@@ -50,7 +50,7 @@ Batch filtering consists of **adding a validation action** for users once they h
 </df-md-donts>
 </df-md-col-2>
 
-<df-md-alert type="info">
+<df-md-alert type="info" title="Sorting control placement">
 
 In the examples shown, the sorting option appears on the right-hand side and is not grouped with the filtering fields. It currently behaves dynamically, meaning changes take effect immediately. If you intend to use a batch behavior instead, you should reconsider its placement in the UI to make it clear that the action button applies to it.
 

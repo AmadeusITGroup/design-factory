@@ -52,7 +52,7 @@ The following Do/Don't guidelines help ensure a consistent and efficient navigat
 
 # Other variants: Do/Don't when to use which
 
-<df-md-alert type="info">
+<df-md-alert type="info" title="Why SideNav uses a blue background">
 
 Previous version had a white background, however we have decided to go for a light blue background for the revamp of the SideNav. White version is still available but keep in mind that it should be used when there is no other solution.
 
@@ -471,7 +471,7 @@ The bottom of the SideNav containing the collapse/expand trigger is on a layer a
 Example displaying a SideNav with scroll
 </df-md-caption>
 
-<df-md-alert type="warning">We advise against having too many items on the SideNav (for example more than 10 items at the same level), if this is your case, you might need to review the Information Architecture of your whole ecosystem.</df-md-alert>
+<df-md-alert type="warning" title="Limit items per navigation level">We advise against having too many items on the SideNav (for example more than 10 items at the same level), if this is your case, you might need to review the Information Architecture of your whole ecosystem.</df-md-alert>
 
 The possible CTA button, Search bar and Expand/Collapse trigger work as regular Button or Icon button with their corresponding states.
 

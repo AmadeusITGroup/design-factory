@@ -169,7 +169,7 @@ For more info on what is provided in the template context, see the [DayTemplateC
 <ngbDatepicker [dayTemplate]="“t”" />
 ```
 
-<df-md-alert type="warning">
+<df-md-alert type="warning" title="Date templates before v3.3.0">
 
 Note that before v3.3.0 there is no `$implicit` template property and you have to specify `let-date="date"` in the template. See [$implicit example](https://angular.io/api/common/NgTemplateOutlet#example) in Angular documentation.
 

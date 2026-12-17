@@ -34,7 +34,7 @@ The Form Field is a composition component: it assembles sub-components (**Input*
 
 # Sub-atoms of the Form field:
 
-<df-md-alert type="info">Each sub-component listed below has its own dedicated documentation page. Refer to it for detailed variants, states, and usage guidelines specific to that field type.</df-md-alert>
+<df-md-alert type="info" title="Sub-component documentation">Each sub-component listed below has its own dedicated documentation page. Refer to it for detailed variants, states, and usage guidelines specific to that field type.</df-md-alert>
 
 The Form Field is a composition component that orchestrates several sub-components:
 

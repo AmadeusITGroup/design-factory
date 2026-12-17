@@ -27,7 +27,7 @@ Colors such as Pumpkin, Crimson, Canary, and Forest, are designated solely for s
 
 When visualizing categorical data, it is important to avoid color schemes that imply sequential or diverging relationships, as this can lead to confusion and misinterpretation of the data.
 
-<df-md-alert type="warning">
+<df-md-alert type="warning" title="When to use colors outside the palette">
 
 These principles provide complexity for the creation of a complete palette of 10 colors and more. To address this the use of external colors is considered acceptable as long as the accessibility, semantic rules and color scales separation principles are followed
 
@@ -152,7 +152,7 @@ Colors must not suggest order, progression, or direction.
 </df-md-donts>
 </df-md-col-2>
 
-<df-md-alert type="info">
+<df-md-alert type="info" title="APCA contrast evaluation">
 
 The contrast ratios for the color palette shown in this scale are **evaluated using the APCA algorithm**. APCA was chosen over WCAG to allow **greater flexibility** in color selection while still maintaining an appropriate level of accessibility. The proposed palette is **designed to provide maximum accessibility**
 
