@@ -26,6 +26,7 @@ function getHeight(media: 'xs' | 'md' | 'lg' | 'xl', manyLinks = false, dropdown
 test(`navigation tree @non-legacy`, async ({ page, snapshot, setView, TopnavPO }) => {
   const topnavPO = TopnavPO.get();
   const snapshotRoute = '/topnav/navigation-tree?disableInitialDesktopAutoScroll=true';
+  const activeSidenavGroup = page.getByRole('button', { name: 'Features' });
 
   for (const rtl of [false, true] as const) {
     for (const media of ['xs', 'md', 'lg', 'xl'] as const) {
@@ -55,7 +56,10 @@ test(`navigation tree @non-legacy`, async ({ page, snapshot, setView, TopnavPO }
   }
 
   await setView({ rtl: false, theme: 'dark', media: 'lg', height: getHeight('lg') });
+  // Let the resize expose the full sidenav before changing out of dropdown mode.
+  await expect(activeSidenavGroup).toHaveAttribute('aria-expanded', 'true');
   await page.goto(snapshotRoute);
+  await expect(activeSidenavGroup).toHaveAttribute('aria-expanded', 'true');
   await snapshot.expect();
   await setView({ media: 'lg', height: getHeight('lg', true) });
   await page.goto(`${snapshotRoute}&manyLinks=true`);
