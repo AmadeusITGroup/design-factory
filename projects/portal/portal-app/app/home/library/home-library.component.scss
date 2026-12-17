@@ -1,0 +1,57 @@
+.df-demo-home-library {
+  background-color: var(--df-color-primary-subtle-background);
+  // Paints the background beyond the 1440px page limit up to the screen edges, without changing the layout
+  border-image-source: conic-gradient(var(--df-color-primary-subtle-background) 0 0);
+  border-image-slice: fill 0;
+  border-image-outset: 0 100vw;
+}
+
+.df-demo-home-library-heading {
+  @media (width >= 992px) {
+    flex: 0 1 28.4375rem;
+  }
+}
+
+.df-demo-home-library-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--df-spacing-7);
+
+  // Below sm the cards stack in their reading order
+  @media (width >= 576px) {
+    grid-template-columns: repeat(2, minmax(0, 18.75rem));
+    grid-template-areas:
+      '. foundations'
+      'components patterns';
+  }
+}
+
+.df-demo-home-library-item {
+  display: flex;
+
+  @media (width >= 576px) {
+    &:nth-child(1) {
+      grid-area: foundations;
+    }
+
+    &:nth-child(2) {
+      grid-area: components;
+    }
+
+    &:nth-child(3) {
+      grid-area: patterns;
+    }
+  }
+}
+
+// The card places the waves panel on the inline start side, like the about us cards
+.df-demo-home-library-card {
+  gap: 0;
+  height: 10rem;
+  box-shadow: 0 0 0.5rem 0 var(--df-color-shadow-1);
+}
+
+.df-demo-home-library-media {
+  width: 8rem;
+  font-size: var(--df-typo-sizing-8xlarge);
+}

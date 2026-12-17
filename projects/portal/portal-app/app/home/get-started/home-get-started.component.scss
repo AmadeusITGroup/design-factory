@@ -1,0 +1,123 @@
+@use '@design-factory/tokens/scss/vars-light' as tokens;
+.df-demo-home-get-started {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-spacing-11);
+  color: var(--df-color-neutral-main-default-foreground);
+  background-color: var(--df-color-wavesProgress-sky-dark-background);
+  // Paints the background beyond the 1440px page limit up to the screen edges, without changing the layout
+  border-image-source: conic-gradient(var(--df-color-wavesProgress-sky-dark-background) 0 0);
+  border-image-slice: fill 0;
+  border-image-outset: 0 100vw;
+}
+
+// The DF button sizes for a single line label, these links hold a title and a description
+.df-demo-home-get-started-link {
+  flex: 1;
+  min-width: 0;
+  justify-content: space-between;
+  gap: var(--df-spacing-3);
+  padding: var(--df-spacing-5) var(--df-spacing-7) var(--df-spacing-5) var(--df-spacing-5);
+  font-weight: var(--df-typo-weight-regular);
+  text-align: start;
+  white-space: normal;
+
+  df-icon {
+    font-size: var(--df-typo-sizing-3xlarge);
+  }
+}
+
+.df-demo-home-get-started-link-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--df-spacing-3);
+}
+
+.df-demo-home-get-started-link-title {
+  font-size: var(--df-typo-sizing-3xlarge);
+  font-weight: var(--df-typo-weight-medium);
+  line-height: 1.15;
+}
+
+// The banner image stays dark in both themes, so its content uses fixed palette colors.
+// Below md, the image and title sit above the text, from md the image fills the whole banner.
+.df-demo-home-whats-new {
+  display: flex;
+  flex-direction: column;
+  color: tokens.$df-colorPalette-cloud-0;
+  border: 1px solid tokens.$df-colorPalette-sky-50;
+  border-radius: var(--df-borderRadius-main-small);
+  overflow: hidden;
+
+  @media (width >= 768px) {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 58fr) minmax(0, 33fr) minmax(0, 9fr);
+    align-items: center;
+    min-height: 14.5rem;
+    border: 0;
+  }
+}
+
+.df-demo-home-whats-new-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 7.5rem;
+
+  @media (width >= 768px) {
+    display: contents;
+  }
+}
+
+.df-demo-home-whats-new-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.df-demo-home-whats-new-title {
+  position: relative;
+  margin: 0;
+  padding-inline: var(--df-spacing-5);
+  font-size: var(--df-typo-sizing-4xlarge);
+  font-weight: var(--df-typo-weight-regular);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+
+  @media (width >= 768px) {
+    padding-inline: 8% 0;
+    font-size: 2.8125rem;
+  }
+}
+
+.df-demo-home-whats-new-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--df-spacing-3);
+  padding: var(--df-spacing-5);
+
+  @media (width >= 768px) {
+    padding: var(--df-spacing-6) 0;
+  }
+}
+
+.df-demo-home-whats-new-link {
+  font-size: var(--df-typo-sizing-large);
+  line-height: 1.5;
+  color: tokens.$df-colorPalette-sky-50;
+
+  &:hover,
+  &:focus-visible {
+    color: tokens.$df-colorPalette-sky-30;
+  }
+
+  &:active {
+    color: tokens.$df-colorPalette-sky-20;
+  }
+}

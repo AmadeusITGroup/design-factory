@@ -1,0 +1,24 @@
+<section
+  class="df-demo-home-section py-9 py-md-11 py-lg-12 d-flex flex-column gap-7 gap-md-11"
+  aria-labelledby="home-standards-title"
+>
+  <div class="d-flex flex-column gap-4">
+    <p class="mb-0 fs-3 fw-medium lh-sm text-primary">Design Factory standards</p>
+    <h2 id="home-standards-title" class="df-demo-home-title mb-0 fw-light">
+      Building travel digital experiences faster
+    </h2>
+  </div>
+  <ul class="list-unstyled mb-0 d-flex flex-column flex-md-row justify-content-between gap-11 gap-md-7 gap-lg-12">
+    @for (standard of standards; track standard.title) {
+      <li
+        class="df-demo-home-standard d-flex flex-column align-items-center align-items-md-start gap-8 text-center text-md-start"
+      >
+        <img [ngSrc]="standard.illustration" alt="" width="170" height="106" />
+        <div class="d-flex flex-column gap-3">
+          <h3 class="mb-0 fs-2 lh-sm text-primary">{{ standard.title }}</h3>
+          <p class="mb-0 fs-lg">{{ standard.description }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

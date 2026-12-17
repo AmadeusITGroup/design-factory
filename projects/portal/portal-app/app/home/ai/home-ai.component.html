@@ -1,0 +1,41 @@
+<section class="df-demo-home-ai" aria-labelledby="home-ai-title">
+  <div class="df-demo-home-ai-content df-demo-home-section py-9 py-md-11 py-lg-12 d-flex flex-column gap-7 gap-md-11">
+    <h2 id="home-ai-title" class="df-demo-home-title mb-0 fw-light">Designed for people.<br />Built for AI.</h2>
+    <p class="lead mb-0">
+      The Design Factory now goes beyond documentation: AI can use its foundations and components directly to power the
+      next generation of design and development.
+    </p>
+  </div>
+  <div class="df-demo-home-ai-media position-relative">
+    <!-- Smaller files below sm, and AV1 first for the browsers that support it -->
+    <video
+      #video
+      class="df-demo-home-ai-video d-block w-100"
+      poster="assets/img/home/ai-waves.webp"
+      aria-hidden="true"
+      muted
+      loop
+      playsinline
+      preload="none"
+    >
+      <source
+        src="assets/video/home/ai-waves-360.webm"
+        type="video/webm; codecs=av01.0.01M.08"
+        media="(width < 576px)"
+      />
+      <source src="assets/video/home/ai-waves-360.mp4" type="video/mp4" media="(width < 576px)" />
+      <source src="assets/video/home/ai-waves-720.webm" type="video/webm; codecs=av01.0.05M.08" />
+      <source src="assets/video/home/ai-waves-720.mp4" type="video/mp4" />
+    </video>
+    <button
+      dfIconButton
+      type="button"
+      variant="neutral"
+      class="position-absolute bottom-0 start-0 m-5 fa-light"
+      [class.fa-pause]="playing()"
+      [class.fa-play]="!playing()"
+      [attr.aria-label]="playing() ? 'Pause background video' : 'Play background video'"
+      (click)="toggle()"
+    ></button>
+  </div>
+</section>
