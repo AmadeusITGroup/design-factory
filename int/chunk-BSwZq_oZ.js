@@ -1,0 +1,1 @@
+import{t as o}from"./chunk-CV-sfcr8.js";import"./main-EYOPNORK.js";export{o as NgbdFontsStyles};

@@ -1,0 +1,5 @@
+import{t as h}from"./chunk-DWsDx5Sa.js";import{n as _}from"./chunk-RmLCYMEN.js";import{Pa as Nv,Ui as $s,Us as sM,Wo as bd,_i as mr,ms as ib,tc as wN,to as Sv}from"./main-EYOPNORK.js";var a=class r{constructor(){this.f1=`Badge`;this.f2=`Badge (static)`;this.f3=`Tag (interactive/closable)`;this.f4=`/components/tag`;this.f5=`/components/badge`;this.f6=`DF v22.1`;this.f7=`migrate-badge`;this.f8=`CSS class-based`}static{this.ɵfac=function(n){return new(n||r)}}static{this.ɵcmp=sM({type:r,selectors:[[`md-route-components-badge-deprecated`]],decls:7,vars:8,consts:[[3,`component`,`replacement`,`replacement-alternative-label`,`replacement-alternative-url`,`url`,`deprecated`,`schematic`,`source`]],template:function(n,e){n&1&&($s(0,`df-md-layout-header`),wN(1,`
+`),Nv(2,`df-md-component-migration-alert`,0),wN(3,`
+`),bd(),wN(4,`
+`),Nv(5,`router-outlet`),wN(6,`
+`)),n&2&&(ib(2),Sv(`component`,e.f1)(`replacement`,e.f2)(`replacement-alternative-label`,e.f3)(`replacement-alternative-url`,e.f4)(`url`,e.f5)(`deprecated`,e.f6)(`schematic`,e.f7)(`source`,e.f8))},dependencies:[_,h,mr],encapsulation:2})}};export{a as default};

@@ -1,0 +1,1 @@
+import{t as a}from"./chunk-CDUwmGU8.js";import"./main-EYOPNORK.js";export{a as NgbdFontsBlockquote};

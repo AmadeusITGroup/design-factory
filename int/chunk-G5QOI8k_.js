@@ -1,0 +1,1 @@
+import{t as r}from"./chunk-DryFCTJJ.js";import"./main-EYOPNORK.js";export{r as NgbdFontsTransform};
