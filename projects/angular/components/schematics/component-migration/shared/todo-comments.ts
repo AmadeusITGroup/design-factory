@@ -1,4 +1,4 @@
-import { TmplAstElement } from '@angular/compiler';
+import { ParseSourceSpan, TmplAstElement } from '@angular/compiler';
 import * as ts from 'typescript';
 import { TemplateEdit } from './template-edits';
 
@@ -70,7 +70,11 @@ function getLeadingTodoBlock(content: string, offset: number): string {
   return block.join('\n');
 }
 
-export function editTemplateTodos(element: TmplAstElement, todos: MigrationTodo[], edits: TemplateEdit[]) {
+export function editTemplateTodos(
+  element: { sourceSpan: ParseSourceSpan },
+  todos: MigrationTodo[],
+  edits: TemplateEdit[]
+) {
   const content = element.sourceSpan.start.file.content;
   const offset = element.sourceSpan.start.offset;
   const lineStart = getLineStart(content, offset);

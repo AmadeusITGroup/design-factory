@@ -291,6 +291,40 @@ export function editStaticClassTokens(element: TmplAstElement, removableClasses:
   }
 }
 
+/**
+ * Removes class tokens from the static parts of an interpolated class attribute (`class="a b {{ expr }}"`), leaving
+ * the interpolations untouched.
+ */
+export function editInterpolatedClassTokens(
+  element: TmplAstElement,
+  removableClasses: Set<string>,
+  edits: TemplateEdit[]
+) {
+  const classAttribute = element.inputs.find(isInterpolatedClassAttribute);
+  const valueSpan = classAttribute?.valueSpan;
+  if (!valueSpan) {
+    return;
+  }
+
+  const segments = valueSpan.toString().split(/(\{\{[\s\S]*?\}\})/);
+  const text = segments
+    .map((segment, index) => {
+      if (index % 2 === 1) {
+        return segment;
+      }
+      const kept = segment.split(/(\s+)/).filter((part, partIndex, parts) => {
+        const isRemoved = partIndex % 2 === 0 && removableClasses.has(part);
+        const isWhitespaceAfterRemoved = partIndex % 2 === 1 && removableClasses.has(parts[partIndex - 1]);
+        return !isRemoved && !isWhitespaceAfterRemoved;
+      });
+      return kept.join('');
+    })
+    .join('');
+  if (text !== valueSpan.toString()) {
+    edits.push({ start: valueSpan.start.offset, end: valueSpan.end.offset, text });
+  }
+}
+
 export function getStaticOrInterpolatedClassTokens(element: TmplAstElement): string[] {
   const classAttribute = findStaticOrInterpolatedClassAttribute(element);
   const fallbackValue = typeof classAttribute?.value === 'string' ? classAttribute.value : '';

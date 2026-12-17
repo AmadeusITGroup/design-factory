@@ -39,7 +39,7 @@ The root `component-migration` schematic is the discovery entry point. It loads 
 usage counts for every component migration registered in `registry.ts`.
 
 Component schematics, such as `migrate-accordion`, `migrate-alert`, `migrate-badge`, `migrate-breadcrumb`, `migrate-button`,
-`migrate-buttongroup`, `migrate-card`, `migrate-checkbox`, `migrate-dropdown`, `migrate-input`, `migrate-pagination`, `migrate-placeholder`, `migrate-popover`, `migrate-radio`, `migrate-rating`, `migrate-separator`, `migrate-tabset`, `migrate-toast`, `migrate-toggle`, and
+`migrate-buttongroup`, `migrate-card`, `migrate-checkbox`, `migrate-dropdown`, `migrate-input`, `migrate-list-group`, `migrate-pagination`, `migrate-placeholder`, `migrate-popover`, `migrate-radio`, `migrate-rating`, `migrate-separator`, `migrate-tabset`, `migrate-toast`, `migrate-toggle`, and
 `migrate-tooltip`, share the same project scanning pipeline but apply edits only for one component family. Passing
 `--scan` to a component schematic uses the same count-only mode as the root scanner.
 
@@ -153,7 +153,7 @@ To add a component migration:
 2. Add the scan logic, template pass, source pass, and style pass when the component replaces legacy style hooks.
 3. Add a component guide describing deterministic mappings, TODO codes, and AI/manual expectations.
 4. Register the migration so the root scan and direct schematic can find it.
-5. Make sure its public schematic name starts with `migrate-` if it should appear in the generated v22
+5. Make sure its public schematic name starts with `migrate-` if it should appear in the generated v23
    `component-migration-help` ng-update message.
 6. Add input/output test cases for standalone, NgModule, external-template, unsupported, and idempotency-relevant cases.
 7. Reuse shared source/import helpers before adding component-specific TypeScript manipulation.

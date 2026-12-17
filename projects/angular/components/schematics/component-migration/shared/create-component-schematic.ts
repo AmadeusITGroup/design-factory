@@ -19,7 +19,8 @@ function emptyMigrationResult(): ComponentMigrationResult {
     changedTemplates: 0,
     changedStylesheets: 0,
     changes: 0,
-    changedFiles: []
+    changedFiles: [],
+    hasLegacyUsages: false
   };
 }
 
@@ -32,6 +33,7 @@ function mergeMigrationResults(target: ComponentMigrationResult, source: Compone
   target.changedStylesheets += source.changedStylesheets;
   target.changes += source.changes;
   target.changedFiles.push(...source.changedFiles);
+  target.hasLegacyUsages ||= source.hasLegacyUsages;
 }
 
 export function createComponentMigrationSchematic(
@@ -62,8 +64,13 @@ export function createComponentMigrationSchematic(
       );
     }
 
-    writeAiMigrationHandoff(tree, migration.id);
+    // Count-only migrations such as slider never edit, so legacy usages alone also need the AI handoff.
+    const handoffWritten = migrationResult.changes > 0 || migrationResult.hasLegacyUsages;
+    if (handoffWritten) {
+      writeAiMigrationHandoff(tree, migration.id);
+    }
     scheduleComponentMigrationNextSteps(context, {
+      handoffWritten,
       componentId: migration.id,
       analyzedSourceFiles: migrationResult.analyzedSourceFiles,
       analyzedComponents: migrationResult.analyzedComponents,

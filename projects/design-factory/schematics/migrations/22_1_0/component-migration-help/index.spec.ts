@@ -16,12 +16,14 @@ describe('22.1 component migration help migration', () => {
     assert.ok(logs.includes('  https://design-factory.amadeus.net/get-started/migrate/angular'));
   });
 
-  it('matches the migrate schematics registered in @design-factory/angular', () => {
+  it('only references migrate schematics registered in @design-factory/angular', () => {
     const collection = require('../../../../../angular/components/schematics/collection.json');
-    const expectedMigrations = Object.keys(collection.schematics)
-      .filter((name) => name.startsWith('migrate-'))
-      .sort();
+    const registeredMigrations = new Set(
+      Object.keys(collection.schematics).filter((name) => name.startsWith('migrate-'))
+    );
 
-    assert.deepEqual([...componentMigrationSchematics], expectedMigrations);
+    for (const migration of componentMigrationSchematics) {
+      assert.ok(registeredMigrations.has(migration), migration);
+    }
   });
 });
