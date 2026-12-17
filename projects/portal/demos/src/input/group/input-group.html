@@ -1,7 +1,28 @@
 <div class="d-flex flex-column gap-5" style="max-width: 300px">
   <df-input-group>
+    <df-icon class="fal fa-search" />
     <input dfInput type="search" aria-label="Airport search" placeholder="City" [(value)]="search" />
     <df-input-clear />
+  </df-input-group>
+
+  <df-input-group>
+    <df-icon class="fal fa-lock" />
+    <input
+      dfInput
+      [type]="showPassword() ? 'text' : 'password'"
+      aria-label="Password"
+      placeholder="Password"
+      autocomplete="current-password"
+    />
+    <button
+      dfIconButton
+      variant="neutral"
+      appearance="text"
+      [class.fa-eye]="!showPassword()"
+      [class.fa-eye-slash]="showPassword()"
+      [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+      (click)="$event.stopPropagation(); showPassword.set(!showPassword())"
+    ></button>
   </df-input-group>
 
   <df-input-group>

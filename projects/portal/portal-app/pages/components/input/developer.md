@@ -29,10 +29,12 @@ examples.
 
 # Input Group
 
-Use `df-input-group` to combine one `dfInput` with text, icons, buttons, dropdowns, or a clear action. Use
-`dfAddonStart` or `dfAddonEnd` for addons outside the input container, and `df-addon-text` for separately bordered
-text prefixes and suffixes. Place inline icons and `df-input-clear` directly alongside `dfInput`, without addon
-directives or a text-addon wrapper.
+Use `df-input-group` to combine one `dfInput` or `dfNumberInput` with icons, actions, or addons.
+
+- Place `df-icon`, `df-input-clear`, or a `dfIconButton` directly beside the input for inline icons and actions such as
+  toggling password visibility.
+- Use `dfAddonStart` or `dfAddonEnd` for addons outside the input container, and `df-addon-text` for separately bordered
+  text prefixes and suffixes.
 
 <df-demo-input-group-wrapped layout="compact"></df-demo-input-group-wrapped>
 
