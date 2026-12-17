@@ -5,7 +5,7 @@ const rootDir = join(import.meta.dirname, '..');
 const collectionPath = join(rootDir, 'projects/angular/components/schematics/collection.json');
 const outputPath = join(
   rootDir,
-  'projects/design-factory/schematics/migrations/22_1_0/component-migration-help/migrations.ts'
+  'projects/design-factory/schematics/migrations/23_0_0/component-migration-help/migrations.ts'
 );
 
 const collection = JSON.parse(await readFile(collectionPath, 'utf-8'));

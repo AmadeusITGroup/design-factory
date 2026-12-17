@@ -19,6 +19,7 @@ export interface ComponentMigrationResult {
   changedStylesheets: number;
   changes: number;
   changedFiles: string[];
+  hasLegacyUsages: boolean;
 }
 
 function encodeInlineTemplate(content: string, quote: string): string {
@@ -347,6 +348,7 @@ export async function migrateProjectComponentTemplates(
     changedTemplates,
     changedStylesheets,
     changes,
-    changedFiles: [...fileEdits.keys()]
+    changedFiles: [...fileEdits.keys()],
+    hasLegacyUsages: projectHasLegacyUsages
   };
 }

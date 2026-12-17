@@ -6,5 +6,5 @@ replacedBy: list-group
 ---
 
 <df-md-layout-header>
-<df-md-component-migration-alert source="CSS class-based" component="List group" url="/components/list-group" deprecated="DF v23.0" />
+<df-md-component-migration-alert source="CSS class-based" component="List group" url="/components/list-group" deprecated="DF v23.0" schematic="migrate-list-group" />
 </df-md-layout-header>

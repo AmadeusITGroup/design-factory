@@ -66,6 +66,11 @@
       "factory": "./component-migration/dropdown/index",
       "schema": "./component-migration/dropdown/schema.json"
     },
+    "migrate-list-group": {
+      "description": "Scan or migrate legacy list group usages in an Angular project.",
+      "factory": "./component-migration/list-group/index",
+      "schema": "./component-migration/list-group/schema.json"
+    },
     "migrate-modal": {
       "description": "Scan or migrate legacy modal usages in an Angular project.",
       "factory": "./component-migration/modal/index",
