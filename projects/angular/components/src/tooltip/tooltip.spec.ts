@@ -29,6 +29,8 @@ const defaultPlacement = [
     <button
       type="button"
       [dfTooltip]="content()"
+      dfTooltipOpenDelay="100"
+      dfTooltipCloseDelay="0"
       [dfTooltipSize]="size()"
       [dfTooltipPlacement]="placement()"
       [dfTooltipDisabled]="disabled()"
@@ -63,7 +65,9 @@ class TooltipDefaultHostComponent {
   imports: [DfTooltip],
   providers: [
     provideDfTooltipConfig({
-      animated: false
+      animated: false,
+      openDelay: 80,
+      closeDelay: 40
     })
   ]
 })
@@ -112,6 +116,8 @@ describe('DfTooltip', () => {
     it('uses default config values in tooltip state', () => {
       expect(state.content()).toBe('');
       expect(state.size()).toBe('md');
+      expect(state.openDelay()).toBe(200);
+      expect(state.closeDelay()).toBe(200);
       expect(state.animated()).toBe(true);
       expect(state.disabled()).toBe(false);
       expect(state.placement()).toEqual(defaultPlacement);
@@ -135,6 +141,8 @@ describe('DfTooltip', () => {
     it('applies provideDfTooltipConfig values to tooltip state', () => {
       expect(state.content()).toBe('Tooltip');
       expect(state.size()).toBe('md');
+      expect(state.openDelay()).toBe(80);
+      expect(state.closeDelay()).toBe(40);
       expect(state.animated()).toBe(false);
       expect(state.disabled()).toBe(false);
       expect(state.placement()).toEqual(defaultPlacement);
@@ -151,6 +159,11 @@ describe('DfTooltip', () => {
       component = fixture.componentInstance;
       await fixture.whenStable();
       state = getTooltipState(component.tooltip());
+    });
+
+    it('accepts separate open and close delays as attributes', () => {
+      expect(state.openDelay()).toBe(100);
+      expect(state.closeDelay()).toBe(0);
     });
 
     it('reflects content and size inputs in tooltip state', async () => {

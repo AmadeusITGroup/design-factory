@@ -69,8 +69,9 @@ Keep or remove this TODO based on review. If no behavior issue is found, remove 
 - `popover.container`: only `container="body"` is retained. Rebuild other container behavior if it is required.
 - `popover.dynamic-placement`: validate the expression against the placements supported by `dfPopover` or `dfTooltip`.
 - `popover.auto-close` **[human]**: verify legacy inside/outside click closing behavior manually.
-- `popover.open-close-delay` **[human]**: `openDelay` and `closeDelay` have no direct replacement in `DfPopover` or
-  `DfTooltip`.
+- Hover content migrated to `dfTooltip` keeps `openDelay` and `closeDelay` as `dfTooltipOpenDelay` and
+  `dfTooltipCloseDelay`. For mixed content, these inputs apply to the tooltip branch only.
+- `popover.open-close-delay` **[human]** flags delays removed from popovers because `DfPopover` has no delay inputs.
 - `popover.positioning`: `popperOptions` and `positionTarget` are supported by neither `dfPopover` nor `dfTooltip`;
   recreate only if the layout requires it.
 

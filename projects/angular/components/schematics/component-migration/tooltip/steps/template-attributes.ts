@@ -12,6 +12,7 @@ import {
   TmplAstTextAttribute,
   Unary
 } from '@angular/compiler';
+import { removeUnsupportedDelays, renameTooltipDelays } from '../../shared/tooltip-delays';
 import { mapStaticPlacement } from '../../shared/static-placement';
 import {
   findTemplateAttribute,
@@ -29,9 +30,7 @@ import { insertStartTagAttributes, TemplateEdit } from '../../shared/template-ed
 import { unparse } from '../../shared/unparser';
 import {
   getAutoCloseAttribute,
-  getCloseDelayAttribute,
   getContainerAttribute,
-  getOpenDelayAttribute,
   getTooltipClassAttribute,
   getTooltipReference,
   getTooltipTruncateAttribute,
@@ -447,29 +446,6 @@ function editAutoClose(
   }
 }
 
-function editOpenCloseDelay(
-  element: TmplAstElement,
-  edits: TemplateEdit[],
-  todos: TooltipTemplateTodoContext,
-  contentMigrated: boolean
-) {
-  const openDelay = getOpenDelayAttribute(element);
-  const closeDelay = getCloseDelayAttribute(element);
-  if (!openDelay && !closeDelay) {
-    return;
-  }
-
-  todos.openCloseDelay = true;
-  if (contentMigrated) {
-    if (openDelay) {
-      edits.push(removeTemplateAttribute(openDelay));
-    }
-    if (closeDelay) {
-      edits.push(removeTemplateAttribute(closeDelay));
-    }
-  }
-}
-
 function editContainer(element: TmplAstElement, edits: TemplateEdit[]) {
   const container = getContainerAttribute(element);
   if (!container) {
@@ -524,6 +500,11 @@ export function editTooltipElement(
     editPlacement(element, edits, todos, target);
     editDisableTooltip(element, edits, todos, target);
     editAnimation(element, edits, target);
+    if (overflow) {
+      todos.openCloseDelay = removeUnsupportedDelays(element, edits);
+    } else {
+      renameTooltipDelays(element, edits);
+    }
     editContainer(element, edits);
   }
 
@@ -531,7 +512,6 @@ export function editTooltipElement(
   editTooltipTruncate(element, edits, todos, overflow);
   editTriggers(element, edits, todos, contentMigrated);
   editAutoClose(element, edits, todos, contentMigrated);
-  editOpenCloseDelay(element, edits, todos, contentMigrated);
 
   return { migrated: contentMigrated, overflow, todos };
 }

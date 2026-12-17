@@ -25,6 +25,7 @@ import {
 } from '@angular/compiler';
 import * as ts from 'typescript';
 import { getQueryName, isLegacyPopoverQuery } from './popover-query';
+import { removeUnsupportedDelays, renameTooltipDelays } from '../../shared/tooltip-delays';
 import { mapStaticPlacement } from '../../shared/static-placement';
 import {
   findTemplateAttribute,
@@ -136,7 +137,7 @@ const TODO_MESSAGES: Record<string, MigrationTodo> = {
   'popover.open-close-delay': {
     code: 'popover.open-close-delay',
     marker: 'human',
-    message: 'openDelay / closeDelay are not supported by DfPopover or DfTooltip and were removed.'
+    message: 'openDelay / closeDelay are not supported by DfPopover and were removed.'
   },
   'popover.context': {
     code: 'popover.context',
@@ -1066,16 +1067,6 @@ function renderPopoverContentElement(
   )}\n${indentation}</${name}>`;
 }
 
-function removeDelayAttributes(element: TmplAstElement, edits: TemplateEdit[], todos: Set<string>) {
-  const attributes = ['openDelay', 'closeDelay']
-    .map((name) => getAttribute(element, name))
-    .filter((attribute): attribute is TemplateAttribute => !!attribute);
-  if (attributes.length) {
-    todos.add('popover.open-close-delay');
-    edits.push(...attributes.map((attribute) => removeTemplateAttribute(attribute)));
-  }
-}
-
 function editTooltip(
   element: TmplAstElement,
   content: TemplateAttribute,
@@ -1166,7 +1157,7 @@ function editTooltip(
       makeAttributeStatic(animation, 'dfTooltipAnimated', value, edits);
     }
   }
-  removeDelayAttributes(element, edits, todos);
+  renameTooltipDelays(element, edits);
   for (const name of ['popperOptions', 'positionTarget']) {
     const attribute = getAttribute(element, name);
     if (attribute) {
@@ -1318,7 +1309,11 @@ function editPopover(
     }
     edits.push(removeTemplateAttribute(autoClose));
   }
-  removeDelayAttributes(element, edits, todos);
+  if (contentType.kind === 'undecided' && dualHover) {
+    renameTooltipDelays(element, edits);
+  } else if (removeUnsupportedDelays(element, edits)) {
+    todos.add('popover.open-close-delay');
+  }
   for (const name of ['popoverContext', 'popperOptions', 'positionTarget']) {
     const attribute = getAttribute(element, name);
     if (attribute) {

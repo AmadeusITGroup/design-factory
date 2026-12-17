@@ -69,7 +69,7 @@ import { NgbPopoverModule } from '@ng-bootstrap/ng-bootstrap/popover';
       </ng-template>
     </df-popover>
     <!-- TODO(df-migration popover.review): This popover was migrated automatically. Verify behavior and visual appearance. -->
-    <!-- TODO(df-migration popover.open-close-delay): [human] openDelay / closeDelay are not supported by DfPopover or DfTooltip and were removed. -->
+    <!-- TODO(df-migration popover.open-close-delay): [human] openDelay / closeDelay are not supported by DfPopover and were removed. -->
     <button [dfPopover]="popover9">Delays</button>
     <df-popover #popover9>
       <ng-template>

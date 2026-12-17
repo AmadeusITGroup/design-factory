@@ -83,6 +83,8 @@ describe(`Tooltip`, () => {
     expect(tooltip.state$()).toEqual({
       animated: true,
       content: '',
+      openDelay: DEBOUNCE_DELAY,
+      closeDelay: DEBOUNCE_DELAY,
       disabled: false,
       placement: defaultPlacement,
       size: 'md',
@@ -128,6 +130,45 @@ describe(`Tooltip`, () => {
     expect(tooltip.stores.size$()).toBe('md');
     tooltip.patch({ size: 'sm' });
     expect(tooltip.stores.size$()).toBe('sm');
+  });
+
+  test('keeps the tooltip open when the pointer reaches it before the close delay expires', () => {
+    const host = prepareTooltip({ props: { content: 'Hi' } });
+    host.referenceElement.dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(DEBOUNCE_DELAY);
+    host.referenceElement.dispatchEvent(new MouseEvent('mouseleave'));
+    vi.advanceTimersByTime(DEBOUNCE_DELAY - 1);
+    host.floatingElement!.dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(1);
+    expect(host.tooltip.stores.visible$()).toBe(true);
+  });
+
+  test('skips brief hovers and closes immediately when only opening is delayed', () => {
+    const { tooltip, referenceElement } = prepareTooltip({ props: { content: 'Hi', openDelay: 100, closeDelay: 0 } });
+    referenceElement.dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(50);
+    referenceElement.dispatchEvent(new MouseEvent('mouseleave'));
+    vi.advanceTimersByTime(100);
+    expect(tooltip.stores.visible$()).toBe(false);
+
+    referenceElement.dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(99);
+    expect(tooltip.stores.visible$()).toBe(false);
+    vi.advanceTimersByTime(1);
+    expect(tooltip.stores.visible$()).toBe(true);
+    referenceElement.dispatchEvent(new MouseEvent('mouseleave'));
+    expect(tooltip.stores.visible$()).toBe(false);
+  });
+
+  test('can delay only pointer exit', () => {
+    const { tooltip, referenceElement } = prepareTooltip({ props: { content: 'Hi', openDelay: 0, closeDelay: 75 } });
+    referenceElement.dispatchEvent(new MouseEvent('mouseenter'));
+    expect(tooltip.stores.visible$()).toBe(true);
+    referenceElement.dispatchEvent(new MouseEvent('mouseleave'));
+    vi.advanceTimersByTime(74);
+    expect(tooltip.stores.visible$()).toBe(true);
+    vi.advanceTimersByTime(1);
+    expect(tooltip.stores.visible$()).toBe(false);
   });
 
   test('should show on mouse hover after the debounce and hide on unhover', async () => {

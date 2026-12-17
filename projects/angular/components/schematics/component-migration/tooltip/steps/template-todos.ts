@@ -85,7 +85,7 @@ const TOOLTIP_AUTO_CLOSE_TODO: MigrationTodo = {
 const TOOLTIP_OPEN_CLOSE_DELAY_TODO: MigrationTodo = {
   code: 'tooltip.open-close-delay',
   marker: 'human',
-  message: 'openDelay / closeDelay are not supported by the new tooltip API. Verify the delay behavior manually.'
+  message: 'dfOverflowTooltip has no delay inputs. Review the removed delays and use provideDfTooltipConfig if needed.'
 };
 
 const TOOLTIP_TRUNCATE_TODO: MigrationTodo = {
@@ -129,14 +129,6 @@ export function getTriggersAttribute(element: TmplAstElement): TooltipAttribute 
 
 export function getAutoCloseAttribute(element: TmplAstElement): TooltipAttribute | undefined {
   return findTextAttribute(element, 'autoClose') ?? findBoundAttribute(element, 'autoClose');
-}
-
-export function getOpenDelayAttribute(element: TmplAstElement): TooltipAttribute | undefined {
-  return findTextAttribute(element, 'openDelay') ?? findBoundAttribute(element, 'openDelay');
-}
-
-export function getCloseDelayAttribute(element: TmplAstElement): TooltipAttribute | undefined {
-  return findTextAttribute(element, 'closeDelay') ?? findBoundAttribute(element, 'closeDelay');
 }
 
 export function getContainerAttribute(element: TmplAstElement): TooltipAttribute | undefined {

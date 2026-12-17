@@ -15,6 +15,7 @@ import { Component } from '@angular/core';
     <span dfOverflowTooltipSize="sm" dfOverflowTooltip>Small overflow</span>
     <!-- TODO(df-migration tooltip.overflow): dfTooltipTruncate was migrated to the dfOverflowTooltip directive. Verify overflow detection and rendered content. -->
     <!-- TODO(df-migration tooltip.overflow-content-reused): The duplicated dfOverflowTooltip value was removed because it matched the element content, which dfOverflowTooltip reuses automatically. Verify the tooltip still shows the intended text. -->
+    <!-- TODO(df-migration tooltip.open-close-delay): [human] dfOverflowTooltip has no delay inputs. Review the removed delays and use provideDfTooltipConfig if needed. -->
     <span [dfOverflowTooltipAnimated]="false" dfOverflowTooltip>Animated overflow</span>
     <!-- TODO(df-migration tooltip.overflow): dfTooltipTruncate was migrated to the dfOverflowTooltip directive. Verify overflow detection and rendered content. -->
     <!-- TODO(df-migration tooltip.overflow-content-reused): The duplicated dfOverflowTooltip value was removed because it matched the element content, which dfOverflowTooltip reuses automatically. Verify the tooltip still shows the intended text. -->

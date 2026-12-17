@@ -11,7 +11,7 @@ import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap/tooltip';
   template: `
     <ng-template #tipContent>Template tooltip</ng-template>
     <!-- TODO(df-migration tooltip.template-content): [human] Template-based tooltip content was not migrated. Convert it to plain tooltip text or a popover manually. -->
-    <button [ngbTooltip]="tipContent">Template</button>
+    <button [ngbTooltip]="tipContent" openDelay="120" [closeDelay]="0">Template</button>
     <!-- TODO(df-migration tooltip.dynamic-content): Dynamic tooltip content was migrated without rewriting the expression. Verify it returns plain text. -->
     <button [dfTooltip]="{ title: 'Rich tooltip' }">Rich</button>
     <!-- TODO(df-migration tooltip.manual-trigger): [human] Manual tooltip trigger control was not migrated. Replace the interaction manually if still needed. -->

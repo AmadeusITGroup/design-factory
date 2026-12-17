@@ -95,7 +95,9 @@ The schematic handles these changes when syntax is local and unambiguous:
   `dfTooltipTruncate`, because `dfOverflowTooltip` has no disabled input
 - orphan `i18n-ngbTooltip` removal with a `[human]` TODO when no tooltip binding exists on the element
 - custom `triggers` removal for migrated tooltips because the new tooltip has fixed trigger behavior
-- `openDelay` / `closeDelay` removal with a `[human]` TODO because the new tooltip has no delay configuration
+- `openDelay` -> `dfTooltipOpenDelay` and `closeDelay` -> `dfTooltipCloseDelay` for plain tooltips.
+  Static values, including zero, and bound expressions are preserved. Omitted inputs use the configured DF defaults
+  (200 ms each unless overridden).
 - `container` removal, the new tooltip appends its window to `document.body` or to the closest open dialog
 - standalone `DfTooltip` and/or `DfOverflowTooltip` imports where needed
 - direct standalone `NgbTooltip` imports replaced or removed when no legacy tooltip remains in that component scope
@@ -193,10 +195,8 @@ still required. Keep the `[human]` TODO for review.
 
 ### `tooltip.open-close-delay`
 
-Legacy `openDelay` and `closeDelay` inputs are not supported by the new tooltip API.
-
-The new tooltip uses a fixed internal debounce and does not expose delay configuration. If the old delay behavior is no
-longer needed after inspecting usage, update the code and keep the `[human]` TODO for review.
+`dfOverflowTooltip` has no per-element delay inputs. The migration removes explicit delays from overflow tooltips
+and flags them for review. Use `provideDfTooltipConfig` to set `openDelay` and `closeDelay` in the relevant scope.
 
 ### `tooltip.overflow`
 

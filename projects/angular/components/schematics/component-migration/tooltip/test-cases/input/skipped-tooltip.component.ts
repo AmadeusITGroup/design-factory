@@ -6,7 +6,7 @@ import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap/tooltip';
   selector: 'app-skipped-tooltip',
   template: `
     <ng-template #tipContent>Template tooltip</ng-template>
-    <button [ngbTooltip]="tipContent">Template</button>
+    <button [ngbTooltip]="tipContent" openDelay="120" [closeDelay]="0">Template</button>
     <button [ngbTooltip]="{ title: 'Rich tooltip' }">Rich</button>
     <button
       ngbTooltip="Manual tooltip"
