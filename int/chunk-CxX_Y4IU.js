@@ -1,1 +1,0 @@
-import{t as d}from"./chunk-gFfk-i41.js";import"./main-WDKYYAA2.js";export{d as NgbdFontsList};

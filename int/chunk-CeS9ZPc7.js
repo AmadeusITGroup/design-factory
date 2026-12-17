@@ -1,0 +1,1 @@
+import{t as r}from"./chunk-3RaV_PQ3.js";import"./main-K4O4VJOR.js";export{r as NgbdFontsTransform};
