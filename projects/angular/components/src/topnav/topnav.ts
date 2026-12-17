@@ -179,7 +179,8 @@ export class DfTopNav {
           icon: el.icon,
           children: ((el['childElements']() ?? []) as (DfTopNavNavigationItem | DfTopNavNavigationLink)[]).map(
             mapNavElementToSideNavItem
-          )
+          ),
+          collapsed: true
         };
       }
     };
