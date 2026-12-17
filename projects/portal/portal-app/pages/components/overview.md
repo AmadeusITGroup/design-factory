@@ -15,7 +15,7 @@ This section provides a high-level look at all the UI components available in th
 
 They represent re-useable interface elements, such as buttons, input fields or containers, each designed with accessibility, consistency and flexibility in mind.
 
-[Open Figma library](https://www.figma.com/design/5rTtoMohtSaVkPGkLdswkj/Design-Factory-v22.1)
+[Open Figma library](https://www.figma.com/community/file/1715314084428476941/design-factory-v22-1)
 
 </div>
 <div class="mx-6 mx-lg-0 component-overview-header-container" aria-hidden="true">

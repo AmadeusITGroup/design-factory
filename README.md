@@ -25,7 +25,7 @@ Build with responsive and accessible tokens, components and patterns, backed by 
 
 Before designing or building something new, check what's already available:
 
-- **Figma:** Explore the [Design Factory Figma file](https://www.figma.com/design/5rTtoMohtSaVkPGkLdswkj/Design-Factory-v22.1) to find existing components. See the [design guide](https://design-factory.amadeus.net/get-started/design) to access the library inside or outside Amadeus.
+- **Figma:** Explore the [Design Factory Figma file](https://www.figma.com/community/file/1715314084428476941/design-factory-v22-1) to find existing components. See the [design guide](https://design-factory.amadeus.net/get-started/design) to access the library inside or outside Amadeus.
 - **Foundations:** Use the [foundations](https://design-factory.amadeus.net/foundations) for shared guidance on color, typography, spacing and layout.
 - **Components:** Browse the [component catalog](https://design-factory.amadeus.net/components) to learn when to use each component, how it behaves and how to implement it.
 - **Patterns:** Explore [patterns](https://design-factory.amadeus.net/patterns) for guidance on common flows such as forms, search and checkout.
