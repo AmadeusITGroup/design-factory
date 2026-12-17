@@ -54,7 +54,7 @@ describe('DfTextFieldComponent', () => {
     expect(fixture.debugElement.query(By.css('df-label'))).toBeNull();
   });
 
-  it('maps obscured variant to password input type', async () => {
+  it('maps obscured variant to password input with a visibility toggle', async () => {
     const fixture = await renderTextField({
       label: boundProperty('Password'),
       value: boundProperty(''),
@@ -62,7 +62,21 @@ describe('DfTextFieldComponent', () => {
     });
 
     const input: HTMLInputElement = fixture.debugElement.query(By.css('input')).nativeElement;
+    const toggle: HTMLButtonElement = fixture.debugElement.query(By.css('button')).nativeElement;
     expect(input.type).toBe('password');
+    expect(toggle.getAttribute('aria-label')).toBe('Show password');
+
+    toggle.click();
+    fixture.detectChanges();
+
+    expect(input.type).toBe('text');
+    expect(toggle.getAttribute('aria-label')).toBe('Hide password');
+  });
+
+  it('does not render a visibility toggle for non-obscured fields', async () => {
+    const fixture = await renderTextField({ label: boundProperty('Name'), value: boundProperty('') });
+
+    expect(fixture.debugElement.query(By.css('button'))).toBeNull();
   });
 
   it('maps number variant to number input type', async () => {

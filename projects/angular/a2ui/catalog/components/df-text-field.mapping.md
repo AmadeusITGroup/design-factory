@@ -28,10 +28,12 @@ Note: the `longText` variant renders `textarea[dfTextArea]` with the same bindin
 
 Note: `DfInput` uses `NgControl` for its own `touchedInvalid` computed. Since no `NgControl` is provided in the A2UI surface context, the host binding `[class.df-input-invalid]` from `DfInput` will always evaluate to `false`. The override applies `df-input-invalid` directly via a template class binding on the `isValid` check signal instead.
 
-## Known gap: password visibility toggle
+## Password visibility toggle
 
-The `obscured` variant renders a plain `type=password` input. The Input guidelines describe a visibility toggle, but
-the Angular `dfInput` has no password toggle API (only `df-input-clear` exists), so none is rendered.
+The `obscured` variant wraps the input in `df-input-group` and adds a `dfIconButton` (`neutral`, `text`, `fa-eye` /
+`fa-eye-slash`) that switches the input between `type=password` and `type=text`, following the Input developer docs.
+The button is named "Show password" / "Hide password", the input keeps `autocomplete="current-password"`, and other
+variants render no toggle.
 
 ## Component variables
 

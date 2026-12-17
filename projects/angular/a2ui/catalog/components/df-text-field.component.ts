@@ -1,10 +1,11 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { A2uiRendererService, AccessibilityTargetDirective, CatalogComponent } from '@a2ui/angular';
 import { TextFieldApi } from '@a2ui/web_core/catalogs/basic/v1';
 import { DynamicStringSchema } from '@a2ui/web_core/v1_0';
 import type { ComponentApi } from '@a2ui/web_core';
 import { DfFormField, DfHint, DfLabel, DfError } from '@design-factory/angular/form-field';
-import { DfInput, DfTextArea } from '@design-factory/angular/input';
+import { DfIconButton } from '@design-factory/angular/button';
+import { DfInput, DfInputGroup, DfTextArea } from '@design-factory/angular/input';
 import { hasRequiredCheck } from './df-accessibility-props';
 
 /**
@@ -28,12 +29,24 @@ export const DfTextFieldApi = DfTextFieldApiDefinition as unknown as ComponentAp
  * are shown via df-error when isValid is false. A `required` check (`@checks`) shows the
  * mandatory indicator of the label, and the optional `helpText` is shown as a df-hint.
  *
+ * The obscured variant wraps the input in a df-input-group with a password visibility toggle button.
+ *
  * The longText variant renders a textarea[dfTextArea] so users can enter line breaks, like the
  * upstream renderer.
  */
 @Component({
   selector: 'df-a2ui-text-field',
-  imports: [AccessibilityTargetDirective, DfFormField, DfLabel, DfInput, DfTextArea, DfError, DfHint],
+  imports: [
+    AccessibilityTargetDirective,
+    DfFormField,
+    DfLabel,
+    DfIconButton,
+    DfInput,
+    DfInputGroup,
+    DfTextArea,
+    DfError,
+    DfHint
+  ],
   template: `
     <df-form-field [style.flex]="weight()">
       @if (label()) {
@@ -49,6 +62,30 @@ export const DfTextFieldApi = DfTextFieldApiDefinition as unknown as ComponentAp
           a2uiAccessibilityTarget
           (input)="handleInput($event)"
         ></textarea>
+      } @else if (variant() === 'obscured') {
+        <df-input-group>
+          <input
+            dfInput
+            [type]="showPassword() ? 'text' : 'password'"
+            autocomplete="current-password"
+            [value]="value()"
+            [class.df-input-invalid]="invalid()"
+            [placeholder]="placeholder()"
+            [required]="required()"
+            a2uiAccessibilityTarget
+            (input)="handleInput($event)"
+          />
+          <button
+            dfIconButton
+            type="button"
+            variant="neutral"
+            appearance="text"
+            [class.fa-eye]="!showPassword()"
+            [class.fa-eye-slash]="showPassword()"
+            [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            (click)="$event.stopPropagation(); showPassword.set(!showPassword())"
+          ></button>
+        </df-input-group>
       } @else {
         <input
           dfInput
@@ -87,10 +124,10 @@ export class DfTextFieldComponent extends CatalogComponent<typeof DfTextFieldApi
   readonly invalid = computed(() => this.props()['isValid']?.value() === false);
   readonly validationErrors = computed(() => this.props()['validationErrors']?.value() ?? []);
 
+  readonly showPassword = signal(false);
+
   readonly inputType = computed(() => {
     switch (this.variant()) {
-      case 'obscured':
-        return 'password';
       case 'number':
         return 'number';
       default:

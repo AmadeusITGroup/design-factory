@@ -34,12 +34,12 @@ Renders as `df-form-field` containing an `input[dfInput]` from `@design-factory/
 
 # Variant mapping
 
-| A2UI variant | DF control             |
-| ------------ | ---------------------- |
-| `shortText`  | `text`                 |
-| `obscured`   | `password`             |
-| `number`     | `number`               |
-| `longText`   | `textarea[dfTextArea]` |
+| A2UI variant | DF control                                           |
+| ------------ | ---------------------------------------------------- |
+| `shortText`  | `text`                                               |
+| `obscured`   | `password` (with a show/hide password toggle button) |
+| `number`     | `number`                                             |
+| `longText`   | `textarea[dfTextArea]`                               |
 
 # Styling
 
@@ -48,5 +48,4 @@ No `--a2ui-*` variable affects this component: `df-form-field` and `dfInput` app
 # Limitations
 
 - `disabled` and `readonly` are not A2UI TextField props and are not mapped
-- The `obscured` variant renders a plain password input: the Angular `dfInput` has no password visibility toggle API, so none is shown
 - `validationRegexp` was removed in A2UI 1.0; use an `@checks` rule with the `regex` function
