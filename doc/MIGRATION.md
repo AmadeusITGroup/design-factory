@@ -39,7 +39,7 @@ The root `component-migration` schematic is the discovery entry point. It loads 
 usage counts for every component migration registered in `registry.ts`.
 
 Component schematics, such as `migrate-accordion`, `migrate-alert`, `migrate-badge`, `migrate-breadcrumb`, `migrate-button`,
-`migrate-buttongroup`, `migrate-card`, `migrate-checkbox`, `migrate-dropdown`, `migrate-input`, `migrate-pagination`, `migrate-placeholder`, `migrate-popover`, `migrate-radio`, `migrate-rating`, `migrate-separator`, `migrate-tabset`, `migrate-toast`, `migrate-toggle`, and
+`migrate-buttongroup`, `migrate-card`, `migrate-checkbox`, `migrate-dropdown`, `migrate-input`, `migrate-list-group`, `migrate-pagination`, `migrate-placeholder`, `migrate-popover`, `migrate-radio`, `migrate-rating`, `migrate-separator`, `migrate-tabset`, `migrate-toast`, `migrate-toggle`, and
 `migrate-tooltip`, share the same project scanning pipeline but apply edits only for one component family. Passing
 `--scan` to a component schematic uses the same count-only mode as the root scanner.
 

@@ -10,6 +10,7 @@ export const componentMigrationSchematics = [
   'migrate-checkbox',
   'migrate-dropdown',
   'migrate-input',
+  'migrate-list-group',
   'migrate-modal',
   'migrate-pagination',
   'migrate-placeholder',

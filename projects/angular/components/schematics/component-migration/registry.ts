@@ -8,6 +8,7 @@ import { cardMigration } from './card/migration';
 import { checkboxMigration } from './checkbox/migration';
 import { dropdownMigration } from './dropdown/migration';
 import { inputMigration } from './input/migration';
+import { listGroupMigration } from './list-group/migration';
 import { modalMigration } from './modal/migration';
 import { paginationMigration } from './pagination/migration';
 import { placeholderMigration } from './placeholder/migration';
@@ -32,6 +33,7 @@ export const componentMigrations = [
   checkboxMigration,
   dropdownMigration,
   inputMigration,
+  listGroupMigration,
   modalMigration,
   paginationMigration,
   placeholderMigration,

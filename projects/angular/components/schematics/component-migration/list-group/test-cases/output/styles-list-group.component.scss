@@ -1,0 +1,23 @@
+/* TODO(df-migration list-group.style): [human] Legacy list-group selector uses .list-group. Review the style mapping in .df-migration/list-group/guide.md. */
+.list-group {
+  margin-bottom: 0;
+}
+
+/* TODO(df-migration list-group.style): [human] Legacy list-group selector uses .list-group-item. Review the style mapping in .df-migration/list-group/guide.md. */
+.list-group-item.active {
+  font-weight: 600;
+}
+
+/* TODO(df-migration list-group.style): [human] Legacy list-group selector uses .list-group-item-danger. Review the style mapping in .df-migration/list-group/guide.md. */
+.list-group-item-danger {
+  color: red;
+}
+
+/* TODO(df-migration list-group.style): [human] Legacy list-group selector uses .df-list-group-sm, .list-group-item. Review the style mapping in .df-migration/list-group/guide.md. */
+.df-list-group-sm .list-group-item {
+  padding: 2px;
+}
+
+.unrelated-class {
+  color: red;
+}
