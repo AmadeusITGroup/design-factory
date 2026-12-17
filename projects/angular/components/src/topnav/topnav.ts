@@ -142,14 +142,16 @@ export class DfTopNav {
     if (!topNavElements.length) {
       return [];
     }
-    if (this.mode() === 'dropdown' && this.displayLinksInNav()) {
+    // When the sidenav owns the full tree, mode and active branch changes must not reset its collapse state.
+    const displayLinksInNav = this.displayLinksInNav();
+    if (displayLinksInNav && this.mode() === 'dropdown') {
       return [];
     }
-    const activeNavElement = topNavElements.find((el) => el.active());
+    const activeNavElement = displayLinksInNav ? topNavElements.find((el) => el.active()) : undefined;
 
     // In desktop mode, we don't show the sidenav when there are only links (so everything can be shown in the topnav) or the current root active item is a link
     if (
-      this.displayLinksInNav() &&
+      displayLinksInNav &&
       (!topNavElements.some((el) => el instanceof DfTopNavNavigationItem) ||
         activeNavElement instanceof DfTopNavNavigationLink)
     ) {
@@ -158,7 +160,7 @@ export class DfTopNav {
 
     let navElements: readonly (DfTopNavNavigationItem | DfTopNavNavigationLink)[];
 
-    if (activeNavElement instanceof DfTopNavNavigationItem && this.displayLinksInNav()) {
+    if (activeNavElement instanceof DfTopNavNavigationItem) {
       navElements = (activeNavElement['childElements']() ?? []) as (DfTopNavNavigationItem | DfTopNavNavigationLink)[];
     } else {
       navElements = topNavElements as (DfTopNavNavigationItem | DfTopNavNavigationLink)[];
