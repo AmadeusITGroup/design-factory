@@ -1,0 +1,1 @@
+import{t as d}from"./chunk-BAMeoXSV.js";import"./main-U4EOALLE.js";export{d as NgbdFontsList};

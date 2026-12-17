@@ -1,0 +1,1 @@
+import{t as i}from"./chunk-CWGAo299.js";import"./main-U4EOALLE.js";export{i as NgbdFontsWrap};

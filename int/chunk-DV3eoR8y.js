@@ -1,0 +1,1 @@
+import{t as d}from"./chunk-CSVgDQIV.js";import"./main-U4EOALLE.js";export{d as NgbdFontsInline};
