@@ -1,5 +1,7 @@
 import { Component, inject, signal, ViewEncapsulation } from '@angular/core';
 import { COUNTRIES } from './option-countries';
+import { DfIconButton } from '@design-factory/angular/button';
+import { DfIcon } from '@design-factory/angular/icon';
 import {
   DfAddonEnd,
   DfAddonStart,
@@ -22,6 +24,8 @@ import { DomSanitizer } from '@angular/platform-browser';
     DfDropdown,
     DfDropdownItemButton,
     DfDropdownToggle,
+    DfIcon,
+    DfIconButton,
     DfInput,
     DfInputClear,
     DfInputGroup,
@@ -37,6 +41,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 })
 export class DfDemoInputGroup {
   readonly search = signal('London');
+  readonly showPassword = signal(false);
   readonly price = signal<number | null>(null);
   readonly phone = signal('');
 
