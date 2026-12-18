@@ -16,6 +16,10 @@ const routes = [
   ...[...demos.matchAll(/\bpath:\s*'([^']+)'/g)].map(([, path]) => `/demos/${path}`)
 ].sort();
 
+// Only resources served from another origin than the portal count as remote media; first-party assets must load.
+const isRemoteUrl = (resource: string, pageUrl: string) =>
+  /^https?:/.test(resource) && new URL(resource).origin !== new URL(pageUrl).origin;
+
 test.describe.configure({ mode: 'parallel' });
 
 for (const route of routes) {
@@ -29,6 +33,14 @@ for (const route of routes) {
           /^Refused to display 'https:\/\/login\.microsoftonline\.com\/' in a frame because it set 'X-Frame-Options' to 'deny'\.?$/.test(
             message.text()
           )
+        ) {
+          return;
+        }
+        // The A2UI media demos load remote audio, video and images, which the CI proxy answers with a 502.
+        if (
+          /^\/a2ui\/(?:audio-player|image|video)$/.test(route) &&
+          /^Failed to load resource: the server responded with a status of 502/.test(message.text()) &&
+          isRemoteUrl(message.location().url, page.url())
         ) {
           return;
         }

@@ -36,6 +36,7 @@ The catalog renders the components below with Design Factory components. An over
 | `Alert` | DF-only extension | `df-alert` |
 | `Card` | DF renderer overriding the basic component | `df-card` |
 | `Divider` | DF renderer overriding the basic component | `df-separator` |
+| `Icon` | DF renderer overriding the basic component | `df-icon` |
 | `Toggle` | DF-only extension | `df-toggle` |
 
 The default catalog export is standalone and is the recommended backend validation input. The source catalog export keeps JSON Schema `$ref` entries to compose the upstream A2UI Basic Catalog and shared common types. This follows the A2UI recommendation: author modularly with `$ref`, but use a linked standalone catalog for production validation.
@@ -70,10 +71,14 @@ provideDfA2UI({
 
 ## Theming
 
-Import the shared token bridge in a global stylesheet and add `.df-a2ui-theme` on a container that wraps the A2UI surface:
+Import the shared token bridge in a global stylesheet and add `.df-a2ui-theme` on a container that wraps the A2UI surface. The bridge does not import the component-specific style maps (`@design-factory/a2ui/components/*`): add one `@use` line for each component whose styling your surfaces need.
 
 ```scss
 @use '@design-factory/a2ui/token-bridge';
+@use '@design-factory/a2ui/components/audio-player';
+@use '@design-factory/a2ui/components/image';
+@use '@design-factory/a2ui/components/text';
+@use '@design-factory/a2ui/components/video';
 ```
 
 ```html
