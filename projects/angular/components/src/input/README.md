@@ -114,7 +114,10 @@ default to `'md'` when there is no inherited size.
 has a value. It is disabled whenever the input itself is disabled or readonly, and its `aria-label` defaults to a
 localized `'Clear input'` string, overridable via `[aria-label]`.
 
-`size` set on `df-input-group` is applied to the grouped `dfInput`, `df-addon-text`, and `df-input-clear`. Without an
+A `df-select` addon is as wide as its selected value. If values can be long, limit its width (for example
+`style="max-width: 10rem"`) so the input keeps its space; the value is then truncated with an ellipsis.
+
+`size` set on `df-input-group` is applied to the grouped `dfInput`, `df-addon-text`, `df-input-clear`, and `df-select` addons. Without an
 explicit size, the group falls back to the parent form field's size, then `'md'`.
 
 ## Notes

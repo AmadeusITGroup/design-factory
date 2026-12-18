@@ -54,7 +54,7 @@ selectedCities: string[] = [];
 | `popupWidth`           | `'trigger' \| 'content'`      | `'trigger'`                           | `'content'` lets the popup grow past the trigger width to fit its options.                |
 | `disabled`             | `boolean`                     | `false`                               | Removes tab stops and prevents user changes.                                              |
 | `readonly`             | `boolean`                     | `false`                               | Keeps the combobox focusable but prevents opening, clearing and selection changes.        |
-| `size`                 | `'sm' \| 'md' \| 'lg'`        | Parent form field's size, else `'md'` | Explicit values override inherited sizing.                                                |
+| `size`                 | `'sm' \| 'md' \| 'lg'`        | Group or form field size, else `'md'` | Explicit values override the size inherited from the input group, then the form field.    |
 | `id`                   | `string`                      | Generated `dfId-[number]`             | ID applied to the internal combobox, not the host.                                        |
 | `required`             | `boolean`                     | Inferred from the attached form       | Required metadata; does not prevent clearing or add a validator.                          |
 | `alwaysShowInvalid`    | `boolean`                     | `false`                               | Shows an attached form's invalid state before the control is touched.                     |

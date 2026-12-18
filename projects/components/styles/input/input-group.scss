@@ -24,12 +24,18 @@
     min-width: 0;
     flex: 1 1 auto;
 
-    > * {
+    > :not(.df-input) {
       margin-inline-end: var(--df-spacing-3);
     }
 
-    .df-input:has(+ :is(.df-input-clear, .df-btn)) {
-      margin-inline-end: 0;
+    // the spacing after the input is set on its neighbours: the input can have its own direction
+    // (Chromium forces `direction: ltr` on type="tel"), which would flip its logical margins in RTL
+    &:has(> .df-input:last-child) {
+      padding-inline-end: var(--df-spacing-3);
+    }
+
+    .df-input + :not(.df-input-clear, .df-btn) {
+      margin-inline-start: var(--df-spacing-3);
     }
 
     .df-input {
@@ -92,13 +98,30 @@
 
   > :is(.df-addon, .df-input-container):not(:first-child) {
     margin-inline-start: -1px;
+  }
+
+  > :is(.df-addon, .df-input-container):not(:first-child),
+  > .df-addon:not(:first-child) .df-select-trigger {
     border-start-start-radius: 0 !important;
     border-end-start-radius: 0 !important;
   }
 
-  > :is(.df-addon, .df-input-container):not(:last-child) {
+  > :is(.df-addon, .df-input-container):not(:last-child),
+  > .df-addon:not(:last-child) .df-select-trigger {
     border-start-end-radius: 0 !important;
     border-end-end-radius: 0 !important;
+  }
+
+  // the addon z-index creates a stacking context that traps inline popups below later addons,
+  // so lift the addon to the popup layer (same z-index as .df-select-window and .df-dropdown) while open
+  > .df-addon:has(> :is(.df-select-window, .df-dropdown.df-show)) {
+    z-index: 1000;
+  }
+
+  // a select addon is as wide as its selected value instead of taking the full width like a standalone select
+  > .df-select.df-addon {
+    flex: none;
+    width: auto;
   }
 
   &.df-input-group-sm {

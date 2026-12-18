@@ -26,6 +26,7 @@ import {
 } from '@angular/core';
 import { DfSizeableFormFieldControl } from '@design-factory/angular/form-field';
 import { ɵchevronDown, ɵchevronUp, ɵxmark } from '@design-factory/angular/icon';
+import { DfInputGroup } from '@design-factory/angular/input';
 import { DfOption, DfOptionGroup } from '@design-factory/angular/internals/option';
 import { type AngularWidget, useComponentStyles, useDirectiveForElement } from '@design-factory/angular/internals';
 import type { SelectWidget } from '@design-factory/core/components/select';
@@ -113,6 +114,11 @@ export abstract class DfSelectBase<TValue extends DfSelectValue = string> extend
   protected readonly chevronUpIcon = ɵchevronUp;
 
   protected override readonly labelAssociatedThroughFor = true;
+
+  private readonly inputGroup = inject(DfInputGroup, { optional: true });
+  protected override readonly sizeApplied = computed(
+    () => this.size() ?? this.inputGroup?.['sizeApplied']() ?? this.formField?.['sizeApplied']() ?? 'md'
+  );
 
   /**
    * Array of primitives, option descriptors and one-level option groups, exclusive with option declarations.
