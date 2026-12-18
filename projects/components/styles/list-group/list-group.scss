@@ -63,6 +63,10 @@
   flex: 0 0 auto;
   gap: var(--df-spacing-2);
   align-items: center;
+
+  &.df-list-group-item-trailing-centered {
+    align-self: center;
+  }
 }
 
 // Button and link items fill the row and drop the native button and global link styling

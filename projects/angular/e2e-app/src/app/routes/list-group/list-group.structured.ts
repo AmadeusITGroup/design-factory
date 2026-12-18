@@ -36,7 +36,7 @@ import {
               <df-list-group-item-title>{{ auditor.name }}</df-list-group-item-title>
               <df-list-group-item-description>{{ auditor.role }}</df-list-group-item-description>
             </df-list-group-item-content>
-            <df-list-group-item-trailing>
+            <df-list-group-item-trailing centered>
               {{ auditor.updated }}
               <button
                 dfIconButton

@@ -178,7 +178,17 @@ export class DfListGroupItemDescription {}
 @Component({
   selector: 'df-list-group-item-trailing',
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'df-list-group-item-trailing' },
+  host: {
+    class: 'df-list-group-item-trailing',
+    '[class.df-list-group-item-trailing-centered]': 'centered()'
+  },
   template: '<ng-content />'
 })
-export class DfListGroupItemTrailing {}
+export class DfListGroupItemTrailing {
+  /**
+   * Vertically centers the trailing content in the row. By default, it aligns to the top.
+   *
+   * @defaultValue `false`
+   */
+  readonly centered = input(false, { transform: booleanAttribute });
+}
