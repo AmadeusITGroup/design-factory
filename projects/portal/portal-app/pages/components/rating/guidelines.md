@@ -155,7 +155,7 @@ A visual preview state that appears when the user **hovers over a star**. Stars 
 
 Rating is designed to **live inside a Form Field container**. It handles only the star selection control and its numeric label, the surrounding context like help text and validation is provided by the parent.
 
-## Form Field
+## Form field
 
 **Rating** is always used inside a **Form Field**. The **Form Field** provides the surrounding structure: label, help text, error message, and mandatory indicator. **Rating** never appears standalone, it relies on the **Form Field** for context, validation feedback, and accessibility wiring. See the [Form Field documentation](/components/form-field) for the full composition pattern.
 

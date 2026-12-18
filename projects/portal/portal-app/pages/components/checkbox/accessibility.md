@@ -58,7 +58,7 @@ Visual error styling (red border). When used inside `<df-form-field>`, `aria-inv
 
 Place `<df-error>` elements inside the parent `<df-form-field>`. The component sets `aria-invalid="true"` when the control is touched and invalid, and links visible error messages through `aria-describedby` automatically → SR reads: "Label, checkbox, invalid, error message"
 
-### Required / Mandatory state
+### Required / mandatory state
 
 <df-md-img containmode url="assets/img/components/checkbox/accessibility/mandatory_example_light.webp" darkurl="assets/img/components/checkbox/accessibility/mandatory_example_dark.webp" alt="Required / Mandatory state example" widthpx="270" heightpx="260" widthpct="100"></df-md-img>
 
@@ -102,7 +102,7 @@ Bind the parent checkbox's `checked` and `indeterminate` inputs to the group's c
 
 The component supports full keyboard operation out of the box. You need to maintaining a logical tab order and not removing checkboxes from the focus sequence.
 
-### Tab / Shift+Tab - Moving focus
+### Tab and Shift+Tab
 
 **Built into the component:**
 
@@ -112,7 +112,7 @@ Each checkbox is focusable via Tab and Shift+Tab in document order.
 
 Maintain a logical tab order in your layout. Do not set `tabindex="-1"` on checkboxes unless they are genuinely hidden or inert. Within a checkbox group, ensure each checkbox remains individually tabbable.
 
-### Space - Toggling the checkbox
+### Space
 
 **Built into the component:**
 

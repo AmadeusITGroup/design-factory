@@ -19,7 +19,7 @@ order: 1
 
 **Backdrop (6)**: A semi-transparent overlay that dims the background, reinforces focus on the Modal, and prevents interaction with the page behind it.
 
-# Main variants: Do/Don’t
+# Main variants: Do/Don't
 
 The Modal has 4 main configurations depending on the context and severity of the interaction.
 

@@ -11,7 +11,7 @@ metaDescription: Discover Design Factory's mission, principles and governance, a
 Design Factory helps teams build cohesive, inclusive Amadeus product experiences at scale. We provide the
 foundations, components and guidance to move faster—without compromising quality or accessibility.
 
-# What is Design Factory ?
+# What is Design Factory?
 
 The Design Factory is the core layer of the Amadeus Design System.
 It provides the shared foundations, components, patterns and guidelines that teams rely on to build Amadeus

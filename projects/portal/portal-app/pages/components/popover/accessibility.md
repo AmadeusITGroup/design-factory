@@ -17,7 +17,7 @@ order: 4
 
 # Keyboard navigation
 
-## Enter / Space
+## Enter and Space
 
 - **Enter** or **Space** on the trigger button opens or closes the Popover panel.
 - Focus remains on the trigger after toggle, it does not jump into the panel.
@@ -25,7 +25,7 @@ order: 4
 
 <df-md-img containmode url="assets/img/components/popover/accessibility/popover_enter_space_light_2x.webp" darkurl="assets/img/components/popover/accessibility/popover_enter_space_dark_2x.webp" alt="Enter or Space opens or closes the Popover from its trigger" widthpx="1150" heightpx="744" widthpct="100"></df-md-img>
 
-## Tab / Shift+Tab
+## Tab and Shift+Tab
 
 <df-md-alert type="info" title="Action link in the popover">
 

@@ -29,7 +29,7 @@ Icon-only buttons have no visible text label. Screen readers rely entirely on an
 
 Buttons must be fully operable using a keyboard alone, without requiring a mouse or touch input.
 
-## Tab / Shift+Tab - Moving focus
+## Tab and Shift+Tab
 
 <df-md-col-2>
 <df-md-col-item>
@@ -49,7 +49,7 @@ All buttons must be reachable by keyboard using the Tab key in a logical documen
 - **Tab** - Moves focus to the next interactive element
 - **Shift + Tab** - Moves focus to the previous interactive element
 
-## Enter / Space - Triggering the action
+## Enter and Space
 
 <df-md-img url="assets/img/components/button/accessibility/space_key_light.webp" darkurl="assets/img/components/button/accessibility/space_key_dark.webp" alt="Space or Enter key activates the button" widthpx="845" heightpx="164" widthpct="100"></df-md-img>
 
