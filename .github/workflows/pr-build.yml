@@ -34,7 +34,7 @@ jobs:
         run: npm ci --no-audit --prefer-offline
       - name: Build library
         run: npm run build
-      - name: Build CSR preview
+      - name: Build demo
         env:
           GITHUB_EDIT_URL: https://github.com/${{ github.event.pull_request.head.repo.full_name }}/edit/${{ github.head_ref }}
         run: |
