@@ -112,6 +112,103 @@ test(`sidenav should resize with keyboard @non-legacy`, async ({ page, setView, 
   expect(await drawerWidth()).toBe(originalWidth);
 });
 
+test(`minimized sidenav should stay minimized when resized towards its minimum size @non-legacy`, async ({
+  page,
+  setView,
+  SidenavPO
+}) => {
+  await setView({ media: 'lg', height: 300 });
+  await page.goto(`sidenav/basic?resizable=true&searchable=true&collapsible=true`);
+
+  const sidenavPO = SidenavPO.get();
+  await sidenavPO.collapseButton.click();
+  await expect(sidenavPO.locatorRoot).toHaveClass(/df-sidenav-minimized/);
+  const minimizedWidth = (await sidenavPO.drawerContent.boundingBox())!.width;
+
+  await sidenavPO.resizeButton.focus();
+  await sidenavPO.resizeButton.press('ArrowLeft');
+  await expect(sidenavPO.locatorRoot).toHaveClass(/df-sidenav-minimized/);
+  expect((await sidenavPO.drawerContent.boundingBox())!.width).toBe(minimizedWidth);
+
+  const resizeBox = (await sidenavPO.resizeButton.boundingBox())!;
+  const x = resizeBox.x + resizeBox.width / 2;
+  const y = resizeBox.y + resizeBox.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 20, y, { steps: 2 });
+  await page.mouse.up();
+  await expect(sidenavPO.locatorRoot).toHaveClass(/df-sidenav-minimized/);
+  expect((await sidenavPO.drawerContent.boundingBox())!.width).toBe(minimizedWidth);
+});
+
+test(`minimized sidenav should keep growing while the arrow key is held @non-legacy`, async ({
+  page,
+  setView,
+  SidenavPO
+}) => {
+  await setView({ media: 'lg', height: 300 });
+  await page.goto(`sidenav/basic?resizable=true&searchable=true&collapsible=true`);
+
+  const sidenavPO = SidenavPO.get();
+  const drawerWidth = async () => (await sidenavPO.drawerContent.boundingBox())!.width;
+  await sidenavPO.collapseButton.click();
+  await expect(sidenavPO.locatorRoot).toHaveClass(/df-sidenav-minimized/);
+  const minimizedWidth = await drawerWidth();
+
+  await sidenavPO.resizeButton.focus();
+  // a held key sends repeated keydown events (repeat: true) before a single keyup
+  await page.keyboard.down('ArrowRight');
+  // the resize start makes the sidenav leave its minimized layout
+  await expect(sidenavPO.locatorRoot).not.toHaveClass(/df-sidenav-minimized/);
+  const widthAfterFirstStep = await drawerWidth();
+  expect(widthAfterFirstStep).toBeGreaterThan(minimizedWidth);
+
+  // the following auto-repeats keep growing the sidenav, even though the first step was clamped by the minimized layout
+  await page.keyboard.down('ArrowRight');
+  await page.keyboard.down('ArrowRight');
+  await page.keyboard.up('ArrowRight');
+  expect(await drawerWidth()).toBe(widthAfterFirstStep + 20);
+});
+
+test(`sidenav resize handle should be focused on click and resizable with keyboard @non-legacy`, async ({
+  page,
+  setView,
+  SidenavPO
+}) => {
+  await setView({ media: 'lg', height: 300 });
+  await page.goto(`sidenav/basic?resizable=true&searchable=true&collapsible=true`);
+
+  const sidenavPO = SidenavPO.get();
+  const drawerWidth = async () => (await sidenavPO.drawerContent.boundingBox())!.width;
+  const originalWidth = await drawerWidth();
+
+  const hasFocusRing = () => sidenavPO.resizeButton.evaluate((element) => element.matches(':focus-visible'));
+
+  await sidenavPO.resizeButton.click();
+  await expect(sidenavPO.resizeButton).toBeFocused();
+  expect(await hasFocusRing(), 'a click should not show the focus ring').toBe(false);
+  expect(await drawerWidth(), 'a click without move should not resize').toBe(originalWidth);
+
+  await page.keyboard.press('ArrowLeft');
+  expect(await drawerWidth()).toBe(originalWidth - 10);
+  await expect(sidenavPO.resizeButton).toBeFocused();
+  expect(await hasFocusRing(), 'a keyboard resize should show the focus ring').toBe(true);
+
+  await sidenavPO.resizeButton.click();
+  await expect(sidenavPO.resizeButton).toBeFocused();
+  expect(await hasFocusRing(), 'a click after a keyboard resize should hide the focus ring').toBe(false);
+
+  // a click on the splitter next to the trigger also focuses the trigger, never the splitter itself
+  await page.locator('body').click({ position: { x: 600, y: 10 } });
+  const splitter = page.locator('.df-drawer-splitter');
+  const splitterBox = (await splitter.boundingBox())!;
+  await splitter.click({ position: { x: splitterBox.width / 2, y: 5 } });
+  await expect(sidenavPO.resizeButton).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(sidenavPO.resizeButton).toBeFocused();
+  expect(await hasFocusRing()).toBe(true);
+});
+
 test(`sidenav search should not resize the drawer @non-legacy`, async ({ page, setView, SidenavPO }) => {
   await setView({ media: 'lg', height: 300 });
   await page.goto(`sidenav/basic?resizable=true&searchable=true&collapsible=true`);
