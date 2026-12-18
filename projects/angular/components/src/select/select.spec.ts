@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { form, FormField, required } from '@angular/forms/signals';
 import { DfError, DfFormField, DfHint, DfLabel } from '@design-factory/angular/form-field';
+import { DfAddonStart, DfInput, DfInputGroup } from '@design-factory/angular/input';
 import { describe, expect, it, vi } from 'vitest';
 import { DfOption, DfOptionGroup } from '@design-factory/angular/internals/option';
 import { DfMultiSelect } from './multi-select';
@@ -676,6 +677,30 @@ describe('DfSelect', () => {
     expect(fixture.componentInstance.field.city().touched()).toBe(true);
     expect(button.getAttribute('aria-invalid')).toBe('true');
     expect(button.getAttribute('aria-describedby')?.split(' ').length).toBe(3);
+  });
+
+  it('inherits the input group size unless its own size is set', async () => {
+    @Component({
+      imports: [DfSelect, DfInputGroup, DfAddonStart, DfInput],
+      template: `
+        <df-input-group size="lg">
+          <df-select dfAddonStart [options]="cities" aria-label="City" [size]="size()" />
+          <input dfInput aria-label="Name" />
+        </df-input-group>
+      `
+    })
+    class Host {
+      readonly cities = cities;
+      readonly size = signal<'sm' | undefined>(undefined);
+    }
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const select = fixture.nativeElement.querySelector('df-select');
+    expect(select.classList.contains('df-select-lg')).toBe(true);
+    fixture.componentInstance.size.set('sm');
+    await fixture.whenStable();
+    expect(select.classList.contains('df-select-sm')).toBe(true);
+    expect(select.classList.contains('df-select-lg')).toBe(false);
   });
 
   it('supports Reactive Forms value writes, selection, touched and disabled state', async () => {

@@ -122,7 +122,7 @@ selection changes while keeping the combobox focusable. Both states still accept
 An individually disabled option cannot be selected, deselected or removed as a tag by the user, but an existing model
 selection remains visible. The control's clear action can still remove it.
 
-Set `size` to `sm`, `md` or `lg`. When omitted, the control inherits its form field's size and otherwise defaults to `md`.
+Set `size` to `sm`, `md` or `lg`. When omitted, the control inherits the size of its input group or form field and otherwise defaults to `md`.
 
 Give each control a visible `df-label`, or provide `aria-label` or `aria-labelledby`. Explicit `aria-labelledby` takes
 precedence over `aria-label`, which takes precedence over the associated DF label. A placeholder is not a label.

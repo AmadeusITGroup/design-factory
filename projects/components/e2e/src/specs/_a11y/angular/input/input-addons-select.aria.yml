@@ -1,0 +1,10 @@
+- combobox "Country code": /\+\d+/
+- textbox "Phone number"
+- combobox "Country code": /\+\d+/
+- textbox "Phone number"
+- combobox "Country code": /\+\d+/
+- textbox "Phone number"
+- textbox "Amount"
+- combobox "Currency": EUR
+- combobox "City": Saint-Paul-de-Vence
+- textbox "Street"
