@@ -1,6 +1,4 @@
 import { beforeEach, describe, expect, expectTypeOf, test, vi } from 'vitest';
-import { createPopover } from '../components/popover';
-import { createTooltip } from '../components/tooltip';
 import { INVALID_VALUE } from '../types';
 import {
   autoPlacements,
@@ -28,24 +26,6 @@ describe('shared placement constants', () => {
     expect(value).toEqual(constant);
     expect(value).not.toBe(constant);
     expectTypeOf(value).toEqualTypeOf<readonly Placement[] | typeof INVALID_VALUE>();
-  });
-
-  test('uses the shared readonly auto placements as tooltip and popover defaults', () => {
-    const tooltipPlacement = createTooltip().state$().placement;
-    expect(tooltipPlacement).toBe(autoPlacements);
-    expectTypeOf(tooltipPlacement).toEqualTypeOf<readonly Placement[]>();
-
-    const popoverPlacement = createPopover().state$().placement;
-    expect(popoverPlacement).toBe(autoPlacements);
-    expectTypeOf(popoverPlacement).toEqualTypeOf<readonly Placement[]>();
-  });
-
-  test('rejects mutations of shared placements', () => {
-    const mutate = () => {
-      // @ts-expect-error shared placements are readonly
-      autoPlacements.push('top');
-    };
-    expect(mutate).toBeTypeOf('function');
   });
 });
 

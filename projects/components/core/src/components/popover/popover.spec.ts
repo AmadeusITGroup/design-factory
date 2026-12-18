@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, test, vi, type Mock } from 'vitest';
+import { afterEach, describe, expect, expectTypeOf, test, vi, type Mock } from 'vitest';
+import { autoPlacements, type Placement } from '../../services/positioning';
 import type { PropsConfig } from '../../types';
 import { createDropdown } from '../dropdown/dropdown';
 import { createPopover, type PopoverProps } from './popover';
@@ -87,8 +88,9 @@ describe('Popover', () => {
 
   test('uses the documented defaults', () => {
     const popover = createPopover();
+    const state = popover.state$();
 
-    expect(popover.state$()).toMatchObject({
+    expect(state).toMatchObject({
       opened: false,
       placement: expect.arrayContaining(['top', 'bottom']),
       container: null,
@@ -98,6 +100,8 @@ describe('Popover', () => {
       visible: false,
       hidden: true
     });
+    expect(state.placement).toBe(autoPlacements);
+    expectTypeOf(state.placement).toEqualTypeOf<readonly Placement[]>();
   });
 
   test('shows immediately on the first opening when animation is disabled', async () => {
