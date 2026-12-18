@@ -3,6 +3,7 @@ import { RunSchematicTask } from '@angular-devkit/schematics/tasks';
 
 export interface NextStepsSchema {
   componentId: string;
+  handoffWritten: boolean;
   analyzedSourceFiles: number;
   analyzedComponents: number;
   analyzedTemplates: number;
@@ -31,6 +32,12 @@ Migration guide: https://design-factory.amadeus.net/get-started/migrate
 }
 
 export function logComponentMigrationNextSteps(context: SchematicContext, options: NextStepsSchema) {
+  if (!options.handoffWritten) {
+    context.logger.info(
+      `${options.componentId}: no legacy usages found in ${options.analyzedSourceFiles} source files. AI handoff not written.`
+    );
+    return;
+  }
   for (const line of formatComponentMigrationNextSteps(options).split('\n')) {
     context.logger.warn(line);
   }

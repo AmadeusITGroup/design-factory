@@ -50,9 +50,9 @@ Although you can run several component migrations before starting the AI-assiste
 and validate one component at a time. Some components are best migrated before others, so start with smaller,
 foundational components before moving to larger, composite components.
 
-Each schematic makes deterministic changes and generates instructions in `.df-migration`. Review these changes before
-starting the AI-assisted phase. You can stage the approved changes together with `.df-migration` to keep the deterministic
-output separate from the AI-assisted changes.
+Each schematic makes deterministic changes and, when it finds legacy usages, generates instructions in `.df-migration`.
+Review these changes before starting the AI-assisted phase. You can stage the approved changes together with
+`.df-migration` to keep the deterministic output separate from the AI-assisted changes.
 
 # Complete The AI-Assisted Migration
 

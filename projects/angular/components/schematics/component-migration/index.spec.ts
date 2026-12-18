@@ -246,7 +246,8 @@ describe('component-migration schematic', () => {
       changedTemplates: 2,
       changedStylesheets: 0,
       changes: 2,
-      changedFiles: ['app.component.html', 'app.component.ts']
+      changedFiles: ['app.component.html', 'app.component.ts'],
+      hasLegacyUsages: false
     });
     assert.match(context.tree.readContent('/app.component.html'), /data-generic-after/);
     assert.match(context.tree.readContent('/app.component.ts'), /data-generic-after/);
@@ -267,9 +268,33 @@ describe('component-migration schematic', () => {
     assert.ok(runner.tasks.some((task) => task.name === 'run-schematic'));
   });
 
+  it('does not write the AI migration handoff when a project has no legacy usages', async () => {
+    await runner.runSchematic('migrate-slider', { project: 'app' }, context.tree);
+
+    assert.ok(!context.tree.exists('/.df-migration/prompt.md'));
+    assert.ok(!context.tree.exists('/.df-migration/slider/guide.md'));
+  });
+
+  it('prints a short message instead of the next steps when no handoff was written', () => {
+    logComponentMigrationNextSteps({ logger: runner.logger } as never, {
+      componentId: 'list-group',
+      handoffWritten: false,
+      analyzedSourceFiles: 9,
+      analyzedComponents: 8,
+      analyzedTemplates: 7,
+      analyzedStylesheets: 0,
+      changedTemplates: 0,
+      changedStylesheets: 0,
+      changes: 0
+    });
+
+    assert.deepEqual(context.logs, ['list-group: no legacy usages found in 9 source files. AI handoff not written.']);
+  });
+
   it('prints component migration next steps', () => {
     logComponentMigrationNextSteps({ logger: runner.logger } as never, {
       componentId: 'button',
+      handoffWritten: true,
       analyzedSourceFiles: 9,
       analyzedComponents: 8,
       analyzedTemplates: 7,

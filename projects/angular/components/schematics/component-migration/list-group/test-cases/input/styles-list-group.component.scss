@@ -1,0 +1,19 @@
+.list-group {
+  margin-bottom: 0;
+}
+
+.list-group-item.active {
+  font-weight: 600;
+}
+
+.list-group-item-danger {
+  color: red;
+}
+
+.df-list-group-sm .list-group-item {
+  padding: 2px;
+}
+
+.unrelated-class {
+  color: red;
+}

@@ -138,6 +138,52 @@ Host classes: `df-list-group` and `df-list-group-borderless` on the group; `df-l
 `df-list-group-item-action` on button and link items; `df-active` on active items; `df-list-group-item-structured` on
 items that contain a content part.
 
+## Migration
+
+Run `ng generate @design-factory/angular:migrate-list-group --project <project>` for supported mechanical
+conversions. The schematic adds the required standalone imports and migrates a group even when some of its items are
+unsupported: those items keep their legacy markup (mixing legacy and wrapped styles inside the group) with a targeted
+TODO. Complex cases get AI TODOs, and group-level blockers (listbox, non-list hosts, horizontal or numbered variants)
+are marked `[human]` without changing the group. Recognizable rich rows (title and description, trailing badge or
+date) are converted to structured parts; other rich rows get a `structured-content` TODO. Groups in skip links
+containers are migrated like any other group, with a `[human]` TODO to verify focus and visibility. Use the generated
+`.df-migration/list-group/guide.md` for the second pass.
+
+| Legacy                                                         | Wrapped list group                                          |
+| -------------------------------------------------------------- | ----------------------------------------------------------- |
+| `ul.list-group`, `ol.list-group`, `div.list-group`             | `ul`, `ol` or `div` with `dfListGroup`                      |
+| `li.list-group-item`, `div.list-group-item` (static)           | `li` or `div` with `dfListGroupItem`                        |
+| `button.list-group-item.list-group-item-action`                | `button[dfListGroupItem]`                                   |
+| `a.list-group-item` with `href` or `routerLink`                | `a[dfListGroupItem]`                                        |
+| `.list-group-flush`                                            | `borderless`                                                |
+| `.df-list-group-sm`, `.df-list-group-lg`                       | Removed: medium is the only density                         |
+| `[class.active]` + `[attr.aria-current]` on a button or link   | `[active]`                                                  |
+| `routerLinkActive="active"`                                    | `routerLinkActive="df-active" ariaCurrentWhenActive="page"` |
+| Bound `[routerLinkActive]` on a link                           | AI TODO: replace `active` with `df-active` if applied       |
+| `.disabled` + `aria-disabled` + `tabindex="-1"` on a link      | `disabled`                                                  |
+| `a` without a real `href` (`javascript:void(0)`) + `(click)`   | AI TODO: should become `button[dfListGroupItem]`            |
+| `(click)` or `role="button"` on `li` / `div`                   | AI TODO: `button[dfListGroupItem]` inside the row           |
+| `.list-group-item-action` on a static element                  | Static item, class dropped                                  |
+| `d-flex` title / `small` secondary text, badges aligned at end | Structured item parts                                       |
+
+Behavior changes:
+
+- Button items get `type="button"` by default, so they no longer submit an enclosing form.
+- Active items get `aria-current`: `"true"` on buttons, `"page"` on links. Remove manual `aria-current` bindings.
+- The active class is `df-active`, not `active`.
+- The DOM uses `df-` classes only. Global, DOM or `::ng-deep` overrides on `.list-group*` classes (for example
+  `px-0`, `border-0` or `rounded-0` on items) no longer apply: review them against the Basic and No Border styling and
+  target the new classes.
+- Disabled links leave the tab order and do not navigate.
+
+Visual changes: items are 2px taller (12px block padding), the group clips its items instead of rounding the first
+and last items, and disabled links use the regular separator color.
+
+Not covered (group left unchanged): `role="listbox"` lists, horizontal and numbered variants, and `.list-group` on
+non-list hosts (`mat-tree`, virtual scroll, custom elements). Items with checkbox or radio rows, keyboard handlers or
+contextual colors (`list-group-item-*`) stay legacy inside a migrated group. The legacy `.list-group*` styles stay
+available in `@design-factory/styles`.
+
 ## Notes
 
 - A label on a role-less `div` group is ignored: add `role="group"` with it. `ul` and `ol` groups already have
