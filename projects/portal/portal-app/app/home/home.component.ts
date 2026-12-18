@@ -1,36 +1,39 @@
-import { Component, inject, signal } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
-import { RouterLink } from '@angular/router';
-import { DfWavesOfProgressDirective } from '@design-factory/design-factory/waves';
-import { DfAmadeusLogoComponent } from '@design-factory/design-factory/amadeus-logo';
-import { DfIconButton, DfButton } from '@design-factory/angular/button';
-import { DfIcon } from '@design-factory/angular/icon';
-import { DomSanitizer } from '@angular/platform-browser';
-import { GITHUB_ICON } from '../shared/icons';
+import { Component } from '@angular/core';
+import { HomeAiComponent } from './ai/home-ai.component';
+import { HomeGetStartedComponent } from './get-started/home-get-started.component';
+import { HomeHeroComponent } from './hero/home-hero.component';
+import { HomeLibraryComponent } from './library/home-library.component';
+import { HomeShowcaseComponent } from './showcase/home-showcase.component';
+import { HomeStandardsComponent } from './standards/home-standards.component';
 
 @Component({
   selector: 'df-demo-home',
-  templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss'],
+  template: `
+    <df-demo-home-hero />
+    <df-demo-home-library />
+    <df-demo-home-ai />
+    <df-demo-home-standards />
+    <df-demo-home-showcase />
+    <df-demo-home-get-started />
+  `,
+  styles: `
+    /* The page stops growing at the 1440px width of the design and stays centered on wider screens */
+    :host {
+      display: block;
+      width: 100%;
+      max-width: 90rem;
+      margin-inline: auto;
+      color: var(--df-color-primary-soft-default-foreground);
+      background-color: var(--df-color-inert-neutral-main-pageBackground);
+    }
+  `,
   imports: [
-    RouterLink,
-    NgOptimizedImage,
-    RouterLink,
-    DfWavesOfProgressDirective,
-    DfAmadeusLogoComponent,
-    DfIconButton,
-    DfButton,
-    DfIcon
+    HomeHeroComponent,
+    HomeLibraryComponent,
+    HomeAiComponent,
+    HomeStandardsComponent,
+    HomeShowcaseComponent,
+    HomeGetStartedComponent
   ]
 })
-export default class HomeComponent {
-  readonly numberOfSquares = 14;
-  readonly squares = Array.from(Array(this.numberOfSquares), (_, i) => i + 1);
-  readonly animationPlaying = signal(true);
-
-  private readonly githubSvg = inject(DomSanitizer).bypassSecurityTrustHtml(GITHUB_ICON);
-
-  toggleAnimation() {
-    this.animationPlaying.update((v) => !v);
-  }
-}
+export default class HomeComponent {}
