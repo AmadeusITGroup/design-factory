@@ -79,6 +79,8 @@ example an icon. A `df-list-group-item-trailing` placed after it is the trailing
 counters. Inside the content, `df-list-group-item-title` holds the primary text and `df-list-group-item-description`
 the smaller, muted secondary text. Without a content part, an item stays a plain block, so inline text is unaffected.
 
+Trailing content aligns to the top by default. Add `centered` to `df-list-group-item-trailing` to center it vertically.
+
 ```html
 <div dfListGroup role="group" aria-label="Endpoints">
   @for (endpoint of endpoints(); track endpoint.id) {
@@ -105,7 +107,7 @@ actions is a static item holding separate controls in its trailing slot.
       <df-list-group-item-title>{{ auditor.name }}</df-list-group-item-title>
       <df-list-group-item-description>{{ auditor.role }}</df-list-group-item-description>
     </df-list-group-item-content>
-    <df-list-group-item-trailing>
+    <df-list-group-item-trailing centered>
       {{ auditor.lastUpdated | date }}
       <button dfIconButton appearance="text" [attr.aria-label]="'Remove ' + auditor.name" (click)="remove(auditor)">
         <df-icon class="fa-light fa-trash" />
@@ -122,15 +124,16 @@ heading inside its title, but button and link items only accept phrasing content
 
 ### API reference
 
-| Selector                                                                                                                  | Inputs                           | Events / methods |
-| ------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ---------------- |
-| `ul[dfListGroup]`, `ol[dfListGroup]`, `div[dfListGroup]`                                                                  | `borderless`                     | None             |
-| `li[dfListGroupItem]`, `div[dfListGroupItem]`                                                                             | None                             | None             |
-| `button[dfListGroupItem]`                                                                                                 | `active`, `type`, `disabled`     | Native `(click)` |
-| `a[dfListGroupItem]`                                                                                                      | `active`, `disabled`, `tabindex` | Native link      |
-| `df-list-group-item-content`, `df-list-group-item-title`, `df-list-group-item-description`, `df-list-group-item-trailing` | None                             | None             |
+| Selector                                                                                   | Inputs                           | Events / methods |
+| ------------------------------------------------------------------------------------------ | -------------------------------- | ---------------- |
+| `ul[dfListGroup]`, `ol[dfListGroup]`, `div[dfListGroup]`                                   | `borderless`                     | None             |
+| `li[dfListGroupItem]`, `div[dfListGroupItem]`                                              | None                             | None             |
+| `button[dfListGroupItem]`                                                                  | `active`, `type`, `disabled`     | Native `(click)` |
+| `a[dfListGroupItem]`                                                                       | `active`, `disabled`, `tabindex` | Native link      |
+| `df-list-group-item-content`, `df-list-group-item-title`, `df-list-group-item-description` | None                             | None             |
+| `df-list-group-item-trailing`                                                              | `centered`                       | None             |
 
-`borderless`, `active` and `disabled` default to `false`, and `type` defaults to `'button'`. The classes are
+`borderless`, `active`, `disabled` and `centered` default to `false`, and `type` defaults to `'button'`. The classes are
 `DfListGroup`, `DfListGroupItem`, `DfListGroupItemButton`, `DfListGroupItemLink`, `DfListGroupItemContent`,
 `DfListGroupItemTitle`, `DfListGroupItemDescription` and `DfListGroupItemTrailing`. Import only the parts you use.
 

@@ -80,6 +80,9 @@ technologies.
 A row with its own actions is a static item with separate controls in its trailing slot. Give each icon button an
 `aria-label` that names its row.
 
+The trailing slot is top-aligned by default. Add `centered` to `<df-list-group-item-trailing>` to vertically center
+the slot within the row.
+
 <df-md-alert type="warning">Do not put interactive elements (buttons, links, inputs...) inside a button item.</df-md-alert>
 
 <df-demo-list-actions-wrapped layout="compact"></df-demo-list-actions-wrapped>
