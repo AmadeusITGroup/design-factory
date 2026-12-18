@@ -35,6 +35,11 @@
     "importFile": "./df-demo-a2ui-toggle"
   },
   {
+    "tag": "df-demo-a2ui-tag",
+    "importName": "DfA2uiDemoTag",
+    "importFile": "./df-demo-a2ui-tag"
+  },
+  {
     "tag": "df-demo-a2ui-standalone-catalog-link",
     "importName": "DfA2uiStandaloneCatalogLink",
     "importFile": "./df-a2ui-standalone-catalog-link"
