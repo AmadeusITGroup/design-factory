@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img url="/assets/img/components/topnav/overview/topnav.webp" darkurl="/assets/img/components/topnav/overview/topnav_dark.webp" alt="Overview of the TopNav" widthpx="1328" heightpx="400" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/topnav/overview/topnav.webp" darkurl="/assets/img/components/topnav/overview/topnav_dark.webp" alt="Overview of the TopNav" widthpx="2528" heightpx="672" widthpct="100"></df-md-img>
 
 TopNav provides persistent access to **product identity**, **first level navigation**, and **global actions** such as **search**, **profile**, **notifications**, and **tenant selection**.
 

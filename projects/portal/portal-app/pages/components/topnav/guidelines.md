@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img url="/assets/img/components/topnav/guidelines/anatomy_light.webp" darkurl="/assets/img/components/topnav/guidelines/anatomy_dark.webp" alt="TopNav anatomy" widthpx="1264" heightpx="272" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/topnav/guidelines/anatomy_light.webp" darkurl="/assets/img/components/topnav/guidelines/anatomy_dark.webp" alt="TopNav anatomy" widthpx="2528" heightpx="576" widthpct="100"></df-md-img>
 <df-md-caption>TopNav anatomy</df-md-caption>
 
 The TopNav is structured around four areas.
@@ -53,21 +53,21 @@ TopNav has three main variants based on first level navigation density.
 
 ## No items
 
-<df-md-img url="/assets/img/components/topnav/guidelines/no_items_light.webp" darkurl="/assets/img/components/topnav/guidelines/no_items_dark.webp" alt="TopNav with no menu items" widthpx="1264" heightpx="104" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/topnav/guidelines/no_items_light.webp" darkurl="/assets/img/components/topnav/guidelines/no_items_dark.webp" alt="TopNav with no menu items" widthpx="2528" heightpx="240" widthpct="100"></df-md-img>
 <df-md-caption>No items</df-md-caption>
 
 Use this variant when navigation happens through landing flows or when global actions are the primary goal.
 
 ## 1 to 5 items
 
-<df-md-img url="/assets/img/components/topnav/guidelines/one_to_five_items_light.webp" darkurl="/assets/img/components/topnav/guidelines/one_to_five_items_dark.webp" alt="TopNav with 1 to 5 menu items" widthpx="1264" heightpx="104" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/topnav/guidelines/one_to_five_items_light.webp" darkurl="/assets/img/components/topnav/guidelines/one_to_five_items_dark.webp" alt="TopNav with 1 to 5 menu items" widthpx="2528" heightpx="240" widthpct="100"></df-md-img>
 <df-md-caption>1 to 5 items</df-md-caption>
 
 Use this as the default variant. It balances strong navigation visibility with enough room for global actions.
 
 ## More than 5 items
 
-<df-md-img url="/assets/img/components/topnav/guidelines/more_than_five_items_light.webp" darkurl="/assets/img/components/topnav/guidelines/more_than_five_items_dark.webp" alt="TopNav with more than 5 menu items" widthpx="1264" heightpx="160" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/topnav/guidelines/more_than_five_items_light.webp" darkurl="/assets/img/components/topnav/guidelines/more_than_five_items_dark.webp" alt="TopNav with more than 5 menu items" widthpx="2528" heightpx="352" widthpct="100"></df-md-img>
 <df-md-caption>More than 5 items</df-md-caption>
 
 Use the two row superheader when first level navigation has more than five critical destinations that must remain visible.
@@ -95,20 +95,20 @@ Other variants combine environment banners and dropdown capabilities to support 
 
 ## Environment banner variants
 
-<df-md-img url="/assets/img/components/topnav/guidelines/no_items_with_env_banner_light.webp" darkurl="/assets/img/components/topnav/guidelines/no_items_with_env_banner_dark.webp" alt="TopNav no items with environment banner" widthpx="1264" heightpx="122" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/topnav/guidelines/no_items_with_env_banner_light.webp" darkurl="/assets/img/components/topnav/guidelines/no_items_with_env_banner_dark.webp" alt="TopNav no items with environment banner" widthpx="2528" heightpx="276" widthpct="100"></df-md-img>
 <df-md-caption>No items with environment banner</df-md-caption>
 
-<df-md-img url="/assets/img/components/topnav/guidelines/one_to_five_items_with_env_banner_light.webp" darkurl="/assets/img/components/topnav/guidelines/one_to_five_items_with_env_banner_dark.webp" alt="TopNav 1 to 5 items with environment banner" widthpx="1264" heightpx="122" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/topnav/guidelines/one_to_five_items_with_env_banner_light.webp" darkurl="/assets/img/components/topnav/guidelines/one_to_five_items_with_env_banner_dark.webp" alt="TopNav 1 to 5 items with environment banner" widthpx="2528" heightpx="276" widthpct="100"></df-md-img>
 <df-md-caption>1 to 5 items with environment banner</df-md-caption>
 
 Use an environment banner when users must stay aware of environment or context, for example production versus test, or when they switch between tenant contexts.
 
 ## Dropdown variants
 
-<df-md-img url="/assets/img/components/topnav/guidelines/one_to_five_items_with_dropdown_light.webp" darkurl="/assets/img/components/topnav/guidelines/one_to_five_items_with_dropdown_dark.webp" alt="TopNav 1 to 5 items with dropdown" widthpx="1264" heightpx="230" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/topnav/guidelines/one_to_five_items_with_dropdown_light.webp" darkurl="/assets/img/components/topnav/guidelines/one_to_five_items_with_dropdown_dark.webp" alt="TopNav 1 to 5 items with dropdown" widthpx="2528" heightpx="468" widthpct="100"></df-md-img>
 <df-md-caption>1 to 5 items with dropdown</df-md-caption>
 
-<df-md-img url="/assets/img/components/topnav/guidelines/more_than_five_items_with_dropdown_light.webp" darkurl="/assets/img/components/topnav/guidelines/more_than_five_items_with_dropdown_dark.webp" alt="TopNav more than 5 items with dropdown" widthpx="1264" heightpx="286" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/topnav/guidelines/more_than_five_items_with_dropdown_light.webp" darkurl="/assets/img/components/topnav/guidelines/more_than_five_items_with_dropdown_dark.webp" alt="TopNav more than 5 items with dropdown" widthpx="2528" heightpx="578" widthpct="100"></df-md-img>
 <df-md-caption>More than 5 items with dropdown</df-md-caption>
 
 Use dropdowns only when grouped destinations are genuinely related and users can predict the group content from the trigger label. If a SideNav is already present, keep the hierarchy there to avoid two competing navigation models.
@@ -138,7 +138,7 @@ TopNav is the primary component of the Amadeus navigation pattern. Keep first le
 
 # Icons and actions
 
-<df-md-img url="/assets/img/components/topnav/guidelines/icons_actions_user_profile_light.webp" darkurl="/assets/img/components/topnav/guidelines/icons_actions_user_profile_dark.webp" alt="TopNav action area" widthpx="1264" heightpx="167" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/topnav/guidelines/icons_actions_user_profile_light.webp" darkurl="/assets/img/components/topnav/guidelines/icons_actions_user_profile_dark.webp" alt="TopNav action area" widthpx="2528" heightpx="240" widthpct="100"></df-md-img>
 <df-md-caption>Example of the TopNav global action area</df-md-caption>
 
 Global actions support high frequency cross product tasks:
@@ -159,7 +159,7 @@ Guidance:
 
 # Interactions
 
-<df-md-img url="/assets/img/components/topnav/guidelines/topnav_sidenav_mobile_interaction_light.webp" darkurl="/assets/img/components/topnav/guidelines/topnav_sidenav_mobile_interaction_dark.webp" alt="TopNav and SideNav mobile interaction" widthpx="1264" heightpx="721" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/topnav/guidelines/topnav_sidenav_mobile_interaction_light.webp" darkurl="/assets/img/components/topnav/guidelines/topnav_sidenav_mobile_interaction_dark.webp" alt="TopNav and SideNav mobile interaction" widthpx="1664" heightpx="892" widthpct="100"></df-md-img>
 <df-md-caption>Mobile interaction: hamburger to close icon and slide-in navigation panel</df-md-caption>
 
 On mobile, selecting the hamburger control morphs the icon into a close icon while the navigation panel slides from left to right. This panel should open with synchronized timing between icon and panel transitions.

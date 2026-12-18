@@ -16,7 +16,7 @@ A button group is built from a set of button instances sharing a common containe
 
 ## Basic
 
-<df-md-img url="/assets/img/components/buttongroup/guidelines/basic_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/basic_dark.webp" alt="Button Group basic variant" widthpx="845" heightpx="196" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/buttongroup/guidelines/basic_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/basic_dark.webp" alt="Button Group basic variant" widthpx="615" heightpx="100" widthpct="100"></df-md-img>
 
 Basic groups a primary action (solid) with secondary actions (outline) in a shared container. The actions are independent, clicking one does not affect the others.
 
@@ -37,7 +37,7 @@ Use it to **surface a set of related actions with a clear hierarchy between the 
 
 ## With dropdown
 
-<df-md-img url="/assets/img/components/buttongroup/guidelines/with_dropdown_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/with_dropdown_dark.webp" alt="Button Group with dropdown variant" widthpx="845" heightpx="196" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/buttongroup/guidelines/with_dropdown_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/with_dropdown_dark.webp" alt="Button Group with dropdown variant" widthpx="629" heightpx="100" widthpct="100"></df-md-img>
 
 With dropdown extends the Basic configuration by replacing the last button with a Dropdown, allowing overflow or less frequent actions to be tucked away.
 
@@ -62,7 +62,7 @@ With dropdown extends the Basic configuration by replacing the last button with 
 
 ## Checkbox group
 
-<df-md-img url="/assets/img/components/buttongroup/guidelines/checkbox_group_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/checkbox_group_dark.webp" alt="Button Group checkbox variant" widthpx="845" heightpx="196" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/buttongroup/guidelines/checkbox_group_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/checkbox_group_dark.webp" alt="Button Group checkbox variant" widthpx="615" heightpx="100" widthpct="100"></df-md-img>
 
 Checkbox group **allows multiple buttons to be active simultaneously**. All buttons use the solid appearance, and each active state is independent of the others.
 
@@ -83,7 +83,7 @@ Use it for multi-select filter surfaces or any context where more than one optio
 
 ## Radio button group
 
-<df-md-img url="/assets/img/components/buttongroup/guidelines/radio_group_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/radio_group_dark.webp" alt="Button Group radio variant" widthpx="845" heightpx="196" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/buttongroup/guidelines/radio_group_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/radio_group_dark.webp" alt="Button Group radio variant" widthpx="615" heightpx="100" widthpct="100"></df-md-img>
 
 Radio button group **presents a set of mutually exclusive options - only one can be active at a time**. All buttons use the solid appearance, with the active button visually emphasized against the others.
 
@@ -104,7 +104,7 @@ Use it wherever a single-select choice belongs in-context, such as view toggles,
 
 ## Orientation
 
-<df-md-img url="/assets/img/components/buttongroup/guidelines/orientation_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/orientation_dark.webp" alt="Button Group orientation variants" widthpx="845" heightpx="336" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/buttongroup/guidelines/orientation_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/orientation_dark.webp" alt="Button Group orientation variants" widthpx="214" heightpx="240" widthpct="100"></df-md-img>
 
 Button groups are horizontal by default, placing buttons in a row. Use the vertical orientation **when the group appears in a narrow layout**, or when label length would make the horizontal variant too wide for its container.
 
@@ -135,7 +135,7 @@ However for radio buttons, as the Design Factory manages the state of radio butt
 
 </df-md-alert>
 
-<df-md-img url="/assets/img/components/buttongroup/guidelines/spaced_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/spaced_dark.webp" alt="Button Group spaced variant" widthpx="845" heightpx="196" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/buttongroup/guidelines/spaced_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/spaced_dark.webp" alt="Button Group spaced variant" widthpx="544" heightpx="100" widthpct="100"></df-md-img>
 
 The Spaced Button Group arranges individual buttons in a horizontal row with consistent gaps between them. Unlike joined button groups, each button remains visually distinct with its own border, providing clear separation between options.
 
@@ -159,7 +159,7 @@ Use it **when each option is independently actionable or selectable**, and no sh
 
 # Sizes
 
-<df-md-img url="/assets/img/components/buttongroup/guidelines/sizes_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/sizes_dark.webp" alt="Button Group size variants" widthpx="845" heightpx="322" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/buttongroup/guidelines/sizes_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/sizes_dark.webp" alt="Button Group size variants" widthpx="705" heightpx="226" widthpct="100"></df-md-img>
 
 Button groups are available in three sizes that inherit directly from the Button component: Small, Medium (default), and Large.
 
