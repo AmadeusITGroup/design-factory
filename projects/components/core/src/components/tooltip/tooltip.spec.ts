@@ -1,5 +1,6 @@
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, expectTypeOf, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import { autoPlacements, type Placement } from '../../services/positioning';
 import { createTooltip } from './tooltip';
 
 const DEBOUNCE_DELAY = 200;
@@ -80,7 +81,8 @@ describe(`Tooltip`, () => {
 
   test('should create tooltip with a default state', () => {
     const tooltip = createTooltip();
-    expect(tooltip.state$()).toEqual({
+    const state = tooltip.state$();
+    expect(state).toEqual({
       animated: true,
       content: '',
       disabled: false,
@@ -89,6 +91,8 @@ describe(`Tooltip`, () => {
       visible: false,
       hidden: true
     });
+    expect(state.placement).toBe(autoPlacements);
+    expectTypeOf(state.placement).toEqualTypeOf<readonly Placement[]>();
   });
 
   test('should update content and size when patched', () => {

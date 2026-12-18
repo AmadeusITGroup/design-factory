@@ -52,7 +52,7 @@ interface PopoverCommonPropsAndState {
   /**
    * Preferred placements for the popover.
    */
-  placement: Placement[];
+  placement: readonly Placement[];
 
   /**
    * Element that contains the popover window.

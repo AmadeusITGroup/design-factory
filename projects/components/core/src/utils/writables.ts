@@ -157,21 +157,23 @@ export const typeHTMLElementOrNull: PickRequired<
   equal: Object.is
 };
 
+const arrayEqual = (a: readonly any[], b: readonly any[]): boolean => {
+  if (a === b) {
+    return true;
+  } else {
+    if (a?.length !== b?.length) {
+      return false;
+    }
+    return a.every((val, index) => val === b[index]);
+  }
+};
+
 /**
  * A writable object with default options for handling arrays.
  */
 export const typeArray: PickRequired<WritableWithDefaultOptions<any[]>, 'normalizeValue' | 'equal'> = {
   normalizeValue: testToNormalizeValue(isArray),
-  equal: (a, b) => {
-    if (a === b) {
-      return true;
-    } else {
-      if (a?.length !== b?.length) {
-        return false;
-      }
-      return a.every((val, index) => val === b[index]);
-    }
-  }
+  equal: arrayEqual
 };
 
 /**
@@ -197,11 +199,11 @@ export function createTypeEnum<T>(enumList: T[]): PickRequired<WritableWithDefau
  * @template T - The string literal union type of valid items.
  * @param normalizeItem - A function that validates and normalizes a single item string
  *                        into one or more `T` values, or returns `INVALID_VALUE` if invalid.
- * @returns A `WritableWithDefaultOptions` that normalizes `T[] | string` into `T[]`.
+ * @returns A `WritableWithDefaultOptions` that normalizes `readonly T[] | string` into `readonly T[]`.
  */
 export function createTypeStringSpacedArray<T>(
-  normalizeItem: (value: string) => T | T[] | typeof INVALID_VALUE
-): PickRequired<WritableWithDefaultOptions<T[]>, 'normalizeValue' | 'equal'> {
+  normalizeItem: (value: string) => T | readonly T[] | typeof INVALID_VALUE
+): PickRequired<WritableWithDefaultOptions<readonly T[]>, 'normalizeValue' | 'equal'> {
   return {
     normalizeValue: (value) => {
       const trimmed = isString(value) ? value.trim() : undefined;
@@ -218,11 +220,11 @@ export function createTypeStringSpacedArray<T>(
         } else if (isArray(normalized)) {
           result.push(...normalized);
         } else {
-          result.push(normalized);
+          result.push(normalized as T);
         }
       }
       return result;
     },
-    equal: typeArray.equal
+    equal: arrayEqual
   };
 }

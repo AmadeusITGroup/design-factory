@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { beforeEach, describe, expect, expectTypeOf, test, vi } from 'vitest';
+import { INVALID_VALUE } from '../types';
 import {
   autoPlacements,
   createPositioning,
@@ -7,6 +8,26 @@ import {
   verticalPlacements
 } from './positioning';
 import type { Placement, PositioningProps } from './positioning';
+
+describe('shared placement constants', () => {
+  test('exposes readonly placement constants', () => {
+    expectTypeOf(autoPlacements).toEqualTypeOf<readonly Placement[]>();
+    expectTypeOf(verticalPlacements).toEqualTypeOf<readonly Placement[]>();
+    expectTypeOf(horizontalPlacements).toEqualTypeOf<readonly Placement[]>();
+    expectTypeOf<PositioningProps['placement']>().toEqualTypeOf<readonly Placement[]>();
+  });
+
+  test.each([
+    ['auto', autoPlacements],
+    ['vertical', verticalPlacements],
+    ['horizontal', horizontalPlacements]
+  ] as const)('normalizes %s into a fresh readonly array', (shortcut, constant) => {
+    const value = typePlacementWithShortcutsArray.normalizeValue(shortcut);
+    expect(value).toEqual(constant);
+    expect(value).not.toBe(constant);
+    expectTypeOf(value).toEqualTypeOf<readonly Placement[] | typeof INVALID_VALUE>();
+  });
+});
 
 describe('Positioning service', () => {
   let testArea: HTMLElement;

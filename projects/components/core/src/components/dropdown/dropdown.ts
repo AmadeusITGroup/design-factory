@@ -65,7 +65,7 @@ export interface DropdownProps extends DropdownCommonPropsAndState {
    *
    * @defaultValue `['bottom-start', 'bottom-end', 'top-start', 'top-end']`
    */
-  placement: Placement[];
+  placement: readonly Placement[];
 
   /**
    * Which element should contain the dropdown menu DOM element.

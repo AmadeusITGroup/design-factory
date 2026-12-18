@@ -45,7 +45,7 @@ export type DfPopoverPlacement = PlacementWithShortcuts;
  *
  * @since 22.1
  */
-export type DfPopoverPlacementArray = DfPopoverPlacement[] | `${DfPopoverPlacement}${string}`;
+export type DfPopoverPlacementArray = readonly DfPopoverPlacement[] | `${DfPopoverPlacement}${string}`;
 
 /**
  * Available popover sizes.

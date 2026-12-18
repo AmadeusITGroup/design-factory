@@ -37,14 +37,14 @@ export type TooltipPlacement = PlacementWithShortcuts;
 /**
  * Default tooltip placements, in order of preference (vertical first, then horizontal).
  */
-export const defaultPlacement: Placement[] = autoPlacements;
+export const defaultPlacement: readonly Placement[] = autoPlacements;
 
 /**
  * Validator for the tooltip `placement` prop. Normalizes a space-separated string or array of placements, expanding the
  * `'auto'`, `'vertical'` and `'horizontal'` shortcuts to their respective placement lists.
  */
 export const tooltipPlacementValidator: PickRequired<
-  WritableWithDefaultOptions<Placement[]>,
+  WritableWithDefaultOptions<readonly Placement[]>,
   'normalizeValue' | 'equal'
 > = typePlacementWithShortcutsArray;
 
@@ -74,7 +74,7 @@ export interface TooltipCommonPropsAndState {
   /**
    * List of placements, in order of preference. The first valid placement will be used.
    */
-  placement: Placement[];
+  placement: readonly Placement[];
 }
 
 export interface TooltipState extends TooltipCommonPropsAndState {

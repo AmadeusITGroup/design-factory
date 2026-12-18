@@ -79,7 +79,7 @@ export const typePlacement: PickRequired<WritableWithDefaultOptions<Placement>, 
  * Normalizes an array of placements, allowing the input to be either a space-separated string or an array of strings.
  */
 export const typePlacementArray: PickRequired<
-  WritableWithDefaultOptions<Placement[]>,
+  WritableWithDefaultOptions<readonly Placement[]>,
   'normalizeValue' | 'equal'
 > = createTypeStringSpacedArray(typePlacement.normalizeValue);
 
@@ -99,19 +99,33 @@ export type PlacementWithShortcuts = Placement | 'auto' | 'vertical' | 'horizont
  * Placements used by the `'vertical'` shortcut, in order of preference.
  * @since 22.1
  */
-export const verticalPlacements: Placement[] = ['top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end'];
+export const verticalPlacements: readonly Placement[] = [
+  'top',
+  'top-start',
+  'top-end',
+  'bottom',
+  'bottom-start',
+  'bottom-end'
+];
 
 /**
  * Placements used by the `'horizontal'` shortcut, in order of preference.
  * @since 22.1
  */
-export const horizontalPlacements: Placement[] = ['end', 'end-end', 'end-start', 'start', 'start-end', 'start-start'];
+export const horizontalPlacements: readonly Placement[] = [
+  'end',
+  'end-end',
+  'end-start',
+  'start',
+  'start-end',
+  'start-start'
+];
 
 /**
  * Default placements, in order of preference (vertical first, then horizontal).
  * @since 22.1
  */
-export const autoPlacements: Placement[] = [...verticalPlacements, ...horizontalPlacements];
+export const autoPlacements: readonly Placement[] = [...verticalPlacements, ...horizontalPlacements];
 
 /**
  * Normalizes an array of placements, expanding the `'auto'`, `'vertical'` and `'horizontal'` shortcuts to their
@@ -119,7 +133,7 @@ export const autoPlacements: Placement[] = [...verticalPlacements, ...horizontal
  * @since 22.1
  */
 export const typePlacementWithShortcutsArray: PickRequired<
-  WritableWithDefaultOptions<Placement[]>,
+  WritableWithDefaultOptions<readonly Placement[]>,
   'normalizeValue' | 'equal'
 > = createTypeStringSpacedArray((placement) => {
   if (placement === 'auto') {
@@ -144,7 +158,7 @@ export interface PositioningProps {
    * Placements starting with `start` or `end` are automatically converted to `left`/`right`
    * based on the text direction (LTR or RTL) of the reference element.
    */
-  placement: Placement[];
+  placement: readonly Placement[];
 
   /**
    * The distance in pixels between the reference and floating elements. This offset is applied along the main axis of the placement.
