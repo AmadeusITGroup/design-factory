@@ -34,6 +34,7 @@ The catalog renders the components below with Design Factory components. An over
 | --- | --- | --- |
 | `Accordion` | DF-only extension | `df-accordion` |
 | `Alert` | DF-only extension | `df-alert` |
+| `Badge` | DF-only extension | `df-badge` |
 | `Card` | DF renderer overriding the basic component | `df-card` |
 | `Divider` | DF renderer overriding the basic component | `df-separator` |
 | `Toggle` | DF-only extension | `df-toggle` |

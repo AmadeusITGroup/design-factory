@@ -1002,6 +1002,65 @@
         "title"
       ]
     },
+    "Badge": {
+      "type": "object",
+      "description": "Use Badge to show a short, read-only status, count, or label attached to nearby content, such as New, Beta, a notification count, or a category marker. Choose it for a compact non-interactive indicator. Do not use it for actions, dismissible messages, or removable filters; use Button, Alert, or Tag instead.",
+      "properties": {
+        "component": {
+          "const": "Badge"
+        },
+        "text": {
+          "$ref": "#/$defs/DynamicString",
+          "description": "Required short label shown inside the badge. Keep it to a word or two."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "success",
+            "info",
+            "warning",
+            "danger",
+            "neutral",
+            "tip",
+            "chromatic1",
+            "chromatic2",
+            "white"
+          ],
+          "default": "info",
+          "description": "Semantic color. Use success for positive status, danger for errors, warning for risks, info or neutral for neutral labels, and the chromatic variants for categorical colors. Use white only on dark or image backgrounds."
+        },
+        "appearance": {
+          "type": "string",
+          "enum": [
+            "solid",
+            "dot"
+          ],
+          "default": "solid",
+          "description": "Visual style. Use solid for a filled badge. Use dot only for dynamic states such as Active, Pending or Failed, never for categorization or metadata."
+        },
+        "iconClass": {
+          "type": "string",
+          "description": "Optional Font Awesome classes of a decorative leading icon, for example fa-light fa-minus-octagon. The text still carries the meaning."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md",
+          "description": "Visual size. Use md by default, sm in dense layouts, and lg when the badge is prominent."
+        },
+        "weight": {
+          "$ref": "#/$defs/Weight"
+        }
+      },
+      "required": [
+        "component",
+        "text"
+      ]
+    },
     "Toggle": {
       "type": "object",
       "description": "Use Toggle for an immediate on/off setting that takes effect at once, such as enabling notifications, dark mode, or a feature flag. Choose it when the choice is binary and applies instantly. Do not use it for choices that need a submit step (use a checkbox), for mutually exclusive options (use radios), or for actions (use Button).",
@@ -2021,6 +2080,9 @@
         },
         {
           "$ref": "#/components/Alert"
+        },
+        {
+          "$ref": "#/components/Badge"
         },
         {
           "$ref": "#/components/Toggle"
