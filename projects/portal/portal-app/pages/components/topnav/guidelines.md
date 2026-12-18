@@ -138,7 +138,7 @@ TopNav is the primary component of the Amadeus navigation pattern. Keep first le
 
 # Icons and actions
 
-<df-md-img url="/assets/img/components/topnav/guidelines/icons_actions_user_profile_light.webp" darkurl="/assets/img/components/topnav/guidelines/icons_actions_user_profile_dark.webp" alt="TopNav action area" widthpx="2528" heightpx="240" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/topnav/guidelines/icons_actions_user_profile_light.webp" darkurl="/assets/img/components/topnav/guidelines/icons_actions_user_profile_dark.webp" alt="TopNav action area" widthpx="2528" heightpx="356" widthpct="100"></df-md-img>
 <df-md-caption>Example of the TopNav global action area</df-md-caption>
 
 Global actions support high frequency cross product tasks:
