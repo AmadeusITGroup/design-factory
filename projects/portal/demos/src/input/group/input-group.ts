@@ -1,4 +1,4 @@
-import { Component, inject, signal, ViewEncapsulation } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { COUNTRIES } from './option-countries';
 import { DfIconButton } from '@design-factory/angular/button';
 import { DfIcon } from '@design-factory/angular/icon';
@@ -11,8 +11,7 @@ import {
   DfInputGroup,
   DfNumberInput
 } from '@design-factory/angular/input';
-import { DfDropdown, DfDropdownItemButton, DfDropdownToggle } from '@design-factory/angular/dropdown';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DfSelect, DfSelectOptionTemplate, DfSelectValueTemplate } from '@design-factory/angular/select';
 
 @Component({
   selector: 'df-demo-input-group',
@@ -21,23 +20,24 @@ import { DomSanitizer } from '@angular/platform-browser';
     DfAddonEnd,
     DfAddonStart,
     DfAddonText,
-    DfDropdown,
-    DfDropdownItemButton,
-    DfDropdownToggle,
     DfIcon,
     DfIconButton,
     DfInput,
     DfInputClear,
     DfInputGroup,
-    DfNumberInput
+    DfNumberInput,
+    DfSelect,
+    DfSelectOptionTemplate,
+    DfSelectValueTemplate
   ],
   styles: `
-    .flag svg {
-      width: 1.875rem;
-      height: 1.25rem;
+    .flag {
+      width: 1.5rem;
+      height: 1rem;
+      outline: 1px solid var(--df-color-inert-neutral-main-border);
+      outline-offset: -1px;
     }
-  `,
-  encapsulation: ViewEncapsulation.None
+  `
 })
 export class DfDemoInputGroup {
   readonly search = signal('London');
@@ -45,7 +45,9 @@ export class DfDemoInputGroup {
   readonly price = signal<number | null>(null);
   readonly phone = signal('');
 
-  readonly countries = COUNTRIES;
-  readonly selectedCountry = signal(this.countries[0]);
-  readonly domSanitizer = inject(DomSanitizer);
+  readonly countries = COUNTRIES.map((country) => ({
+    value: { name: country.name, code: country.code, flag: `data:image/svg+xml,${encodeURIComponent(country.flag)}` },
+    label: `${country.name} (${country.code})`
+  }));
+  readonly country = signal(this.countries.find(({ value }) => value.code === '+33')?.value ?? null);
 }
