@@ -10,7 +10,7 @@ import { primaryOutletData, routerUrl, siblings } from '../router-utils';
 import type { FrontmatterMetadata } from '../types';
 import { HeaderComponent } from './header.component';
 import { createTableOfContent } from './table-of-content';
-import { MdImg } from '@design-factory/df-portal-common/tags/df-md-img';
+import { MdImg } from '../../md-components/df-md-img';
 import { DfButton } from '@design-factory/angular/button';
 import { DfDropdown, DfDropdownItemLink, DfDropdownToggle } from '@design-factory/angular/dropdown';
 import { DfSeparator } from '@design-factory/angular/separator';

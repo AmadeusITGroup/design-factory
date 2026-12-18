@@ -24,8 +24,6 @@ export default defineConfig(
       '**/*.gen.tsx',
       '**/.react-router/**',
       '**/*.gen',
-      'projects/portal/common/tags/**',
-      'projects/portal/demos/tags/**',
       'projects/portal/portal-app/api-docs.ts',
       'eslint.config.js',
       'scripts/**',
