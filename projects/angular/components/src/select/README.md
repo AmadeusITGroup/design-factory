@@ -51,6 +51,7 @@ selectedCities: string[] = [];
 | `placeholder`          | `string`                      | No text                               | Displayed when no model value matches an available option.                                |
 | `clearable`            | `boolean`                     | `false`                               | Shows Clear for a non-empty model while editable.                                         |
 | `container`            | `'body' \| null`              | `null`                                | Renders inline by default; `'body'` escapes clipping via the body or closest open dialog. |
+| `popupWidth`           | `'trigger' \| 'content'`      | `'trigger'`                           | `'content'` lets the popup grow past the trigger width to fit its options.                |
 | `disabled`             | `boolean`                     | `false`                               | Removes tab stops and prevents user changes.                                              |
 | `readonly`             | `boolean`                     | `false`                               | Keeps the combobox focusable but prevents opening, clearing and selection changes.        |
 | `size`                 | `'sm' \| 'md' \| 'lg'`        | Parent form field's size, else `'md'` | Explicit values override inherited sizing.                                                |
@@ -322,6 +323,8 @@ and conjunctions. Keep the document language consistent with the locale for scre
   In `DfModal`, this lets the popup extend beyond the modal surface while staying in the dialog's top layer.
   For custom native dialogs, set `overflow: visible` on the dialog and put scrolling on an inner wrapper
   if the popup should extend past the dialog's edges.
+  With `popupWidth="content"`, it is at least as wide as the trigger and grows to fit its options within the
+  available space.
 - During popup navigation, DOM focus remains on the combobox; `aria-activedescendant` identifies the candidate.
   Navigation does not write the model. Single select commits with Enter/Space and closes; multiple select toggles
   without closing or requiring modifiers. Tab and Escape dismiss without committing the active candidate.
