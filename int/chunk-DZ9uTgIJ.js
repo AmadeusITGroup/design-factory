@@ -1,5 +1,0 @@
-import{t as h}from"./chunk-DWsDx5Sa.js";import{n as _}from"./chunk-RmLCYMEN.js";import{Pa as Nv,Ui as $s,Us as sM,Wo as bd,_i as mr,ms as ib,tc as wN,to as Sv}from"./main-EYOPNORK.js";var r=class a{constructor(){this.f1=`Multiline`;this.f2=`/components/input`;this.f3=`DF v22.1`;this.f4=`migrate-input`;this.f5=`CSS class-based`}static{this.ɵfac=function(o){return new(o||a)}}static{this.ɵcmp=sM({type:a,selectors:[[`md-route-components-multiline-deprecated`]],decls:7,vars:5,consts:[[3,`component`,`url`,`deprecated`,`schematic`,`source`]],template:function(o,e){o&1&&($s(0,`df-md-layout-header`),wN(1,`
-`),Nv(2,`df-md-component-migration-alert`,0),wN(3,`
-`),bd(),wN(4,`
-`),Nv(5,`router-outlet`),wN(6,`
-`)),o&2&&(ib(2),Sv(`component`,e.f1)(`url`,e.f2)(`deprecated`,e.f3)(`schematic`,e.f4)(`source`,e.f5))},dependencies:[_,h,mr],encapsulation:2})}};export{r as default};

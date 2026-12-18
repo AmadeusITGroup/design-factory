@@ -1,0 +1,5 @@
+import{t as h}from"./chunk-DVlvbQSJ.js";import{n as _}from"./chunk-CDJBhZE0.js";import{Pa as Nv,Ui as $s,Us as sM,Wo as bd,_i as mr,ms as ib,tc as wN,to as Sv}from"./main-2ZQIN4LY.js";var r=class a{constructor(){this.f1=`Navbar`;this.f2=`TopNav`;this.f3=`/components/topnav`;this.f4=`DF v21.1`;this.f5=`CSS class-based`;this.f6=`DF v23 (January 2027)`}static{this.ɵfac=function(o){return new(o||a)}}static{this.ɵcmp=sM({type:a,selectors:[[`md-route-components-navbar-deprecated`]],decls:7,vars:6,consts:[[3,`component`,`replacement`,`url`,`deprecated`,`source`,`removed`]],template:function(o,e){o&1&&($s(0,`df-md-layout-header`),wN(1,`
+`),Nv(2,`df-md-component-migration-alert`,0),wN(3,`
+`),bd(),wN(4,`
+`),Nv(5,`router-outlet`),wN(6,`
+`)),o&2&&(ib(2),Sv(`component`,e.f1)(`replacement`,e.f2)(`url`,e.f3)(`deprecated`,e.f4)(`source`,e.f5)(`removed`,e.f6))},dependencies:[_,h,mr],encapsulation:2})}};export{r as default};
