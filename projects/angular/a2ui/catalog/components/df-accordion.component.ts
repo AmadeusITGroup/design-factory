@@ -12,8 +12,11 @@ import {
   DfAccordion,
   DfAccordionItem,
   DfAccordionItemBody,
+  DfAccordionItemInteractive,
+  DfAccordionItemInteractiveSection,
   DfAccordionItemTitle
 } from '@design-factory/angular/accordion';
+import { DfButton } from '@design-factory/angular/button';
 import { AccordionApi } from './df-accordion.api';
 import { namedGroupRole } from './df-named-group-role';
 
@@ -26,7 +29,10 @@ type AccordionItem = {
   disabled?: unknown;
   iconClass?: unknown;
   number?: unknown;
+  headerAction?: unknown;
 };
+
+type HeaderAction = { label: string; action: Action };
 
 type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -37,7 +43,10 @@ type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
     DfAccordion,
     DfAccordionItem,
     DfAccordionItemBody,
+    DfAccordionItemInteractive,
+    DfAccordionItemInteractiveSection,
     DfAccordionItemTitle,
+    DfButton,
     ComponentHostComponent
   ],
   template: `
@@ -54,22 +63,51 @@ type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
       [itemHeadingLevel]="itemHeadingLevel()"
     >
       @for (item of items(); track itemId(item, $index); let index = $index) {
-        <df-accordion-item
-          [destroyOnHide]="false"
-          [expanded]="itemExpanded(item)"
-          [disabled]="itemDisabled(item)"
-          [subtitle]="itemSubtitle(item)"
-          [iconClass]="itemIconClass(item)"
-          [number]="itemNumber(item)"
-          (expandedChange)="handleExpandedChange(item, index, $event)"
-        >
-          <ng-template dfAccordionItemTitle>{{ itemTitle(item) }}</ng-template>
-          <ng-template dfAccordionItemBody>
-            @if (itemChild(item); as child) {
-              <a2ui-v09-component-host [componentKey]="child" [surfaceId]="surfaceId()" />
-            }
-          </ng-template>
-        </df-accordion-item>
+        @if (itemHeaderAction(item); as headerAction) {
+          <df-accordion-item-interactive
+            [destroyOnHide]="false"
+            [expanded]="itemExpanded(item)"
+            [disabled]="itemDisabled(item)"
+            [subtitle]="itemSubtitle(item)"
+            [iconClass]="itemIconClass(item)"
+            [number]="itemNumber(item) ?? ''"
+            (expandedChange)="handleExpandedChange(item, index, $event)"
+          >
+            <ng-template dfAccordionItemTitle>{{ itemTitle(item) }}</ng-template>
+            <ng-template dfAccordionItemInteractiveSection>
+              <button
+                dfButton
+                appearance="outline"
+                [disabled]="itemDisabled(item)"
+                (click)="handleHeaderAction(item, index)"
+              >
+                {{ headerAction.label }}
+              </button>
+            </ng-template>
+            <ng-template dfAccordionItemBody>
+              @if (itemChild(item); as child) {
+                <a2ui-v09-component-host [componentKey]="child" [surfaceId]="surfaceId()" />
+              }
+            </ng-template>
+          </df-accordion-item-interactive>
+        } @else {
+          <df-accordion-item
+            [destroyOnHide]="false"
+            [expanded]="itemExpanded(item)"
+            [disabled]="itemDisabled(item)"
+            [subtitle]="itemSubtitle(item)"
+            [iconClass]="itemIconClass(item)"
+            [number]="itemNumber(item)"
+            (expandedChange)="handleExpandedChange(item, index, $event)"
+          >
+            <ng-template dfAccordionItemTitle>{{ itemTitle(item) }}</ng-template>
+            <ng-template dfAccordionItemBody>
+              @if (itemChild(item); as child) {
+                <a2ui-v09-component-host [componentKey]="child" [surfaceId]="surfaceId()" />
+              }
+            </ng-template>
+          </df-accordion-item>
+        }
       }
     </df-accordion>
   `
@@ -124,6 +162,29 @@ export class DfAccordionComponent extends CatalogComponent<typeof AccordionApi> 
 
   itemNumber(item: AccordionItem): string | undefined {
     return this.resolvedText(item.number);
+  }
+
+  itemHeaderAction(item: AccordionItem): HeaderAction | undefined {
+    const headerAction = item.headerAction as Partial<HeaderAction> | undefined;
+    return typeof headerAction?.label === 'string' && headerAction.action ? (headerAction as HeaderAction) : undefined;
+  }
+
+  handleHeaderAction(item: AccordionItem, index: number): void {
+    // The binder turns a nested `action` into an async closure too; the declared action is on `raw`.
+    const rawItem = (this.props()['items']?.raw as AccordionItem[] | undefined)?.[index];
+    const action = (rawItem?.headerAction as Partial<HeaderAction> | undefined)?.action;
+    const surface = this.surface();
+    if (action && surface) {
+      const dataContext = new DataContext(surface, this.dataContextPath());
+      // Only an event carries the item context; a functionCall is forwarded unchanged.
+      const withContext =
+        'event' in action
+          ? {
+              event: { ...action.event, context: { ...(action.event.context ?? {}), itemId: this.itemId(item, index) } }
+            }
+          : action;
+      void surface.dispatchAction(dataContext.resolveAction(withContext), this.componentId());
+    }
   }
 
   handleExpandedChange(item: AccordionItem, index: number, expanded: boolean): void {

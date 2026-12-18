@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { getTestBed, TestBed } from '@angular/core/testing';
 import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
 import { signal } from '@angular/core';
@@ -6,6 +6,7 @@ import { By } from '@angular/platform-browser';
 import { A2uiRendererService, A2UI_RENDERER_CONFIG, SurfaceComponent, type BoundProperty } from '@a2ui/angular';
 import { provideDfA2UI } from '../../provide-df-a2ui';
 import { DfCardComponent } from './df-card.component';
+import { DfCardApi } from './df-card.api';
 
 const TESTBED_INIT_SYMBOL = Symbol.for('@angular/cli/testbed-setup');
 beforeAll(() => {
@@ -260,5 +261,187 @@ describe('DfCardComponent', () => {
     await fixture.whenStable();
 
     expect(fixture.debugElement.query(By.css('a2ui-v09-component-host'))).toBeNull();
+  });
+
+  describe('Interactive variants on a real surface', () => {
+    const CATALOG_ID = 'https://design-factory.amadeus.net/a2ui/catalogs/df/1.0/catalog.json';
+
+    function render(
+      components: Record<string, unknown>[],
+      dataModel: Record<string, unknown> = {},
+      actionHandler = vi.fn()
+    ) {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({ providers: [provideDfA2UI({ actionHandler })] });
+      const service = TestBed.inject(A2uiRendererService);
+      service.processMessages([
+        { version: '1.0', createSurface: { surfaceId: 'cards', catalogId: CATALOG_ID } },
+        { version: '1.0', updateDataModel: { surfaceId: 'cards', path: '/', value: dataModel } },
+        {
+          version: '1.0',
+          updateComponents: {
+            surfaceId: 'cards',
+            components: [
+              {
+                component: 'Column',
+                id: 'root',
+                children: components.filter((c) => c['component'] === 'Card').map((c) => c['id'])
+              },
+              ...components,
+              { component: 'Divider', id: 'body' }
+            ]
+          }
+        }
+      ] as never);
+      const fixture = TestBed.createComponent(SurfaceComponent);
+      fixture.componentRef.setInput('surfaceId', 'cards');
+      const dataModelOf = () => service.surfaceGroup.getSurface('cards')!.dataModel;
+      return { fixture, actionHandler, dataModelOf };
+    }
+
+    it('renders variant button as button[dfCardButton] that fires the action', async () => {
+      const { fixture, actionHandler } = render([
+        {
+          component: 'Card',
+          id: 'c',
+          child: 'body',
+          variant: 'button',
+          title: 'Open the offer',
+          actions: 'x',
+          action: { event: { name: 'openOffer' } }
+        }
+      ]);
+      await fixture.whenStable();
+
+      const button = fixture.nativeElement.querySelector('button[dfCardButton]') as HTMLButtonElement;
+      expect(button).toBeTruthy();
+      expect(button.type).toBe('button');
+      // DF guidelines: no interactive content inside a clickable card, so actions is not rendered.
+      expect(fixture.nativeElement.querySelector('df-card-actions')).toBeNull();
+      button.click();
+      await vi.waitFor(() => expect(actionHandler).toHaveBeenCalledTimes(1));
+      expect(actionHandler.mock.calls[0][0]).toMatchObject({ name: 'openOffer' });
+    });
+
+    it('does not fire the action of a disabled button card', async () => {
+      const { fixture, actionHandler } = render([
+        {
+          component: 'Card',
+          id: 'c',
+          child: 'body',
+          variant: 'button',
+          title: 'Sold out',
+          disabled: true,
+          action: { event: { name: 'x' } }
+        }
+      ]);
+      await fixture.whenStable();
+
+      (fixture.nativeElement.querySelector('button[dfCardButton]') as HTMLButtonElement).click();
+      await fixture.whenStable();
+      expect(actionHandler).not.toHaveBeenCalled();
+    });
+
+    it('renders variant checkbox with a native checkbox named by the header, bound both ways', async () => {
+      const { fixture, dataModelOf } = render(
+        [
+          {
+            component: 'Card',
+            id: 'c',
+            child: 'body',
+            variant: 'checkbox',
+            title: 'Lounge access',
+            checked: { '@path': 'lounge' }
+          }
+        ],
+        { lounge: false }
+      );
+      await fixture.whenStable();
+
+      const input = fixture.nativeElement.querySelector('df-card-checkbox input[type=checkbox]') as HTMLInputElement;
+      expect(input).toBeTruthy();
+      expect(input.checked).toBe(false);
+      expect(input.getAttribute('aria-labelledby')).toBeTruthy();
+
+      input.click();
+      await fixture.whenStable();
+      expect(dataModelOf().get('/lounge')).toBe(true);
+
+      dataModelOf().set('/lounge', false);
+      await fixture.whenStable();
+      expect(input.checked).toBe(false);
+    });
+
+    it('forwards @accessibility.label to the native checkbox and hides the indicator on request', async () => {
+      const { fixture } = render([
+        {
+          component: 'Card',
+          id: 'c',
+          child: 'body',
+          variant: 'checkbox',
+          title: 'Lounge access',
+          hideIndicator: true,
+          checked: false,
+          '@accessibility': { label: 'Add lounge access' }
+        }
+      ]);
+      await fixture.whenStable();
+
+      const input = fixture.nativeElement.querySelector('df-card-checkbox input[type=checkbox]') as HTMLInputElement;
+      expect(input.getAttribute('aria-label')).toBe('Add lounge access');
+      expect(fixture.nativeElement.querySelector('df-card-checkbox.df-card-hide-indicator')).toBeTruthy();
+    });
+
+    it('renders variant radio cards that share one data model path and one native name', async () => {
+      const { fixture, dataModelOf } = render(
+        [
+          {
+            component: 'Card',
+            id: 'a',
+            child: 'body',
+            variant: 'radio',
+            title: 'Economy',
+            value: 'eco',
+            selectedValue: { '@path': 'fare' }
+          },
+          {
+            component: 'Card',
+            id: 'b',
+            child: 'body',
+            variant: 'radio',
+            title: 'Business',
+            value: 'biz',
+            selectedValue: { '@path': 'fare' }
+          }
+        ],
+        { fare: 'eco' }
+      );
+      await fixture.whenStable();
+
+      const inputs = Array.from<HTMLInputElement>(
+        fixture.nativeElement.querySelectorAll('df-card-radio input[type=radio]')
+      );
+      expect(inputs.length).toBe(2);
+      expect(inputs[0].name).toBe(inputs[1].name);
+      expect(inputs.map((i) => i.checked)).toEqual([true, false]);
+
+      inputs[1].click();
+      await fixture.whenStable();
+      expect(dataModelOf().get('/fare')).toBe('biz');
+      expect(inputs.map((i) => i.checked)).toEqual([false, true]);
+    });
+
+    it('accepts the new props in the schema and rejects an unknown variant', () => {
+      expect(
+        DfCardApi.schema.safeParse({
+          child: 'x',
+          variant: 'radio',
+          value: 'a',
+          selectedValue: 'a',
+          hideIndicator: true
+        }).success
+      ).toBe(true);
+      expect(DfCardApi.schema.safeParse({ child: 'x', variant: 'link' }).success).toBe(false);
+    });
   });
 });

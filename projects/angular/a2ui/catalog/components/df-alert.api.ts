@@ -6,6 +6,7 @@ import * as common from '@a2ui/web_core/v1_0';
 // (excessively deep) when the literal types are composed here, so widen to ZodTypeAny.
 const DynamicStringSchema = common.DynamicStringSchema as unknown as z.ZodTypeAny;
 const DynamicBooleanSchema = common.DynamicBooleanSchema as unknown as z.ZodTypeAny;
+const ActionSchema = common.ActionSchema as unknown as z.ZodTypeAny;
 
 const AlertSchema = z
   .object({
@@ -16,6 +17,8 @@ const AlertSchema = z
     size: z.enum(['sm', 'md', 'lg']).optional(),
     expandable: DynamicBooleanSchema.optional(),
     expanded: DynamicBooleanSchema.optional(),
+    dismissible: DynamicBooleanSchema.optional(),
+    action: ActionSchema.optional(),
     weight: z.number().optional()
   })
   .strict() as z.ZodTypeAny;

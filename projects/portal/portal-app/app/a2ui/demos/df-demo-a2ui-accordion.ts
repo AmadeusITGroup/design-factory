@@ -71,7 +71,8 @@ export class DfA2uiDemoAccordion {
                   id: 'baggage',
                   title: 'Baggage allowance',
                   subtitle: 'Checked and cabin baggage information',
-                  child: 'baggage_body'
+                  child: 'baggage_body',
+                  headerAction: { label: 'Add baggage', action: { event: { name: 'add-baggage' } } }
                 },
                 {
                   id: 'boarding',

@@ -11,6 +11,15 @@ const ChildSchema = common.ChildSchema.describe(
   'REF:#/$defs/Child|The ID of the component rendered inside the panel body.'
 ) as unknown as z.ZodTypeAny;
 
+// A button shown in the item header. DF makes the header non-clickable in this variant, so only
+// the toggle arrow and this button are interactive.
+const HeaderActionSchema = z
+  .object({
+    label: z.string(),
+    action: ActionSchema
+  })
+  .strict();
+
 // Item fields are literal: the renderer reads them off the plain items array and never
 // runs them through the data-model binder, so they are not advertised as dynamic.
 // Only `child` is a reference, resolved by the binder.
@@ -23,7 +32,8 @@ const AccordionItemSchema = z
     expanded: z.boolean().optional(),
     disabled: z.boolean().optional(),
     iconClass: z.string().optional(),
-    number: z.string().optional()
+    number: z.string().optional(),
+    headerAction: HeaderActionSchema.optional()
   })
   .strict();
 
