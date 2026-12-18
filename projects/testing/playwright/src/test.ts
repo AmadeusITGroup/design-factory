@@ -2,13 +2,15 @@ import { inspect } from 'node:util';
 import { type ConsoleMessage, type Locator, expect, test as base } from '@playwright/test';
 import { analyzeAxe, expectNoAxeFindings, type AxeOptions } from './axe';
 import { Snapshotter } from './snapshotter';
-import { StateController } from './state';
+import { StateController, type State, type StateOptions } from './state';
 import { createSetView, type ViewContext, type ViewOptions } from './view';
 
 export type PlaywrightFixtures = {
   snapshot: Snapshotter;
   uiState: StateController;
   axe: (options?: AxeOptions) => Promise<void>;
+  /** Runs axe once per state applied on `target`, collecting findings without stopping subsequent checks. */
+  axeForStates: (target: Locator, states: State[], options?: AxeOptions & StateOptions) => Promise<void>;
   blurActiveElement: () => Promise<void>;
   expectFocusVisible: (target: Locator, visible: boolean) => Promise<void>;
   setView: (options: ViewOptions) => Promise<void>;
@@ -51,7 +53,25 @@ export const test = base.extend<PlaywrightFixtures>({
   },
   axe: async ({ page }, use) => {
     await use(async ({ selector = 'body', exclude, ignoreIncomplete = [] } = {}) => {
-      expectNoAxeFindings(await analyzeAxe(page, selector, exclude), ignoreIncomplete);
+      expectNoAxeFindings(await analyzeAxe(page, selector, exclude), { ignoreIncomplete });
+    });
+  },
+  axeForStates: async ({ page, uiState, viewContext }, use) => {
+    await use(async (target, states, { selector = 'body', exclude, ignoreIncomplete = [], ...stateOptions } = {}) => {
+      await uiState.forEachState(
+        target,
+        states,
+        async (state) => {
+          await test.step(`axe in state "${state}"`, async () => {
+            expectNoAxeFindings(await analyzeAxe(page, selector, exclude), {
+              ignoreIncomplete,
+              message: `axe in state "${state}" (${viewContext.theme}, ${selector})`,
+              soft: true
+            });
+          });
+        },
+        stateOptions
+      );
     });
   },
   blurActiveElement: async ({ page }, use) => {
