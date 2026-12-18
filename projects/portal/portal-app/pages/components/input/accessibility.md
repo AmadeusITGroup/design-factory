@@ -76,7 +76,7 @@ The Input component has four states: Default, Error, Disabled, and Readonly. Eac
 
 ### Focus indicators
 
-<df-md-img containmode url="/assets/img/components/input/accessibility/keyboard_focus_example_light.webp" darkurl="/assets/img/components/input/accessibility/keyboard_focus_example_dark.webp" alt="Focus indicators example" widthpx="528" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="/assets/img/components/input/accessibility/keyboard_focus_example_light.webp" darkurl="/assets/img/components/input/accessibility/keyboard_focus_example_dark.webp" alt="Focus indicators example" widthpx="600" heightpx="200" widthpct="100"></df-md-img>
 
 **Built-in:** 2px focus ring on Tab navigation, meets WCAG 2.4.7
 
