@@ -1,0 +1,31 @@
+import{n as j,t as L$1}from"./chunk-CSVoILkt.js";import{t as r}from"./chunk-BBv2B9Y_.js";import"./chunk-sVKikDLD.js";import{Ai as en,Cs as lS,Pa as Nv,Ra as Ov,Ui as $s,Us as sM,Wo as bd,Zo as dS,ga as JS,ha as JN,ho as WS,ms as ib,rs as fv,tc as wN,to as Sv,vn as p,ys as k$}from"./main-5OHVDNL4.js";import"./chunk-CFAOHDf-.js";var b=class t{static{this.ɵfac=function(e){return new(e||t)}}static{this.ɵcmp=sM({type:t,selectors:[[`df-demo-separator-horizontal`]],decls:6,vars:0,consts:[[1,`d-flex`,`flex-column`,`gap-3`],[1,`m-0`]],template:function(e,a){e&1&&($s(0,`div`,0)(1,`p`,1),wN(2,`Section above the separator.`),bd(),Nv(3,`df-separator`),$s(4,`p`,1),wN(5,`Section below the separator.`),bd()())},dependencies:[p],encapsulation:2})}};function E(t,m){t&1&&Nv(0,`df-demo-separator-horizontal`)}function k(t,m){if(t&1&&($s(0,`df-portal-common-demo-compact`,1),Ov(1,3),bd()),t&2){let e=WS(),a=JS(1);Sv(`files`,e.files)(`mainImport`,e.mainImport)(`componentName`,e.componentName),ib(),Sv(`ngTemplateOutlet`,a)}}function H(t,m){if(t&1&&($s(0,`df-portal-common-demo`,2),Ov(1,3),bd()),t&2){let e=WS(),a=JS(1);Sv(`title`,e.title())(`files`,e.files)(`mainImport`,e.mainImport)(`componentName`,e.componentName),ib(),Sv(`ngTemplateOutlet`,a)}}var _=class t{constructor(){this.title=k$(`Horizontal`);this.layout=k$(`default`);this.files=[{name:`separator-horizontal.html`,code:`<div class="d-flex flex-column gap-3">
+  <p class="m-0">Section above the separator.</p>
+  <df-separator />
+  <p class="m-0">Section below the separator.</p>
+</div>
+`},{name:`separator-horizontal.ts`,code:`import { Component } from '@angular/core';
+import { DfSeparator } from '@design-factory/angular/separator';
+
+@Component({
+  selector: 'df-demo-separator-horizontal',
+  templateUrl: './separator-horizontal.html',
+  imports: [DfSeparator]
+})
+export class DfDemoSeparatorHorizontal {}
+`}];this.mainImport={name:`DfDemoSeparatorHorizontal`,path:`separator-horizontal`,tag:`df-demo-separator-horizontal`};this.componentName=`Separator`}static{this.ɵfac=function(e){return new(e||t)}}static{this.ɵcmp=sM({type:t,selectors:[[`df-demo-separator-horizontal-wrapped`]],hostAttrs:[1,`d-block`,`position-relative`,`df-demo-section`],inputs:{title:[1,`title`],layout:[1,`layout`]},decls:4,vars:1,consts:[[`demoContent`,``],[3,`files`,`mainImport`,`componentName`],[1,`d-block`,`mt-9`,3,`title`,`files`,`mainImport`,`componentName`],[3,`ngTemplateOutlet`]],template:function(e,a){e&1&&(fv(0,E,1,0,`ng-template`,null,0,JN),lS(2,k,2,4,`df-portal-common-demo-compact`,1)(3,H,2,5,`df-portal-common-demo`,2)),e&2&&(ib(2),dS(a.layout()===`compact`?2:3))},dependencies:[b,j,L$1,en],encapsulation:2})}};var z=class t{static{this.ɵfac=function(e){return new(e||t)}}static{this.ɵcmp=sM({type:t,selectors:[[`df-demo-separator-vertical`]],decls:9,vars:0,consts:[[1,`d-flex`,`align-items-center`,`gap-3`,2,`height`,`3rem`],[`orientation`,`vertical`]],template:function(e,a){e&1&&($s(0,`div`,0)(1,`span`),wN(2,`Left`),bd(),Nv(3,`df-separator`,1),$s(4,`span`),wN(5,`Middle`),bd(),Nv(6,`df-separator`,1),$s(7,`span`),wN(8,`Right`),bd()())},dependencies:[p],encapsulation:2})}};function O(t,m){t&1&&Nv(0,`df-demo-separator-vertical`)}function V(t,m){if(t&1&&($s(0,`df-portal-common-demo-compact`,1),Ov(1,3),bd()),t&2){let e=WS(),a=JS(1);Sv(`files`,e.files)(`mainImport`,e.mainImport)(`componentName`,e.componentName),ib(),Sv(`ngTemplateOutlet`,a)}}function L(t,m){if(t&1&&($s(0,`df-portal-common-demo`,2),Ov(1,3),bd()),t&2){let e=WS(),a=JS(1);Sv(`title`,e.title())(`files`,e.files)(`mainImport`,e.mainImport)(`componentName`,e.componentName),ib(),Sv(`ngTemplateOutlet`,a)}}var I=class t{constructor(){this.title=k$(`Vertical`);this.layout=k$(`default`);this.files=[{name:`separator-vertical.html`,code:`<div class="d-flex align-items-center gap-3" style="height: 3rem">
+  <span>Left</span>
+  <df-separator orientation="vertical" />
+  <span>Middle</span>
+  <df-separator orientation="vertical" />
+  <span>Right</span>
+</div>
+`},{name:`separator-vertical.ts`,code:`import { Component } from '@angular/core';
+import { DfSeparator } from '@design-factory/angular/separator';
+
+@Component({
+  selector: 'df-demo-separator-vertical',
+  templateUrl: './separator-vertical.html',
+  imports: [DfSeparator]
+})
+export class DfDemoSeparatorVertical {}
+`}];this.mainImport={name:`DfDemoSeparatorVertical`,path:`separator-vertical`,tag:`df-demo-separator-vertical`};this.componentName=`Separator`}static{this.ɵfac=function(e){return new(e||t)}}static{this.ɵcmp=sM({type:t,selectors:[[`df-demo-separator-vertical-wrapped`]],hostAttrs:[1,`d-block`,`position-relative`,`df-demo-section`],inputs:{title:[1,`title`],layout:[1,`layout`]},decls:4,vars:1,consts:[[`demoContent`,``],[3,`files`,`mainImport`,`componentName`],[1,`d-block`,`mt-9`,3,`title`,`files`,`mainImport`,`componentName`],[3,`ngTemplateOutlet`]],template:function(e,a){e&1&&(fv(0,O,1,0,`ng-template`,null,0,JN),lS(2,V,2,4,`df-portal-common-demo-compact`,1)(3,L,2,5,`df-portal-common-demo`,2)),e&2&&(ib(2),dS(a.layout()===`compact`?2:3))},dependencies:[z,j,L$1,en],encapsulation:2})}};var M=class t{constructor(){this.f1=`Horizontal`;this.f2=`Vertical`;this.f3=`compact`}static{this.ɵfac=function(e){return new(e||t)}}static{this.ɵcmp=sM({type:t,selectors:[[`md-route-components-separator-developer`]],decls:17,vars:4,consts:[[3,`title`],[1,`mb-5`],[3,`layout`]],template:function(e,a){e&1&&(Nv(0,`df-portal-common-title`,0),$s(1,`div`,1),wN(2,`Use `),$s(3,`code`),wN(4,`<df-separator>`),bd(),wN(5,` to break up vertically stacked content. Horizontal is the default orientation, so no `),$s(6,`code`),wN(7,`orientation`),bd(),wN(8,` input is required. The separator has no built-in margin. Apply spacing on the surrounding layout.`),bd(),Nv(9,`df-demo-separator-horizontal-wrapped`,2)(10,`df-portal-common-title`,0),$s(11,`div`,1),wN(12,`Set `),$s(13,`code`),wN(14,`orientation="vertical"`),bd(),wN(15,` to render a vertical divider between inline content. The separator stretches to the full height of its parent, so the container must have a defined height, for example via a flex row.`),bd(),Nv(16,`df-demo-separator-vertical-wrapped`,2)),e&2&&(Sv(`title`,a.f1),ib(9),Sv(`layout`,a.f3),ib(),Sv(`title`,a.f2),ib(6),Sv(`layout`,a.f3))},dependencies:[r,_,I],encapsulation:2})}};export{M as default};

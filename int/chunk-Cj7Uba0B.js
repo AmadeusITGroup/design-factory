@@ -1,0 +1,5 @@
+import{t as h}from"./chunk-6308q_I5.js";import{n as _}from"./chunk-DlnJKe6n.js";import{Pa as Nv,Ui as $s,Us as sM,Wo as bd,_i as mr,ms as ib,tc as wN,to as Sv}from"./main-5OHVDNL4.js";var r=class a{constructor(){this.f1=`Checkbox`;this.f2=`/components/checkbox`;this.f3=`DF v22.1`;this.f4=`migrate-checkbox`;this.f5=`CSS class-based`;this.f6=`DF v24 (July 2027)`}static{this.ɵfac=function(t){return new(t||a)}}static{this.ɵcmp=sM({type:a,selectors:[[`md-route-components-checkbox-deprecated`]],decls:7,vars:6,consts:[[3,`component`,`url`,`deprecated`,`schematic`,`source`,`removed`]],template:function(t,e){t&1&&($s(0,`df-md-layout-header`),wN(1,`
+`),Nv(2,`df-md-component-migration-alert`,0),wN(3,`
+`),bd(),wN(4,`
+`),Nv(5,`router-outlet`),wN(6,`
+`)),t&2&&(ib(2),Sv(`component`,e.f1)(`url`,e.f2)(`deprecated`,e.f3)(`schematic`,e.f4)(`source`,e.f5)(`removed`,e.f6))},dependencies:[_,h,mr],encapsulation:2})}};export{r as default};
