@@ -39,15 +39,22 @@
   </df-input-group>
 
   <df-input-group>
-    <button dfAddonStart [dfDropdownToggle]="countryCodeMenu" appearance="outline">{{ selectedCountry().code }}</button>
-    <df-dropdown dfAddonStart #countryCodeMenu>
-      @for (country of countries; track country.name) {
-        <button dfDropdownItem (click)="selectedCountry.set(country)" [active]="selectedCountry() === country">
-          <span class="flag" [innerHTML]="domSanitizer.bypassSecurityTrustHtml(country.flag)"></span>
-          <span class="ms-3">{{ country.name }} ({{ country.code }})</span>
-        </button>
-      }
-    </df-dropdown>
+    <df-select dfAddonStart aria-label="Country code" popupWidth="content" [options]="countries" [(value)]="country">
+      <ng-template dfSelectValue let-option>
+        <span class="d-flex align-items-center gap-3">
+          <img class="flag" [src]="option.value.flag" [alt]="option.value.name" />
+          <bdi>{{ option.value.code }}</bdi>
+        </span>
+      </ng-template>
+      <ng-template dfSelectOption let-option>
+        <span class="d-flex align-items-center gap-3">
+          <img class="flag" [src]="option.value.flag" alt="" />
+          <span
+            >{{ option.value.name }} <bdi>({{ option.value.code }})</bdi></span
+          >
+        </span>
+      </ng-template>
+    </df-select>
     <input dfInput type="tel" aria-label="Telephone" placeholder="Phone number" [(value)]="phone" />
   </df-input-group>
 </div>
