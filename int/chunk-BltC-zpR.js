@@ -1,1 +1,0 @@
-import{Da as Md,Lo as _d,Us as sM,tc as wN}from"./main-YKGU6HH7.js";var n=class o{static{this.ɵfac=function(e){return new(e||o)}}static{this.ɵcmp=sM({type:o,selectors:[[`md-route-components-collapse-overview`]],decls:2,vars:0,consts:[[1,`mb-5`]],template:function(e,r){e&1&&(_d(0,`div`,0),wN(1,`TODO`),Md())},encapsulation:2})}};export{n as default};

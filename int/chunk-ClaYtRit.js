@@ -1,0 +1,1 @@
+import{t as d}from"./chunk-BK7fAU44.js";import"./main-PDFMF4CF.js";export{d as NgbdFontsList};

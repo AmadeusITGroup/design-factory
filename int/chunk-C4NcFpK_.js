@@ -1,0 +1,1 @@
+import{Da as Md,Lo as _d,Us as sM,tc as wN}from"./main-PDFMF4CF.js";var o=class t{static{this.ɵfac=function(e){return new(e||t)}}static{this.ɵcmp=sM({type:t,selectors:[[`md-route-components-autocomplete-developer`]],decls:2,vars:0,consts:[[1,`mb-5`]],template:function(e,s){e&1&&(_d(0,`div`,0),wN(1,`TODO`),Md())},encapsulation:2})}};export{o as default};

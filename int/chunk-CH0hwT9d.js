@@ -1,0 +1,1 @@
+import{t as d}from"./chunk-CcRjTvsl.js";import"./main-PDFMF4CF.js";export{d as NgbdFontsWeight};
