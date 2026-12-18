@@ -194,6 +194,70 @@
           },
           "required": ["component", "child"]
         },
+        "Rating": {
+          "type": "object",
+          "description": "Use Rating to display or collect a star rating, such as a review score or a satisfaction level. Choose it when the value is an ordinal count of stars. Do not use it for arbitrary numeric input (use a number field), for non-ordinal choices, or for actions.",
+          "allOf": [
+            {
+              "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/Checkable"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "component": {
+                  "const": "Rating"
+                },
+                "value": {
+                  "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicNumber",
+                  "default": 0,
+                  "description": "Required rating value. Bind it to a data path so user changes are written back to the model."
+                },
+                "label": {
+                  "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString",
+                  "description": "Optional visible label shown above the stars and used as the accessible name of the rating, for example 'Rate your flight'. Use a short phrase that describes what is rated. An @accessibility label, when given, takes precedence as the accessible name."
+                },
+                "description": {
+                  "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicString",
+                  "description": "Optional help text shown below the stars, for example '1 = Poor, 5 = Excellent'. Use it only when the scale is not self-evident."
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "default": 5,
+                  "description": "Number of stars. Keep the default 5 so ratings stay on the full 0-5 scale; set another value only when the scale really differs."
+                },
+                "readonly": {
+                  "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicBoolean",
+                  "default": false,
+                  "description": "Whether the rating is display only. Use true to show an existing score the user cannot change."
+                },
+                "resettable": {
+                  "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicBoolean",
+                  "default": false,
+                  "description": "Whether clicking the current value clears the rating. Use when an empty rating is a valid state."
+                },
+                "showValue": {
+                  "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicBoolean",
+                  "default": false,
+                  "description": "Whether the numeric value is shown before the stars."
+                },
+                "disabled": {
+                  "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicBoolean",
+                  "default": false,
+                  "description": "Whether the rating cannot be changed and is removed from the tab order."
+                },
+                "action": {
+                  "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/Action",
+                  "description": "Action dispatched when the rating changes. The event context includes the new value."
+                },
+                "weight": {
+                  "$ref": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json#/$defs/Weight"
+                }
+              },
+              "required": ["component", "value"]
+            }
+          ]
+        },
         "Toggle": {
           "type": "object",
           "description": "Use Toggle for an immediate on/off setting that takes effect at once, such as enabling notifications, dark mode, or a feature flag. Choose it when the choice is binary and applies instantly. Do not use it for choices that need a submit step (use a checkbox), for mutually exclusive options (use radios), or for actions (use Button).",

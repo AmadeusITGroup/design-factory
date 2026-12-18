@@ -8,6 +8,8 @@ import { AccordionApi } from './components/df-accordion.api';
 import { DfAccordionComponent } from './components/df-accordion.component';
 import { AlertApi } from './components/df-alert.api';
 import { DfAlertComponent } from './components/df-alert.component';
+import { RatingApi } from './components/df-rating.api';
+import { DfRatingComponent } from './components/df-rating.component';
 import { ToggleApi } from './components/df-toggle.api';
 import { DfToggleComponent } from './components/df-toggle.component';
 import { DF_A2UI_CATALOG_ID } from './catalog-constants';
@@ -21,6 +23,7 @@ export const DF_COMPONENT_OVERRIDES: Partial<Record<string, AngularComponentImpl
 export const DF_EXTRA_COMPONENTS: readonly AngularComponentImplementation[] = [
   createComponentImplementation(AccordionApi, DfAccordionComponent),
   createComponentImplementation(AlertApi, DfAlertComponent),
+  createComponentImplementation(RatingApi, DfRatingComponent),
   createComponentImplementation(ToggleApi, DfToggleComponent)
 ];
 
