@@ -21,6 +21,8 @@ Button groups must be fully operable using a keyboard alone. The navigation mode
 
 ## Tab / Shift+Tab — Moving inside groups
 
+<df-md-img url="/assets/img/components/buttongroup/accessibility/tab_light.webp" darkurl="/assets/img/components/buttongroup/accessibility/tab_dark.webp" alt="Tab navigation in button groups" widthpx="414" heightpx="276" widthpct="100"></df-md-img>
+
 <df-md-img url="/assets/img/components/buttongroup/accessibility/tab_shift_light.webp" darkurl="/assets/img/components/buttongroup/accessibility/tab_shift_dark.webp" alt="Tab and Shift+Tab navigation in button groups" widthpx="414" heightpx="276" widthpct="100"></df-md-img>
 
 For all configurations except "Radio": each button is a separate tab stop. Tab moves focus forward through the group; Shift+Tab moves it backward.

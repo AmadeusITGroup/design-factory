@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img url="/assets/img/components/buttongroup/guidelines/anatomy_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/anatomy_dark.webp" alt="Button Group anatomy" widthpx="845" heightpx="549" widthpct="100"></df-md-img>
+<df-md-img url="/assets/img/components/buttongroup/guidelines/anatomy_light.webp" darkurl="/assets/img/components/buttongroup/guidelines/anatomy_dark.webp" alt="Button Group anatomy" widthpx="432" heightpx="539" widthpct="100"></df-md-img>
 
 A button group is built from a set of button instances sharing a common container:
 
