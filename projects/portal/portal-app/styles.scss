@@ -14,7 +14,9 @@
 
 // A2UI Design Factory token bridge — shared CSS variables (colors, spacing, typography, borders)
 @use '@design-factory/a2ui/token-bridge';
-// A2UI Design Factory component styles (none shipped on this split)
+
+// A2UI Design Factory component styles
+@use '@design-factory/a2ui/components/button';
 
 .bg-dark-primary {
   background-color: var(--df-color-primary-main-active-background);
