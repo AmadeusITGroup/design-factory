@@ -168,6 +168,15 @@ export abstract class DfSelectBase<TValue extends DfSelectValue = string> extend
    * @since 23.0
    */
   readonly container = input<'body' | null>(null);
+  /**
+   * Width of the popup.
+   * - `'trigger'` (default): matches the trigger width; long options wrap.
+   * - `'content'`: at least as wide as the trigger, grows to fit the options within the available space.
+   *
+   * @defaultValue `'trigger'`
+   * @since 23.0
+   */
+  readonly popupWidth = input<'trigger' | 'content'>('trigger');
   /** Text displayed when no model value matches an available option. */
   readonly placeholder = input<string>();
   /**
@@ -350,6 +359,7 @@ export abstract class DfSelectBase<TValue extends DfSelectValue = string> extend
       this.widget.patch({
         disabled: this.disabled(),
         readonly: this.readonly(),
+        popupWidth: this.popupWidth(),
         ariaClearButtonLabel: this.ariaClearButtonLabel()
       });
       if (this.disabled() || this.readonly()) {

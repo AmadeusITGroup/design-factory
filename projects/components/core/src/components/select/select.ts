@@ -7,13 +7,18 @@ import { noop } from '../../utils/func';
 import { addEvent } from '../../utils/internal/dom';
 import { bindableProp, stateStores, writablesForProps } from '../../utils/stores';
 import { createWidgetFactory } from '../../utils/widget';
-import { typeBoolean, typeFunction, typeString } from '../../utils/writables';
+import { createTypeEnum, typeBoolean, typeFunction, typeString } from '../../utils/writables';
 
 /** Internal overlay state shared by standard select implementations. */
 export interface SelectProps {
   opened: boolean;
   disabled: boolean;
   readonly: boolean;
+  /**
+   * Popup width: `'trigger'` matches the trigger width and wraps long options,
+   * `'content'` grows from the trigger width to fit the options within the available space.
+   */
+  popupWidth: 'trigger' | 'content';
   ariaClearButtonLabel: string;
   /** Collapse label; applies only to multiple select. */
   seeLessLabel: string;
@@ -58,6 +63,7 @@ export const createSelect: WidgetFactory<SelectWidget> = createWidgetFactory(
         opened$: rawOpened$,
         disabled$,
         readonly$,
+        popupWidth$,
         ariaClearButtonLabel$,
         seeLessLabel$,
         overflowLabel$,
@@ -71,6 +77,7 @@ export const createSelect: WidgetFactory<SelectWidget> = createWidgetFactory(
         opened: false,
         disabled: false,
         readonly: false,
+        popupWidth: 'trigger',
         ariaClearButtonLabel: 'Clear selection',
         seeLessLabel: 'See less',
         overflowLabel: (count: number) => `+${count}. Show all selected values`,
@@ -84,6 +91,7 @@ export const createSelect: WidgetFactory<SelectWidget> = createWidgetFactory(
         opened: typeBoolean,
         disabled: typeBoolean,
         readonly: typeBoolean,
+        popupWidth: createTypeEnum<SelectProps['popupWidth']>(['trigger', 'content']),
         ariaClearButtonLabel: typeString,
         seeLessLabel: typeString,
         overflowLabel: typeFunction,
@@ -102,8 +110,15 @@ export const createSelect: WidgetFactory<SelectWidget> = createWidgetFactory(
         size: {
           padding: 8,
           apply({ rects, availableWidth, availableHeight, elements }) {
-            elements.floating.style.width = `${Math.max(0, Math.min(rects.reference.width, availableWidth))}px`;
-            elements.floating.style.maxHeight = `${Math.max(0, Math.min(275, availableHeight))}px`;
+            const maxWidth = Math.max(0, availableWidth);
+            const triggerWidth = `${Math.min(rects.reference.width, maxWidth)}px`;
+            const fitContent = popupWidth$() === 'content';
+            Object.assign(elements.floating.style, {
+              width: fitContent ? 'max-content' : triggerWidth,
+              minWidth: fitContent ? triggerWidth : '',
+              maxWidth: fitContent ? `${maxWidth}px` : '',
+              maxHeight: `${Math.max(0, Math.min(275, availableHeight))}px`
+            });
           }
         }
       }

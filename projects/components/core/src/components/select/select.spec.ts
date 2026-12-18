@@ -34,6 +34,17 @@ describe('select overlay', () => {
       expect(popup.getBoundingClientRect().height).toBeLessThanOrEqual(320);
       anchor.style.width = '250px';
       await vi.waitUntil(() => popup.getBoundingClientRect().width === 250);
+      const content = popup.appendChild(document.createElement('div'));
+      content.style.width = '300px';
+      anchor.style.width = '240px';
+      await vi.waitUntil(() => popup.getBoundingClientRect().width === 240);
+      select.patch({ popupWidth: 'content' });
+      anchor.style.width = '250px';
+      await vi.waitUntil(() => popup.getBoundingClientRect().width === 300);
+      content.style.width = '5000px';
+      await vi.waitUntil(() => popup.getBoundingClientRect().width === window.innerWidth - 16);
+      content.style.width = '100px';
+      await vi.waitUntil(() => popup.getBoundingClientRect().width === 250);
       popupDirective?.destroy?.();
       await vi.waitUntil(() => !select.state$().positioned);
     } finally {
