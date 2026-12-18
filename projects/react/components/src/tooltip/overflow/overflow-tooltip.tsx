@@ -5,7 +5,7 @@ import { DfIcon, circleEllipsis } from '../../icon';
 import { useDirective, useMergedRefs, useWidget } from '../../utils/use-widget';
 import { DfTooltip } from '../tooltip';
 import { useDfTooltipConfig } from '../tooltip.config';
-import type { DfTooltipCommonProps, DfTooltipPlacementArray } from '../tooltip';
+import type { DfTooltipCommonProps } from '../tooltip';
 import type { DfTooltipConfig } from '../tooltip.config';
 import './overflow-tooltip.scss';
 
@@ -66,12 +66,7 @@ export function DfOverflowTooltip({
         {children}
       </span>
       {state.overflowing && (
-        <DfTooltip
-          content={state.content}
-          size={state.size}
-          placement={state.placement as DfTooltipPlacementArray}
-          animated={state.animated}
-        >
+        <DfTooltip content={state.content} size={state.size} placement={state.placement} animated={state.animated}>
           <span role="button" tabIndex={0} className="df-tooltip-overflow-icon" aria-label={state.iconAriaLabel}>
             <DfIcon icon={circleEllipsis} />
           </span>
