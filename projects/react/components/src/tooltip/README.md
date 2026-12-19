@@ -78,6 +78,8 @@ value.
   on the server.
 - Nested configuration providers merge their values. Component props override the provider values.
 - Reuse the shared tooltip styles without React-specific additions.
+- `DfTooltipPlacementArray` accepts readonly arrays (`readonly DfTooltipPlacement[]`), like Angular since the core
+  placement arrays became readonly.
 
 ## Notes
 

@@ -51,7 +51,7 @@ export type DfTooltipPlacement =
  * Placements in order of preference: an array or a space-separated string. The first placement that fits the viewport
  * is used.
  */
-export type DfTooltipPlacementArray = DfTooltipPlacement[] | `${DfTooltipPlacement}${string}`;
+export type DfTooltipPlacementArray = readonly DfTooltipPlacement[] | `${DfTooltipPlacement}${string}`;
 
 /** Size of the tooltip. */
 export type DfTooltipSize = 'sm' | 'md' | 'lg';
