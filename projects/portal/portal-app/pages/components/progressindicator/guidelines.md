@@ -20,7 +20,7 @@ order: 1
 
 - **Spinner (1):** Circle that is animated to show the user there is a loading state.
 
-# Progress indicator configurations
+# Main variants: Do/Don’t
 
 ## Progress bar
 
