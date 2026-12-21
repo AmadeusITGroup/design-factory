@@ -2,11 +2,7 @@ import { httpResource } from '@angular/common/http';
 import { Component, computed, debounced, inject, input, linkedSignal, numberAttribute } from '@angular/core';
 import { DfPaginationRouted } from '@design-factory/angular/pagination';
 import { DfAlert } from '@design-factory/angular/alert';
-import {
-  DfProgressIndicatorContentPosition,
-  DfProgressIndicatorContentSpinner,
-  DfProgressIndicatorDirective
-} from '@design-factory/design-factory/progressindicator';
+import { DfLoader } from '@design-factory/angular/progressindicator/loader';
 import { Router } from '@angular/router';
 
 const PAGE_SIZE = 8;
@@ -26,12 +22,7 @@ interface UserResponse {
 @Component({
   selector: 'df-demo-pagination-routed',
   templateUrl: './pagination-routed.html',
-  imports: [
-    DfPaginationRouted,
-    DfAlert,
-    // eslint-disable-next-line @typescript-eslint/no-deprecated
-    DfProgressIndicatorDirective
-  ]
+  imports: [DfPaginationRouted, DfAlert, DfLoader]
 })
 export class DfDemoPaginationRouted {
   readonly page = input(1, { transform: (value: unknown) => numberAttribute(value, 1) });
@@ -41,18 +32,9 @@ export class DfDemoPaginationRouted {
 
   readonly url = computed(() => this.router.lastSuccessfulNavigation()?.finalUrl?.toString() ?? '');
 
-  readonly progressIndicatorConfig = {
-    // eslint-disable-next-line @typescript-eslint/no-deprecated
-    content: new DfProgressIndicatorContentSpinner(),
-    options: {
-      backdrop: true,
-      // eslint-disable-next-line @typescript-eslint/no-deprecated
-      position: DfProgressIndicatorContentPosition.CENTERED
-    }
-  };
-
   readonly userResource = httpResource<UserResponse>(
-    () => `https://dummyjson.com/users?limit=${PAGE_SIZE}&skip=${(this.page() - 1) * PAGE_SIZE}`,
+    () =>
+      `https://dummyjson.com/users?limit=${PAGE_SIZE}&skip=${(this.page() - 1) * PAGE_SIZE}&delay=${100 + Math.floor(Math.random() * 900)}`,
     {
       parse: (value) => {
         const data = value as UserResponse;
