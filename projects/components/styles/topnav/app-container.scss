@@ -10,7 +10,10 @@
   display: flex;
   width: 100%;
   position: relative;
-  overflow: hidden;
+
+  // Keep the shell fixed when anchors or focus scroll content into view.
+  overflow: clip;
+  min-block-size: 0;
 }
 
 main {
