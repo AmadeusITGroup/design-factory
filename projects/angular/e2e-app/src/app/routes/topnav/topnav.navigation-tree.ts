@@ -31,7 +31,17 @@ import {
           }
         </df-topnav-navigation>
       </df-topnav>
-      <main class="main-content">Content</main>
+      @if (fragmentDemo()) {
+        <main class="fragment-demo">
+          <a href="/topnav/navigation-tree?fragmentDemo=true#fragment-heading">Jump to heading</a>
+          <div class="fragment-panel">
+            <h2 id="fragment-heading">Fragment heading</h2>
+          </div>
+          <div aria-hidden="true" class="fragment-overflow"></div>
+        </main>
+      } @else {
+        <main class="main-content">Content</main>
+      }
     </df-app-container>
   `,
   imports: [
@@ -49,10 +59,37 @@ import {
         padding: var(--df-spacing-7);
       }
     }
+
+    .fragment-demo {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fragment-demo > a {
+      min-block-size: 40px;
+    }
+
+    .fragment-panel {
+      flex: 1 1 0;
+      overflow: auto;
+    }
+
+    .fragment-panel h2 {
+      margin-block: 100dvh;
+    }
+
+    /* Give the shell a scroll range if it uses overflow: hidden. */
+    .fragment-overflow {
+      position: absolute;
+      inset: 0 auto auto 0;
+      block-size: 100dvh;
+      inline-size: 1px;
+    }
   `
 })
 export class DfDemoTopNavNavigationTree {
   readonly manyLinks = input(false);
   readonly dropdown = input(false);
+  readonly fragmentDemo = input(false, { transform: booleanAttribute });
   readonly disableInitialDesktopAutoScroll = input(false, { transform: booleanAttribute });
 }

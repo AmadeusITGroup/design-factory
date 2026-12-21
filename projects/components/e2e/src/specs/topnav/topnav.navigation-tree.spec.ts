@@ -23,6 +23,22 @@ function getHeight(media: 'xs' | 'md' | 'lg' | 'xl', manyLinks = false, dropdown
   return 360;
 }
 
+test('fragment navigation scrolls the content without shifting the app container @non-legacy', async ({
+  page,
+  setView
+}) => {
+  await setView({ media: 'xl', height: 600 });
+  await page.goto('/topnav/navigation-tree?fragmentDemo=true');
+
+  const heading = page.getByRole('heading', { name: 'Fragment heading' });
+  await expect(heading).not.toBeInViewport();
+  await page.getByRole('link', { name: 'Jump to heading' }).click();
+  await expect(heading).toBeInViewport();
+  await expect
+    .poll(() => page.getByRole('main').evaluate((main) => Math.abs(innerHeight - main.getBoundingClientRect().bottom)))
+    .toBeLessThan(1);
+});
+
 test(`navigation tree @non-legacy`, async ({ page, snapshot, setView, TopnavPO }) => {
   const topnavPO = TopnavPO.get();
   const snapshotRoute = '/topnav/navigation-tree?disableInitialDesktopAutoScroll=true';
