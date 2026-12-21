@@ -1,12 +1,13 @@
 import { Component, signal, inject } from '@angular/core';
 import { DfDropdown, DfDropdownItemButton, DfDropdownToggle } from '@design-factory/angular/dropdown';
+import { DfIcon } from '@design-factory/angular/icon';
 import { DfAmadeusLogoComponent } from '@design-factory/design-factory/amadeus-logo';
 import { CookieService } from './cookies.service';
 import { DfSeparator } from '@design-factory/angular/separator';
 
 @Component({
   selector: 'df-demo-cookies-footer',
-  imports: [DfDropdown, DfDropdownToggle, DfDropdownItemButton, DfAmadeusLogoComponent, DfSeparator],
+  imports: [DfDropdown, DfDropdownToggle, DfDropdownItemButton, DfIcon, DfAmadeusLogoComponent, DfSeparator],
   template: ` <df-separator class="mb-7 mb-md-5 mt-0" />
     <div class="df-app-footer pb-3 p-5">
       <div class="df-app-footer-line flex-md-row flex-column">
@@ -19,7 +20,7 @@ import { DfSeparator } from '@design-factory/angular/separator';
         </div>
         <div class="ms-md-7 order-0 order-md-2 my-7 my-md-5 my-md-0">
           <button [dfDropdownToggle]="cookiesFooterLanguageMenu" appearance="outline">
-            <span class="fal fa-globe"></span>
+            <df-icon class="fal fa-globe" />
             {{ languageSelected() }}
           </button>
           <df-dropdown #cookiesFooterLanguageMenu>

@@ -52,12 +52,13 @@ Set `mirror` when the button appears on an inverse surface.
 
 # Icons
 
-Use `dfButton` for text and icon-with-text buttons. Use `dfIconButton` for icon-only buttons, provide icon classes on
-the host element, and provide an accessible name with `aria-label` or `aria-labelledby`.
+Use `dfButton` for text buttons, and place `<df-icon>` inside it for icon-with-text buttons. Use `dfIconButton` for
+icon-only buttons, provide icon classes on the host element, and provide an accessible name with `aria-label` or
+`aria-labelledby`.
 
-When a button contains both text and an icon, the icon follows the projected content order. Put the icon before the text
-for a leading icon, or after the text for a trailing icon. In RTL layouts, the visual order follows the normal document
-flow.
+When a button contains both text and an icon, the icon follows the projected content order. Put `<df-icon>` before the
+text for a leading icon, or after the text for a trailing icon. In RTL layouts, the visual order follows the normal
+document flow.
 
 <df-demo-button-icons-wrapped layout="compact"></df-demo-button-icons-wrapped>
 

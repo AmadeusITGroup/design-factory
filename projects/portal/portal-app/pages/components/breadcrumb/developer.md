@@ -18,7 +18,8 @@ accessible name and distinguish it from other navigation regions on the page.
 
 # Items with Icons
 
-Add an icon `<span>` before the label text inside `<df-breadcrumb-item>` and mark it `aria-hidden="true"` so screen readers skip the glyph.
+Add a `<df-icon>` before the label text inside `<df-breadcrumb-item>`. `<df-icon>` automatically sets
+`aria-hidden="true"` so screen readers skip the decorative glyph.
 
 <df-demo-breadcrumb-icons-wrapped layout="compact"></df-demo-breadcrumb-icons-wrapped>
 
