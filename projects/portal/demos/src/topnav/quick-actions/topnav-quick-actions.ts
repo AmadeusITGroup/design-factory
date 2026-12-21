@@ -37,7 +37,8 @@ import { DfDemoUserAccount } from './user-account';
               <df-demo-notifications />
             </ng-template>
             <ng-template dfTopNavQuickActionButtonIcon>
-              <span class="fal fa-bell position-relative">
+              <span class="position-relative d-inline-flex">
+                <df-icon class="fal fa-bell" />
                 @if (notificationsCount() > 0) {
                   <span class="position-absolute top-0 start-100 translate-middle p-2 bg-danger rounded-circle">
                     <span class="visually-hidden">New notifications</span>

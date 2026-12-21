@@ -1,12 +1,13 @@
 import { Component } from '@angular/core';
 import { DfButton } from '@design-factory/angular/button';
+import { DfIcon } from '@design-factory/angular/icon';
 import { DfModalActions, DfModalBody, DfModalClose, DfModalHeader } from '@design-factory/angular/modal';
 
 @Component({
   selector: 'df-demo-modal-required',
   template: `
     <df-modal-header>
-      <span class="fa-solid fa-cookie-bite me-3" aria-hidden="true"></span>
+      <df-icon class="fa-solid fa-cookie-bite me-3" />
       We use cookies
     </df-modal-header>
 
@@ -21,6 +22,6 @@ import { DfModalActions, DfModalBody, DfModalClose, DfModalHeader } from '@desig
       <button dfButton dfModalClose autofocus>Accept cookies</button>
     </df-modal-actions>
   `,
-  imports: [DfButton, DfModalActions, DfModalBody, DfModalClose, DfModalHeader]
+  imports: [DfButton, DfIcon, DfModalActions, DfModalBody, DfModalClose, DfModalHeader]
 })
 export class ModalRequired {}
