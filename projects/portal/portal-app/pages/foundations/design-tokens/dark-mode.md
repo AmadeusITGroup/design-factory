@@ -2,7 +2,7 @@
 order: -3
 ---
 
-# The Inner Workings of Dark Mode
+# The inner workings of dark mode
 
 Design Factory provides a color architecture that makes it easy to build consistent experiences across Light Mode and Dark Mode. When using our design tokens, most of the color conversion logic happens automatically, no manual remapping needed in most cases.
 
@@ -43,7 +43,7 @@ This will apply Dark mode to the whole design page instead of component by compo
 
 <img src="assets/img/foundation/design-tokens/dark-mode-page-mode.webp" alt="Figma page mode" class="mb-5" style="width: 100%; max-width: 700px; aspect-ratio: 896/348"/>
 
-# Enabling Dark Mode in an application
+# Enabling dark mode in an application
 
 Design Factory styles allow to enable dark mode by simply adding the attribute `data-df-theme="dark"` on the html node.  
 This has the effect of updating the Tier 2 tokens to their dark mode values.
@@ -61,7 +61,7 @@ export class ThemeService {
 }
 ```
 
-# Supporting Dark Mode in an application
+# Supporting dark mode in an application
 
 Introduced in Design Factory 20, Design tokens allow to provide consistency across Amadeus applications through meaningful taxonomy and cohesive token values.  
 Applications creating custom components should use Tier 2 or Tier 3 tokens to style them.

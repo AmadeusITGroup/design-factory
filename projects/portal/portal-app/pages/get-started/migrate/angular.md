@@ -1,5 +1,5 @@
 ---
-title: 'Angular Components v22'
+title: 'Angular components v22'
 description: 'Migrate legacy components from @design-factory/design-factory to their replacements in @design-factory/angular.'
 editable: false
 ---

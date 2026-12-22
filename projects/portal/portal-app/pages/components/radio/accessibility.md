@@ -22,7 +22,7 @@ groups. If you are not using the Design Factory components, you need to handle l
 
 Visible label: `<label for="id">` associates the text with the radio button → SR reads: "Label, radio button, not checked"
 
-# Radio Button states and ARIA
+# Radio button states and ARIA
 
 Radio buttons communicate their state to assistive technology through their native semantics. The checked state is
 announced automatically for native radio buttons; do not add `aria-checked` to the native inputs. Unlike checkboxes,
@@ -58,7 +58,7 @@ to explain disabled state - they are unreachable for screen readers and keyboard
 
 **What you need to do:** wrap the group in `<df-form-field>`, bind the group to the form control, and provide a `<df-error>` message.
 
-### Required / Mandatory state
+### Required / mandatory state
 
 <df-md-img containmode url="assets/img/components/radio/accessibility/mandatory-light.webp" darkurl="assets/img/components/radio/accessibility/mandatory-dark.webp" alt="Required / Mandatory state example" widthpx="238" heightpx="260" widthpct="100"></df-md-img>
 
@@ -90,13 +90,13 @@ The Design Factory provides the `<df-radio-group>` component, which automaticall
 
 The component supports full keyboard operation out of the box. You need to maintain a logical tab order and not remove radio buttons from the focus sequence.
 
-### Tab / Shift+Tab - Moving focus to the group
+### Tab and Shift+Tab
 
 **Built into the component:** Tab moves focus into/out of the radio group as a whole. When no option is selected, Tab focuses the first radio button. When an option is selected, Tab focuses the selected one. Shift+Tab moves focus to the previous focusable element.
 
 **What you need to do:** do not alter the natural tab order. Ensure the radio group is placed logically in the document flow.
 
-### Arrow keys - Navigating within the group
+### Arrow keys
 
 **Built into the component:** Arrow keys (Up/Down or Left/Right) move focus and selection between radio buttons. Navigation wraps from last to first. Space selects the focused radio button if not already selected.
 

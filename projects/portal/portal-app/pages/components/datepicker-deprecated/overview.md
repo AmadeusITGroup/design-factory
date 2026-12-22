@@ -196,7 +196,7 @@ You can also access this information from the [DayTemplateContext API](https://n
 <ngbDatepicker [dayTemplate]="“t”" />
 ```
 
-# Custom Footer
+# Custom footer
 
 You can insert anything you want in a datepicker footer by providing a template.
 

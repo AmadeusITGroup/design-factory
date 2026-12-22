@@ -60,7 +60,7 @@ A **required checkbox state**. Requirement is visually communicated and validate
 </df-md-donts>
 </df-md-col-2>
 
-# Checkbox Group
+# Checkbox group
 
 A **Checkbox Group** is a container that wraps multiple Checkbox items into a cohesive **multi-selection control**. Unlike a **Radio Button Group**, a Checkbox Group allows the user to select any number of options, zero, one, or many, simultaneously.
 
@@ -145,7 +145,7 @@ The checkbox has **keyboard focus**, indicated by a visible **focus ring** aroun
 
 **Checkbox** is designed to live inside a form field container. It handles only the selection control and its label, the surrounding context like help text and validation is provided by the parent.
 
-## Form Field
+## Form field
 
 **Checkbox** is always used inside a **Form Field**. The **Form Field** provides the surrounding structure: label, help text, error message, and mandatory indicator. **Checkbox** never appears standalone, it relies on the **Form Field** for context, validation feedback, and accessibility wiring. See the **Form Field** documentation for the full composition pattern.
 

@@ -11,7 +11,7 @@ order: 1
 - Text content **(2)** is the plain text only, providing short contextual information.
 - Trigger element **(3)** is the element that activates the tooltip (icon, button, text, etc.).
 
-# Main variants: Do's and Don'ts
+# Main variants: Do/Don't
 
 ## Standard tooltip (default)
 
@@ -48,7 +48,7 @@ The tooltip container must not exceed **320px** in width. When the content is lo
 </df-md-donts>
 </df-md-col-2>
 
-# Other variants: Do's and Don'ts
+# Other variants: Do/Don't
 
 Placement of the tooltip is automatic. It will try to be placed in the default placement, and if it is not possible (tooltip doesn’t fit within the screen), it will try the alternative placement shown below in order.
 

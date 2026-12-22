@@ -8,7 +8,7 @@ order: 1
 
 **Line (1):** The visible line that represents the separation between content.
 
-# Variants: Do’Don’t
+# Variants: Do/Don't
 
 ## Horizontal
 

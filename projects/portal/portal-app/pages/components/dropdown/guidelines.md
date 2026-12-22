@@ -104,7 +104,7 @@ The Icon‑only Dropdown is a compact standalone Dropdown, used in interfaces wh
 
 # Dropdown menu
 
-## Basic and With Divider
+## Basic and With divider
 
 The dropdown menu should behave in a way that feels immediate. The interactions should remain simple: opening the menu reveals a short list of contextual actions, selecting an item performs the action and closes the menu, and clicking outside dismisses it. The dropdown menu can be anchored to the trigger, either on the left or on the right.
 

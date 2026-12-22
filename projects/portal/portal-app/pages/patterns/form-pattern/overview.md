@@ -133,7 +133,7 @@ When to avoid multi-step forms:
 
 </df-md-dos>
 
-# Mandatory Fields
+# Mandatory fields
 
 To ensure a successful form submission, it is crucial to clearly **indicate the required fields** that users need to complete.
 
@@ -480,7 +480,7 @@ When any user interface component receives focus, it does not initiate a change 
 
 ---
 
-# Related Components
+# Related components
 
 ## Form elements
 
