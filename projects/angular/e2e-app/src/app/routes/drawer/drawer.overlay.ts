@@ -1,14 +1,19 @@
 import { Component, input, ViewEncapsulation } from '@angular/core';
-import { DfDrawer, DfDrawerFooterTemplate, DfDrawerHeaderTemplate } from '@design-factory/angular/drawer';
+import {
+  DfDrawer,
+  DfDrawerFooterTemplate,
+  DfDrawerHeaderTemplate,
+  DfDrawerTitle
+} from '@design-factory/angular/drawer';
 import { DfButton, DfIconButton } from '@design-factory/angular/button';
 
 @Component({
   selector: 'app-drawer-overlay-block-end',
-  imports: [DfDrawer, DfDrawerHeaderTemplate, DfDrawerFooterTemplate, DfButton, DfIconButton],
+  imports: [DfDrawer, DfDrawerHeaderTemplate, DfDrawerFooterTemplate, DfDrawerTitle, DfButton, DfIconButton],
   template: `
     <df-drawer [position]="position()" [visible]="true">
       <ng-template dfDrawerHeader>
-        <h2>Title</h2>
+        <h2 dfDrawerTitle>Title</h2>
         <button
           dfIconButton
           class="fa-xmark drawer-overlay-close"

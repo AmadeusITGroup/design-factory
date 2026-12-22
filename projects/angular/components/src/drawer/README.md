@@ -17,6 +17,8 @@ Import the standalone exports from `@design-factory/angular/drawer`.
   [configuration]="'overlay'"
   [position]="'inline-start'"
   [focusOnInit]="true"
+  aria-labelledby="title-id"
+  aria-describedby="description-id"
   (sizeChange)="onSizeChange($event)"
   (visibleChange)="onVisibleChange($event)"
   (minimizedChange)="onMinimizedChange($event)"
@@ -27,7 +29,9 @@ Import the standalone exports from `@design-factory/angular/drawer`.
 >
   Drawer content
 
-  <ng-template dfDrawerHeader>Header content</ng-template>
+  <ng-template dfDrawerHeader>
+    <h2 dfDrawerTitle>Header title</h2>
+  </ng-template>
   <ng-template dfDrawerBody>Body content</ng-template>
   <ng-template dfDrawerFooter>Footer content</ng-template>
 </df-drawer>
@@ -50,3 +54,4 @@ await this.drawer.close(); // Promise<void>
 - `configuration="inline"` keeps the drawer in the document flow; the surrounding content is pushed rather than overlaid.
 - `keepInDom` preserves the drawer's DOM subtree (and component state) while it is hidden, at the cost of keeping it rendered.
 - `size` is a two-way binding; it updates when the user drags the splitter handle (requires `resizable="true"`).
+- An overlay drawer is a modal dialog and needs an accessible name: mark its visible heading with `dfDrawerTitle` or set the `aria-labelledby` input. An explicit `aria-labelledby` value wins over the `dfDrawerTitle` element. `aria-describedby` points to elements describing the drawer.

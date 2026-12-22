@@ -1,10 +1,15 @@
 import { Component, input, ViewEncapsulation } from '@angular/core';
-import { DfDrawer, DfDrawerFooterTemplate, DfDrawerHeaderTemplate } from '@design-factory/angular/drawer';
+import {
+  DfDrawer,
+  DfDrawerFooterTemplate,
+  DfDrawerHeaderTemplate,
+  DfDrawerTitle
+} from '@design-factory/angular/drawer';
 import { DfButton, DfIconButton } from '@design-factory/angular/button';
 
 @Component({
   selector: 'app-drawer-inline-block-end',
-  imports: [DfDrawer, DfDrawerHeaderTemplate, DfDrawerFooterTemplate, DfButton, DfIconButton],
+  imports: [DfDrawer, DfDrawerHeaderTemplate, DfDrawerFooterTemplate, DfDrawerTitle, DfButton, DfIconButton],
   template: `
     <div
       class="drawer-inline-layout demo-inline-drawer"
@@ -19,7 +24,7 @@ import { DfButton, DfIconButton } from '@design-factory/angular/button';
         [size]="position().startsWith('inline') ? 300 : 200"
       >
         <ng-template dfDrawerHeader>
-          <h2>Title goes here</h2>
+          <h2 dfDrawerTitle>Title goes here</h2>
           <button
             dfIconButton
             class="fa-xmark drawer-inline-close"
