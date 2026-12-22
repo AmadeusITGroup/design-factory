@@ -12,6 +12,10 @@ import * as common from '@a2ui/web_core/v1_0';
  * `df-card-caption` / `df-card-actions`). `child` continues to drive `df-card-body`.
  *
  * `title` / `subtitle` are dynamic so a templated List can bind a different value per row.
+ * The optional `variant` selects the interactive DF card variants: `button` (the whole card fires
+ * `action`), `checkbox` (`checked`) and `radio` (`value` / `selectedValue`). Without it the card is
+ * the basic card, with the `actions` slot for a call to action.
+ *
  * It stays backward compatible: a Card authored with only `child` is valid.
  */
 // Widen to ZodTypeAny to avoid the TS2589 (excessively deep) error when the upstream
@@ -20,6 +24,8 @@ import * as common from '@a2ui/web_core/v1_0';
 const childRef = (description: string) =>
   common.ChildSchema.describe(`REF:#/$defs/Child|${description}`) as unknown as z.ZodTypeAny;
 const DynamicStringSchema = common.DynamicStringSchema as unknown as z.ZodTypeAny;
+const DynamicBooleanSchema = common.DynamicBooleanSchema as unknown as z.ZodTypeAny;
+const ActionSchema = common.ActionSchema as unknown as z.ZodTypeAny;
 
 const CardSchema = z
   .object({
@@ -29,6 +35,13 @@ const CardSchema = z
     child: childRef('The ID of the component rendered inside the card body.'),
     caption: childRef('The ID of the component rendered as caption text inside the body.').optional(),
     actions: childRef('The ID of the component rendered in the card actions area.').optional(),
+    variant: z.enum(['default', 'button', 'checkbox', 'radio']).optional(),
+    action: ActionSchema.optional(),
+    checked: DynamicBooleanSchema.optional(),
+    value: z.string().optional(),
+    selectedValue: DynamicStringSchema.optional(),
+    disabled: DynamicBooleanSchema.optional(),
+    hideIndicator: z.boolean().optional(),
     weight: z.number().optional()
   })
   .strict() as z.ZodTypeAny;

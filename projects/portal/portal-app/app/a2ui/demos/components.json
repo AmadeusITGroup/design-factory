@@ -15,6 +15,11 @@
     "importFile": "./df-demo-a2ui-card"
   },
   {
+    "tag": "df-demo-a2ui-card-variants",
+    "importName": "DfA2uiDemoCardVariants",
+    "importFile": "./df-demo-a2ui-card-variants"
+  },
+  {
     "tag": "df-demo-a2ui-catalog-json-source",
     "importName": "DfA2uiCatalogJsonSource",
     "importFile": "./df-a2ui-catalog-json-source"
