@@ -36,7 +36,7 @@
       "dependencies": [
         "../components:build"
       ],
-      "command": "ng build df-a2ui --configuration production && node scripts/generate-standalone-catalog.mjs && copyfiles -f ../../../LICENSE dist && node ../../../scripts/cleanPackageJson.js dist/package.json"
+      "command": "ng build df-a2ui --configuration production && tsx scripts/generate-standalone-catalog.mjs && copyfiles -f ../../../LICENSE dist && node ../../../scripts/cleanPackageJson.js dist/package.json"
     },
     "test": {
       "command": "ng test df-a2ui --coverage"

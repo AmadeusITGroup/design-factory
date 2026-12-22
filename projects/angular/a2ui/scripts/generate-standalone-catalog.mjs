@@ -2,6 +2,8 @@ import { mkdir, readFile, writeFile } from 'fs/promises';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
+import { format, resolveConfig } from 'prettier';
+import { buildSourceCatalog, serializeCatalog } from '../catalog/generate-extension-catalog.ts';
 
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const require = createRequire(import.meta.url);
@@ -13,7 +15,8 @@ const outputCatalogPath = join(packageRoot, 'dist/catalog/design-factory.standal
 const portalCatalogPath = join(packageRoot, '../../portal/portal-app/assets/a2ui/1.0/catalog.json');
 const portalSourceCatalogPath = join(packageRoot, '../../portal/portal-app/assets/a2ui/1.0/source.catalog.json');
 
-const source = JSON.parse(await readFile(sourceCatalogPath, 'utf-8'));
+// The extension components are generated from their zod APIs; the committed source catalog is rewritten.
+const source = buildSourceCatalog();
 const common = JSON.parse(await readFile(commonTypesPath, 'utf-8'));
 const basic = JSON.parse(await readFile(basicCatalogPath, 'utf-8'));
 
@@ -57,10 +60,18 @@ const standaloneCatalog = {
   }
 };
 
-const standaloneCatalogJson = JSON.stringify(standaloneCatalog, null, 2) + '\n';
+// The portal assets are committed byte-for-byte (prettier-ignored), so the release build's git diff guard holds.
+const standaloneCatalogJson = serializeCatalog(standaloneCatalog);
+const sourceCatalogJson = serializeCatalog(source);
+// The package source catalog is a hand-reviewed file: it is committed prettier-formatted, like any other JSON.
+const formattedSourceCatalogJson = await format(sourceCatalogJson, {
+  ...(await resolveConfig(sourceCatalogPath)),
+  filepath: sourceCatalogPath
+});
 
 await mkdir(dirname(outputCatalogPath), { recursive: true });
 await mkdir(dirname(portalCatalogPath), { recursive: true });
 await writeFile(outputCatalogPath, standaloneCatalogJson, 'utf-8');
 await writeFile(portalCatalogPath, standaloneCatalogJson, 'utf-8');
-await writeFile(portalSourceCatalogPath, JSON.stringify(source, null, 2) + '\n', 'utf-8');
+await writeFile(sourceCatalogPath, formattedSourceCatalogJson, 'utf-8');
+await writeFile(portalSourceCatalogPath, sourceCatalogJson, 'utf-8');

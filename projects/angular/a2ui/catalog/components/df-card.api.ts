@@ -1,6 +1,6 @@
 import { z } from 'zod/v3';
 import type { ComponentApi } from '@a2ui/web_core';
-import * as common from '@a2ui/web_core/v1_0';
+import { childRef, DynamicStringSchema } from './df-shared-schemas';
 
 /**
  * Design Factory extension of the A2UI Card (A2UI 1.0) API.
@@ -14,24 +14,31 @@ import * as common from '@a2ui/web_core/v1_0';
  * `title` / `subtitle` are dynamic so a templated List can bind a different value per row.
  * It stays backward compatible: a Card authored with only `child` is valid.
  */
-// Widen to ZodTypeAny to avoid the TS2589 (excessively deep) error when the upstream
-// literal type is composed here.
-// Marked as a child reference, so the binder resolves each slot to a Child node.
-const childRef = (description: string) =>
-  common.ChildSchema.describe(`REF:#/$defs/Child|${description}`) as unknown as z.ZodTypeAny;
-const DynamicStringSchema = common.DynamicStringSchema as unknown as z.ZodTypeAny;
 
 const CardSchema = z
   .object({
-    media: childRef('The ID of the component rendered as the card media.').optional(),
-    title: DynamicStringSchema.optional(),
-    subtitle: DynamicStringSchema.optional(),
-    child: childRef('The ID of the component rendered inside the card body.'),
-    caption: childRef('The ID of the component rendered as caption text inside the body.').optional(),
-    actions: childRef('The ID of the component rendered in the card actions area.').optional(),
+    media: childRef(
+      'Optional component id rendered as the card media, flush with the card edges above the header. Use for a leading image or visual.'
+    ).optional(),
+    title: DynamicStringSchema.optional().describe(
+      'Optional card heading shown in the card header. Provide a short phrase that names what the card contains. Omit it for a card with no header.'
+    ),
+    subtitle: DynamicStringSchema.optional().describe(
+      'Optional supporting heading text shown under the title. Use only when the title needs brief secondary context, and only alongside a title.'
+    ),
+    child: childRef("Required component id rendered inside the card body. Use it for the card's main content."),
+    caption: childRef(
+      'Optional component id rendered as supporting caption text inside the body, after the main content. Use for secondary notes.'
+    ).optional(),
+    actions: childRef(
+      "Optional component id rendered in the card actions area below the body. Use for links or buttons that act on the card's content."
+    ).optional(),
     weight: z.number().optional()
   })
-  .strict() as z.ZodTypeAny;
+  .strict()
+  .describe(
+    'Use Card to group related content into a single surface with its own heading and body, such as a summary, a detail panel, or an item in a collection. Choose it when the content reads as one self-contained unit. Do not use it for page level banners, inline alerts, or as a layout primitive; use Row, Column, or List for arrangement.'
+  ) as z.ZodTypeAny;
 
 const DfCardApiDefinition = {
   name: 'Card',
