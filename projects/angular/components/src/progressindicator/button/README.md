@@ -44,23 +44,26 @@ imports: [DfButton, DfIconButton, DfIcon, DfButtonSpinner, DfIconButtonLoading];
 | `df-button-spinner`     | `replaceLabel` | Boolean | `false` |
 | `[dfIconButtonLoading]` | -              | Boolean | `false` |
 
+## Notes
+
+- The spinner is decorative (`aria-hidden="true"`) and has no text.
+- The loading state is not announced: when screen reader users need feedback, the application must announce it, for
+  example with a status message in a live region.
+- Loading does not block activation: the application must ignore clicks, navigation or form submission while loading.
+- Use a verb in progress (e.g. `Deleting`) in the label for sensitive or long actions.
+- With `prefers-reduced-motion: reduce`, the animation slows down rather than stopping.
+
 ## ADR
 
 - `DfButton` and `DfIconButton` are unchanged: the application inserts the spinner in a `dfButton` with `@if`.
-- `df-button-spinner` is a 234° arc in `currentColor`, sized `1em`: 14/16/18px for sm/md/lg buttons, like a button icon.
+- `df-button-spinner` is a 234° arc in `currentColor`, sized `1em` like a button icon: 14/16/18px for sm/md/lg buttons
+  and icon buttons, 18/20/24px for icon-only links.
 - `replaceLabel` keeps the rest of the content in the layout and the accessibility tree but hides it, so the button keeps
   its size and accessible name.
 - `dfIconButton` does not project content: with `dfIconButtonLoading`, its host icon is hidden and the same arc is drawn
   with CSS.
 - Nothing sets `disabled` or `aria-disabled`, so the button stays focusable with its enabled colors. `aria-busy` is not
   set either: it describes content being updated, not a running action, and is mostly not announced on a button.
-
-## Notes
-
-- The spinner is decorative (`aria-hidden="true"`) and has no text.
-- Loading does not block activation: the application must ignore clicks, navigation or form submission while loading.
-- Use a verb in progress (e.g. `Deleting`) in the label for sensitive or long actions.
-- With `prefers-reduced-motion: reduce`, the animation slows down rather than stopping.
 
 ## Migration
 
