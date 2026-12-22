@@ -398,24 +398,25 @@
     },
     "Tabs": {
       "type": "object",
+      "description": "Use Tabs to present peer sections of content one at a time under a row of tab triggers, such as alternative views of the same subject. Choose it when the sections are mutually exclusive and of equal importance. Do not use it for sequential steps or for unrelated page navigation.",
       "properties": {
         "component": {
           "const": "Tabs"
         },
         "tabs": {
           "type": "array",
-          "description": "An array of objects, where each object defines a tab with a title and a child component.",
           "minItems": 1,
+          "description": "The tab panels. Each item needs a title and a child component id for its content.",
           "items": {
             "type": "object",
             "properties": {
               "title": {
-                "description": "The tab title.",
-                "$ref": "#/$defs/DynamicString"
+                "$ref": "#/$defs/DynamicString",
+                "description": "Required tab label shown in the tab trigger."
               },
               "child": {
                 "$ref": "#/$defs/Child",
-                "description": "The ID of the child component."
+                "description": "Required component id rendered as the tab's content when the tab is active."
               }
             },
             "required": [
@@ -424,6 +425,22 @@
             ],
             "additionalProperties": false
           }
+        },
+        "alignment": {
+          "type": "string",
+          "enum": [
+            "start",
+            "justified"
+          ],
+          "description": "Optional tab-trigger alignment. Use start for a left-aligned row, justified to spread the triggers evenly across the full width."
+        },
+        "appearance": {
+          "type": "string",
+          "enum": [
+            "basic",
+            "card"
+          ],
+          "description": "Optional flavor. basic (default) is the open page-level tabset. card places the tabset within a bordered card, for a self-contained section. Do not put basic tabs inside a bordered container, use card instead."
         },
         "weight": {
           "$ref": "#/$defs/Weight"
@@ -436,17 +453,46 @@
     },
     "Modal": {
       "type": "object",
+      "description": "Use Modal to present focused content or a decision in a dialog opened from a trigger, such as a confirmation, a detail view, or a short form. Choose it when the content must interrupt the current flow. Do not use it for passive notifications (use Alert) or for content that can live inline on the surface.",
       "properties": {
         "component": {
           "const": "Modal"
         },
         "trigger": {
           "$ref": "#/$defs/Child",
-          "description": "The ID of the component that opens the modal when interacted with (e.g., a button)."
+          "description": "Required component id rendered as the clickable trigger that opens the modal."
         },
         "content": {
           "$ref": "#/$defs/Child",
-          "description": "The ID of the component to be displayed inside the modal."
+          "description": "Required component id rendered inside the modal body."
+        },
+        "title": {
+          "$ref": "#/$defs/DynamicString",
+          "description": "Required heading shown in the modal header. It also names the dialog."
+        },
+        "actions": {
+          "$ref": "#/$defs/Child",
+          "description": "Optional component id rendered in the modal footer, usually a Row of Buttons. Include a cancel or dismiss option next to the primary action."
+        },
+        "modalType": {
+          "type": "string",
+          "enum": [
+            "default",
+            "info",
+            "warning",
+            "error"
+          ],
+          "description": "Optional semantic type driving the Design Factory modal icon and role. Use default for neutral dialogs, info/warning/error to signal intent."
+        },
+        "width": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "description": "Optional width preset. Use a wider preset for richer content; defaults to the Design Factory standard width."
         },
         "weight": {
           "$ref": "#/$defs/Weight"
@@ -455,7 +501,8 @@
       "required": [
         "component",
         "trigger",
-        "content"
+        "content",
+        "title"
       ]
     },
     "Divider": {
@@ -495,17 +542,24 @@
             },
             "child": {
               "$ref": "#/$defs/Child",
-              "description": "The ID of the child component. Use a 'Text' component for a labeled button. Only use an 'Icon' if the requirements explicitly ask for an icon-only button."
+              "description": "The ID of the child component. Use a 'Text' component for a labeled button. Only use an 'Icon' if the requirements explicitly ask for an icon-only button, and then set an accessible label on the button, because an icon alone gives it no name."
             },
             "variant": {
               "type": "string",
-              "description": "A hint for the button style. If omitted, a default button style is used. 'primary' indicates this is the main call-to-action button. 'borderless' means the button has no visual border or background, making its child content appear like a clickable link.",
+              "description": "A hint for the button style. If omitted, a default button style is used. 'primary' indicates this is the main call-to-action button, use it once per view. 'default' is the outline secondary button. 'borderless' means the button has no visual border or background, making its child content appear like a clickable link.",
               "enum": [
                 "default",
                 "primary",
                 "borderless"
               ],
               "default": "default"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "danger"
+              ],
+              "description": "Optional Design Factory addition. Use danger for a destructive action, such as deleting or discarding. It keeps the style chosen by variant. When a button is disabled by its checks, explain why in nearby text."
             },
             "action": {
               "$ref": "#/$defs/Action"

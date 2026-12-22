@@ -15,6 +15,7 @@
     "./token-bridge": "./styles/token-bridge.scss",
     "./catalog": "./catalog/design-factory.standalone.catalog.json",
     "./catalog/source": "./catalog/design-factory.catalog.json",
+    "./components/button": "./styles/components/_button.scss",
     ".": "./index.ts"
   },
   "scripts": {

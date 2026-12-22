@@ -1,0 +1,20 @@
+// A2UI Button -- text color forwarding.
+//
+// The upstream a2ui Text component renders its content in a shadow root and sets its own `color` via
+//   color: var(--_a2ui-text-color, var(--a2ui-text-color-text, var(--a2ui-color-on-background)))
+// A selector on the button cannot reach that content, but custom properties inherit into the shadow
+// root. Setting --_a2ui-text-color to `currentColor` on the DF button makes the label use whatever
+// foreground the DF button has in each state and appearance (enabled, hover, active and the
+// per-appearance disabled foreground: solid, outline or text), without mirroring DF's tokens here.
+// The `caption` variant bypasses --_a2ui-text-color and reads --a2ui-text-caption-color, so that
+// public property is forwarded the same way.
+//
+// The private Text margin is reset on the button, like the upstream Button does, so that Markdown
+// paragraphs inside a label do not add margins when components/text is also imported.
+.df-a2ui-theme {
+  .df-btn {
+    --_a2ui-text-margin: 0;
+    --_a2ui-text-color: currentColor;
+    --a2ui-text-caption-color: currentColor;
+  }
+}
