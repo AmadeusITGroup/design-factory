@@ -18,7 +18,7 @@ body.df-progressindicator-open {
     opacity: 0.5;
 
     &.df-progressindicator-backdrop-global {
-      background-color: var(--df-color-backdrop-background);
+      background-color: var(--df-color-backdrop-main-background);
     }
     &.df-progressindicator-backdrop-contextual {
       background-color: var(--df-color-neutral-alt-default-background);

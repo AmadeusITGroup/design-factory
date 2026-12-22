@@ -143,7 +143,8 @@ html:root {
   --df-icons-weight-light: light;
   --df-icons-weight-regular: regular;
   --df-icons-weight-solid: solid;
-  --df-color-backdrop-background: rgba(0, 8, 53, 0.898);
+  --df-color-backdrop-main-background: rgba(0, 8, 53, 0.898);
+  --df-color-backdrop-alt-background: rgba(255, 255, 255, 0.898);
   --df-color-shadow-1: rgba(128, 128, 128, 0.25);
   --df-borderRadius-main-null: 0;
   --df-borderRadius-main-small: 0.25rem;

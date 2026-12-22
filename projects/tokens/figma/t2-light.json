@@ -2550,9 +2550,17 @@
         }
       },
       "backdrop": {
-        "background": {
-          "$type": "color",
-          "$value": "#000835e5"
+        "main": {
+          "background": {
+            "$type": "color",
+            "$value": "#000835e5"
+          }
+        },
+        "alt": {
+          "background": {
+            "$type": "color",
+            "$value": "#ffffffe5"
+          }
         }
       },
       "icon": {
