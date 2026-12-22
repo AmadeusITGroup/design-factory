@@ -10,6 +10,7 @@ export {
 } from './catalog/df-a2ui-catalog';
 export { AccordionApi } from './catalog/components/df-accordion.api';
 export { AlertApi } from './catalog/components/df-alert.api';
+export { BadgeApi } from './catalog/components/df-badge.api';
 export { ToggleApi } from './catalog/components/df-toggle.api';
 
 // Re-export the surface host components so consumers can embed an A2UI surface
