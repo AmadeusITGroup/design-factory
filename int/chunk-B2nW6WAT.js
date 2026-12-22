@@ -1,1 +1,0 @@
-import{bs as ko}from"./main-B5FTZ3LU.js";var a=(()=>{class t{constructor(){this.animation=!0}static{this.ɵfac=function(i){return new(i||t)}}static{this.ɵprov=ko({token:t,factory:t.ɵfac})}}return t})();export{a as t};

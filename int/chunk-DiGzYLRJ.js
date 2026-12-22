@@ -1,0 +1,1 @@
+import{t as a}from"./chunk-BEBwDhcQ.js";import"./main-WIK64QJT.js";export{a as NgbdFontsBlockquote};

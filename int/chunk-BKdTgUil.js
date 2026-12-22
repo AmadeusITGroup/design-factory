@@ -1,0 +1,1 @@
+import{t as o}from"./chunk-Ih0bD3_X.js";import"./main-WIK64QJT.js";export{o as NgbdFontsStyles};
