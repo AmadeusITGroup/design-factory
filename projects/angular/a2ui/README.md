@@ -35,7 +35,11 @@ The catalog renders the components below with Design Factory components. An over
 | `Accordion` | DF-only extension | `df-accordion` |
 | `Alert` | DF-only extension | `df-alert` |
 | `Card` | DF renderer overriding the basic component | `df-card` |
+| `CheckBox` | DF renderer overriding the basic component | `df-checkbox` |
+| `ChoicePicker` | DF renderer overriding the basic component | `df-radio-group`, `df-checkbox` |
 | `Divider` | DF renderer overriding the basic component | `df-separator` |
+| `Slider` | DF renderer overriding the basic component | `df-slider` |
+| `TextField` | DF renderer overriding the basic component | `df-form-field` with `dfInput` or `dfTextArea` |
 | `Toggle` | DF-only extension | `df-toggle` |
 
 The default catalog export is standalone and is the recommended backend validation input. The source catalog export keeps JSON Schema `$ref` entries to compose the upstream A2UI Basic Catalog and shared common types. This follows the A2UI recommendation: author modularly with `$ref`, but use a linked standalone catalog for production validation.
@@ -70,10 +74,12 @@ provideDfA2UI({
 
 ## Theming
 
-Import the shared token bridge in a global stylesheet and add `.df-a2ui-theme` on a container that wraps the A2UI surface:
+Import the shared token bridge in a global stylesheet and add `.df-a2ui-theme` on a container that wraps the A2UI surface. The bridge does not import the component-specific style maps (`@design-factory/a2ui/components/*`): add one `@use` line for each component whose styling your surfaces need.
 
 ```scss
 @use '@design-factory/a2ui/token-bridge';
+@use '@design-factory/a2ui/components/date-time-input';
+@use '@design-factory/a2ui/components/text-field';
 ```
 
 ```html
@@ -96,6 +102,7 @@ a2ui-v09-surface {
 - Uses the `@a2ui/angular` root entry (A2UI 1.0). No v0_9 or v0_8 subpaths are used. `provideDfA2UI` enables `useUniversalComponents`, so each DF renderer mounts inside an `<a2ui-ng-<name>>` host (`display: contents`) that applies `@accessibility`.
 - Install with a plain `npm install`. Do not use `--legacy-peer-deps`: it skips installing the workspace peer dependencies (notably `@amadeus-it-group/tansu`) and breaks the build. `@a2ui/angular` declares Angular `^22.2.3` as its peer.
 - Depends on `@design-factory/angular` (peer dependency) for the Design Factory component renderers.
+- The form control renderers also need `@angular/forms` and `@design-factory/core` (peer dependencies).
 
 ## Adding components
 

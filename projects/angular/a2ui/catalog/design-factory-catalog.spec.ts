@@ -57,6 +57,71 @@ describe('Design Factory A2UI catalog JSON', () => {
     expect(card.required).toEqual(['component', 'child']);
   });
 
+  interface RefProp {
+    const?: string;
+    $ref?: string;
+    type?: string;
+  }
+  interface OverrideSchema {
+    properties: {
+      component: RefProp;
+      label: RefProp;
+      value: RefProp;
+      disabled: RefProp;
+      indeterminate: RefProp;
+      options: RefProp & { items: { properties: { disabled: RefProp } } };
+    };
+    required: string[];
+  }
+  // An override of a checkable basic component composes Checkable (`@checks`) with its own definition.
+  const overrideDefinition = (name: string) =>
+    (designFactoryCatalog.components.allOf[1] as unknown as Record<string, { allOf: unknown[] }>)[name]
+      .allOf[1] as OverrideSchema;
+  const DYNAMIC = 'https://a2ui.org/specification/v1_0/common_types.json#/$defs/';
+
+  it('declares the DF CheckBox override with its disabled and indeterminate extensions', () => {
+    const checkBox = overrideDefinition('CheckBox');
+    expect(checkBox.properties.component.const).toBe('CheckBox');
+    // Upstream props preserved.
+    expect(checkBox.properties.label.$ref).toBe(DYNAMIC + 'DynamicString');
+    expect(checkBox.properties.value.$ref).toBe(DYNAMIC + 'DynamicBoolean');
+    // DF-extended optional props are additive dynamic booleans, not in required.
+    expect(checkBox.properties['disabled'].$ref).toBe(DYNAMIC + 'DynamicBoolean');
+    expect(checkBox.properties.indeterminate.$ref).toBe(DYNAMIC + 'DynamicBoolean');
+    expect(checkBox.required).toEqual(['component', 'label', 'value']);
+  });
+
+  it('declares the DF ChoicePicker override with group and per-option disabled extensions', () => {
+    const choicePicker = overrideDefinition('ChoicePicker');
+    expect(choicePicker.properties.component.const).toBe('ChoicePicker');
+    expect(choicePicker.properties.options.type).toBe('array');
+    // DF-extended group-level disabled, additive and optional.
+    expect(choicePicker.properties['disabled'].$ref).toBe(DYNAMIC + 'DynamicBoolean');
+    // DF-extended per-option disabled on the options[] item schema.
+    expect(choicePicker.properties.options.items.properties['disabled'].$ref).toBe(DYNAMIC + 'DynamicBoolean');
+    expect(choicePicker.required).toEqual(['component', 'options', 'value']);
+  });
+
+  it('declares the DF Slider override with valueText, disabled and readonly extensions', () => {
+    const slider = overrideDefinition('Slider') as unknown as {
+      properties: Record<string, RefProp>;
+      required: string[];
+    };
+    expect(slider.properties['valueText'].$ref).toBe(DYNAMIC + 'DynamicString');
+    expect(slider.properties['disabled'].$ref).toBe(DYNAMIC + 'DynamicBoolean');
+    expect(slider.properties['readonly'].$ref).toBe(DYNAMIC + 'DynamicBoolean');
+    expect(slider.required).toEqual(['component', 'value', 'max']);
+  });
+
+  it('declares the DF TextField override with the helpText extension', () => {
+    const textField = overrideDefinition('TextField') as unknown as {
+      properties: Record<string, RefProp>;
+      required: string[];
+    };
+    expect(textField.properties['helpText'].$ref).toBe(DYNAMIC + 'DynamicString');
+    expect(textField.required).toEqual(['component', 'label', 'value']);
+  });
+
   it('declares the DF proprietary Toggle extension', () => {
     const toggleSchema = discriminator('Toggle');
 

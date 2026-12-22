@@ -15,6 +15,8 @@
     "./token-bridge": "./styles/token-bridge.scss",
     "./catalog": "./catalog/design-factory.standalone.catalog.json",
     "./catalog/source": "./catalog/design-factory.catalog.json",
+    "./components/date-time-input": "./styles/components/_date-time-input.scss",
+    "./components/text-field": "./styles/components/_text-field.scss",
     ".": "./index.ts"
   },
   "scripts": {
@@ -29,7 +31,9 @@
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
-    "@design-factory/angular": "0.0.0-SNAPSHOT"
+    "@angular/forms": "^22.0.0",
+    "@design-factory/angular": "0.0.0-SNAPSHOT",
+    "@design-factory/core": "0.0.0-SNAPSHOT"
   },
   "wireit": {
     "build": {

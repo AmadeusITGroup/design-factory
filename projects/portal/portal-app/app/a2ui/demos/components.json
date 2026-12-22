@@ -53,5 +53,30 @@
     "tag": "df-demo-a2ui-list",
     "importName": "DfA2uiDemoList",
     "importFile": "./df-demo-a2ui-list"
+  },
+  {
+    "tag": "df-demo-a2ui-text-field",
+    "importName": "DfA2uiDemoTextField",
+    "importFile": "./df-demo-a2ui-text-field"
+  },
+  {
+    "tag": "df-demo-a2ui-checkbox",
+    "importName": "DfA2uiDemoCheckbox",
+    "importFile": "./df-demo-a2ui-checkbox"
+  },
+  {
+    "tag": "df-demo-a2ui-slider",
+    "importName": "DfA2uiDemoSlider",
+    "importFile": "./df-demo-a2ui-slider"
+  },
+  {
+    "tag": "df-demo-a2ui-date-time-input",
+    "importName": "DfA2uiDemoDateTimeInput",
+    "importFile": "./df-demo-a2ui-date-time-input"
+  },
+  {
+    "tag": "df-demo-a2ui-choice-picker",
+    "importName": "DfA2uiDemoChoicePicker",
+    "importFile": "./df-demo-a2ui-choice-picker"
   }
 ]
