@@ -1,1 +1,0 @@
-import{t as d}from"./chunk-D0tHBfB1.js";import"./main-UKKWR5MP.js";export{d as NgbdFontsWeight};

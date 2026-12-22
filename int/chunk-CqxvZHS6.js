@@ -1,5 +1,0 @@
-import{t as h}from"./chunk-BMfrIws7.js";import{n as _}from"./chunk-BQrSFhs9.js";import{Pa as Nv,Ui as $s,Us as sM,Wo as bd,_i as mr,ms as ib,tc as wN,to as Sv}from"./main-UKKWR5MP.js";var a=class r{constructor(){this.f1=`Pagination`;this.f2=`/components/pagination`;this.f3=`DF v22.1`;this.f4=`migrate-pagination`}static{this.ɵfac=function(t){return new(t||r)}}static{this.ɵcmp=sM({type:r,selectors:[[`md-route-components-pagination-deprecated`]],decls:7,vars:4,consts:[[3,`component`,`url`,`deprecated`,`schematic`]],template:function(t,n){t&1&&($s(0,`df-md-layout-header`),wN(1,`
-`),Nv(2,`df-md-component-migration-alert`,0),wN(3,`
-`),bd(),wN(4,`
-`),Nv(5,`router-outlet`),wN(6,`
-`)),t&2&&(ib(2),Sv(`component`,n.f1)(`url`,n.f2)(`deprecated`,n.f3)(`schematic`,n.f4))},dependencies:[_,h,mr],encapsulation:2})}};export{a as default};

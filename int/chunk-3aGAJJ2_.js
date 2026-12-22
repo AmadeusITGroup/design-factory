@@ -1,0 +1,39 @@
+import{t as o}from"./chunk-CWlVZqsN.js";import{r as h,t as _}from"./chunk-BIm3pOy6.js";import{t as c}from"./chunk-VEh034US.js";import{t as r}from"./chunk-BKdn3dbU.js";import{Pa as Nv,Ui as $s,Us as sM,Wo as bd,ai as h$1,ms as ib,tc as wN,to as Sv}from"./main-X2NEG5BR.js";var d=class m{constructor(){this.f1=`Anatomy`;this.f2=`Main variants`;this.f3=`Sizes`;this.f4=`Interactions`;this.f5=`Responsive behaviour`;this.f6=`Content/UX writing guidelines`;this.f7=``;this.f8=`assets/img/components/popover/guidelines/anatomy_light_2x.webp`;this.f9=`assets/img/components/popover/guidelines/anatomy_dark_2x.webp`;this.f10=`Popover anatomy showing the title, body text, and action link numbered one, two, and three`;this.f11=`1062`;this.f12=`398`;this.f13=`100`;this.f14=`assets/img/components/popover/guidelines/default_light_2x.webp`;this.f15=`assets/img/components/popover/guidelines/default_dark_2x.webp`;this.f16=`A Popover with a title and body text and no action link`;this.f17=`808`;this.f18=`340`;this.f19=`assets/img/components/popover/guidelines/withaction_light_2x.webp`;this.f20=`assets/img/components/popover/guidelines/withaction_dark_2x.webp`;this.f21=`A Popover containing a title, body text, and an action link`;this.f22=`396`;this.f23=`assets/img/components/popover/guidelines/custom_light_2x.webp`;this.f24=`assets/img/components/popover/guidelines/custom_dark_2x.webp`;this.f25=`A custom Popover displaying a list of airline options and additional contextual text`;this.f26=`792`;this.f27=`618`}static{this.ɵfac=function(l){return new(l||m)}}static{this.ɵcmp=sM({type:m,selectors:[[`md-route-components-popover-guidelines`]],decls:159,vars:34,consts:[[3,`title`],[3,`containmode`,`url`,`darkurl`,`alt`,`widthpx`,`heightpx`,`widthpct`],[1,`mt-8`,`mb-6`],[1,`mb-5`]],template:function(l,i){l&1&&(Nv(0,`df-portal-common-title`,0)(1,`df-md-img`,1),$s(2,`ul`),wN(3,`
+`),$s(4,`li`)(5,`strong`),wN(6,`Title (1)`),bd(),wN(7,`: A heading naming the subject. Optional.`),bd(),wN(8,`
+`),$s(9,`li`)(10,`strong`),wN(11,`Body (2)`),bd(),wN(12,`: Contextual explanatory text. Optional when other content provides the complete message.`),bd(),wN(13,`
+`),$s(14,`li`)(15,`strong`),wN(16,`Action link (3)`),bd(),wN(17,`: A contextual link to further information. Optional.`),bd(),wN(18,`
+`),bd(),wN(19,`
+`),Nv(20,`df-portal-common-title`,0),$s(21,`h3`,2),wN(22,`Default`),bd(),$s(23,`div`,3),wN(24,`Default type only shows contextual information related to the triggering element. Here the Popover serves as a lightweight preview or summary without requiring any follow-up action.`),bd(),Nv(25,`df-md-img`,1),$s(26,`df-md-col-2`),wN(27,`
+`),$s(28,`df-md-dos`)(29,`ul`),wN(30,`
+`),$s(31,`li`),wN(32,`Use when the `),$s(33,`strong`),wN(34,`information presented in the popover is sufficient`),bd(),wN(35,` on its own.`),bd(),wN(36,`
+`),bd(),wN(37,`
+`),bd(),wN(38,`
+`),$s(39,`df-md-donts`)(40,`ul`),wN(41,`
+`),$s(42,`li`),wN(43,`Don't `),$s(44,`strong`),wN(45,`add an action when users have no meaningful next step`),bd(),wN(46,` to take.`),bd(),wN(47,`
+`),$s(48,`li`),wN(49,`Don't `),$s(50,`strong`),wN(51,`introduce navigation solely to compensate for missing content`),bd(),wN(52,`.`),bd(),wN(53,`
+`),bd(),wN(54,`
+`),bd(),wN(55,`
+`),bd(),$s(56,`h3`,2),wN(57,`With action`),bd(),$s(58,`div`,3),wN(59,`Allows users to go beyond the information displayed in the Popover. The action provides access to additional content or a more complete experience while keeping the Popover focused on a short summary.`),bd(),Nv(60,`df-md-img`,1),$s(61,`df-md-col-2`),wN(62,`
+`),$s(63,`df-md-dos`)(64,`ul`),wN(65,`
+`),$s(66,`li`),wN(67,`Use a single action whose `),$s(68,`strong`),wN(69,`name directly relates to the displayed content`),bd(),wN(70,`.`),bd(),wN(71,`
+`),$s(72,`li`),wN(73,`Use when the Popover acts as a `),$s(74,`strong`),wN(75,`preview of more detailed information`),bd(),wN(76,`.`),bd(),wN(77,`
+`),bd(),wN(78,`
+`),bd(),wN(79,`
+`),$s(80,`df-md-donts`)(81,`ul`),wN(82,`
+`),$s(83,`li`),wN(84,`Don't `),$s(85,`strong`),wN(86,`include multiple actions`),bd(),wN(87,` inside the popover container.`),bd(),wN(88,`
+`),$s(89,`li`),wN(90,`Don't `),$s(91,`strong`),wN(92,`use the action as the primary reason for opening the Popover`),bd(),wN(93,`.`),bd(),wN(94,`
+`),bd(),wN(95,`
+`),bd(),wN(96,`
+`),bd(),$s(97,`h3`,2),wN(98,`Custom popover`),bd(),$s(99,`div`,3),wN(100,`While the default Popover covers the most common use cases, custom content can be used to display richer information such as media, metadata, contact details, statuses, or structured layouts while maintaining the same Popover behavior and interaction patterns.`),bd(),Nv(101,`df-md-img`,1)(102,`df-portal-common-title`,0),$s(103,`div`,3),wN(104,`Popovers are available in three sizes: Small, Medium, and Large. The main difference between sizes is the typography, with text scaling to improve readability and content hierarchy. The Small size also uses a smaller corner radius.`),bd(),Nv(105,`df-portal-common-title`,0),$s(106,`h3`,2),wN(107,`Opening and dismissal`),bd(),$s(108,`ul`),wN(109,`
+`),$s(110,`li`)(111,`strong`),wN(112,`Opening`),bd(),wN(113,`: The Popover opens in response to a deliberate user action (click or keyboard activation on its trigger). It does not appear automatically.`),bd(),wN(114,`
+`),$s(115,`li`)(116,`strong`),wN(117,`Positioning`),bd(),wN(118,`: The panel appears close to the trigger element.`),bd(),wN(119,`
+`),$s(120,`li`)(121,`strong`),wN(122,`Dismissal`),bd(),wN(123,`: Clicking the trigger again, clicking outside the Popover or pressing Escape closes it. The surrounding page remains interactive throughout.`),bd(),wN(124,`
+`),$s(125,`li`)(126,`strong`),wN(127,`Non-blocking`),bd(),wN(128,`: The Popover is not a modal dialog. It does not block interaction with the rest of the page.`),bd(),wN(129,`
+`),bd(),wN(130,`
+`),Nv(131,`df-portal-common-title`,0),$s(132,`div`,3),wN(133,`Keep the Popover and its trigger visible as the viewport changes. Choose the placement and alignment that fit the available space around the trigger, rather than prescribing one placement for a device type. Preserve readable text and access to all content without clipping or horizontal scrolling.`),bd(),Nv(134,`df-portal-common-title`,0),$s(135,`ul`),wN(136,`
+`),$s(137,`li`)(138,`strong`),wN(139,`Title (optional)`),bd(),wN(140,`: Keep it to 3–6 words that name the subject clearly. Omit it when the body copy is self-explanatory.`),bd(),wN(141,`
+`),$s(142,`li`)(143,`strong`),wN(144,`Body`),bd(),wN(145,`: One focused idea per popover. Use plain language; avoid jargon. Aim for 1–3 short sentences.`),bd(),wN(146,`
+`),$s(147,`li`)(148,`strong`),wN(149,`Action link (optional)`),bd(),wN(150,`: Use a verb phrase that describes the destination ("Learn more about pricing"). Do not use generic labels such as "Click here".`),bd(),wN(151,`
+`),$s(152,`li`)(153,`strong`),wN(154,`Tone`),bd(),wN(155,`: Neutral and informative. A Popover explains, it does not warn, alert, or demand a decision.`),bd(),wN(156,`
+`),bd(),wN(157,`
+`),Nv(158,`df-demo-alert-ux-guidelines`)),l&2&&(Sv(`title`,i.f1),ib(),Sv(`containmode`,i.f7)(`url`,i.f8)(`darkurl`,i.f9)(`alt`,i.f10)(`widthpx`,i.f11)(`heightpx`,i.f12)(`widthpct`,i.f13),ib(19),Sv(`title`,i.f2),ib(5),Sv(`containmode`,i.f7)(`url`,i.f14)(`darkurl`,i.f15)(`alt`,i.f16)(`widthpx`,i.f17)(`heightpx`,i.f18)(`widthpct`,i.f13),ib(35),Sv(`containmode`,i.f7)(`url`,i.f19)(`darkurl`,i.f20)(`alt`,i.f21)(`widthpx`,i.f17)(`heightpx`,i.f22)(`widthpct`,i.f13),ib(41),Sv(`containmode`,i.f7)(`url`,i.f23)(`darkurl`,i.f24)(`alt`,i.f25)(`widthpx`,i.f26)(`heightpx`,i.f27)(`widthpct`,i.f13),ib(),Sv(`title`,i.f3),ib(3),Sv(`title`,i.f4),ib(26),Sv(`title`,i.f5),ib(3),Sv(`title`,i.f6))},dependencies:[r,h$1,c,_,h,o],encapsulation:2})}};export{d as default};

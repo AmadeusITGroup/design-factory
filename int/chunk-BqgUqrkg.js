@@ -1,0 +1,1 @@
+import{t as i}from"./chunk-cph-MVnb.js";import"./main-X2NEG5BR.js";export{i as NgbdFontsWrap};
