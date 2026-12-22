@@ -1,5 +1,0 @@
-import{t as h}from"./chunk-6308q_I5.js";import{n as _}from"./chunk-DlnJKe6n.js";import{Pa as Nv,Ui as $s,Us as sM,Wo as bd,_i as mr,ms as ib,tc as wN,to as Sv}from"./main-5OHVDNL4.js";var r=class a{constructor(){this.f1=`Icon`;this.f2=`/components/icon`;this.f3=`DF v22.1`;this.f4=`CSS class-based`}static{this.ɵfac=function(t){return new(t||a)}}static{this.ɵcmp=sM({type:a,selectors:[[`md-route-components-icon-deprecated`]],decls:7,vars:4,consts:[[3,`component`,`url`,`deprecated`,`source`]],template:function(t,o){t&1&&($s(0,`df-md-layout-header`),wN(1,`
-`),Nv(2,`df-md-component-migration-alert`,0),wN(3,`
-`),bd(),wN(4,`
-`),Nv(5,`router-outlet`),wN(6,`
-`)),t&2&&(ib(2),Sv(`component`,o.f1)(`url`,o.f2)(`deprecated`,o.f3)(`source`,o.f4))},dependencies:[_,h,mr],encapsulation:2})}};export{r as default};
