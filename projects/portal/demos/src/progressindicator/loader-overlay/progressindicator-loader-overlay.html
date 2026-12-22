@@ -1,0 +1,13 @@
+<df-card>
+  <df-card-header>Seat availability</df-card-header>
+  <df-card-body>
+    <div
+      class="seat-availability"
+      [dfLoaderOverlay]="availability.isLoading()"
+      dfLoaderOverlayLabel="Loading seat availability"
+    >
+      <p class="mb-0">{{ availability.value() ?? 0 }} seats available</p>
+      <button dfButton appearance="outline" (click)="availability.reload()">Check availability</button>
+    </div>
+  </df-card-body>
+</df-card>

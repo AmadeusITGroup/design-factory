@@ -43,6 +43,19 @@ Use `<df-loader>` while a section is loading. Project text for a visible label o
 \
 <df-demo-progressindicator-loader-wrapped layout="compact"></df-demo-progressindicator-loader-wrapped>
 
+# Loader overlay
+
+Use the `dfLoaderOverlay` directive to cover an element with a loader while its content is being refreshed.
+The content stays in place and is inert while the overlay is shown.
+Set `dfLoaderOverlayLabel` for a visible label, and `dfLoaderOverlayBackdrop="main"` to use the dark page backdrop instead of the default `alt` one.
+
+```angular-html
+<div [dfLoaderOverlay]="loading()" dfLoaderOverlayLabel="Loading seat availability">…</div>
+```
+
+\
+<df-demo-progressindicator-loader-overlay-wrapped layout="compact"></df-demo-progressindicator-loader-overlay-wrapped>
+
 # Page loader
 
 Use the `open` method of the `DfPageLoader` service while an operation needs to block interaction with the whole page.

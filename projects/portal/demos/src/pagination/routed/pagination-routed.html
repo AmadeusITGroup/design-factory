@@ -4,7 +4,7 @@
   </p>
   <h2 class="h4 mb-5">User directory (fake data from DummyJSON.com)</h2>
 
-  <div style="min-height: 200px" class="position-relative">
+  <div style="min-height: 200px" [dfLoaderOverlay]="showLoading()" dfLoaderOverlayLabel="Loading users">
     @if (userResource.error()) {
       <df-alert type="danger">The user list could not be loaded.</df-alert>
     } @else if (data(); as data) {
@@ -28,14 +28,6 @@
           }
         </tbody>
       </table>
-    }
-    @if (showLoading()) {
-      <div
-        class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
-        style="background-color: color-mix(in srgb, var(--df-body-bg) 75%, transparent)"
-      >
-        <df-loader>Loading users</df-loader>
-      </div>
     }
   </div>
 

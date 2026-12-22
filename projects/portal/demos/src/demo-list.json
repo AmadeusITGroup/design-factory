@@ -344,6 +344,14 @@
     "title": "Loader"
   },
   {
+    "tag": "df-demo-progressindicator-loader-overlay",
+    "importName": "DfDemoProgressindicatorLoaderOverlay",
+    "importFile": "./progressindicator/loader-overlay/progressindicator-loader-overlay",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-progressindicator-loader-overlay",
+    "componentName": "Progress indicator",
+    "title": "Loader overlay"
+  },
+  {
     "tag": "df-demo-progressindicator-page-loader",
     "importName": "DfDemoProgressindicatorPageLoader",
     "importFile": "./progressindicator/page-loader/progressindicator-page-loader",

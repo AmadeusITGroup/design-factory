@@ -2,7 +2,7 @@ import { httpResource } from '@angular/common/http';
 import { Component, computed, debounced, inject, input, linkedSignal, numberAttribute } from '@angular/core';
 import { DfPaginationRouted } from '@design-factory/angular/pagination';
 import { DfAlert } from '@design-factory/angular/alert';
-import { DfLoader } from '@design-factory/angular/progressindicator/loader';
+import { DfLoaderOverlay } from '@design-factory/angular/progressindicator/loader';
 import { Router } from '@angular/router';
 
 const PAGE_SIZE = 8;
@@ -22,7 +22,7 @@ interface UserResponse {
 @Component({
   selector: 'df-demo-pagination-routed',
   templateUrl: './pagination-routed.html',
-  imports: [DfPaginationRouted, DfAlert, DfLoader]
+  imports: [DfPaginationRouted, DfAlert, DfLoaderOverlay]
 })
 export class DfDemoPaginationRouted {
   readonly page = input(1, { transform: (value: unknown) => numberAttribute(value, 1) });
