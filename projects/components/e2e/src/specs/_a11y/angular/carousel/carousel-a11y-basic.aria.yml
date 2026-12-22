@@ -1,0 +1,10 @@
+- region "Basic carousel":
+    - button "Previous slide"
+    - button "Next slide"
+    - tablist:
+        - tab "Go to slide 1" [selected]
+        - tab "Go to slide 2"
+        - tab "Go to slide 3"
+    - tabpanel "1 of 3": First slide label Nulla vitae elit libero, a pharetra augue mollis interdum.
+    - tabpanel "2 of 3": Second slide label Maecenas faucibus mollis interdum, donec ullamcorper nulla non metus auctor fringilla.
+    - tabpanel "3 of 3": Third slide label Praesent commodo cursus magna, vel scelerisque nisl consectetur.

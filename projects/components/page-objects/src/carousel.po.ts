@@ -8,6 +8,7 @@ export abstract class CarouselPO extends BasePO {
     next: string;
     indicators: string;
     slides: string;
+    visibleSlides: string;
   };
 
   /** Returns the CSS selector used to resolve this component within its container. */
@@ -32,6 +33,11 @@ export abstract class CarouselPO extends BasePO {
   get slides(): Locator {
     return this.locatorRoot.locator(this.selectors.slides);
   }
+
+  /** Slides currently shown to the user. */
+  get visibleSlides(): Locator {
+    return this.locatorRoot.locator(this.selectors.visibleSlides);
+  }
 }
 
 export class DfCarouselLegacyPO extends CarouselPO {
@@ -39,10 +45,25 @@ export class DfCarouselLegacyPO extends CarouselPO {
     previous: '.carousel-control-prev',
     next: '.carousel-control-next',
     indicators: '.carousel-indicators [role="tab"]',
-    slides: '.carousel-item'
+    slides: '.carousel-item',
+    visibleSlides: '.carousel-item.active'
   };
 
   override getComponentSelector(): string {
     return 'ngb-carousel';
+  }
+}
+
+export class DfCarouselPO extends CarouselPO {
+  protected readonly selectors = {
+    previous: '.df-carousel-prev',
+    next: '.df-carousel-next',
+    indicators: '.df-carousel-indicator',
+    slides: 'df-carousel-slide',
+    visibleSlides: 'df-carousel-slide:not([inert])'
+  };
+
+  override getComponentSelector(): string {
+    return 'df-carousel';
   }
 }

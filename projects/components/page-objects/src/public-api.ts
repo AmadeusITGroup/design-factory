@@ -3,6 +3,7 @@ export { DfAlertPO, AlertPO } from './alert.po';
 export { BasePO } from './base.po';
 export { DfBreadcrumbPO, BreadcrumbPO } from './breadcrumb.po';
 export { DfButtonGroupPO, ButtonGroupPO } from './buttongroup.po';
+export { DfCarouselPO, CarouselPO } from './carousel.po';
 export { DfDatepickerPO, DatepickerPO, type DatepickerDate } from './datepicker.po';
 export { DfDropdownPO, DropdownPO } from './dropdown.po';
 export { FloatingPO } from './floating.po';
