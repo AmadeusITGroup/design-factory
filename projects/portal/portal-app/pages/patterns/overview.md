@@ -41,4 +41,5 @@ Take a look at the Design Factory’s pattern collection to see what’s ready f
 <df-md-card link="/patterns/login-pattern/overview"></df-md-card>
 <df-md-card link="/patterns/navigation-pattern/overview"></df-md-card>
 <df-md-card link="/patterns/search-pattern/overview"></df-md-card>
+<df-md-card link="/patterns/ui-shell-pattern/examples"></df-md-card>
 </div>

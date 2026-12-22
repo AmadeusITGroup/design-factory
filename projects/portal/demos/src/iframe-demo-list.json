@@ -144,6 +144,42 @@
     "componentName": "Pattern"
   },
   {
+    "tag": "df-demo-pattern-ui-shell-flow",
+    "importName": "DfDemoPatternUiShellFlow",
+    "importFile": "./patterns/ui-shell/ui-shell-flow",
+    "sourceFolder": "./patterns/ui-shell",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-pattern-ui-shell-flow",
+    "title": "UI Shell flow",
+    "componentName": "Pattern"
+  },
+  {
+    "tag": "df-demo-pattern-ui-shell-topnav-sidenav",
+    "importName": "DfDemoPatternUiShellTopnavSidenav",
+    "importFile": "./patterns/ui-shell/ui-shell-topnav-sidenav",
+    "sourceFolder": "./patterns/ui-shell",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-pattern-ui-shell-topnav-sidenav",
+    "title": "UI Shell: TopNav and SideNav",
+    "componentName": "Pattern"
+  },
+  {
+    "tag": "df-demo-pattern-ui-shell-topnav-sidenav-panel",
+    "importName": "DfDemoPatternUiShellTopnavSidenavPanel",
+    "importFile": "./patterns/ui-shell/ui-shell-topnav-sidenav-panel",
+    "sourceFolder": "./patterns/ui-shell",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-pattern-ui-shell-topnav-sidenav-panel",
+    "title": "UI Shell: TopNav, SideNav and side panel",
+    "componentName": "Pattern"
+  },
+  {
+    "tag": "df-demo-pattern-ui-shell-topnav-panel",
+    "importName": "DfDemoPatternUiShellTopnavPanel",
+    "importFile": "./patterns/ui-shell/ui-shell-topnav-panel",
+    "sourceFolder": "./patterns/ui-shell",
+    "importFileFromDemo": "@design-factory/df-portal-demo/tags/df-demo-pattern-ui-shell-topnav-panel",
+    "title": "UI Shell: TopNav and side panel",
+    "componentName": "Pattern"
+  },
+  {
     "tag": "df-demo-drawer-overlay-basic",
     "importName": "DfDemoDrawerOverlayBasic",
     "importFile": "./drawer/overlay/basic/drawer-overlay-basic",

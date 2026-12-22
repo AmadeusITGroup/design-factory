@@ -116,6 +116,44 @@ export default [
       import('@design-factory/df-portal-demo/tags/df-demo-pattern-cookies').then((m) => m.DfdPatternCookies)
   },
   {
+    path: 'ui-shell-flow',
+    loadComponent: () =>
+      import('@design-factory/df-portal-demo/tags/df-demo-pattern-ui-shell-flow').then(
+        (m) => m.DfDemoPatternUiShellFlow
+      ),
+    loadChildren: () =>
+      import('@design-factory/df-portal-demo/tags/df-demo-pattern-ui-shell-flow').then((m) => m.childRoutes)
+  },
+  {
+    path: 'ui-shell-topnav-sidenav',
+    loadComponent: () =>
+      import('@design-factory/df-portal-demo/tags/df-demo-pattern-ui-shell-topnav-sidenav').then(
+        (m) => m.DfDemoPatternUiShellTopnavSidenav
+      ),
+    loadChildren: () =>
+      import('@design-factory/df-portal-demo/tags/df-demo-pattern-ui-shell-topnav-sidenav').then((m) => m.childRoutes)
+  },
+  {
+    path: 'ui-shell-topnav-sidenav-panel',
+    loadComponent: () =>
+      import('@design-factory/df-portal-demo/tags/df-demo-pattern-ui-shell-topnav-sidenav-panel').then(
+        (m) => m.DfDemoPatternUiShellTopnavSidenavPanel
+      ),
+    loadChildren: () =>
+      import('@design-factory/df-portal-demo/tags/df-demo-pattern-ui-shell-topnav-sidenav-panel').then(
+        (m) => m.childRoutes
+      )
+  },
+  {
+    path: 'ui-shell-topnav-panel',
+    loadComponent: () =>
+      import('@design-factory/df-portal-demo/tags/df-demo-pattern-ui-shell-topnav-panel').then(
+        (m) => m.DfDemoPatternUiShellTopnavPanel
+      ),
+    loadChildren: () =>
+      import('@design-factory/df-portal-demo/tags/df-demo-pattern-ui-shell-topnav-panel').then((m) => m.childRoutes)
+  },
+  {
     path: 'drawer-overlay-basic',
     loadComponent: () =>
       import('@design-factory/df-portal-demo/tags/df-demo-drawer-overlay-basic').then((m) => m.DfDemoDrawerOverlayBasic)
