@@ -1,7 +1,7 @@
 # Experimental React
 
 This workspace contains the private `@design-factory/react` package and a minimal React Router SSR application.
-React unit and E2E tests run in an optional CI job. Portal integration is deferred.
+React unit and E2E tests run in the optional `react-experimental` CI job. Portal integration is deferred.
 
 ## Package
 
