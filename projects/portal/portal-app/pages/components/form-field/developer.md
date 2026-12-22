@@ -42,7 +42,7 @@ The mandatory indicator and size of the label are inferred automatically from th
 
 # Errors
 
-Use `df-error` to display an error message when the field is invalid. Prefer using the `on` input to conditionally display on a specific validation code.
+Use `df-error` to display a validation message. To share a message across multiple errors, separate the validation codes with spaces in the `on` input, as in `on="minLength maxLength"`.
 
 <df-demo-form-field-errors-recommended-wrapped layout="compact"></df-demo-form-field-errors-recommended-wrapped>
 

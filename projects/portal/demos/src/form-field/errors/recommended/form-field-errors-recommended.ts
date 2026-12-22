@@ -1,34 +1,12 @@
 import { Component, signal } from '@angular/core';
-import {
-  apply,
-  schema,
-  form,
-  minLength,
-  required,
-  maxLength,
-  pattern,
-  FormRoot,
-  FormField
-} from '@angular/forms/signals';
+import { form, minLength, maxLength, pattern, required, FormRoot, FormField } from '@angular/forms/signals';
 import { DfButton } from '@design-factory/angular/button';
 import { DfError, DfFormField, DfLabel } from '@design-factory/angular/form-field';
 import { DfInput } from '@design-factory/angular/input';
 
-const nameSchema = schema<string>((name) => {
-  required(name);
-  minLength(name, 2);
-  maxLength(name, 20);
-  pattern(name, /^[a-zA-Z]+$/);
-});
-
-type FormData = {
-  lastName: string;
-  firstName: string;
-};
-
-const initialFormData: FormData = {
-  lastName: '',
-  firstName: ''
+const initialFormData = {
+  bookingReference: '',
+  lastName: ''
 };
 
 @Component({
@@ -37,18 +15,22 @@ const initialFormData: FormData = {
   imports: [DfFormField, DfLabel, DfInput, DfError, DfButton, FormRoot, FormField]
 })
 export class DfDemoFormFieldErrorsRecommended {
-  private readonly model = signal<FormData>(initialFormData);
+  private readonly model = signal(initialFormData);
 
   readonly form = form(
     this.model,
-    (schemaPath) => {
-      apply(schemaPath.lastName, nameSchema);
-      apply(schemaPath.firstName, nameSchema);
+    ({ bookingReference, lastName }) => {
+      required(bookingReference);
+      minLength(bookingReference, 6);
+      maxLength(bookingReference, 6);
+      pattern(bookingReference, /^[a-zA-Z0-9]+$/);
+      required(lastName);
     },
     {
       submission: {
-        action: async (field) => {
-          alert(`Form Submitted: ${field().value().lastName} ${field().value().firstName}`);
+        action: (field) => {
+          const { bookingReference, lastName } = field().value();
+          alert(`Looking up booking ${bookingReference} for ${lastName}.`);
           return Promise.resolve();
         },
         ignoreValidators: 'none'
