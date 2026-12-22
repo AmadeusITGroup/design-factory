@@ -1,1 +1,0 @@
-import{bs as ko}from"./main-X2NEG5BR.js";var i=class e{getPageDirection(r){let t=r.nativeElement;for(;t!==null;){if(t.getAttribute(`dir`)===`rtl`)return`rtl`;if(t.getAttribute(`dir`)===`ltr`)return`ltr`;t=t.parentElement}return`ltr`}static{this.ɵfac=function(t){return new(t||e)}}static{this.ɵprov=ko({token:e,factory:e.ɵfac})}};export{i as t};

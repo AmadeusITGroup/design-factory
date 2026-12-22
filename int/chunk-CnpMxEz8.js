@@ -1,1 +1,0 @@
-import{t as d}from"./chunk-CvEj5X75.js";import"./main-X2NEG5BR.js";export{d as NgbdFontsList};

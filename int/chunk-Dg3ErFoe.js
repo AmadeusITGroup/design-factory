@@ -1,1 +1,0 @@
-import{t as a}from"./chunk-B7_Qwmdu.js";import"./main-X2NEG5BR.js";export{a as NgbdFontsBlockquote};
