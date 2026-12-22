@@ -39,8 +39,8 @@ The Tabset is one of several components in the Design Factory system that help o
 Ask yourself: is the content sequential (Stepper), hierarchically structured across pages (SideNav), needs to show multiple sections simultaneously (Accordion), or parallel and independent within one page (Tabset)?
 
 <div class="row row-cols-1 row-cols-sm-2 g-6 mb-6">
-<df-md-card link="/components/accordion">Accordion</df-md-card>
+<df-md-card link="/components/accordion"></df-md-card>
 <!-- TODO uncomment once next-gen stepper is done -->
 <!-- <df-md-card link="/components/stepper">Stepper</df-md-card> -->
-<df-md-card link="/components/sidenav">Side navigation</df-md-card>
+<df-md-card link="/components/sidenav"></df-md-card>
 </div>

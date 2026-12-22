@@ -42,10 +42,10 @@ The component displays **five star icons**. Stars fill from the beginning to the
 For other input types within a form, see related elements: **Input**, **Select**, **Checkbox**, **Radio button**, and **Multiline**.
 
 <div class="row row-cols-1 row-cols-sm-2 g-6 mb-6">
-<df-md-card link="/components/input">Input</df-md-card>
-<df-md-card link="/components/select">Select</df-md-card>
-<df-md-card link="/components/checkbox">Checkbox</df-md-card>
-<df-md-card link="/components/radio">Radio button</df-md-card>
+<df-md-card link="/components/input"></df-md-card>
+<df-md-card link="/components/select"></df-md-card>
+<df-md-card link="/components/checkbox"></df-md-card>
+<df-md-card link="/components/radio"></df-md-card>
 </div>
 
 ## Patterns
@@ -53,5 +53,5 @@ For other input types within a form, see related elements: **Input**, **Select**
 **Rating** is commonly used within Form patterns for review pages, feedback dialogs, survey forms, and product evaluation screens. When collecting a rating alongside other fields (e.g. a comment), **place the Rating inside a Form Field** to maintain consistent structure and validation.
 
 <div class="row row-cols-1 row-cols-sm-2 row-cols-xxl-3 g-6 mb-6">
-<df-md-card link="/patterns/form-pattern">Form</df-md-card>
+<df-md-card link="/patterns/form-pattern"></df-md-card>
 </div>

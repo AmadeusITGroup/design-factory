@@ -44,9 +44,9 @@ The **Checkbox Group** wraps multiple checkboxes into a single, manageable unit.
 Checkbox is typically used inside a **form field**. It replaces a text input when the field requires **selection-based input** rather than text entry. When placed inside a form field, the parent container provides the **label**, **help text**, **error message**, and **required indicator**. Checkbox handles only the selection control and its associated label text. For other entry types, see related elements: **Text Input**, **Select**, **Radio Button**, and **Textarea**.
 
 <div class="row row-cols-1 row-cols-sm-2 g-6 mb-6">
-<df-md-card link="/components/input">Text Input</df-md-card>
-<df-md-card link="/components/select">Select</df-md-card>
-<df-md-card link="/components/radio">Radio Button</df-md-card>
+<df-md-card link="/components/input"></df-md-card>
+<df-md-card link="/components/select"></df-md-card>
+<df-md-card link="/components/radio"></df-md-card>
 </div>
 
 ## Patterns
@@ -54,5 +54,5 @@ Checkbox is typically used inside a **form field**. It replaces a text input whe
 Checkbox is commonly used within **Form patterns** for settings pages, preference panels, filter interfaces, and consent forms. When multiple checkboxes need to be grouped, the **Checkbox Group** provides the proper structure and accessibility semantics.
 
 <div class="row row-cols-1 row-cols-sm-2 row-cols-xxl-3 g-6 mb-6">
-<df-md-card link="/patterns/form-pattern">Form</df-md-card>
+<df-md-card link="/patterns/form-pattern"></df-md-card>
 </div>
