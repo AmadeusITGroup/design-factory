@@ -49,6 +49,27 @@ This example binds to `city = signal<string | null>(null)`:
 </df-form-field>
 ```
 
+# Display templates
+
+Open **Flight extras** to see prices in the popup and names in the tags. Select an extra to update the total.
+
+<df-demo-select-templates-wrapped layout="compact" />
+
+Import the directives from `@design-factory/angular/select` and apply them to `ng-template` elements inside
+`df-select` or `df-multi-select`.
+
+| Template         | Import                   | What it renders                             |
+| ---------------- | ------------------------ | ------------------------------------------- |
+| `dfSelectHeader` | `DfSelectHeaderTemplate` | Fixed content above the options             |
+| `dfSelectOption` | `DfSelectOptionTemplate` | Each option in the popup                    |
+| `dfSelectValue`  | `DfSelectValueTemplate`  | The selected value or each multi-select tag |
+| `dfSelectFooter` | `DfSelectFooterTemplate` | Fixed content below the options             |
+
+Use `let-option` in option and value templates to read `option.label` and `option.value`. Keep templates non-interactive
+and provide meaningful labels for screen readers and keyboard search.
+
+For a single-select example, see the [country code picker](/components/input/developer#input-group).
+
 # Selection and clearing
 
 Use `[(value)]` to read or control selection. For programmatic changes, update the bound signal.
