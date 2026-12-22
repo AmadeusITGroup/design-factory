@@ -46,7 +46,8 @@ $loader-dot-scale: math.div(15px, 38px);
   animation: df-loader-logo-letter $loader-duration $loader-easing infinite;
 }
 
-.df-loader-page {
+.df-loader-page,
+.df-loader-overlay-backdrop-main .df-loader {
   color: var(--df-color-loader-alt-background);
 
   .df-loader-icon-background {
@@ -104,6 +105,38 @@ $loader-dot-scale: math.div(15px, 38px);
 @starting-style {
   .df-page-loader[open],
   .df-page-loader[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+:where(.df-loader-overlay) {
+  position: relative;
+}
+
+.df-loader-overlay-content {
+  display: contents;
+}
+
+.df-loader-overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--df-spacing-5);
+  border-radius: inherit;
+  background: var(--df-color-backdrop-alt-background);
+  opacity: 1;
+  transition: opacity 0.15s;
+}
+
+.df-loader-overlay-backdrop-main {
+  background: var(--df-color-backdrop-main-background);
+}
+
+@starting-style {
+  .df-loader-overlay-backdrop {
     opacity: 0;
   }
 }
