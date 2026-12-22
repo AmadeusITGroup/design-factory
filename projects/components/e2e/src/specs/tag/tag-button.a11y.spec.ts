@@ -1,5 +1,30 @@
 import { expect } from '@playwright/test';
+import type { State } from '@design-factory/playwright-testing';
 import { test } from '../../test';
+
+const themes = ['light', 'dark'] as const;
+const states: State[] = ['hover', 'active', 'focus', 'focus:hover'];
+const appearances = ['soft', 'outline'];
+const types = ['success', 'info', 'warning', 'danger', 'neutral', 'tip', 'chromatic1', 'chromatic2', 'white'];
+
+test.describe('axe states', () => {
+  for (const type of types) {
+    test(`${type} @non-legacy`, async ({ page, setView, axeForStates, TagButtonPO }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('/tag-button/basic?surface=default');
+
+      for (const theme of themes) {
+        await setView({ theme });
+
+        for (const appearance of appearances) {
+          const id = `df-tag-button-${appearance}-${type}`;
+          const host = TagButtonPO(page.locator(`#${id}`)).locatorRoot;
+          await test.step(`${theme} ${appearance}`, () => axeForStates(host, states, { selector: `#${id}` }));
+        }
+      }
+    });
+  }
+});
 
 test('axe and a11y snapshot @non-legacy', async ({ page, axe, snapshot, setView }) => {
   await page.goto('/tag-button/basic?surface=default');

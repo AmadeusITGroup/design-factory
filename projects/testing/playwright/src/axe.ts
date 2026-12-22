@@ -19,11 +19,24 @@ export async function analyzeAxe(page: Page, selector = 'body', exclude?: string
   return builder.analyze();
 }
 
-export function expectNoAxeFindings(results: Awaited<ReturnType<typeof analyzeAxe>>, ignoreIncomplete: string[] = []) {
-  expect({
-    violations: results.violations,
-    incomplete: results.incomplete.filter(({ id }) => !ignoreIncomplete.includes(id))
-  }).toEqual({
+export type AxeFindingsOptions = {
+  ignoreIncomplete?: string[];
+  message?: string;
+  /** Records the failure and lets the test continue instead of stopping it. */
+  soft?: boolean;
+};
+
+export function expectNoAxeFindings(
+  results: Awaited<ReturnType<typeof analyzeAxe>>,
+  { ignoreIncomplete = [], message, soft = false }: AxeFindingsOptions = {}
+) {
+  (soft ? expect.soft : expect)(
+    {
+      violations: results.violations,
+      incomplete: results.incomplete.filter(({ id }) => !ignoreIncomplete.includes(id))
+    },
+    message
+  ).toEqual({
     violations: [],
     incomplete: []
   });

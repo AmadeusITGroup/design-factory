@@ -1,7 +1,7 @@
 import type { CDPSession } from '@playwright/test';
 import { expect, Locator, Page, TestInfo } from '@playwright/test';
 import path from 'node:path';
-import { State, StateController } from './state';
+import { State, StateController, stateSuffix } from './state';
 import type { ViewContext } from './view';
 
 // Dynamic maxDiffPixels: max(MIN_ALLOWED_DIFF_PIXELS, (w + h) / 10).
@@ -204,19 +204,24 @@ export class Snapshotter {
         : undefined;
     const effectiveTarget = padding > 0 ? this.page.locator('#snapshot-padding') : snapshotTarget;
 
-    for (const state of states) {
-      await this.uiState.enter(target, state, { focusTarget: options.focusTarget });
-      const stateName = options.suffix ? `${options.suffix}-${state.replace(':', '-')}` : state.replace(':', '-');
-      await this.expect({
-        suffix: stateName,
-        target: effectiveTarget,
-        snapshotTheme: options.snapshotTheme,
-        ...screenshotOptions
-      });
-      await this.uiState.exit(state);
+    try {
+      await this.uiState.forEachState(
+        target,
+        states,
+        async (state) => {
+          const stateName = options.suffix ? `${options.suffix}-${stateSuffix(state)}` : stateSuffix(state);
+          await this.expect({
+            suffix: stateName,
+            target: effectiveTarget,
+            snapshotTheme: options.snapshotTheme,
+            ...screenshotOptions
+          });
+        },
+        { focusTarget: options.focusTarget }
+      );
+    } finally {
+      await unwrap?.();
     }
-
-    await unwrap?.();
   }
 
   /** Forces CSS `:visited` on elements matched by the locator via CDP for the duration of the callback. */
