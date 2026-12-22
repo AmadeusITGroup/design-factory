@@ -53,5 +53,30 @@
     "tag": "df-demo-a2ui-list",
     "importName": "DfA2uiDemoList",
     "importFile": "./df-demo-a2ui-list"
+  },
+  {
+    "tag": "df-demo-a2ui-audio-player",
+    "importName": "DfA2uiDemoAudioPlayer",
+    "importFile": "./df-demo-a2ui-audio-player"
+  },
+  {
+    "tag": "df-demo-a2ui-icon",
+    "importName": "DfA2uiDemoIcon",
+    "importFile": "./df-demo-a2ui-icon"
+  },
+  {
+    "tag": "df-demo-a2ui-image",
+    "importName": "DfA2uiDemoImage",
+    "importFile": "./df-demo-a2ui-image"
+  },
+  {
+    "tag": "df-demo-a2ui-video",
+    "importName": "DfA2uiDemoVideo",
+    "importFile": "./df-demo-a2ui-video"
+  },
+  {
+    "tag": "df-demo-a2ui-text",
+    "importName": "DfA2uiDemoText",
+    "importFile": "./df-demo-a2ui-text"
   }
 ]

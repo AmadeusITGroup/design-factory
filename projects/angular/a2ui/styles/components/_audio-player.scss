@@ -1,0 +1,9 @@
+// A2UI AudioPlayer component token map.
+//
+// Maps the --a2ui-audioplayer-* variables to Design Factory tokens, layered under
+// .df-a2ui-theme so they compose with the shared token bridge.
+.df-a2ui-theme {
+  --a2ui-audioplayer-background: var(--df-color-inert-neutral-subtle-background);
+  --a2ui-audioplayer-border-radius: var(--df-borderRadius-main-large);
+  --a2ui-audioplayer-padding: var(--df-spacing-3);
+}

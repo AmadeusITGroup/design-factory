@@ -1,0 +1,21 @@
+// A2UI Text component token map.
+//
+// Maps the --a2ui-text-* and --a2ui-font-family-title variables to Design Factory tokens,
+// layered under .df-a2ui-theme so they compose with the shared token bridge.
+// Shared variables (font sizes, line heights, spacing scale) are already covered by
+// token-bridge.scss and are not re-mapped here.
+.df-a2ui-theme {
+  --a2ui-text-margin: var(--a2ui-spacing-m);
+  --a2ui-font-family-title: var(--df-typo-font-primaryFamily);
+  --a2ui-text-caption-color: var(--df-color-subtext-foreground);
+  --a2ui-text-a-color: var(--df-link-color-primary-default-foreground, var(--df-color-primary-alt-default-foreground));
+  --a2ui-text-a-font-weight: var(--df-typo-weight-regular);
+}
+
+// The universal Text renderer reads the private --_a2ui-text-margin. Bridge the public alias on the
+// Text element itself, so --a2ui-text-margin set on a surface or on one Text element is honoured.
+// Texts inside a button are excluded (the upstream .a2ui-button, or a .df-btn): the button resets the
+// private variable to 0 and keeps it.
+.df-a2ui-theme a2ui-basic-text:not(:where(.a2ui-button *, .df-btn *)) {
+  --_a2ui-text-margin: var(--a2ui-text-margin);
+}
