@@ -88,10 +88,10 @@ Error and help text must be programmatically tied to the input so assistive tech
   <tbody>
   <tr>
     <td style="padding: 0 24px 0 0; vertical-align: top;">
-      <df-md-img containmode url="assets/img/components/form-field/accessibility/error_help_text_example_light.webp" darkurl="assets/img/components/form-field/accessibility/error_help_text_example_dark.webp" alt="Error and help text example 1" widthpx="888" heightpx="376" widthpct="100"></df-md-img>
+      <df-md-img containmode url="assets/img/components/form-field/accessibility/error_help_text_example_light.webp" darkurl="assets/img/components/form-field/accessibility/error_help_text_example_dark.webp" alt="Error and help text example 1" widthpx="888" heightpx="380" widthpct="100"></df-md-img>
     </td>
     <td style="padding: 0; vertical-align: top;">
-      <df-md-img containmode url="assets/img/components/form-field/accessibility/error_help_text_example2_light.webp" darkurl="assets/img/components/form-field/accessibility/error_help_text_example2_dark.webp" alt="Error and help text example 2" widthpx="888" heightpx="376" widthpct="100"></df-md-img>
+      <df-md-img containmode url="assets/img/components/form-field/accessibility/error_help_text_example2_light.webp" darkurl="assets/img/components/form-field/accessibility/error_help_text_example2_dark.webp" alt="Error and help text example 2" widthpx="888" heightpx="380" widthpct="100"></df-md-img>
     </td>
   </tr>
   <tr>
@@ -116,7 +116,7 @@ Screen readers should read the Form Field elements in this order:
 3. **Required state** (if applicable)
 4. **Error message, then help text** (via aria-describedby)
 
-<df-md-img containmode url="assets/img/components/form-field/accessibility/reading_order_example_light.webp" darkurl="assets/img/components/form-field/accessibility/reading_order_example_dark.webp" alt="Reading order example" widthpx="1952" heightpx="486" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/form-field/accessibility/reading_order_example_light.webp" darkurl="assets/img/components/form-field/accessibility/reading_order_example_dark.webp" alt="Reading order example" widthpx="1952" heightpx="294" widthpct="100"></df-md-img>
 
 # Orientation considerations
 
@@ -125,4 +125,4 @@ In **horizontal orientation**, ensure the **label remains before the input in th
 
 Screen readers follow **DOM order, not visual position**. Use CSS (e.g. Flexbox or Grid) for visual layout rather than changing the source order.
 
-<df-md-img containmode url="assets/img/components/form-field/accessibility/keyboard_focus_example_light.webp" darkurl="assets/img/components/form-field/accessibility/keyboard_focus_example_dark.webp" alt="Orientation considerations example" widthpx="2220" heightpx="460" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/form-field/accessibility/keyboard_focus_example_light.webp" darkurl="assets/img/components/form-field/accessibility/keyboard_focus_example_dark.webp" alt="Orientation considerations example" widthpx="2060" heightpx="360" widthpct="100"></df-md-img>

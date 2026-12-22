@@ -40,7 +40,7 @@ Masked characters with a visibility toggle for sensitive content.
 
 ### Badges
 
-<df-md-img containmode url="assets/img/components/input/guidelines/config_badges_light.webp" darkurl="assets/img/components/input/guidelines/config_badges_dark.webp" alt="Input badges configuration" widthpx="706" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/config_badges_light.webp" darkurl="assets/img/components/input/guidelines/config_badges_dark.webp" alt="Input badges configuration" widthpx="1028" heightpx="424" widthpct="100"></df-md-img>
 
 Tokenized multi-value entry where each value is represented as a badge.
 
@@ -123,7 +123,7 @@ The resting state of the Form Field, ready for user interaction. The input area 
 
 Activated when validation fails. The border becomes red and the error message replaces help text with an actionable description.
 
-<df-md-img containmode url="assets/img/components/input/guidelines/state_error_light.webp" darkurl="assets/img/components/input/guidelines/state_error_dark.webp" alt="Input error state" widthpx="728" heightpx="252" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/input/guidelines/state_error_light.webp" darkurl="assets/img/components/input/guidelines/state_error_dark.webp" alt="Input error state" widthpx="428" heightpx="252" widthpct="100"></df-md-img>
 
 ### Disabled
 

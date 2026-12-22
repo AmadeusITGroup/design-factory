@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="assets/img/components/alert/overview/alert_general_usage_light.webp" darkurl="assets/img/components/alert/overview/alert_general_usage_dark.webp" alt="Alert general usage" widthpx="1690" heightpx="512" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/alert/overview/alert_general_usage_light.webp" darkurl="assets/img/components/alert/overview/alert_general_usage_dark.webp" alt="Alert general usage" widthpx="1642" heightpx="512" widthpct="100"></df-md-img>
 
 Use an Alert whenever you need to communicate non-blocking but important information to the user. They help users quickly distinguish between levels of severity, understand context, and respond if needed. Alerts must always remain concise, visible and avoid overwhelming the interface. They can include optional action such as "View details" for the user to have more context on the alert meanings.
 

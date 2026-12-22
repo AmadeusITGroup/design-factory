@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img url="assets/img/components/dropdown/overview/general_usage_light.webp" darkurl="assets/img/components/dropdown/overview/general_usage_dark.webp" alt="Overview of the Dropdown component" widthpx="1690" heightpx="400" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/dropdown/overview/general_usage_light.webp" darkurl="assets/img/components/dropdown/overview/general_usage_dark.webp" alt="Overview of the Dropdown component" widthpx="1728" heightpx="264" widthpct="100"></df-md-img>
 
 The Dropdown is **an action component that reveals a concise set of related actions** without exposing them permanently in the interface. It relies on a trigger button that opens a contextual menu containing secondary or complementary actions, helping keep the layout clean while still providing access to relevant options.
 

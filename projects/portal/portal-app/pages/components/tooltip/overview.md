@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="./assets/img/components/tooltip/overview/general-usage-light.webp" darkurl="./assets/img/components/tooltip/overview/general-usage-dark.webp" alt="Tooltip general usage" widthpx="1010" heightpx="328" widthpct="100"></df-md-img>
+<df-md-img containmode url="./assets/img/components/tooltip/overview/general-usage-light.webp" darkurl="./assets/img/components/tooltip/overview/general-usage-dark.webp" alt="Tooltip general usage" widthpx="962" heightpx="272" widthpct="100"></df-md-img>
 
 A **Tooltip** is a small, non‑interactive overlay that displays short, **plain‑text information** when users hover over, focus on, or long‑press an element.
 

@@ -7,13 +7,13 @@ order: 1
 <df-md-col-2>
 <df-md-col-item>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/anatomy_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/anatomy_collapsed_dark.webp" alt="Anatomy collapsed" widthpx="1200" heightpx="1600"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/anatomy_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/anatomy_collapsed_dark.webp" alt="Anatomy collapsed" widthpx="1078" heightpx="1474"></df-md-img>
 <df-md-caption>Anatomy collapsed</df-md-caption>
 
 </df-md-col-item>
 <df-md-col-item>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/anatomy_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/anatomy_expanded_dark.webp" alt="Anatomy expanded" widthpx="1200" heightpx="1600"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/anatomy_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/anatomy_expanded_dark.webp" alt="Anatomy expanded" widthpx="1078" heightpx="1474"></df-md-img>
 <df-md-caption>Anatomy expanded</df-md-caption>
 
 </df-md-col-item>
@@ -84,12 +84,12 @@ Simple Navigation with no need for additional CTA or search with distinct sectio
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/icononfirstlevel_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/icononfirstlevel_expanded_dark.webp" alt="Icons on first level - Expanded" widthpx="270" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/icononfirstlevel_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/icononfirstlevel_expanded_dark.webp" alt="Icons on first level - Expanded" widthpx="334" heightpx="681"></df-md-img>
 
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/icononfirstlevel_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/icononfirstlevel_collapsed_dark.webp" alt="Icons on first level - Collapsed" widthpx="80" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/icononfirstlevel_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/icononfirstlevel_collapsed_dark.webp" alt="Icons on first level - Collapsed" widthpx="144" heightpx="681"></df-md-img>
 
 </td>
 </tr>
@@ -104,12 +104,12 @@ Simple Navigation with no need for additional CTA or search with first level ite
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/noicon_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/noicon_expanded_dark.webp" alt="No icons on first level - Expanded" widthpx="270" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/noicon_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/noicon_expanded_dark.webp" alt="No icons on first level - Expanded" widthpx="334" heightpx="681"></df-md-img>
 
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/noicon_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/noicon_collapsed_dark.webp" alt="No icons on first level - Collapsed" widthpx="52" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/noicon_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/noicon_collapsed_dark.webp" alt="No icons on first level - Collapsed" widthpx="108" heightpx="681"></df-md-img>
 
 </td>
 </tr>
@@ -124,12 +124,12 @@ Navigation with task oriented focus, needed for a main CTA always present on the
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_icon_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/cta_icon_expanded_dark.webp" alt="CTA in the header + icon on first level - Expanded" widthpx="296" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_icon_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/cta_icon_expanded_dark.webp" alt="CTA in the header + icon on first level - Expanded" widthpx="334" heightpx="681"></df-md-img>
 
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_icon_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/cta_icon_collapsed_dark.webp" alt="CTA in the header + icon on first level - Collapsed" widthpx="80" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_icon_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/cta_icon_collapsed_dark.webp" alt="CTA in the header + icon on first level - Collapsed" widthpx="144" heightpx="681"></df-md-img>
 
 </td>
 </tr>
@@ -144,12 +144,12 @@ Navigation with task oriented focus, needed for a main CTA always present on the
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_noicon_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/cta_noicon_expanded_dark.webp" alt="CTA in the header + no icon on first level - Expanded" widthpx="296" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_noicon_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/cta_noicon_expanded_dark.webp" alt="CTA in the header + no icon on first level - Expanded" widthpx="334" heightpx="681"></df-md-img>
 
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_noicon_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/cta_noicon_collapsed_dark.webp" alt="CTA in the header + no icon on first level - Collapsed" widthpx="52" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_noicon_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/cta_noicon_collapsed_dark.webp" alt="CTA in the header + no icon on first level - Collapsed" widthpx="108" heightpx="681"></df-md-img>
 
 </td>
 </tr>
@@ -164,12 +164,12 @@ Complex Navigation with multiple items, needed for a way to quickly find the nee
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/search_icon_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/search_icon_expanded_dark.webp" alt="Search in the header + icon on first level - Expanded" widthpx="296" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/search_icon_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/search_icon_expanded_dark.webp" alt="Search in the header + icon on first level - Expanded" widthpx="334" heightpx="681"></df-md-img>
 
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/search_icon_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/search_icon_collapsed_dark.webp" alt="Search in the header + icon on first level - Collapsed" widthpx="80" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/search_icon_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/search_icon_collapsed_dark.webp" alt="Search in the header + icon on first level - Collapsed" widthpx="144" heightpx="681"></df-md-img>
 
 </td>
 </tr>
@@ -184,12 +184,12 @@ Complex Navigation with multiple items, needed for a way to quickly find the nee
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/search_noicon_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/search_noicon_expanded_dark.webp" alt="Search in the header + no icon on first level - Expanded" widthpx="270" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/search_noicon_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/search_noicon_expanded_dark.webp" alt="Search in the header + no icon on first level - Expanded" widthpx="334" heightpx="681"></df-md-img>
 
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/search_noicon_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/search_noicon_collapsed_dark.webp" alt="Search in the header + no icon on first level - Collapsed" widthpx="52" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/search_noicon_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/search_noicon_collapsed_dark.webp" alt="Search in the header + no icon on first level - Collapsed" widthpx="108" heightpx="681"></df-md-img>
 
 </td>
 </tr>
@@ -204,12 +204,12 @@ Complex Navigation with multiple items and task oriented focus, needed for a mai
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_search_icon_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/cta_search_icon_expanded_dark.webp" alt="CTA + search + icon on first level - Expanded" widthpx="270" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_search_icon_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/cta_search_icon_expanded_dark.webp" alt="CTA + search + icon on first level - Expanded" widthpx="334" heightpx="681"></df-md-img>
 
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_search_icon_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/cta_search_icon_collapsed_dark.webp" alt="CTA + search + icon on first level - Collapsed" widthpx="80" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_search_icon_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/cta_search_icon_collapsed_dark.webp" alt="CTA + search + icon on first level - Collapsed" widthpx="144" heightpx="681"></df-md-img>
 
 </td>
 </tr>
@@ -224,12 +224,12 @@ Complex Navigation with multiple items and task oriented focus, needed for a mai
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_search_noicon_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/cta_search_noicon_expanded_dark.webp" alt="CTA + search + no icon on first level - Expanded" widthpx="270" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_search_noicon_expanded.webp" darkurl="assets/img/components/sidenav/guidelines/cta_search_noicon_expanded_dark.webp" alt="CTA + search + no icon on first level - Expanded" widthpx="334" heightpx="681"></df-md-img>
 
 </td>
 <td>
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_search_noicon_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/cta_search_noicon_collapsed_dark.webp" alt="CTA + search + no icon on first level - Collapsed" widthpx="52" heightpx="617"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/cta_search_noicon_collapsed.webp" darkurl="assets/img/components/sidenav/guidelines/cta_search_noicon_collapsed_dark.webp" alt="CTA + search + no icon on first level - Collapsed" widthpx="108" heightpx="681"></df-md-img>
 
 </td>
 </tr>
@@ -246,7 +246,7 @@ Navigations levels can be split between the TopNav and the SideNav: having the 1
 Within the SideNav, items display different states depending on the current page and the user’s actions.  
 The example below highlights the main states you will encounter.
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/sidenav-states.webp" darkurl="assets/img/components/sidenav/guidelines/sidenav-states_dark.webp" alt="States of the sidenav" widthpx="600" heightpx="800" widthpct="50"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/sidenav-states.webp" darkurl="assets/img/components/sidenav/guidelines/sidenav-states_dark.webp" alt="States of the sidenav" widthpx="539" heightpx="737" widthpct="50"></df-md-img>
 <df-md-caption>
 Example of states within the SideNav
 </df-md-caption>
@@ -300,7 +300,7 @@ Animation for expanding a row in the SideNav
 
 If a label is too long, it shows an ellipsis. Hovering displays a tooltip with the full name, aligned to the row and positioned on its right.
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/long-names.webp" darkurl="assets/img/components/sidenav/guidelines/long-names_dark.webp" alt="Long name hover" widthpx="1200" heightpx="460" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/long-names.webp" darkurl="assets/img/components/sidenav/guidelines/long-names_dark.webp" alt="Long name hover" widthpx="1136" heightpx="590" widthpct="100"></df-md-img>
 <df-md-caption>
 Example of a tooltip for very long names
 </df-md-caption>
@@ -466,7 +466,7 @@ When there is a lot of elements on the side nav, a scroll option becomes availab
 
 The bottom of the SideNav containing the collapse/expand trigger is on a layer above the rest of the items of the SideNav, meaning items scroll underneath it. Additionally a small shadow appears in those cases, to show there is additional content, and scroll is needed to view the whole thing.
 
-<df-md-img containmode url="assets/img/components/sidenav/guidelines/sidenav-with-scroll.webp" darkurl="assets/img/components/sidenav/guidelines/sidenav-with-scroll_dark.webp" alt="SideNav with scroll" widthpx="1200" heightpx="668" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/guidelines/sidenav-with-scroll.webp" darkurl="assets/img/components/sidenav/guidelines/sidenav-with-scroll_dark.webp" alt="SideNav with scroll" widthpx="1136" heightpx="700" widthpct="100"></df-md-img>
 <df-md-caption>
 Example displaying a SideNav with scroll
 </df-md-caption>

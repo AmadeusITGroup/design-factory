@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img url="assets/img/components/modal/overview/generalusage_light.webp" darkurl="assets/img/components/modal/overview/generalusage_dark.webp" alt="Modal component general usage" widthpx="845" heightpx="420" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/modal/overview/generalusage_light.webp" darkurl="assets/img/components/modal/overview/generalusage_dark.webp" alt="Modal component general usage" widthpx="1128" heightpx="776" widthpct="100"></df-md-img>
 
 Use a Modal when you need to:
 

@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="assets/img/components/sidenav/overview/general_usage_light.webp" darkurl="assets/img/components/sidenav/overview/general_usage_dark.webp" alt="Overview of the SideNav" widthpx="2968" heightpx="1600" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/sidenav/overview/general_usage_light.webp" darkurl="assets/img/components/sidenav/overview/general_usage_dark.webp" alt="Overview of the SideNav" widthpx="2448" heightpx="1474" widthpct="100"></df-md-img>
 
 Use a SideNav when your application or website requires persistent, structured access to multiple sections or features. It is especially effective in layouts with complex hierarchies, dashboards, or tools where users need to switch contexts frequently without losing their place. Sidenavs help maintain orientation and reduce cognitive load by keeping navigation visible and consistent.
 

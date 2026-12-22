@@ -8,7 +8,7 @@ order: 4
 
 **What you need to do:** Provide a meaningful accessible name for the calendar trigger that describes its action and context, for example “Open departure date calendar.”
 
-<df-md-img containmode url="assets/img/components/datepicker/accessibility/naming_light.webp" darkurl="assets/img/components/datepicker/accessibility/naming_dark.webp" alt="Datepicker accessible naming" widthpx="776" heightpx="264" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/accessibility/naming_light.webp" darkurl="assets/img/components/datepicker/accessibility/naming_dark.webp" alt="Datepicker accessible naming" widthpx="904" heightpx="264" widthpct="100"></df-md-img>
 
 # Keyboard navigation
 
@@ -17,7 +17,7 @@ Support the demonstrated date → month → date and date → year → month →
 <div class="container-fluid p-0">
 <div class="row align-items-center mb-3">
 <div class="col-12 col-md-4">
-<df-md-img url="assets/img/components/datepicker/accessibility/keys/tab_shift_tab_light.webp" darkurl="assets/img/components/datepicker/accessibility/keys/tab_shift_tab_dark.webp" alt="tab and shift + tab keys" widthpx="254" heightpx="152"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/accessibility/keys/tab_shift_tab_light.webp" darkurl="assets/img/components/datepicker/accessibility/keys/tab_shift_tab_dark.webp" alt="tab and shift + tab keys" widthpx="508" heightpx="304"></df-md-img>
 </div>
 <div class="col-12 col-md-8">
 Move focus between the date input, calendar trigger, and other interactive controls. Tab moves focus forward, while Shift + Tab moves focus backward.
@@ -25,7 +25,7 @@ Move focus between the date input, calendar trigger, and other interactive contr
 </div>
 <div class="row align-items-center mb-3">
 <div class="col-12 col-md-4">
-<df-md-img url="assets/img/components/datepicker/accessibility/keys/enter_light.webp" darkurl="assets/img/components/datepicker/accessibility/keys/enter_dark.webp" alt="enter key" widthpx="254" heightpx="104"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/accessibility/keys/enter_light.webp" darkurl="assets/img/components/datepicker/accessibility/keys/enter_dark.webp" alt="enter key" widthpx="508" heightpx="208"></df-md-img>
 </div>
 <div class="col-12 col-md-8">
 Activate the trigger or header control. In the year chooser, choose a year and continue to months; in the month chooser, choose a month and return to dates. Activate a date according to the product’s confirmation rule.
@@ -33,7 +33,7 @@ Activate the trigger or header control. In the year chooser, choose a year and c
 </div>
 <div class="row align-items-center mb-3">
 <div class="col-12 col-md-4">
-<df-md-img url="assets/img/components/datepicker/accessibility/keys/arrows_light.webp" darkurl="assets/img/components/datepicker/accessibility/keys/arrows_dark.webp" alt="arrow up, arrow down, arrow right and arrow left keys" widthpx="254" heightpx="248"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/accessibility/keys/arrows_light.webp" darkurl="assets/img/components/datepicker/accessibility/keys/arrows_dark.webp" alt="arrow up, arrow down, arrow right and arrow left keys" widthpx="508" heightpx="496"></df-md-img>
 </div>
 <div class="col-12 col-md-8">
 Move focus within the active calendar view. In the date view, move between days. In the month view, move between months. In the year view, move between years.
@@ -41,7 +41,7 @@ Move focus within the active calendar view. In the date view, move between days.
 </div>
 <div class="row align-items-center mb-3">
 <div class="col-12 col-md-4">
-<df-md-img url="assets/img/components/datepicker/accessibility/keys/home_end_light.webp" darkurl="assets/img/components/datepicker/accessibility/keys/home_end_dark.webp" alt="home and end keys" widthpx="254" heightpx="152"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/accessibility/keys/home_end_light.webp" darkurl="assets/img/components/datepicker/accessibility/keys/home_end_dark.webp" alt="home and end keys" widthpx="508" heightpx="304"></df-md-img>
 </div>
 <div class="col-12 col-md-8">
 In the date, month or year view, move focus to the first or last cell.
@@ -49,7 +49,7 @@ In the date, month or year view, move focus to the first or last cell.
 </div>
 <div class="row align-items-center mb-3">
 <div class="col-12 col-md-4">
-<df-md-img url="assets/img/components/datepicker/accessibility/keys/page_up_down_light.webp" darkurl="assets/img/components/datepicker/accessibility/keys/page_up_down_dark.webp" alt="page up and page down keys" widthpx="254" heightpx="152"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/accessibility/keys/page_up_down_light.webp" darkurl="assets/img/components/datepicker/accessibility/keys/page_up_down_dark.webp" alt="page up and page down keys" widthpx="508" heightpx="304"></df-md-img>
 </div>
 <div class="col-12 col-md-8">
 Navigate to the previous or next period. In the date view, move to the previous or next month.
@@ -57,7 +57,7 @@ Navigate to the previous or next period. In the date view, move to the previous 
 </div>
 <div class="row align-items-center mb-3">
 <div class="col-12 col-md-4">
-<df-md-img url="assets/img/components/datepicker/accessibility/keys/escape_light.webp" darkurl="assets/img/components/datepicker/accessibility/keys/escape_dark.webp" alt="escape key" widthpx="254" heightpx="104"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/accessibility/keys/escape_light.webp" darkurl="assets/img/components/datepicker/accessibility/keys/escape_dark.webp" alt="escape key" widthpx="508" heightpx="208"></df-md-img>
 </div>
 <div class="col-12 col-md-8">
 Close the calendar without making an additional selection and return focus to the calendar trigger.

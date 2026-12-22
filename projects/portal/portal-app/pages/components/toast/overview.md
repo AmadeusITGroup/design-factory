@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="assets/img/components/toast/overview/general_usage_light.webp" darkurl="assets/img/components/toast/overview/general_usage_dark.webp" alt="Toast general usage" widthpx="1010" heightpx="656" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/toast/overview/general_usage_light.webp" darkurl="assets/img/components/toast/overview/general_usage_dark.webp" alt="Toast general usage" widthpx="1002" heightpx="656" widthpct="100"></df-md-img>
 
 A Toast provides brief, non-intrusive feedback about a recent action or system event. It confirms what happened without interrupting the current task.
 

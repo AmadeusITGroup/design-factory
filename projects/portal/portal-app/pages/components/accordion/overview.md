@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img url="assets/img/components/accordion/overview/generalusage_light.webp" darkurl="assets/img/components/accordion/overview/generalusage_dark.webp" alt="Accordion general usage" widthpx="845" heightpx="562" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/accordion/overview/generalusage_light.webp" darkurl="assets/img/components/accordion/overview/generalusage_dark.webp" alt="Accordion general usage" widthpx="1328" heightpx="976" widthpct="100"></df-md-img>
 
 Use an accordion when you need to:
 

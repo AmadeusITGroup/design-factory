@@ -28,7 +28,7 @@ Focus reaches the Pagination during normal Tab navigation through the page. The 
 - Focus follows the natural DOM order: Previous button, page number links, Next button.
 - No focus trap is applied. The user can Tab out of the Pagination to continue navigating the page.
 
-<df-md-img containmode url="assets/img/components/pagination/accessibility/keyboard_tab_light.webp" darkurl="assets/img/components/pagination/accessibility/keyboard_tab_dark.webp" alt="Pagination keyboard tab behavior" widthpx="840" heightpx="550" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/pagination/accessibility/keyboard_tab_light.webp" darkurl="assets/img/components/pagination/accessibility/keyboard_tab_dark.webp" alt="Pagination keyboard tab behavior" widthpx="840" heightpx="544" widthpct="100"></df-md-img>
 
 ## Enter / Space
 
@@ -37,7 +37,7 @@ Focus reaches the Pagination during normal Tab navigation through the page. The 
 - When activation moves to the first or last page and disables the focused navigation control, focus moves to the
   current page control. In input variants, focus moves to the page input instead.
 
-<df-md-img containmode url="assets/img/components/pagination/accessibility/keyboard_enter_space_light.webp" darkurl="assets/img/components/pagination/accessibility/keyboard_enter_space_dark.webp" alt="Pagination keyboard enter and space behavior" widthpx="840" heightpx="558" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/pagination/accessibility/keyboard_enter_space_light.webp" darkurl="assets/img/components/pagination/accessibility/keyboard_enter_space_dark.webp" alt="Pagination keyboard enter and space behavior" widthpx="840" heightpx="552" widthpct="100"></df-md-img>
 
 # Reading order
 

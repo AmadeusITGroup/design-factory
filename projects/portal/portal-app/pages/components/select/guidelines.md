@@ -11,7 +11,7 @@ order: 1
 - **Menu (3)**: Contains the available options.
 - **Option (4)**: Can be selected. Once selected the input is filled with this option.
 
-<df-md-img containmode url="assets/img/components/select/guidelines/anatomy2_light.webp" darkurl="assets/img/components/select/guidelines/anatomy2_dark.webp" alt="Select with multiple selection anatomy" widthpx="1144" heightpx="730" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/select/guidelines/anatomy2_light.webp" darkurl="assets/img/components/select/guidelines/anatomy2_dark.webp" alt="Select with multiple selection anatomy" widthpx="1144" heightpx="594" widthpct="100"></df-md-img>
 
 - **Tag (1)**: Is a visual cue that multiple options are selected. You may click on the clear trigger to remove the tag/option from your selection.
 - **+N / Show less (2)**: Is used when too many options are selected. This helps keeping the select in one line. Click on it to display all the options selected. The styling is different to make the user understand that we can click on it to show more or less tags.
@@ -84,7 +84,7 @@ The field is available. Activating the trigger opens the list; choosing a value 
 
 Keep the field editable. Explain how to resolve the error in the parent Form Field and do not rely on a red outline alone.
 
-<df-md-img containmode url="assets/img/components/select/guidelines/state_error_light.webp" darkurl="assets/img/components/select/guidelines/state_error_dark.webp" alt="Select error state" widthpx="728" heightpx="316" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/select/guidelines/state_error_light.webp" darkurl="assets/img/components/select/guidelines/state_error_dark.webp" alt="Select error state" widthpx="428" heightpx="316" widthpct="100"></df-md-img>
 
 ## Disabled
 
@@ -102,7 +102,7 @@ Show a value that cannot be changed. Keep it readable and distinguish it from a 
 
 Compose Select inside Form Field so the selection has a persistent label and appropriate help or validation feedback. Match the parent and child sizes.
 
-<df-md-img containmode url="assets/img/components/select/guidelines/parent_field_light.webp" darkurl="assets/img/components/select/guidelines/parent_field_dark.webp" alt="Select inside a Form Field" widthpx="728" heightpx="316" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/select/guidelines/parent_field_light.webp" darkurl="assets/img/components/select/guidelines/parent_field_dark.webp" alt="Select inside a Form Field" widthpx="428" heightpx="316" widthpct="100"></df-md-img>
 
 **Select** is always used inside a **Form Field**. The **Form Field** provides the surrounding structure: label, help text, error message, and mandatory indicator. **Select** never appears standalone, it relies on the **Form Field** for context, validation feedback, and accessibility wiring. See the **Form Field** documentation for the full composition pattern.
 

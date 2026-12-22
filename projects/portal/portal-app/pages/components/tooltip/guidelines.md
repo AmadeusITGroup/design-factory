@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img containmode url="./assets/img/components/tooltip/guidelines/anatomy-light.webp" darkurl="./assets/img/components/tooltip/guidelines/anatomy-dark.webp" alt="Tooltip anatomy" widthpx="2288" heightpx="440" widthpct="100"></df-md-img>
+<df-md-img containmode url="./assets/img/components/tooltip/guidelines/anatomy-light.webp" darkurl="./assets/img/components/tooltip/guidelines/anatomy-dark.webp" alt="Tooltip anatomy" widthpx="1060" heightpx="376" widthpct="100"></df-md-img>
 <df-md-caption>Anatomy full configuration</df-md-caption>
 
 - Tooltip container **(1)** is the floating surface that displays the text.
@@ -27,7 +27,7 @@ This is the default and recommended tooltip variant across the product.
 
 The tooltip container must not exceed **320px** in width. When the content is longer than the available space, the text **wraps automatically onto multiple lines**.
 
-<df-md-img containmode url="./assets/img/components/tooltip/guidelines/max-width-light.webp" darkurl="./assets/img/components/tooltip/guidelines/max-width-dark.webp" alt="Tooltip maximum width" widthpx="2228" heightpx="488" widthpct="100"></df-md-img>
+<df-md-img containmode url="./assets/img/components/tooltip/guidelines/max-width-light.webp" darkurl="./assets/img/components/tooltip/guidelines/max-width-dark.webp" alt="Tooltip maximum width" widthpx="768" heightpx="384" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -71,7 +71,7 @@ In special cases, a specific variant can be forced but the use of such enforceme
 
 ## Tooltip above (default and other variants)
 
-<df-md-img containmode url="./assets/img/components/tooltip/guidelines/tooltip-top-light.webp" darkurl="./assets/img/components/tooltip/guidelines/tooltip-top-dark.webp" alt="Tooltip top placement" widthpx="2228" heightpx="728" widthpct="100"></df-md-img>
+<df-md-img containmode url="./assets/img/components/tooltip/guidelines/tooltip-top-light.webp" darkurl="./assets/img/components/tooltip/guidelines/tooltip-top-dark.webp" alt="Tooltip top placement" widthpx="768" heightpx="584" widthpct="100"></df-md-img>
 
 1. top (default): tooltip is placed above the trigger, with the tooltip container center aligned with the trigger.
 2. top-start: tooltip is placed above the trigger, with the tooltip container left aligned, on left-to-right UI (on right-to-left, alignment is on the right).
@@ -79,7 +79,7 @@ In special cases, a specific variant can be forced but the use of such enforceme
 
 ## Tooltip below
 
-<df-md-img containmode url="./assets/img/components/tooltip/guidelines/tooltip-bottom-light.webp" darkurl="./assets/img/components/tooltip/guidelines/tooltip-bottom-dark.webp" alt="Tooltip bottom placement" widthpx="2228" heightpx="728" widthpct="100"></df-md-img>
+<df-md-img containmode url="./assets/img/components/tooltip/guidelines/tooltip-bottom-light.webp" darkurl="./assets/img/components/tooltip/guidelines/tooltip-bottom-dark.webp" alt="Tooltip bottom placement" widthpx="768" heightpx="584" widthpct="100"></df-md-img>
 
 1. bottom: tooltip is placed below the trigger, with the tooltip container center aligned with the trigger.
 2. bottom-start: tooltip is placed below the trigger, with the tooltip container left aligned, on left-to-right UI (on right-to-left, alignment is on the right).
@@ -87,7 +87,7 @@ In special cases, a specific variant can be forced but the use of such enforceme
 
 ## Tooltip right
 
-<df-md-img containmode url="./assets/img/components/tooltip/guidelines/tooltip-right-light.webp" darkurl="./assets/img/components/tooltip/guidelines/tooltip-right-dark.webp" alt="Tooltip right placement" widthpx="2228" heightpx="608" widthpct="100"></df-md-img>
+<df-md-img containmode url="./assets/img/components/tooltip/guidelines/tooltip-right-light.webp" darkurl="./assets/img/components/tooltip/guidelines/tooltip-right-dark.webp" alt="Tooltip right placement" widthpx="808" heightpx="464" widthpct="100"></df-md-img>
 
 1. end: tooltip is placed next to the trigger, on the right (on left-to-right UI), with the tooltip container center aligned with the trigger.
 2. end-end: tooltip is placed next to the trigger, on the right (on left-to-right UI), with the tooltip container and the trigger bottom aligned.
@@ -95,7 +95,7 @@ In special cases, a specific variant can be forced but the use of such enforceme
 
 ## Tooltip left
 
-<df-md-img containmode url="./assets/img/components/tooltip/guidelines/tooltip-left-light.webp" darkurl="./assets/img/components/tooltip/guidelines/tooltip-left-dark.webp" alt="Tooltip left placement" widthpx="2228" heightpx="608" widthpct="100"></df-md-img>
+<df-md-img containmode url="./assets/img/components/tooltip/guidelines/tooltip-left-light.webp" darkurl="./assets/img/components/tooltip/guidelines/tooltip-left-dark.webp" alt="Tooltip left placement" widthpx="808" heightpx="464" widthpct="100"></df-md-img>
 
 1. start: tooltip is placed next to the trigger, on the left (on left-to-right UI), with the tooltip container center aligned with the trigger.
 2. start-end: tooltip is placed next to the trigger, on the left (on left-to-right UI), with the tooltip container and the trigger bottom aligned.

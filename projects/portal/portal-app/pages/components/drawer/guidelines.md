@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img url="assets/img/components/drawer/guidelines/anatomy_light.webp" darkurl="assets/img/components/drawer/guidelines/anatomy_dark.webp" alt="Anatomy of the Drawer component" widthpx="2288" heightpx="1728" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/drawer/guidelines/anatomy_light.webp" darkurl="assets/img/components/drawer/guidelines/anatomy_dark.webp" alt="Anatomy of the Drawer component" widthpx="1144" heightpx="832" widthpct="100"></df-md-img>
 <df-md-caption>Anatomy full configuration</df-md-caption>
 
 The Drawer is composed of the following elements:
@@ -20,7 +20,7 @@ The Drawer is composed of the following elements:
 
 The Overlay Drawer **appears on top of the page content** and is **anchored to one edge of the viewport**. It temporarily covers part of the main interface and **can include a semi-transparent backdrop** to keep the user's attention on the Drawer content. This variant is best for **tasks that require focus**. The Overlay Drawer has a light shadow applied to it.
 
-<df-md-img url="assets/img/components/drawer/guidelines/overlay_backdrop_light.webp" darkurl="assets/img/components/drawer/guidelines/overlay_backdrop_dark.webp" alt="Overlay Drawer with backdrop and shadow variants" widthpx="1144" heightpx="840" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/drawer/guidelines/overlay_backdrop_light.webp" darkurl="assets/img/components/drawer/guidelines/overlay_backdrop_dark.webp" alt="Overlay Drawer with backdrop and shadow variants" widthpx="1112" heightpx="808" widthpct="100"></df-md-img>
 <df-md-caption>Overlay Drawer: with backdrop (left) and with shadow only (right)</df-md-caption>
 
 <df-md-col-2>
@@ -42,7 +42,7 @@ The Overlay Drawer **appears on top of the page content** and is **anchored to o
 
 **The Inline Drawer is integrated into the page layout** rather than floating above it. When opened, **it pushes or shifts the surrounding content** to make space, so the main page remains visible and interactive. This variant is **ideal for tasks that complement the primary content**, such as showing additional details or configuration options, without isolating the user from the rest of the interface. It feels like part of the page rather than a separate layer, and **it does not use a backdrop overlay**.
 
-<df-md-img url="assets/img/components/drawer/guidelines/inline_light.webp" darkurl="assets/img/components/drawer/guidelines/inline_dark.webp" alt="Inline Drawer" widthpx="2288" heightpx="1680" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/drawer/guidelines/inline_light.webp" darkurl="assets/img/components/drawer/guidelines/inline_dark.webp" alt="Inline Drawer" widthpx="464" heightpx="808" widthpct="100"></df-md-img>
 <df-md-caption>Inline Drawer</df-md-caption>
 
 <df-md-col-2>
@@ -74,7 +74,7 @@ The Drawer includes a resizer handle placed on the edge where resizing makes sen
 
 Users can click and drag the handle to increase or decrease the Drawer's size. The resizing should feel smooth and responsive, with clear visual feedback during the drag action.
 
-<df-md-img url="assets/img/components/drawer/guidelines/resizable_light.webp" darkurl="assets/img/components/drawer/guidelines/resizable_dark.webp" alt="Resizable Drawer" widthpx="2288" heightpx="1678" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/drawer/guidelines/resizable_light.webp" darkurl="assets/img/components/drawer/guidelines/resizable_dark.webp" alt="Resizable Drawer" widthpx="466" heightpx="807" widthpct="100"></df-md-img>
 <df-md-caption>Drawer with resize handle</df-md-caption>
 
 <df-md-col-2>
@@ -116,7 +116,7 @@ The most explicit and reliable method. It should always be visible in the header
 </td>
 <td>
 
-<df-md-img url="assets/img/components/drawer/guidelines/closebutton_light.webp" darkurl="assets/img/components/drawer/guidelines/closebutton_dark.webp" alt="Close button interaction" widthpx="496" heightpx="631" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/drawer/guidelines/closebutton_light.webp" darkurl="assets/img/components/drawer/guidelines/closebutton_dark.webp" alt="Close button interaction" widthpx="928" heightpx="1198" widthpct="100"></df-md-img>
 
 </td>
 </tr>
@@ -131,7 +131,7 @@ When a semi-transparent backdrop is used, clicking outside the Drawer can close 
 </td>
 <td>
 
-<df-md-img url="assets/img/components/drawer/guidelines/closeclick_light.webp" darkurl="assets/img/components/drawer/guidelines/closeclick_dark.webp" alt="Close by clicking backdrop" widthpx="621" heightpx="631" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/drawer/guidelines/closeclick_light.webp" darkurl="assets/img/components/drawer/guidelines/closeclick_dark.webp" alt="Close by clicking backdrop" widthpx="1178" heightpx="1198" widthpct="100"></df-md-img>
 
 </td>
 </tr>
@@ -146,7 +146,7 @@ When the Drawer is used for tasks like applying filters or saving settings, comp
 </td>
 <td>
 
-<df-md-img url="assets/img/components/drawer/guidelines/action_light.webp" darkurl="assets/img/components/drawer/guidelines/action_dark.webp" alt="Close on action completion" widthpx="496" heightpx="631" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/drawer/guidelines/action_light.webp" darkurl="assets/img/components/drawer/guidelines/action_dark.webp" alt="Close on action completion" widthpx="928" heightpx="1198" widthpct="100"></df-md-img>
 
 </td>
 </tr>
@@ -161,7 +161,7 @@ Support the Escape key to close the Drawer quickly.
 </td>
 <td>
 
-<df-md-img url="assets/img/components/drawer/guidelines/keyboard_light.webp" darkurl="assets/img/components/drawer/guidelines/keyboard_dark.webp" alt="Close via keyboard" widthpx="635" heightpx="631" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/drawer/guidelines/keyboard_light.webp" darkurl="assets/img/components/drawer/guidelines/keyboard_dark.webp" alt="Close via keyboard" widthpx="1206" heightpx="1198" widthpct="100"></df-md-img>
 
 </td>
 </tr>
@@ -176,7 +176,7 @@ When the content inside the Drawer exceeds the available space, **scrolling beco
 - The body of the Drawer should support vertical scrolling when content is long.
 - The header and footer remain fixed so users can always see the title and key actions while scrolling through the content.
 
-<df-md-img url="assets/img/components/drawer/guidelines/scroll_light.webp" darkurl="assets/img/components/drawer/guidelines/scroll_dark.webp" alt="Scroll behaviour in the Drawer body" widthpx="2288" heightpx="1678" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/drawer/guidelines/scroll_light.webp" darkurl="assets/img/components/drawer/guidelines/scroll_dark.webp" alt="Scroll behaviour in the Drawer body" widthpx="464" heightpx="807" widthpct="100"></df-md-img>
 <df-md-caption>Drawer with scrollable body content</df-md-caption>
 
 # Responsive behaviour
@@ -191,7 +191,7 @@ On desktop, the Drawer acts as **a secondary panel that slides in from one edge 
 
 On smaller screens, the Drawer transforms into a full-screen view, **occupying the entire width and height of the viewport**. This approach ensures clarity and usability on devices where partial overlays can feel confusing. While open, the main content is hidden, and the user's focus shifts entirely to the Drawer. A clear close option is essential for easy navigation. This mobile behaviour supports the same tasks as desktop but optimizes for touch interaction and limited space.
 
-<df-md-img url="assets/img/components/drawer/guidelines/mobile_light.webp" darkurl="assets/img/components/drawer/guidelines/mobile_dark.webp" alt="Drawer on mobile" widthpx="2288" heightpx="2066" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/drawer/guidelines/mobile_light.webp" darkurl="assets/img/components/drawer/guidelines/mobile_dark.webp" alt="Drawer on mobile" widthpx="525" heightpx="1001" widthpct="100"></df-md-img>
 <df-md-caption>Full-screen Drawer on mobile</df-md-caption>
 
 # Content/UX writing guidelines
