@@ -21,11 +21,11 @@
             "tagLibraries": [
               {
                 "importPath": "@design-factory/df-portal-common/tags/components.json",
-                "resolvedPath": "./projects/portal/common/tags/components.json"
+                "resolvedPath": "./projects/portal/common/components.json"
               },
               {
                 "importPath": "@design-factory/df-portal-demo/tags/components.json",
-                "resolvedPath": "./projects/portal/demos/tags/components.json"
+                "resolvedPath": "./projects/portal/demos/components.json"
               },
               "./projects/portal/portal-app/app/foundations/components.json",
               "./projects/portal/portal-app/app/components/components.json",
@@ -328,7 +328,7 @@
             "outputPath": "projects/portal/common/dist",
             "assets": [
               {
-                "glob": "tags/components.json",
+                "glob": "components.json",
                 "input": "projects/portal/common"
               },
               "projects/portal/common/demo.template.ts",
@@ -338,12 +338,12 @@
             ]
           }
         },
-        "generate-entrypoints": {
-          "builder": "@amadeus-it-group/angular-markdown-builder:gen-entrypoints",
+        "generate-exports": {
+          "builder": "@amadeus-it-group/angular-markdown-builder:gen-exports",
           "options": {
             "tagLibraries": ["./projects/portal/common/md-components/components.json"],
-            "skipNgPackage": true,
-            "destination": "projects/portal/common/tags"
+            "packageJson": "projects/portal/common/package.json",
+            "tagLibrary": "projects/portal/common/components.json"
           }
         },
         "test": {
@@ -379,7 +379,7 @@
             "inlineStyleLanguage": "scss",
             "assets": [
               {
-                "glob": "tags/components.json",
+                "glob": "components.json",
                 "input": "projects/portal/demos"
               }
             ]
@@ -415,8 +415,8 @@
             "template": "./projects/portal/common/demo-iframe.template.ts"
           }
         },
-        "generate-entrypoints": {
-          "builder": "@amadeus-it-group/angular-markdown-builder:gen-entrypoints",
+        "generate-exports": {
+          "builder": "@amadeus-it-group/angular-markdown-builder:gen-exports",
           "options": {
             "tagLibraries": [
               "./projects/portal/demos/src/demo-list.json",
@@ -426,8 +426,8 @@
               "./projects/portal/demos/src/demo-csr.gen/components.json",
               "./projects/portal/demos/src/demo-iframe.gen/components.json"
             ],
-            "skipNgPackage": true,
-            "destination": "projects/portal/demos/tags"
+            "packageJson": "projects/portal/demos/package.json",
+            "tagLibrary": "projects/portal/demos/components.json"
           }
         }
       }

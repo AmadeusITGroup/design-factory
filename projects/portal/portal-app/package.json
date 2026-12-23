@@ -83,8 +83,8 @@
     "generate-md": {
       "command": "ng run demo:generate-md",
       "dependencies": [
-        "../common:build:entrypoints",
-        "../demos:build:entrypoints"
+        "../common:build:exports",
+        "../demos:build:exports"
       ],
       "files": [
         "pages/**/*.md"
@@ -93,8 +93,8 @@
     "watch:generate-md": {
       "command": "ng run demo:generate-md --watch",
       "dependencies": [
-        "../common:watch:build:entrypoints",
-        "../demos:watch:build:entrypoints"
+        "../common:build:exports",
+        "../demos:build:exports:after-watch"
       ],
       "service": {
         "readyWhen": {

@@ -54,6 +54,7 @@
     "e2e:snapshot-report": "node scripts/generate-snapshot-report.js",
     "postinstall": "husky",
     "font-awesome-extract": "node --import tsx scripts/font-awesome-extract.ts",
+    "check:exports": "npm run check:exports -w projects/portal/common -w projects/portal/demos",
     "format:check": "prettier . --check --cache .",
     "format:fix": "prettier . --write --cache .",
     "test:ai-docs": "wireit"
@@ -125,7 +126,7 @@
   "devDependencies": {
     "@a2ui/angular": "0.16.0",
     "@agnos-ui/angular-bootstrap": "~0.11.0",
-    "@amadeus-it-group/angular-markdown-builder": "^3.2.0",
+    "@amadeus-it-group/angular-markdown-builder": "github:divdavem/angular-markdown-builder#gen-export-builder",
     "@angular-devkit/architect": "^0.2203.0",
     "@angular-devkit/core": "^22.0.1",
     "@angular-devkit/schematics": "^22.0.1",
@@ -215,5 +216,8 @@
     "projects/components/core",
     "projects/testing/playwright",
     "projects/stylelint"
-  ]
+  ],
+  "allowScripts": {
+    "github:divdavem/angular-markdown-builder#61f8decfb0096d9e3752dce2e241f4bce4de73ad": true
+  }
 }
