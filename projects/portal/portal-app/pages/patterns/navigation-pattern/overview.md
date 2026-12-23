@@ -197,6 +197,8 @@ An interface is a combination of several navigation methods. Offering multiple s
 
 One of the most common patterns is the combination of [topnav](/components/topnav/overview) and footer: the main navigation is usually found in the header, serving as the **primary option** for users. The footer acts as a **secondary option**, particularly useful for users who have scrolled down and wish to access important links without having to return to the top of the page. This approach guarantees that users can navigate conveniently, regardless of their current position on the site.
 
+To see top navigation, side navigation and a side panel working together in an application, see the [UI Shell pattern](/patterns/ui-shell-pattern/examples).
+
 ## 3. Provide a site map
 
 A site map is an additional tool made available to users to facilitate navigation: it gives an overview of the site or part of it, helps users to understand the content and organization, and is an alternative to complex navigation. To make the site map accessible, **at least each page listed in the sitemap contains a link to the site map**. The provision of a site map meets success criterion 2.4.5 of the [ W3C Rules](https://www.w3.org/WAI/WCAG20/Understanding/multiple-ways#:~:text=The%20intent%20of%20this%20Success,users%20some%20means%20of%20orientation).
@@ -255,4 +257,10 @@ Maintain consistent layout and behavior of navigation across all pages.
 <df-md-card link="/components/topnav"></df-md-card>
 <df-md-card link="/components/scrollspy"></df-md-card>
 <df-md-card link="/components/sidenav"></df-md-card>
+</div>
+
+# Related patterns
+
+<div class="mt-0 row row-cols-1 row-cols-md-2 row-cols-xl-3 g-6">
+<df-md-card link="/patterns/ui-shell-pattern/examples"></df-md-card>
 </div>
