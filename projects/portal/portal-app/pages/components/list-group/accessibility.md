@@ -45,7 +45,7 @@ Keyboard support is native and only applies to interactive items. Arrow keys do 
 
 _Enter_ triggers the action of the focused button item or follows the focused link item. Managing the active state is up to you: in a selection list, the item becomes active when your click handler sets `active`.
 
-<df-md-img containmode url="assets/img/components/list-group/accessibility/enterillustration_light.webp" darkurl="assets/img/components/list-group/accessibility/enterillustration_dark.webp" alt="Enter triggers the focused list group item" widthpx="1014" heightpx="888" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/list-group/accessibility/enterillustration_light.webp" darkurl="assets/img/components/list-group/accessibility/enterillustration_dark.webp" alt="Enter triggers the focused list group item" widthpx="732" heightpx="888" widthpct="100"></df-md-img>
 
 ## Space
 
@@ -55,10 +55,10 @@ _Space_ triggers the action of the focused button item. It does not follow link 
 
 _Tab_ moves focus to the next focusable element.
 
-<df-md-img containmode url="assets/img/components/list-group/accessibility/tabillustration_light.webp" darkurl="assets/img/components/list-group/accessibility/tabillustration_dark.webp" alt="Tab moves focus to the next element" widthpx="1014" heightpx="884" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/list-group/accessibility/tabillustration_light.webp" darkurl="assets/img/components/list-group/accessibility/tabillustration_dark.webp" alt="Tab moves focus to the next element" widthpx="732" heightpx="884" widthpct="100"></df-md-img>
 
 ## Shift+Tab
 
 _Shift+Tab_ moves focus to the previous focusable element.
 
-<df-md-img containmode url="assets/img/components/list-group/accessibility/shift_tabillustration_light.webp" darkurl="assets/img/components/list-group/accessibility/shift_tabillustration_dark.webp" alt="Shift+Tab moves focus to the previous element" widthpx="1014" heightpx="884" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/list-group/accessibility/shift_tabillustration_light.webp" darkurl="assets/img/components/list-group/accessibility/shift_tabillustration_dark.webp" alt="Shift+Tab moves focus to the previous element" widthpx="732" heightpx="884" widthpct="100"></df-md-img>

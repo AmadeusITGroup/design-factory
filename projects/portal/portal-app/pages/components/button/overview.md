@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img url="assets/img/components/button/overview/general_usage_light.webp" darkurl="assets/img/components/button/overview/general_usage_dark.webp" alt="Button general usage overview" widthpx="1790" heightpx="956" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/button/overview/general_usage_light.webp" darkurl="assets/img/components/button/overview/general_usage_dark.webp" alt="Button general usage overview" widthpx="1084" heightpx="416" widthpct="100"></df-md-img>
 
 Buttons follow a three-level hierarchy (solid, outline, text) based on their importance within a page. Use this hierarchy to distinguish primary, secondary, and tertiary actions, such as submitting forms, opening dialogs, or navigating.
 

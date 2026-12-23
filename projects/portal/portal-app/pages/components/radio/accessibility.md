@@ -18,7 +18,7 @@ groups. If you are not using the Design Factory components, you need to handle l
 - Provide concise, visible label text as the content of each `<df-radio>`. If no visible label is present, provide `aria-label` or `aria-labelledby` with a concise description (e.g. `aria-label="Economy class"`).
 - Use `role="radio"` only for custom implementations, native inputs are always preferred.
 
-<df-md-img containmode url="assets/img/components/radio/accessibility/semantic-role-label-light.webp" darkurl="assets/img/components/radio/accessibility/semantic-role-label-dark.webp" alt="Semantic role label example" widthpx="238" heightpx="300" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/accessibility/semantic-role-label-light.webp" darkurl="assets/img/components/radio/accessibility/semantic-role-label-dark.webp" alt="Semantic role label example" widthpx="238" heightpx="248" widthpct="100"></df-md-img>
 
 Visible label: `<label for="id">` associates the text with the radio button → SR reads: "Label, radio button, not checked"
 
@@ -34,7 +34,7 @@ to explain disabled state - they are unreachable for screen readers and keyboard
 
 ### Selection states
 
-<df-md-img containmode url="assets/img/components/radio/accessibility/states-light.webp" darkurl="assets/img/components/radio/accessibility/states-dark.webp" alt="Selection states example" widthpx="238" heightpx="340" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/accessibility/states-light.webp" darkurl="assets/img/components/radio/accessibility/states-dark.webp" alt="Selection states example" widthpx="238" heightpx="248" widthpct="100"></df-md-img>
 
 **Built in:** visual states for selected and unselected
 
@@ -42,7 +42,7 @@ to explain disabled state - they are unreachable for screen readers and keyboard
 
 ### Disabled state
 
-<df-md-img containmode url="assets/img/components/radio/accessibility/disabled-state-light.webp" darkurl="assets/img/components/radio/accessibility/disabled-state-dark.webp" alt="Disabled state example" widthpx="238" heightpx="340" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/accessibility/disabled-state-light.webp" darkurl="assets/img/components/radio/accessibility/disabled-state-dark.webp" alt="Disabled state example" widthpx="238" heightpx="248" widthpct="100"></df-md-img>
 
 **Built in:** visual styling for the disabled state, native `disabled` attribute on the `<input type="radio">` element
 
@@ -50,7 +50,7 @@ to explain disabled state - they are unreachable for screen readers and keyboard
 
 ### Error state
 
-<df-md-img containmode url="assets/img/components/radio/accessibility/error-state-light.webp" darkurl="assets/img/components/radio/accessibility/error-state-dark.webp" alt="Error state example" widthpx="238" heightpx="300" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/accessibility/error-state-light.webp" darkurl="assets/img/components/radio/accessibility/error-state-dark.webp" alt="Error state example" widthpx="238" heightpx="176" widthpct="100"></df-md-img>
 
 **Built in:** visual error styling (red border) and `aria-invalid="true"` on the `<df-radio-group>` element when the bound form control is touched and invalid.
 
@@ -60,7 +60,7 @@ to explain disabled state - they are unreachable for screen readers and keyboard
 
 ### Required / Mandatory state
 
-<df-md-img containmode url="assets/img/components/radio/accessibility/mandatory-light.webp" darkurl="assets/img/components/radio/accessibility/mandatory-dark.webp" alt="Required / Mandatory state example" widthpx="238" heightpx="260" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/accessibility/mandatory-light.webp" darkurl="assets/img/components/radio/accessibility/mandatory-dark.webp" alt="Required / Mandatory state example" widthpx="238" heightpx="176" widthpct="100"></df-md-img>
 
 **Built in:** the group receives `aria-required="true"` automatically when it is bound to a required form control or when `[required]="true"` is set on the group.
 
@@ -74,7 +74,7 @@ The Design Factory provides the `<df-radio-group>` component, which automaticall
 
 ### Radio button group with `<df-radio-group>`
 
-<df-md-img containmode url="assets/img/components/radio/accessibility/group-light.webp" darkurl="assets/img/components/radio/accessibility/group-dark.webp" alt="Radio button group with form field label example" widthpx="278" heightpx="440" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/accessibility/group-light.webp" darkurl="assets/img/components/radio/accessibility/group-dark.webp" alt="Radio button group with form field label example" widthpx="278" heightpx="400" widthpct="100"></df-md-img>
 
 **Built in:** `<df-radio-group>` automatically applies `role="radiogroup"`
 
@@ -82,7 +82,7 @@ The Design Factory provides the `<df-radio-group>` component, which automaticall
 
 ### Preselected option pattern
 
-<df-md-img containmode url="assets/img/components/radio/accessibility/preselected-light.webp" darkurl="assets/img/components/radio/accessibility/preselected-dark.webp" alt="Preselected radio button example" widthpx="278" heightpx="500" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/accessibility/preselected-light.webp" darkurl="assets/img/components/radio/accessibility/preselected-dark.webp" alt="Preselected radio button example" widthpx="278" heightpx="400" widthpct="100"></df-md-img>
 
 **What you need to do:** preselect one radio button by default when applicable, this ensures a value is always submitted with the form and avoids an empty initial state
 
@@ -104,7 +104,7 @@ The component supports full keyboard operation out of the box. You need to maint
 
 ### Focus indicators
 
-<df-md-img containmode url="assets/img/components/radio/accessibility/keyboard-focus-light.webp" darkurl="assets/img/components/radio/accessibility/keyboard-focus-dark.webp" alt="Focus indicators example" widthpx="238" heightpx="300" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/radio/accessibility/keyboard-focus-light.webp" darkurl="assets/img/components/radio/accessibility/keyboard-focus-dark.webp" alt="Focus indicators example" widthpx="238" heightpx="248" widthpct="100"></df-md-img>
 
 **Built in:** 2px focus ring on Tab navigation, compliant with WCAG 2.4.7
 

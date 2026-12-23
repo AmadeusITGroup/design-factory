@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img url="assets/img/components/accordion/guidelines/anatomy_light.webp" darkurl="assets/img/components/accordion/guidelines/anatomy_dark.webp" alt="Accordion anatomy" widthpx="845" heightpx="530" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/accordion/guidelines/anatomy_light.webp" darkurl="assets/img/components/accordion/guidelines/anatomy_dark.webp" alt="Accordion anatomy" widthpx="1690" heightpx="1022" widthpct="100"></df-md-img>
 
 **Basic:**
 
@@ -28,7 +28,7 @@ The accordion has 2 main variants depending on the types of actions.
 
 This is the default accordion variant. Each section can be opened or closed independently. It is useful for structuring dense information within a single page without overwhelming the user.
 
-<df-md-img url="assets/img/components/accordion/guidelines/basic_light.webp" darkurl="assets/img/components/accordion/guidelines/basic_dark.webp" alt="Basic accordion variant" widthpx="845" heightpx="237" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/accordion/guidelines/basic_light.webp" darkurl="assets/img/components/accordion/guidelines/basic_dark.webp" alt="Basic accordion variant" widthpx="1258" heightpx="410" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -57,7 +57,7 @@ This is the default accordion variant. Each section can be opened or closed inde
 
 A mode where only one section can be opened at a time; selecting a section expands it while automatically closing the previous one, with one section always kept open. It behaves similarly to a radio button group.
 
-<df-md-img url="assets/img/components/accordion/guidelines/radioButton_light.webp" darkurl="assets/img/components/accordion/guidelines/radioButton_dark.webp" alt="Radio button accordion variant" widthpx="845" heightpx="285" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/accordion/guidelines/radioButton_light.webp" darkurl="assets/img/components/accordion/guidelines/radioButton_dark.webp" alt="Radio button accordion variant" widthpx="1258" heightpx="506" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -83,7 +83,7 @@ This variant is most commonly used in the checkout pattern as shown in the examp
 
 </df-md-alert>
 
-<df-md-img url="assets/img/components/accordion/guidelines/checkoutExample_light.webp" darkurl="assets/img/components/accordion/guidelines/checkoutExample_dark.webp" alt="Checkout example with radio button accordion" widthpx="845" heightpx="293" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/accordion/guidelines/checkoutExample_light.webp" darkurl="assets/img/components/accordion/guidelines/checkoutExample_dark.webp" alt="Checkout example with radio button accordion" widthpx="1258" heightpx="522" widthpct="100"></df-md-img>
 
 ## Other variants: when to use which
 
@@ -92,7 +92,7 @@ This variant is most commonly used in the checkout pattern as shown in the examp
 - Use when a title alone does not provide enough context.
 - Useful for documentation topics, FAQs, and multi-level explanations.
 
-<df-md-img url="assets/img/components/accordion/guidelines/subtitles_light.webp" darkurl="assets/img/components/accordion/guidelines/subtitles_dark.webp" alt="Accordion with subtitle" widthpx="845" heightpx="144" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/accordion/guidelines/subtitles_light.webp" darkurl="assets/img/components/accordion/guidelines/subtitles_dark.webp" alt="Accordion with subtitle" widthpx="1258" heightpx="224" widthpct="100"></df-md-img>
 
 ### With action in the header
 
@@ -105,7 +105,7 @@ When this variant is used, only the button becomes clickable. Clicking on the he
 
 </df-md-alert>
 
-<df-md-img url="assets/img/components/accordion/guidelines/actionButton_light.webp" darkurl="assets/img/components/accordion/guidelines/actionButton_dark.webp" alt="Accordion with action button" widthpx="845" heightpx="148" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/accordion/guidelines/actionButton_light.webp" darkurl="assets/img/components/accordion/guidelines/actionButton_dark.webp" alt="Accordion with action button" widthpx="1258" heightpx="232" widthpct="100"></df-md-img>
 
 <df-md-alert type="info">
 
@@ -119,7 +119,7 @@ This variant should be used as a replacement for the deprecated expandable card 
 - Use 1/2/3 for short lists (1 to 9 items)
 - Use 01/02/03 for longer sequences (10+ items).
 
-<df-md-img url="assets/img/components/accordion/guidelines/numbered_light.webp" darkurl="assets/img/components/accordion/guidelines/numbered_dark.webp" alt="Accordion with numbers" widthpx="845" heightpx="144" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/accordion/guidelines/numbered_light.webp" darkurl="assets/img/components/accordion/guidelines/numbered_dark.webp" alt="Accordion with numbers" widthpx="1258" heightpx="224" widthpct="100"></df-md-img>
 
 ### With icon
 
@@ -127,13 +127,13 @@ This variant should be used as a replacement for the deprecated expandable card 
 - Never use an icon without a label.
 - Keep icon placement consistent.
 
-<df-md-img url="assets/img/components/accordion/guidelines/icon_light.webp" darkurl="assets/img/components/accordion/guidelines/icon_dark.webp" alt="Accordion with icon" widthpx="845" heightpx="144" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/accordion/guidelines/icon_light.webp" darkurl="assets/img/components/accordion/guidelines/icon_dark.webp" alt="Accordion with icon" widthpx="1258" heightpx="224" widthpct="100"></df-md-img>
 
 # Sizes
 
 In case of doubt we recommend using to the medium size which is the standard size for Design Factory. When using a size, try to keep the same all across your pages.
 
-<df-md-img url="assets/img/components/accordion/guidelines/sizes_light.webp" darkurl="assets/img/components/accordion/guidelines/sizes_dark.webp" alt="Accordion sizes" widthpx="845" heightpx="288" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/accordion/guidelines/sizes_light.webp" darkurl="assets/img/components/accordion/guidelines/sizes_dark.webp" alt="Accordion sizes" widthpx="1258" heightpx="512" widthpct="100"></df-md-img>
 
 # Interactions
 
@@ -142,13 +142,13 @@ In case of doubt we recommend using to the medium size which is the standard siz
 - Clicking the header toggles the section.
 - The animation should follow DF motion principles.
 
-<df-md-img url="assets/img/components/accordion/guidelines/expand_light.webp" darkurl="assets/img/components/accordion/guidelines/expand_dark.webp" alt="Accordion expand and collapse interaction" widthpx="845" heightpx="309" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/accordion/guidelines/expand_light.webp" darkurl="assets/img/components/accordion/guidelines/expand_dark.webp" alt="Accordion expand and collapse interaction" widthpx="1258" heightpx="554" widthpct="100"></df-md-img>
 
 # Responsive behaviour
 
 For narrower mobile displays the accordion is to take the full width of the device when displayed.
 
-<df-md-img url="assets/img/components/accordion/guidelines/responsive_light.webp" darkurl="assets/img/components/accordion/guidelines/responsive_dark.webp" alt="Accordion responsive behaviour" widthpx="845" heightpx="280" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/accordion/guidelines/responsive_light.webp" darkurl="assets/img/components/accordion/guidelines/responsive_dark.webp" alt="Accordion responsive behaviour" widthpx="1258" heightpx="496" widthpct="100"></df-md-img>
 
 | Screen size                                       | Component size                                                       |
 | ------------------------------------------------- | -------------------------------------------------------------------- |

@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img url="assets/img/components/buttongroup/overview/general_usage_light.webp" darkurl="assets/img/components/buttongroup/overview/general_usage_dark.webp" alt="Button Group general usage" widthpx="847" heightpx="435" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/buttongroup/overview/general_usage_light.webp" darkurl="assets/img/components/buttongroup/overview/general_usage_dark.webp" alt="Button Group general usage" widthpx="1230" heightpx="200" widthpct="100"></df-md-img>
 
 Button groups **consolidate related actions or options into a single connected control**, reducing visual noise when multiple buttons belong to the same context. Use them when actions share the same scope, weight, or decision space, not to bundle unrelated buttons together.
 

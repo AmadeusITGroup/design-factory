@@ -28,7 +28,7 @@ The Form Field supports two orientations that control how the label and input ar
 
 ### Horizontal
 
-<df-md-img containmode url="assets/img/components/form-field/guidelines/horizontal_light.webp" darkurl="assets/img/components/form-field/guidelines/horizontal_dark.webp" alt="Horizontal label placement" widthpx="608" heightpx="200" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/form-field/guidelines/horizontal_light.webp" darkurl="assets/img/components/form-field/guidelines/horizontal_dark.webp" alt="Horizontal label placement" widthpx="762" heightpx="200" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>

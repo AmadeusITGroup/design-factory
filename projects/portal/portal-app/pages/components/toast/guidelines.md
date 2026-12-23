@@ -15,13 +15,13 @@ order: 1
 
 There are four Toast status types: **Success, Information, Warning, and Danger**. Each status communicates a specific meaning and helps users quickly understand the nature of the notification.
 
-<df-md-img containmode url="assets/img/components/toast/guidelines/status_light.webp" darkurl="assets/img/components/toast/guidelines/status_dark.webp" alt="Toast status" widthpx="570" heightpx="656" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/toast/guidelines/status_light.webp" darkurl="assets/img/components/toast/guidelines/status_dark.webp" alt="Toast status" widthpx="562" heightpx="656" widthpct="100"></df-md-img>
 
 # Actions
 
 The action is entirely optional. Add one only when it helps the user immediately respond to the event that triggered the Toast. It must be directly related to that event. Good examples are Undo, Retry, and View details.
 
-<df-md-img containmode url="assets/img/components/toast/guidelines/actions_light.webp" darkurl="assets/img/components/toast/guidelines/actions_dark.webp" alt="Toast actions" widthpx="830" heightpx="512" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/toast/guidelines/actions_light.webp" darkurl="assets/img/components/toast/guidelines/actions_dark.webp" alt="Toast actions" widthpx="822" heightpx="512" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -64,7 +64,7 @@ Self closing is intended for brief notifications that users can read and underst
 
 A close button gives users the ability to dismiss a notification when it is **no longer relevant**. By putting dismissal in the user's hands, it supports flexibility and helps ensure the notification remains available for as long as needed without interrupting the current task.
 
-<df-md-img containmode url="assets/img/components/toast/guidelines/close_control_light.webp" darkurl="assets/img/components/toast/guidelines/close_control_dark.webp" alt="Toast close control" widthpx="1070" heightpx="656" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/toast/guidelines/close_control_light.webp" darkurl="assets/img/components/toast/guidelines/close_control_dark.webp" alt="Toast close control" widthpx="1062" heightpx="656" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>

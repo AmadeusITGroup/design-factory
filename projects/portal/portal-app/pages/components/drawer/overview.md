@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img url="assets/img/components/drawer/overview/generalusage_light.webp" darkurl="assets/img/components/drawer/overview/generalusage_dark.webp" alt="Drawer component general usage" widthpx="1144" heightpx="840" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/drawer/overview/generalusage_light.webp" darkurl="assets/img/components/drawer/overview/generalusage_dark.webp" alt="Drawer component general usage" widthpx="1112" heightpx="808" widthpct="100"></df-md-img>
 
 The Drawer component is a sliding panel designed to present contextual or secondary content without disrupting the user's primary workflow. It appears from one edge of the screen and provides a space for tasks such as viewing details, filling in a form, adjusting settings, or applying filters.
 
@@ -48,3 +48,7 @@ The **Drawer** is related to components that manage content visibility and conte
 ## Patterns
 
 The Drawer is an effective container for filtering and sorting because it provides a dedicated space for controls without interrupting the main content.
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-xxl-3 g-6 mb-6">
+<df-md-card link="/patterns/filtering-and-sorting-pattern"></df-md-card>
+</div>

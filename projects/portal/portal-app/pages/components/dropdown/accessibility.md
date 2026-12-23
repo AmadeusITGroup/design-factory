@@ -24,7 +24,7 @@ Avoid using generic containers (`div`, `span`) without roles, as this prevents c
 
 The Dropdown trigger must be fully operable using the keyboard. When users navigate through the page using **Tab**, the trigger must receive focus in the natural tab order. Activating the trigger using **Enter** or **Space** opens the dropdown menu.
 
-<df-md-img url="assets/img/components/dropdown/accessibility/openthemenu_light.webp" darkurl="assets/img/components/dropdown/accessibility/openthemenu_dark.webp" alt="Open the Dropdown menu with keyboard" widthpx="845" heightpx="293" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/dropdown/accessibility/openthemenu_light.webp" darkurl="assets/img/components/dropdown/accessibility/openthemenu_dark.webp" alt="Open the Dropdown menu with keyboard" widthpx="1290" heightpx="424" widthpct="100"></df-md-img>
 
 ## Navigating the menu
 
@@ -37,7 +37,7 @@ Once the dropdown menu is open, keyboard navigation moves inside the menu and fo
 - **Tab** from a menu item moves focus out of the menu to the next focusable element after the trigger, closing the menu automatically. The menu also closes whenever focus leaves the Dropdown entirely.
 - **Shift+Tab** from a menu item moves focus back to the trigger.
 
-<df-md-img url="assets/img/components/dropdown/accessibility/navigatingthemenu_light.webp" darkurl="assets/img/components/dropdown/accessibility/navigatingthemenu_dark.webp" alt="Navigate the Dropdown menu with keyboard" widthpx="845" heightpx="293" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/dropdown/accessibility/navigatingthemenu_light.webp" darkurl="assets/img/components/dropdown/accessibility/navigatingthemenu_dark.webp" alt="Navigate the Dropdown menu with keyboard" widthpx="1452" heightpx="490" widthpct="100"></df-md-img>
 
 # Accessible labels
 

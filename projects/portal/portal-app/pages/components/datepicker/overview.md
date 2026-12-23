@@ -4,7 +4,7 @@ order: 0
 
 # General usage
 
-<df-md-img containmode url="assets/img/components/datepicker/overview/general_usage_light.webp" darkurl="assets/img/components/datepicker/overview/general_usage_dark.webp" alt="Datepicker general usage" widthpx="2000" heightpx="895" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/datepicker/overview/general_usage_light.webp" darkurl="assets/img/components/datepicker/overview/general_usage_dark.webp" alt="Datepicker general usage" widthpx="2058" heightpx="924" widthpct="100"></df-md-img>
 
 Use a Datepicker when the user needs to choose a **precise date or date range** and benefit from seeing days, weeks and nearby dates together. Combine a clearly labelled form field with calendar context for tasks such as scheduling an event or choosing a travel period. Keep a **simple typed input** available when the date is already known.
 

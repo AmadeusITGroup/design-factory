@@ -24,7 +24,7 @@ A badge contains a readable label and can include a leading icon or a dot as a s
 
 The Default appearance is the solid variant. Use it with the appropriate semantic status for categorization, metadata, and attributes whenever a lightweight Dot indicator is not appropriate.
 
-<df-md-img containmode url="assets/img/components/badge/guidelines/main_solid_light.webp" darkurl="assets/img/components/badge/guidelines/main_solid_dark.webp" alt="Solid badge variant" widthpx="354" heightpx="176" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/badge/guidelines/main_solid_light.webp" darkurl="assets/img/components/badge/guidelines/main_solid_dark.webp" alt="Solid badge variant" widthpx="350" heightpx="176" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>

@@ -4,7 +4,7 @@ order: 1
 
 # Anatomy
 
-<df-md-img url="assets/img/components/modal/guidelines/anatomy_light.webp" darkurl="assets/img/components/modal/guidelines/anatomy_dark.webp" alt="Modal anatomy" widthpx="845" heightpx="536" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/modal/guidelines/anatomy_light.webp" darkurl="assets/img/components/modal/guidelines/anatomy_dark.webp" alt="Modal anatomy" widthpx="1519" heightpx="892" widthpct="100"></df-md-img>
 &nbsp;
 
 **Title (1)**: Summarises the purpose of the Modal. Should be clear and action-oriented.
@@ -27,7 +27,7 @@ The Modal has 4 main configurations depending on the context and severity of the
 
 The Basic Modal is the default configuration. It displays a title, body content, and an action footer. Use it for confirmations, simple decisions, or informational prompts that require an explicit acknowledgement.
 
-<df-md-img url="assets/img/components/modal/guidelines/basic_light.webp" darkurl="assets/img/components/modal/guidelines/basic_dark.webp" alt="Modal basic variant" widthpx="845" heightpx="420" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/modal/guidelines/basic_light.webp" darkurl="assets/img/components/modal/guidelines/basic_dark.webp" alt="Modal basic variant" widthpx="1128" heightpx="776" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -49,7 +49,7 @@ The Basic Modal is the default configuration. It displays a title, body content,
 
 The Modal body is scrollable by default when its content exceeds the available space. The header and footer remain fixed while only the body scrolls. Always ensure the scrollable area has sufficient visible content to signal scrollability to the user.
 
-<df-md-img url="assets/img/components/modal/guidelines/scroll_light.webp" darkurl="assets/img/components/modal/guidelines/scroll_dark.webp" alt="Modal scroll in body variant" widthpx="845" heightpx="743" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/modal/guidelines/scroll_light.webp" darkurl="assets/img/components/modal/guidelines/scroll_dark.webp" alt="Modal scroll in body variant" widthpx="1128" heightpx="1422" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -73,7 +73,7 @@ The Modal body is scrollable by default when its content exceeds the available s
 
 The Informative Modal communicates neutral contextual information that the user must acknowledge before continuing. It does not imply a critical situation. This configuration is typically triggered by system events or informational onboarding steps, not by direct user action.
 
-<df-md-img url="assets/img/components/modal/guidelines/informative_light.webp" darkurl="assets/img/components/modal/guidelines/informative_dark.webp" alt="Modal informative variant" widthpx="845" heightpx="420" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/modal/guidelines/informative_light.webp" darkurl="assets/img/components/modal/guidelines/informative_dark.webp" alt="Modal informative variant" widthpx="1128" heightpx="776" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -94,7 +94,7 @@ The Informative Modal communicates neutral contextual information that the user 
 
 The Warning Modal alerts the user to a potentially harmful or irreversible action before they proceed. The visual draws immediate attention to the severity of the situation.
 
-<df-md-img url="assets/img/components/modal/guidelines/warning_light.webp" darkurl="assets/img/components/modal/guidelines/warning_dark.webp" alt="Modal warning variant" widthpx="845" heightpx="420" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/modal/guidelines/warning_light.webp" darkurl="assets/img/components/modal/guidelines/warning_dark.webp" alt="Modal warning variant" widthpx="1128" heightpx="776" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -116,7 +116,7 @@ The Warning Modal alerts the user to a potentially harmful or irreversible actio
 
 The Error Modal signals that something has gone wrong and requires user attention before proceeding. It should communicate what failed and, where possible, provide a recovery path.
 
-<df-md-img url="assets/img/components/modal/guidelines/error_light.webp" darkurl="assets/img/components/modal/guidelines/error_dark.webp" alt="Modal error variant" widthpx="845" heightpx="420" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/modal/guidelines/error_light.webp" darkurl="assets/img/components/modal/guidelines/error_dark.webp" alt="Modal error variant" widthpx="1128" heightpx="776" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
@@ -150,7 +150,7 @@ Scroll behaviour: When body content overflows, the body scrolls by default while
 
 On mobile devices the Modal adapts to a bottom sheet anchored to the bottom of the viewport. This reduces the visual footprint of the backdrop and improves touch accessibility.
 
-<df-md-img url="assets/img/components/modal/guidelines/responsive_light.webp" darkurl="assets/img/components/modal/guidelines/responsive_dark.webp" alt="Modal responsive behaviour" widthpx="845" heightpx="982" widthpct="100"></df-md-img>
+<df-md-img containmode url="assets/img/components/modal/guidelines/responsive_light.webp" darkurl="assets/img/components/modal/guidelines/responsive_dark.webp" alt="Modal responsive behaviour" widthpx="1128" heightpx="1900" widthpct="100"></df-md-img>
 
 # Content/UX writing guidelines
 
