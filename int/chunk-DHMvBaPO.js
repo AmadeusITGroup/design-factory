@@ -1,0 +1,16 @@
+import{t as V}from"./chunk-CrMA_-Nz.js";import"./chunk-Ck6kTube.js";import"./chunk-s7s9vGNu.js";import{r as h,t as _}from"./chunk-ClflXmld.js";import{t as c}from"./chunk-DjEJU0kE.js";import{t as r}from"./chunk-DTZ9i6Vn.js";import"./chunk-CGwCiNQj.js";import{Pa as Nv,Ui as $s,Us as sM,Wo as bd,ai as h$1,ms as ib,tc as wN,to as Sv}from"./main-SGWUJFZ6.js";var s=class m{constructor(){this.f1=`General usage`;this.f2=`Related components: when to use which?`;this.f3=`assets/img/components/link/overview/general_usage_light.webp`;this.f4=`assets/img/components/link/overview/general_usage_dark.webp`;this.f5=`Link general usage`;this.f6=`845`;this.f7=`200`;this.f8=`100`;this.f9=`/components/button/overview`}static{this.ɵfac=function(r){return new(r||m)}}static{this.ɵcmp=sM({type:m,selectors:[[`md-route-components-link-overview`]],decls:52,vars:9,consts:[[3,`title`],[3,`url`,`darkurl`,`alt`,`widthpx`,`heightpx`,`widthpct`],[1,`mb-5`],[1,`row`,`row-cols-1`,`row-cols-sm-2`,`row-cols-xxl-3`,`g-6`,`mb-6`],[3,`link`]],template:function(r,i){r&1&&(Nv(0,`df-portal-common-title`,0)(1,`df-md-img`,1),$s(2,`div`,2),wN(3,`The Link component is used for navigation. It takes users from one place to another, either within the product, to a section of the same page, or to an external resource. Unlike a Button, which triggers an action or submits data, a Link always represents a navigation intent.`),bd(),$s(4,`df-md-col-2`),wN(5,`
+`),$s(6,`df-md-dos`)(7,`ul`),wN(8,`
+`),$s(9,`li`)(10,`strong`),wN(11,`Use Links for navigation`),bd(),wN(12,` to other pages, sections, or external resources.`),bd(),wN(13,`
+`),$s(14,`li`),wN(15,`Links should clearly `),$s(16,`strong`),wN(17,`communicate the destination or outcome`),bd(),wN(18,` (e.g., "View booking details" instead of "Click here").`),bd(),wN(19,`
+`),$s(20,`li`),wN(21,`Use the correct variant (Basic, External, or With icon) for the navigation context.`),bd(),wN(22,`
+`),bd(),wN(23,`
+`),bd(),wN(24,`
+`),$s(25,`df-md-donts`)(26,`ul`),wN(27,`
+`),$s(28,`li`)(29,`strong`),wN(30,`Don't use links for actions`),bd(),wN(31,`. Avoid using links for triggering actions (e.g., submit, delete, confirm). Use buttons instead.`),bd(),wN(32,`
+`),$s(33,`li`)(34,`strong`),wN(35,`Don't use vague or generic labels`),bd(),wN(36,`. Avoid labels like "here", "more", or "this" without context as they reduce clarity and accessibility.`),bd(),wN(37,`
+`),$s(38,`li`)(39,`strong`),wN(40,`Don't overload content with links`),bd(),wN(41,`. Too many links in a single block reduce scannability and create cognitive noise.`),bd(),wN(42,`
+`),bd(),wN(43,`
+`),bd(),wN(44,`
+`),bd(),Nv(45,`df-portal-common-title`,0),$s(46,`div`,2),wN(47,`Links and Buttons are often confused because both are interactive. The key distinction is intent: a Link navigates, a Button acts. Use a Link when clicking will take the user to a new location. Use a Button when clicking will perform an operation such as submitting a form, opening a modal, or triggering a process.`),bd(),$s(48,`div`,3),wN(49,`
+`),Nv(50,`df-md-card`,4),wN(51,`
+`),bd()),r&2&&(Sv(`title`,i.f1),ib(),Sv(`url`,i.f3)(`darkurl`,i.f4)(`alt`,i.f5)(`widthpx`,i.f6)(`heightpx`,i.f7)(`widthpct`,i.f8),ib(44),Sv(`title`,i.f2),ib(5),Sv(`link`,i.f9))},dependencies:[r,h$1,c,_,h,V],encapsulation:2})}};export{s as default};

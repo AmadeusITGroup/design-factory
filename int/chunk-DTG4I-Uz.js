@@ -1,0 +1,5 @@
+import{t as h}from"./chunk-BZpzF_7S.js";import{n as _}from"./chunk-D7XWs3e4.js";import{Pa as Nv,Ui as $s,Us as sM,Wo as bd,_i as mr,ms as ib,tc as wN,to as Sv}from"./main-SGWUJFZ6.js";var r=class a{constructor(){this.f1=`Form`;this.f2=`Form field`;this.f3=`/components/form-field`;this.f4=`DF v22.1`;this.f5=`CSS class-based`;this.f6=`DF v24 (July 2027)`;this.f7=`migrate-input`}static{this.ɵfac=function(o){return new(o||a)}}static{this.ɵcmp=sM({type:a,selectors:[[`md-route-components-form-deprecated`]],decls:7,vars:7,consts:[[3,`component`,`replacement`,`url`,`deprecated`,`source`,`removed`,`schematic`]],template:function(o,e){o&1&&($s(0,`df-md-layout-header`),wN(1,`
+`),Nv(2,`df-md-component-migration-alert`,0),wN(3,`
+`),bd(),wN(4,`
+`),Nv(5,`router-outlet`),wN(6,`
+`)),o&2&&(ib(2),Sv(`component`,e.f1)(`replacement`,e.f2)(`url`,e.f3)(`deprecated`,e.f4)(`source`,e.f5)(`removed`,e.f6)(`schematic`,e.f7))},dependencies:[_,h,mr],encapsulation:2})}};export{r as default};
