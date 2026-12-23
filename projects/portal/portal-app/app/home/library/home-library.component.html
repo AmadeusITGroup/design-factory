@@ -1,0 +1,39 @@
+<section
+  class="df-demo-home-library df-demo-home-section py-9 py-md-11 py-lg-12 d-flex flex-column flex-lg-row align-items-lg-center justify-content-lg-between gap-11 gap-lg-12"
+  aria-labelledby="home-library-title"
+>
+  <div class="df-demo-home-library-heading d-flex flex-column gap-5">
+    <p class="mb-0 fs-3 fw-medium lh-sm text-primary">The Design Factory library</p>
+    <h2 id="home-library-title" class="df-demo-home-title mb-0 fw-light">
+      Reusable, pre-built assets that help teams create seamless, consistent journeys in less time.
+    </h2>
+  </div>
+  <ul class="list-unstyled mb-0 df-demo-home-library-cards">
+    @for (card of libraryCards; track card.route) {
+      <li class="df-demo-home-library-item">
+        <df-card borderless class="df-demo-home-library-card flex-row w-100">
+          <div
+            class="df-demo-home-library-media d-flex align-items-center justify-content-center flex-shrink-0"
+            dfWavesOfProgress="circleDiagonal"
+            color="dark-sky"
+            aria-hidden="true"
+          >
+            <df-icon class="text-primary" [class]="'fa-light ' + card.icon" />
+          </div>
+          <div class="d-flex flex-column flex-grow-1 justify-content-between align-items-end p-5">
+            <df-card-header class="align-self-stretch px-0 my-0">
+              <h3>{{ card.title }}</h3>
+            </df-card-header>
+            <a
+              dfIconButton
+              appearance="outline"
+              class="fa-light fa-arrow-right"
+              [routerLink]="card.route"
+              [attr.aria-label]="'Explore ' + card.title"
+            ></a>
+          </div>
+        </df-card>
+      </li>
+    }
+  </ul>
+</section>

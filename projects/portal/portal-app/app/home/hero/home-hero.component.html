@@ -1,0 +1,38 @@
+<section class="df-demo-home-section py-9 py-md-11 py-lg-12" aria-labelledby="home-title">
+  <div class="row gx-0 gx-lg-12 gy-11 align-items-center">
+    <div class="col-12 col-lg-6 d-flex flex-column gap-12">
+      <div class="d-flex flex-column gap-5">
+        <p class="mb-0 fs-3 fw-medium lh-sm text-primary">The Design Factory</p>
+        <h1 id="home-title" class="df-demo-home-display mb-0 fw-light">Amadeus Design System</h1>
+      </div>
+      <p class="df-demo-home-tagline d-flex flex-column mb-0 fs-1 fw-light">
+        It’s how Amadeus designs solutions that transform
+        @for (industry of transformedIndustries; track industry) {
+          <span class="text-primary">{{ industry }}</span>
+        }
+        <span class="text-primary">travel.</span>
+      </p>
+    </div>
+    <div class="col-12 col-lg-6 d-flex flex-column gap-11">
+      <img
+        class="df-demo-home-hero-image img-fluid rounded-1"
+        ngSrc="assets/img/home/hero-ai.webp"
+        alt=""
+        width="1164"
+        height="742"
+        priority
+      />
+      <div class="d-flex flex-column gap-6 fs-lg">
+        <p class="mb-0">
+          Travel relies on technology that connects mission-critical systems, platforms and processes in real time, all
+          over the world.
+        </p>
+        <p class="mb-0">
+          To make it work seamlessly, travel products and experiences need to be designed thoughtfully. Ready to scale
+          across formats, devices and cultures. Connecting steps as context evolves. Created with accessibility and
+          inclusivity at their core.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

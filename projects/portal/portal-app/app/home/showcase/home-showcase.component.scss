@@ -1,0 +1,219 @@
+.df-demo-home-showcase {
+  display: flex;
+  flex-direction: column;
+  padding-block-end: var(--df-spacing-12);
+  overflow: hidden;
+}
+
+.df-demo-home-showcase-typography {
+  display: flex;
+  gap: var(--df-spacing-6);
+  height: 17.3125rem;
+  padding-inline: var(--df-spacing-6);
+}
+
+.df-demo-home-specimen {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 15.4375rem;
+  font-size: var(--df-typo-sizing-default);
+  line-height: 1.25;
+}
+
+.df-demo-home-specimen-letters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-spacing-4);
+  margin-block-end: -3.0625rem;
+}
+
+.df-demo-home-specimen-row {
+  display: flex;
+  gap: var(--df-spacing-4);
+}
+
+.df-demo-home-specimen-glyph {
+  position: relative;
+  font-size: 12.5rem;
+  font-weight: var(--df-typo-weight-medium);
+  line-height: 0.73;
+  text-align: center;
+}
+
+.df-demo-home-labels {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+// Centered on the strip area so the rotated rows cover it at any width
+.df-demo-home-labels-rotated {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-spacing-6);
+  // Size of the full rows, kept fixed so the rotation center does not move when labels are skipped
+  width: 119.1875rem;
+  height: 47.5rem;
+  transform: translate(-50%, -50%) rotate(-20deg);
+}
+
+.df-demo-home-labels-row {
+  display: flex;
+  gap: var(--df-spacing-4);
+  min-height: 2rem;
+  margin-inline-start: var(--df-demo-home-labels-offset);
+
+  &:nth-child(odd) {
+    margin-inline-start: calc(var(--df-spacing-9) + var(--df-demo-home-labels-offset));
+  }
+}
+
+// Keeps its full width and is cropped equally on both sides when the viewport is narrower
+.df-demo-home-collage {
+  position: relative;
+  flex-shrink: 0;
+  width: 76.625rem;
+  height: 22.9375rem;
+}
+
+// Dashed frames mimic the design tool selection that highlights each component
+.df-demo-home-collage-item {
+  min-width: 0;
+  padding: 0.625rem;
+  border: 2px dashed var(--df-color-tip-alt-default-border);
+
+  .df-demo-home-collage > & {
+    position: absolute;
+  }
+}
+
+.df-demo-home-collage-image {
+  inset-block-start: 0;
+  inset-inline-start: 18.8125rem;
+
+  img {
+    display: block;
+    width: 33.8rem;
+    height: 21.125rem;
+    object-fit: cover;
+  }
+}
+
+.df-demo-home-collage-card {
+  inset-block-start: 12.125rem;
+  inset-inline-start: 45.875rem;
+  width: 27.1875rem;
+
+  .df-card {
+    box-shadow: 0 0 0.25rem var(--df-color-shadow-1);
+  }
+}
+
+.df-demo-home-collage-cursor {
+  position: absolute;
+  inset-block-start: 20rem;
+  inset-inline-start: 48.25rem;
+  width: auto;
+  height: 2.875rem;
+}
+
+// Sits over the bottom of the card, as in the mobile Figma frame
+.df-demo-home-collage-cursor-stacked {
+  inset-block: auto -1rem;
+  inset-inline-start: 1.75rem;
+  height: 2rem;
+}
+
+.df-demo-home-collage-outline-button {
+  inset-block-start: 1.1875rem;
+  inset-inline-start: 56.34rem;
+}
+
+.df-demo-home-collage-solid-button {
+  inset-block-start: 4.9375rem;
+  inset-inline-start: 65.79rem;
+}
+
+.df-demo-home-collage-toast {
+  inset-block-start: 3.5rem;
+  inset-inline-start: 0;
+}
+
+.df-demo-home-collage-toggle {
+  inset-block-start: 12.125rem;
+  inset-inline-start: 8.375rem;
+}
+
+.df-demo-home-collage-rating {
+  inset-block-start: 17.625rem;
+  inset-inline-start: 2.6075rem;
+}
+
+// A two column list below lg as in the mobile Figma frame, the 1440 grid from lg
+.df-demo-home-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'primary-default primary-default'
+    'primary-pressed primary-hovered'
+    'tip-default tip-hovered'
+    'warning-default warning-hovered'
+    'danger-default danger-hovered'
+    'success-default success-hovered';
+  gap: var(--df-spacing-3);
+  padding-inline: var(--df-spacing-5);
+
+  @media (width >= 992px) {
+    grid-template-columns: repeat(2, minmax(0, 2fr)) repeat(6, minmax(0, 1fr));
+    grid-template-rows: 2fr 1fr;
+    grid-template-areas:
+      'primary-default primary-default tip-default tip-hovered warning-default warning-hovered success-default success-hovered'
+      'primary-pressed primary-hovered tip-default tip-hovered danger-default danger-hovered success-default success-hovered';
+    gap: var(--df-spacing-6);
+    height: 17.3125rem;
+    padding-inline: var(--df-spacing-6);
+  }
+}
+
+.df-demo-home-swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 3.375rem;
+  padding: var(--df-spacing-3) var(--df-spacing-5);
+  font-weight: var(--df-typo-weight-medium);
+  border-radius: var(--df-borderRadius-main-large);
+  box-shadow: 0 0.875rem 1.125rem color-mix(in srgb, var(--df-color-primary-soft-default-foreground) 12%, transparent);
+
+  &.df-demo-home-swatch-top {
+    justify-content: flex-start;
+    min-height: 4.5rem;
+  }
+
+  @media (width >= 992px) {
+    justify-content: flex-end;
+    padding: var(--df-spacing-6) var(--df-spacing-4);
+  }
+
+  @media (width >= 1200px) {
+    padding-inline: 1.25rem;
+  }
+}
+
+.df-demo-home-swatch-name {
+  font-size: var(--df-typo-sizing-large);
+  line-height: 1.33;
+
+  @media (width >= 992px) and (width < 1200px) {
+    font-size: var(--df-typo-sizing-default);
+  }
+}
+
+.df-demo-home-swatch-state {
+  font-size: var(--df-typo-sizing-small);
+  line-height: 1.29;
+  opacity: 0.5;
+}

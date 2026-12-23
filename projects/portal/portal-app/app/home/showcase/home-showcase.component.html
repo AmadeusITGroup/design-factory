@@ -1,0 +1,167 @@
+<section class="df-demo-home-showcase" aria-labelledby="home-showcase-title">
+  <h2 id="home-showcase-title" class="visually-hidden">Design Factory foundations and components</h2>
+
+  <div class="df-demo-home-showcase-typography">
+    <div
+      class="df-demo-home-specimen"
+      role="img"
+      aria-label="Design Factory typography specimen of the Amadeus Neue font"
+    >
+      <div class="df-demo-home-specimen-letters" aria-hidden="true">
+        @for (row of [specimenRows, specimenRows]; track $index) {
+          @for (letters of row; track $index) {
+            <div class="df-demo-home-specimen-row">
+              @for (letter of letters; track letter) {
+                <span>{{ letter }}</span>
+              }
+            </div>
+          }
+        }
+      </div>
+      <span class="df-demo-home-specimen-glyph" aria-hidden="true">Aa</span>
+    </div>
+
+    <div class="df-demo-home-labels" role="img" aria-label="Examples of Design Factory badges and tags">
+      <div class="df-demo-home-labels-rotated" aria-hidden="true" inert>
+        @for (row of labelRows; track $index) {
+          <div class="df-demo-home-labels-row" [style.--df-demo-home-labels-offset.px]="row.offset">
+            @for (item of row.items; track item) {
+              @if (row.kind === 'badge') {
+                <df-badge size="lg" [type]="row.type">
+                  @if (row.icon) {
+                    <df-icon [class]="'fa-light ' + row.icon" />
+                  }
+                  {{ row.label }}
+                </df-badge>
+              } @else {
+                <df-tag size="lg" [type]="row.type" [aria-label]="row.label">
+                  @if (row.icon) {
+                    <df-icon [class]="'fa-light ' + row.icon" />
+                  }
+                  {{ row.label }}
+                </df-tag>
+              }
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="df-demo-home-showcase-components d-none d-sm-flex justify-content-center overflow-hidden py-9">
+    <div class="df-demo-home-collage">
+      <div class="df-demo-home-collage-item df-demo-home-collage-image">
+        <img ngSrc="assets/img/home/showcase-plane.webp" alt="" width="1082" height="676" />
+      </div>
+      <div class="df-demo-home-collage-item df-demo-home-collage-card">
+        <df-card>
+          <df-card-header>Nice, FRANCE</df-card-header>
+          <df-card-body>
+            <p>
+              A lively Mediterranean city on the French Riviera that pairs beachside relaxation and easy access to
+              mountain villages.
+            </p>
+          </df-card-body>
+        </df-card>
+      </div>
+      <img
+        class="df-demo-home-collage-cursor"
+        ngSrc="assets/img/home/svg/hand-cursor.svg"
+        alt=""
+        width="59"
+        height="58"
+      />
+      <div class="df-demo-home-collage-item df-demo-home-collage-outline-button">
+        <button dfButton type="button" appearance="outline" size="lg">Plan your trip</button>
+      </div>
+      <div class="df-demo-home-collage-item df-demo-home-collage-solid-button">
+        <button dfButton type="button" size="lg">
+          Book flight
+          <df-icon class="fa-light fa-plane" />
+        </button>
+      </div>
+      <div class="df-demo-home-collage-item df-demo-home-collage-toast">
+        <df-toast type="success">Your action was completed successfully</df-toast>
+      </div>
+      <div class="df-demo-home-collage-item df-demo-home-collage-toggle">
+        <df-toggle size="lg" aria-label="Example toggle" [(checked)]="toggleChecked">
+          {{ toggleChecked() ? 'On' : 'Off' }}
+        </df-toggle>
+      </div>
+      <div class="df-demo-home-collage-item df-demo-home-collage-rating">
+        <df-rating showValue aria-label="Example rating" [(value)]="rating" />
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex d-sm-none flex-column gap-4 px-5 py-7">
+    <div class="df-demo-home-collage-item">
+      <img
+        class="d-block w-100 h-auto"
+        ngSrc="assets/img/home/showcase-plane-landing.webp"
+        alt=""
+        width="1200"
+        height="750"
+      />
+    </div>
+    <div class="position-relative">
+      <div class="df-demo-home-collage-item">
+        <df-card>
+          <df-card-header>Nice, FRANCE</df-card-header>
+          <df-card-body>
+            <p>
+              A lively Mediterranean city on the French Riviera that pairs beachside relaxation and easy access to
+              mountain villages.
+            </p>
+          </df-card-body>
+        </df-card>
+      </div>
+      <img
+        class="df-demo-home-collage-cursor df-demo-home-collage-cursor-stacked"
+        ngSrc="assets/img/home/svg/hand-cursor.svg"
+        alt=""
+        width="59"
+        height="58"
+      />
+    </div>
+    <div class="d-flex flex-wrap align-items-start gap-3">
+      <div class="df-demo-home-collage-item">
+        <df-toast type="success">Your action was completed successfully</df-toast>
+      </div>
+      <div class="df-demo-home-collage-item">
+        <df-toggle aria-label="Example toggle" [(checked)]="toggleChecked">
+          {{ toggleChecked() ? 'On' : 'Off' }}
+        </df-toggle>
+      </div>
+    </div>
+    <div class="d-flex flex-wrap align-items-start gap-3">
+      <div class="df-demo-home-collage-item">
+        <button dfButton type="button">
+          Book flight
+          <df-icon class="fa-light fa-plane" />
+        </button>
+      </div>
+      <div class="df-demo-home-collage-item">
+        <button dfButton type="button" appearance="outline">Plan your trip</button>
+      </div>
+      <div class="df-demo-home-collage-item">
+        <df-rating showValue size="sm" aria-label="Example rating" [(value)]="rating" />
+      </div>
+    </div>
+  </div>
+
+  <ul class="list-unstyled mb-0 df-demo-home-swatches">
+    @for (swatch of swatches; track swatch.area) {
+      <li
+        class="df-demo-home-swatch"
+        [class.df-demo-home-swatch-top]="swatch.area === 'primary-default'"
+        [style.grid-area]="swatch.area"
+        [style.background-color]="'var(--df-color-' + swatch.token + '-background)'"
+        [style.color]="'var(--df-color-' + swatch.token + '-foreground)'"
+      >
+        <span class="df-demo-home-swatch-name">{{ swatch.name }}</span>
+        <span class="df-demo-home-swatch-state">{{ swatch.state }}</span>
+      </li>
+    }
+  </ul>
+</section>

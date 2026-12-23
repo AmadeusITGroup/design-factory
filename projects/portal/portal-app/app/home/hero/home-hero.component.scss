@@ -1,0 +1,22 @@
+// The portal branding uses a display size above the largest typography token (9xlarge, 4rem)
+.df-demo-home-display {
+  font-size: var(--df-typo-sizing-7xlarge);
+  line-height: 1.08;
+  overflow-wrap: break-word;
+
+  @media (width >= 768px) {
+    font-size: 6.25rem;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+}
+
+.df-demo-home-tagline {
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.df-demo-home-hero-image {
+  box-shadow: 1.25rem 1.25rem 2.75rem -0.5rem
+    color-mix(in srgb, var(--df-color-wavesProgress-sky-dark-border) 40%, transparent);
+}

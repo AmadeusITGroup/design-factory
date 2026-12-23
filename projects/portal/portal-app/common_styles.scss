@@ -139,3 +139,30 @@ df-portal-common-demo-code-tabs .code-container {
 .df-demo-topnav-github {
   margin-inline-start: calc(-1 * var(--df-spacing-4));
 }
+
+// Home page sections: from lg, the content stays within 78rem while the section background stretches to the edges.
+// The vertical padding comes from utilities in each section.
+.df-demo-home-section {
+  padding-inline: var(--df-spacing-5);
+
+  @media (width >= 768px) {
+    padding-inline: var(--df-spacing-11);
+  }
+
+  @media (width >= 992px) {
+    padding-inline: max(var(--df-spacing-12), calc((100% - 78rem) / 2));
+  }
+}
+
+// Home page section titles use a size above the largest typography token (9xlarge, 4rem)
+.df-demo-home-title {
+  font-size: var(--df-typo-sizing-4xlarge);
+  line-height: 1.25;
+  overflow-wrap: break-word;
+
+  @media (width >= 768px) {
+    font-size: 3.125rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+}
