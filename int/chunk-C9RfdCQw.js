@@ -1,0 +1,27 @@
+import{t as o}from"./chunk-CozWwmeb.js";import{r as h,t as _}from"./chunk-6z4XMEwg.js";import{t as c}from"./chunk-7SEvf7cv.js";import{t as r}from"./chunk-LBq91PdH.js";import{Pa as Nv,Ui as $s,Us as sM,Wo as bd,ai as h$1,ms as ib,tc as wN,to as Sv}from"./main-R7BFCWA7.js";var l=class m{constructor(){this.f1=`Anatomy`;this.f2=`Main variants: Do/Don't`;this.f3=`Other variants: Do/Don't`;this.f4=`Interactions`;this.f5=`Responsive behaviour`;this.f6=`Content/UX writing guidelines`;this.f7=``;this.f8=`assets/img/components/list-group/guidelines/anatomy_light.webp`;this.f9=`assets/img/components/list-group/guidelines/anatomy_dark.webp`;this.f10=`List group anatomy`;this.f11=`1070`;this.f12=`864`;this.f13=`100`;this.f14=`assets/img/components/list-group/guidelines/default_light.webp`;this.f15=`assets/img/components/list-group/guidelines/default_dark.webp`;this.f16=`List group default variant`;this.f17=`728`;this.f18=`418`;this.f19=`assets/img/components/list-group/guidelines/withoutborder_light.webp`;this.f20=`assets/img/components/list-group/guidelines/withoutborder_dark.webp`;this.f21=`List group without border variant`;this.f22=`664`;this.f23=`456`}static{this.ɵfac=function(d){return new(d||m)}}static{this.ɵcmp=sM({type:m,selectors:[[`md-route-components-list-group-guidelines`]],decls:107,vars:27,consts:[[3,`title`],[3,`containmode`,`url`,`darkurl`,`alt`,`widthpx`,`heightpx`,`widthpct`],[1,`mt-8`,`mb-6`],[1,`mb-5`]],template:function(d,i){d&1&&(Nv(0,`df-portal-common-title`,0)(1,`df-md-img`,1),$s(2,`ul`),wN(3,`
+`),$s(4,`li`)(5,`strong`),wN(6,`Container (1)`),bd(),wN(7,`: Holds and organizes the content of one list group item.`),bd(),wN(8,`
+`),$s(9,`li`)(10,`strong`),wN(11,`Main content (2)`),bd(),wN(12,`: Provides the primary information or title of the list item.`),bd(),wN(13,`
+`),$s(14,`li`)(15,`strong`),wN(16,`Caption (3)`),bd(),wN(17,`: Provides supplementary information that helps clarify or expand on the label (optional).`),bd(),wN(18,`
+`),$s(19,`li`)(20,`strong`),wN(21,`Supporting content (4)`),bd(),wN(22,`: Allows additional content or actions to be displayed within the list item (e.g. icon, badge, metadata, menu action, custom component).`),bd(),wN(23,`
+`),bd(),wN(24,`
+`),Nv(25,`df-portal-common-title`,0),$s(26,`h3`,2),wN(27,`Default`),bd(),$s(28,`div`,3),wN(29,`Adds a border around the List group container, creating stronger visual separation from surrounding content and helping establish the list as a distinct section.`),bd(),Nv(30,`df-md-img`,1),$s(31,`df-md-col-2`),wN(32,`
+`),$s(33,`df-md-dos`)(34,`ul`),wN(35,`
+`),$s(36,`li`),wN(37,`Use the bordered appearance `),$s(38,`em`),wN(39,`when the List group needs to be perceived as a distinct section`),bd(),wN(40,` of the interface.`),bd(),wN(41,`
+`),$s(42,`li`),wN(43,`Use it to `),$s(44,`em`),wN(45,`reinforce the container boundary`),bd(),wN(46,` in dense layouts.`),bd(),wN(47,`
+`),bd(),wN(48,`
+`),bd(),wN(49,`
+`),$s(50,`df-md-donts`)(51,`ul`),wN(52,`
+`),$s(53,`li`),wN(54,`Don't add a `),$s(55,`em`),wN(56,`border when the surrounding layout already provides sufficient separation`),bd(),wN(57,`.`),bd(),wN(58,`
+`),bd(),wN(59,`
+`),bd(),wN(60,`
+`),bd(),Nv(61,`df-portal-common-title`,0),$s(62,`h3`,2),wN(63,`Without border`),bd(),$s(64,`div`,3),wN(65,`Removes the outer border for a lighter appearance that integrates more seamlessly with the surrounding layout while preserving the list structure.`),bd(),Nv(66,`df-md-img`,1),$s(67,`df-md-col-2`),wN(68,`
+`),$s(69,`df-md-dos`)(70,`ul`),wN(71,`
+`),$s(72,`li`),wN(73,`Use the borderless appearance when the `),$s(74,`em`),wN(75,`List group is naturally integrated into the surrounding content flow`),bd(),wN(76,`.`),bd(),wN(77,`
+`),$s(78,`li`),wN(79,`Use it to `),$s(80,`em`),wN(81,`reduce visual weight`),bd(),wN(82,` in lightweight interfaces.`),bd(),wN(83,`
+`),bd(),wN(84,`
+`),bd(),wN(85,`
+`),$s(86,`df-md-donts`)(87,`ul`),wN(88,`
+`),$s(89,`li`),wN(90,`Don't `),$s(91,`em`),wN(92,`remove the border if it weakens content grouping`),bd(),wN(93,`.`),bd(),wN(94,`
+`),bd(),wN(95,`
+`),bd(),wN(96,`
+`),bd(),Nv(97,`df-portal-common-title`,0),$s(98,`div`,3),wN(99,`List group items can respond to user interactions such as hover, focus, press, selection, and activation, depending on the item's purpose and configuration.`),bd(),Nv(100,`df-portal-common-title`,0),$s(101,`div`,3),wN(102,`The list group’s priority is content readability and action discoverability across screen sizes. Content should wrap naturally and secondary actions should stay in place so information stays accessible and interactions predictable.`),bd(),Nv(103,`df-portal-common-title`,0),$s(104,`div`,3),wN(105,`Labels are short noun phrases or words that can be understood without punctuation or supporting sentences.`),bd(),Nv(106,`df-demo-alert-ux-guidelines`)),d&2&&(Sv(`title`,i.f1),ib(),Sv(`containmode`,i.f7)(`url`,i.f8)(`darkurl`,i.f9)(`alt`,i.f10)(`widthpx`,i.f11)(`heightpx`,i.f12)(`widthpct`,i.f13),ib(24),Sv(`title`,i.f2),ib(5),Sv(`containmode`,i.f7)(`url`,i.f14)(`darkurl`,i.f15)(`alt`,i.f16)(`widthpx`,i.f17)(`heightpx`,i.f18)(`widthpct`,i.f13),ib(31),Sv(`title`,i.f3),ib(5),Sv(`containmode`,i.f7)(`url`,i.f19)(`darkurl`,i.f20)(`alt`,i.f21)(`widthpx`,i.f22)(`heightpx`,i.f23)(`widthpct`,i.f13),ib(31),Sv(`title`,i.f4),ib(3),Sv(`title`,i.f5),ib(3),Sv(`title`,i.f6))},dependencies:[r,h$1,c,_,h,o],encapsulation:2})}};export{l as default};

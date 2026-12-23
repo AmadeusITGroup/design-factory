@@ -1,1 +1,0 @@
-import{t as o}from"./chunk-DCouviLD.js";import"./main-SGWUJFZ6.js";export{o as NgbdFontsStyles};

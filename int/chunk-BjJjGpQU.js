@@ -1,1 +1,0 @@
-import{t as i}from"./chunk-BsVLTgVG.js";import"./main-SGWUJFZ6.js";export{i as NgbdFontsWrap};
