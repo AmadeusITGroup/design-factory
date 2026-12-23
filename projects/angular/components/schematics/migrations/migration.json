@@ -5,6 +5,11 @@
       "description": "Replace the removed TopNav quick-action search input with the Design Factory input group.",
       "version": "23.0.0",
       "factory": "./23_0_0/topnav-quick-action-search"
+    },
+    "rename-tokens": {
+      "description": "Rename Design Factory design tokens removed in version 23.",
+      "version": "23.0.0",
+      "factory": "./23_0_0/rename-tokens"
     }
   }
 }

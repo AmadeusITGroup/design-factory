@@ -15,6 +15,11 @@
       "description": "Show optional Design Factory component migration schematics available in version 22.1.",
       "version": "22.1.0",
       "factory": "./22_1_0/component-migration-help"
+    },
+    "rename-tokens": {
+      "description": "Rename Design Factory design tokens removed in version 23.",
+      "version": "23.0.0",
+      "factory": "./23_0_0/rename-tokens"
     }
   }
 }
