@@ -12,6 +12,7 @@ import { booleanAttribute, Component, computed, input, numberAttribute, ViewEnca
       [height]="heightpx()"
       [style.width.%]="widthpct()"
       [class.containmode]="containmode()"
+      [class.inverted]="inverted()"
       [style.max-height.px]="containmode() ? heightpx() / 2 : null"
     />
   `,
@@ -33,6 +34,9 @@ import { booleanAttribute, Component, computed, input, numberAttribute, ViewEnca
       background-size: 100% 100%;
       background-position: center;
       background-repeat: no-repeat;
+    }
+    .df-md-img img.inverted {
+      background-color: var(--df-color-inert-neutral-alt-pageBackground);
     }
     [data-df-theme='dark'] .df-md-img img {
       background-image: var(--df-md-img-dark);
@@ -69,6 +73,12 @@ export class MdImg {
    * This requires designers to export screenshots at 2x the size of the design, so that the image can be displayed at 1x in contain mode without losing quality.
    */
   readonly containmode = input(false, { transform: booleanAttribute });
+
+  /**
+   * If `true`, the area around the image is filled with the inverse page background (dark in light mode, light in dark mode).
+   * Use it for images showing content on an inverse surface (e.g. mirror examples), so the fill matches the image edges.
+   */
+  readonly inverted = input(false, { transform: booleanAttribute });
 
   /**
    * The width of the image as a percentage of its container. If this is provided, the image will be responsive and scale with the width of its container.

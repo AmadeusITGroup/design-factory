@@ -272,6 +272,7 @@ Inputs:
 - `widthpx` (required): Width of the image in pixels.
 - `heightpx` (required): Height of the image in pixels.
 - `widthpct` (optional): Width of the image as a percentage of its container.
+- `inverted` (optional): Fills the area around the image with the inverse page background (dark in light mode, light in dark mode). Use it for images showing content on an inverse surface, such as mirror examples.
 
 Example:
 
