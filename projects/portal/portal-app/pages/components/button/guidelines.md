@@ -107,7 +107,7 @@ Icon-only buttons use one icon with no visible label.
 
 Mirror is a configuration that adapts the button's colors to maintain adequate contrast on dark or high-contrast backgrounds.
 
-<df-md-img url="assets/img/components/button/guidelines/mirror_light.webp" darkurl="assets/img/components/button/guidelines/mirror_dark.webp" alt="Mirror button variant" widthpx="845" heightpx="68" widthpct="100"></df-md-img>
+<df-md-img inverted url="assets/img/components/button/guidelines/mirror_light.webp" darkurl="assets/img/components/button/guidelines/mirror_dark.webp" alt="Mirror button variant" widthpx="845" heightpx="68" widthpct="100"></df-md-img>
 
 <df-md-col-2>
 <df-md-dos>
