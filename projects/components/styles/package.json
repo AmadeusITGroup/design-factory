@@ -34,6 +34,8 @@
     "./buttongroup/checkbox-button": "./buttongroup/checkbox-button.scss",
     "./buttongroup/radiobutton": "./buttongroup/radiobutton.scss",
     "./card": "./card/card.scss",
+    "./carousel": "./carousel/carousel.scss",
+    "./carousel/carousel-slide": "./carousel/carousel-slide.scss",
     "./card/checkbox": "./card/card-checkbox.scss",
     "./card/radio": "./card/card-radio.scss",
     "./checkbox": "./checkbox/checkbox.scss",

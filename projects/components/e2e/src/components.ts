@@ -24,6 +24,7 @@ import {
   DfButtonGroupLegacyPO,
   DfButtonGroupPO,
   DfCarouselLegacyPO,
+  DfCarouselPO,
   DfCollapseLegacyPO,
   DfAlertLegacyPO,
   DfAlertPO,
@@ -185,10 +186,7 @@ export const componentFixtures: Fixtures<ComponentFixtures, object, PlaywrightTe
     await use(createComponentPO<ButtonGroupPO>(page, legacy ? DfButtonGroupLegacyPO : DfButtonGroupPO));
   },
   CarouselPO: async ({ legacy, page }, use) => {
-    if (!legacy) {
-      throw new Error('CarouselPO is only available in the Legacy project');
-    }
-    await use(createComponentPO(page, DfCarouselLegacyPO));
+    await use(createComponentPO<CarouselPO>(page, legacy ? DfCarouselLegacyPO : DfCarouselPO));
   },
   CollapsePO: async ({ legacy, page }, use) => {
     if (!legacy) {
