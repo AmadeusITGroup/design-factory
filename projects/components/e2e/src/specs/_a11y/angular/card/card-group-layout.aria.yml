@@ -9,3 +9,17 @@
 - heading "Third card" [level=3]
 - paragraph: Another card with an image and a longer paragraph that wraps onto several lines.
 - text: Updated last week
+- group:
+    - checkbox "First extra" [checked]
+    - text: First extra An independent selection.
+    - checkbox "Second extra"
+    - text: Second extra Another independent selection.
+    - checkbox "Third extra"
+    - text: Third extra A third independent selection.
+- radiogroup:
+    - radio "First option" [checked]
+    - text: First option A single selection.
+    - radio "Second option"
+    - text: Second option Another single selection.
+    - radio "Third option"
+    - text: Third option A third single selection.

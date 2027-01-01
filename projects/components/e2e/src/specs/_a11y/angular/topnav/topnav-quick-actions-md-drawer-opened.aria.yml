@@ -5,6 +5,8 @@
         - button "Toggle quick actions menu"
 - main: Content
 - dialog:
+    - search:
+        - searchbox "Search"
     - button "Choose theme. Current theme is auto": Auto
     - button "Login"
     - button "Notifications" [disabled]

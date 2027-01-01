@@ -3,3 +3,8 @@
     - link "documentation":
         - /url: /destination
     - text: for more details.
+- paragraph:
+    - text: Visit the
+    - link "documentation" [disabled]:
+        - /url: /destination
+    - text: for more details.

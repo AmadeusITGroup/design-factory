@@ -3,7 +3,7 @@
         - /url: /
     - search:
         - searchbox "Search"
-    - navigation:
+    - navigation "Main":
         - list:
             - listitem:
                 - link "Home":

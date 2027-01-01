@@ -1,3 +1,5 @@
+- button "Open"
+- button "Close"
 - button "Basic dropdown " [expanded]
 - link "Link active":
     - /url: '#'

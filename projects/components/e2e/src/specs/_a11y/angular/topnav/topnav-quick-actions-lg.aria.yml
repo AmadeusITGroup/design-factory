@@ -2,7 +2,10 @@
     - navigation "Main":
         - link "Amadeus Design Factory":
             - /url: /
+        - search:
+            - searchbox "Search"
         - button "Support"
         - button "Notifications" [disabled]
         - button "Login"
+        - button "Choose theme. Current theme is auto"
 - main: Content
