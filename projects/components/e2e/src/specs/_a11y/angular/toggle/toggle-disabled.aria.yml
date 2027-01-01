@@ -1,4 +1,4 @@
-- switch [disabled]
+- switch "Disconnected" [disabled]
 - text: Disconnected
-- switch [checked] [disabled]
+- switch "Connected" [checked] [disabled]
 - text: Connected

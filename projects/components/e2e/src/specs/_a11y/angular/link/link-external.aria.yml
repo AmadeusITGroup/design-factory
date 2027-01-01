@@ -13,3 +13,8 @@
     - link "our partner site ":
         - /url: /redirect
     - text: for more details.
+- paragraph:
+    - text: Visit
+    - link "our partner site " [disabled]:
+        - /url: /redirect
+    - text: for more details.

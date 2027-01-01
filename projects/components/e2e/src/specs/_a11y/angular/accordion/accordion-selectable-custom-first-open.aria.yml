@@ -2,7 +2,7 @@
     - heading /Mastercard Charging fees John Smith \d+\/\d+ XXXX\.\d+/ [level=3]:
         - radio /Mastercard Charging fees John Smith \d+\/\d+ XXXX\.\d+/ [checked]
         - text: ''
-    - region: Components for Mastercard payment
+    - region /Mastercard Charging fees John Smith \d+\/\d+ XXXX\.\d+/: Components for Mastercard payment
     - heading "Visa Charging fees" [level=3]:
         - radio "Visa Charging fees"
         - text: ''

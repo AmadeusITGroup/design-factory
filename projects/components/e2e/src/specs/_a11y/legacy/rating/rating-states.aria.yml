@@ -1,3 +1,6 @@
-- slider: (*)   (*)   ( )   ( )   ( )  
-- slider: (*)   (*)   ( )   ( )   ( )  
-- slider [disabled]: (*)   (*)   ( )   ( )   ( )  
+- text: '2'
+- slider "default rating": (*)   (*)   ( )   ( )   ( )  
+- text: '2'
+- slider "readonly rating": (*)   (*)   ( )   ( )   ( )  
+- text: '2'
+- slider "disabled rating" [disabled]: (*)   (*)   ( )   ( )   ( )  

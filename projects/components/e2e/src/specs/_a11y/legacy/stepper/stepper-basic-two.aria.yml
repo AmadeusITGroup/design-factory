@@ -1,4 +1,0 @@
-- tablist "Stepper":
-    - tab " First step Completed"
-    - tab "Second step"
-    - tab "Third step" [selected]
